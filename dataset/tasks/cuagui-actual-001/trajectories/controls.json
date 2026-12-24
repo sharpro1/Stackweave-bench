@@ -1,0 +1,252 @@
+[
+ {
+  "job": "cuagui-actual-001-p3-fresh-oracle",
+  "role": "oracle",
+  "trials": []
+ },
+ {
+  "job": "cuagui-actual-001-p3-fresh-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "p3-fresh-task__n4qTSWM",
+    "started_at": "2026-12-19T03:28:52.341369Z",
+    "finished_at": "2026-12-19T04:03:01.455753Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-account-group-rule",
+     "s2-xlsx-and-literal",
+     "s3-automations"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-actual-001-p3-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-actual-001__aXKon9c",
+    "started_at": "2026-12-18T17:18:10.036413Z",
+    "finished_at": "2026-12-18T17:23:19.400243Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-account-group-rule",
+     "s2-xlsx-and-literal",
+     "s3-automations"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-actual-001-p3-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-actual-001__NLBRski",
+    "started_at": "2026-12-18T11:43:56.953366Z",
+    "finished_at": "2026-12-18T12:17:31.452204Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-account-group-rule",
+     "s2-xlsx-and-literal",
+     "s3-automations"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-actual-001-p3-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-actual-001__ENNXW6g",
+    "started_at": "2026-12-18T16:07:29.727624Z",
+    "finished_at": "2026-12-18T16:41:01.258124Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-account-group-rule",
+     "s2-xlsx-and-literal",
+     "s3-automations"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-actual-001-p4-fresh-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "p4-fresh-task__NPkzPv3",
+    "started_at": "2026-12-20T04:14:49.853689Z",
+    "finished_at": "2026-12-20T04:43:24.744661Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-account-group-rule",
+     "s2-xlsx-and-literal",
+     "s3-automations"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-actual-001-p4-fresh-oracle-2",
+  "role": "oracle",
+  "trials": []
+ },
+ {
+  "job": "cuagui-actual-001-p4-fresh-oracle-3",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "p4-fresh-task__qw8Mb5R",
+    "started_at": "2026-12-20T06:42:36.963014Z",
+    "finished_at": "2026-12-20T07:13:17.266321Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     0,
+     1
+    ],
+    "steps": [
+     "s1-account-group-rule",
+     "s2-xlsx-and-literal",
+     "s3-automations"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-actual-001-p4-fresh-oracle-4",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "p4-fresh-task__6JdnBsf",
+    "started_at": "2026-12-20T07:27:04.478893Z",
+    "finished_at": "2026-12-20T07:56:08.345219Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-account-group-rule",
+     "s2-xlsx-and-literal",
+     "s3-automations"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-actual-001-p4-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-actual-001__ipPPwPK",
+    "started_at": "2026-12-21T12:23:17.777584Z",
+    "finished_at": "2026-12-21T12:28:17.161759Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-account-group-rule",
+     "s2-xlsx-and-literal",
+     "s3-automations"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-actual-001-p4-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-actual-001__JaGep5W",
+    "started_at": "2026-12-21T08:55:43.448174Z",
+    "finished_at": "2026-12-21T09:42:44.484419Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-account-group-rule",
+     "s2-xlsx-and-literal",
+     "s3-automations"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-actual-001-p4-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-actual-001__EqmXfQk",
+    "started_at": "2026-12-21T10:48:04.454484Z",
+    "finished_at": "2026-12-21T11:18:06.902948Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-account-group-rule",
+     "s2-xlsx-and-literal",
+     "s3-automations"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

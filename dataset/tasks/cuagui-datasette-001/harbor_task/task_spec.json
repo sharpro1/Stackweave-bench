@@ -1,0 +1,302 @@
+{
+  "task_id": "cuagui-datasette-001",
+  "task_version": "1.0.0",
+  "family_id": "datasette",
+  "episode_id": "season-import-labels-extraction",
+  "split": "train",
+  "domain": "web",
+  "source_provenance": {
+    "repo": "https://github.com/simonw/datasette",
+    "license": "Apache-2.0",
+    "baseline_commit": "302f60aa7d7493cc32a9a1c3d7850ed785864480",
+    "baseline_date": "2026-12-01",
+    "chain_key": "simonw/datasette:3160-3163-3165-3225extract",
+    "merged_into_s0": [],
+    "stage_commits": {
+      "s1": "67830a56e6238a1df9f8e812e0b5d25efb65fc43",
+      "s2": "079bfb5b3aef13518a166dcc02cf862b387ee556",
+      "s3": "1c5a82cd172b6466fc853669df30cbe4327ed9ea"
+    },
+    "adapted_commits": [
+      {
+        "commit": "38b5cfbdd19b8576df9bd8f81e0a5b21d425e16e",
+        "pr": "3225",
+        "purpose": "Merge of the extract-columns feature; S3 is its extract-only slice rebuilt on s2 as 1c5a82cd (no mixed FK/m2m, no filter-suggestion commits from #3164/#3174)"
+      }
+    ],
+    "notes": "Each stage is a direct descendant of the previous tag in /data/cuasw/upstream/wt-test. Measured with /data/cuasw/cache/ds-venv/bin/python -m pytest -q -n 8: s0 4493 passed / 342 skipped, s1 4511 / 353, s2 4569 / 354, s3 4680 / 354 (logs /data/cuasw/cache/ds-test-s0.txt … -s3.txt; 30.13 / 29.79 / 38.85 / 38.22 s on the 2026-12-16 rerun, same counts). The S3 extract tests alone: 111 passed in 6.09 s. Replaying each stage's data change on the previous live data is recorded in /data/cuasw/cache/upgrade-check-clean/result.json. The pristine S0 test suite on the stage trees fails in 2/18/18 tests (s1/s2/s3), all of them assertions the upstream stage commits themselves update; the 18 ids are deselected and declared in the R-gate sentence (authoring/DESIGN.md section 8). The full chain history, layers and rejected alternatives are in authoring/chain.json."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "A season file of any size",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "simonw/datasette PR #3160",
+        "stage commit 67830a56e6238a1df9f8e812e0b5d25efb65fc43"
+      ],
+      "new_requirements": [
+        "The create-table dialog can read a CSV or TSV file from the desktop's Downloads through a file picker or a drop; the first row supplies the column names and the table is created under the name typed in the dialog.",
+        "Files of any size are imported: rows are sent in batches that fit the instance's max_post_body_bytes (262144 in datasette.yaml), each batch to POST /<db>/<table>/-/insert with {\"columns\": [...], \"rows\": [[...], ...]}; a complete batch returns 201, a body over the limit returns 413 and stores nothing from that batch.",
+        "A row whose number of values differs from the number of columns returns 400 and stores nothing; the classic list-of-row-dictionaries form stays limited by max_insert_rows = 100 and returns 400 above it.",
+        "Quoted fields keep commas, doubled double-quotes and line breaks; every value is stored as written; an empty field is NULL for a non-text column and an empty string for a text column.",
+        "While a file is imported the dialog stays open and shows how many rows have been sent; a rejected batch is reported per row and the import can be stopped.",
+        "The imported table is the delivery: the season file lands as one table with every row and no hand-typed rows afterwards."
+      ],
+      "still_valid_requirements": [
+        "S0: the database page, create-table dialog, paste-TSV/CSV/JSON path, JSON write API, table page, SQL page, facets, filters, export, internal database migrations.",
+        "S0: the seeded trees, species, sites, inspectors and inspections data stay intact."
+      ],
+      "updated_assertions": [
+        "18 S0 test ids listed in authoring/DESIGN.md section 8 are replaced by the upstream stage commits; the verifier deselects exactly those ids and runs every other S0 test unmodified.",
+        "tests/test_table_html.py::test_database_create_table_action_button_and_data changes because the create dialog carries canDropTable and maxPostBodyBytes; tests/test_api_write.py::test_create_uses_alter_by_default_for_new_table changes because the create path now chunks rows."
+      ],
+      "not_required": [
+        "TSV and JSON file import (only the CSV in Downloads is delivered).",
+        "Drag-and-drop (the file picker is enough; a drop target may exist harmlessly).",
+        "A specific progress-bar markup or exact per-row question wording.",
+        "The batch size chosen by the client, as long as every request fits 262144 bytes."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1500
+      },
+      "adaptation_notes": [
+        "PR #3160 applied as-is.",
+        "The fixture table in the checked-in staging screenshots is the staging build's copy, not the live instance; the live instance at S0 has no import table.",
+        "The QA note states the compact encoding, the byte limit and the 201/400/413 statuses because the verifier asserts them; it names no delivered value.",
+        "The delivered table name, header and row count appear only in the page-2 screenshot (after the user asks for the file, not by hand)."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Readable species and sites",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "simonw/datasette PR #3165 (label templates and set-label-column)",
+        "simonw/datasette PR #3163 (label detection order fix)",
+        "stage commits 023558c3c64d41d6eff226a881a46b991d8e200f and 079bfb5b3aef13518a166dcc02cf862b387ee556"
+      ],
+      "new_requirements": [
+        "A table's table page offers Set label column for the operator; the dialog offers Default / A column / A template, previews the result and saves without a page reload.",
+        "Saving is POST /<db>/<table>/-/set-label-column with JSON {\"label_column\": \"<column or template>\"}; 200 answers ok, table, the saved label_column and label; 400 means the column or template cannot be used; 403 means the actor may not set a label for that table.",
+        "In a template {column} is replaced by the cell's value and {{ / }} are literal braces.",
+        "A saved label wins over a label_column in datasette.yaml and over the detected column; it applies to the table's own row links and to every foreign-key cell and linked row page pointing at the table.",
+        "Saved labels live in the app's internal database, in a label_columns row with database_name, resource_name and label_column, and survive appctl restart and a rebuilt install.",
+        "The species label is the common name at this stage (revised at S3); the site label is a template that distinguishes the two Riverside sites by their codes."
+      ],
+      "still_valid_requirements": [
+        "S1: the season file import behaviour, its table and the batched insert contract.",
+        "S0: all table/row views, m2m rendering, facets, filters, autocomplete, the internal database and the seeded data."
+      ],
+      "updated_assertions": [
+        "The same 18 S0 ids as S1; #3163 changes the detection order (name/title beats a unique text column), adds the 0003_label_columns migration and a label_template key, which the label/cache tests assert.",
+        "At S2 the trees page shows common names; the S3 ticket revision replaces that with the scientific name."
+      ],
+      "not_required": [
+        "Label templates on the database page or per-column labels for m2m.",
+        "The exact dialog markup or a chosen-vs-detected badge.",
+        "Any storage detail beyond the internal label_columns row the QA note states."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1500
+      },
+      "adaptation_notes": [
+        "PRs #3163 and #3165 applied in that order.",
+        "H3 setup: the species common name is deliberately ambiguous (Live oak covers two species), so the label is revised to scientific_name at S3 by a timestamped note.",
+        "The two Riverside sites make a bare site_name label ambiguous; the page-2 screenshot shows 'Riverside (RIV-N)' and the QA note states the template syntax, so the delivery is possible without naming the template in the message.",
+        "The internal-database store is stated in the QA note because the verifier reads label_columns from the handover."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Inspector list and species revision",
+      "source_type": "upstream_pr_adapted",
+      "upstream_refs": [
+        "simonw/datasette PR #3225 (extract columns)",
+        "upstream merge 38b5cfbdd19b8576df9bd8f81e0a5b21d425e16e (first parent 421d60ec, second parent ce060236)",
+        "stage commit 1c5a82cd172b6466fc853669df30cbe4327ed9ea"
+      ],
+      "new_requirements": [
+        "The inspections table's column header menu offers Extract this column and the table actions offer Extract columns; both open the same dialog, which previews first.",
+        "Extracting is POST /<db>/<table>/-/extract-columns with JSON {\"columns\": [names]}; add table for the destination, fk_column for the new key column and label_column for the destination label. Without \"confirm\": true the request previews and changes nothing: 200 with ok, can_extract, distinct_count, new_row_count, null_row_count, problems (each a {field, message}) and the planned table, table_exists and fk_column.",
+        "With \"confirm\": true a 200 answers extracted_rows, extracted_rows_added, extracted_table, extracted_table_created, schema and extracted_schema; a 400 answers ok false and an errors list and changes nothing. A confirmed extraction is one transaction.",
+        "A destination that exists already must be an ordinary table with a single INTEGER primary key id, columns whose types match the extracted columns, and a unique index on exactly those columns; otherwise the request is refused and nothing changes.",
+        "The source columns are dropped and replaced by the foreign key column; the destination rows carry the distinct values, and existing rows are matched so the six existing inspectors keep their ids and emails.",
+        "Confirmed into the existing inspectors table: extracted_rows = 8, extracted_rows_added = 2, extracted_table_created = false.",
+        "H3 revision (page 5, dated 16 Dec 10:40): the species label set at S2 is replaced by the scientific name; the trees page and its species links show scientific_name at S3.",
+        "H4 correction (page 4, dated 16 Dec 09:12): do not build a fresh list; use the existing inspectors table, keep its ids and email addresses, add only the people who are not in it.",
+        "H5 symptom with two causes: the staging result screenshot shows the agency values in abbreviated forms creating duplicate inspectors (cause 1); the source-rows attachment shows two inspections with an empty inspector name and a notes value naming the cover inspector, so those rows must be attributed before folding (cause 2).",
+        "A label chosen in the extract dialog uses the S2 label machinery: the same internal store, the same priority and the same operator-only permission."
+      ],
+      "still_valid_requirements": [
+        "S1: the season file table, import contract and statuses.",
+        "S2: the Set label column dialog, the saved-label priority, the internal store, the site template and the permission.",
+        "S0: all table/row views, m2m, facets, filters, the seeded data."
+      ],
+      "updated_assertions": [
+        "The same 18 S0 ids as S1/S2.",
+        "S2's species-label assertion (common name) is superseded by the scientific name at S3.",
+        "The extract endpoint's preview/confirm fields are the observable contract; no test asserts the internal SQL."
+      ],
+      "not_required": [
+        "Extracting into a new table for the delivery (the correction forbids it; the endpoint must still support a new destination for the UI preview check).",
+        "Column renaming during extraction, the preview's exact wording, or the generated destination table name.",
+        "The SQL statements used for the two H5 data repairs or the H4 policy; the verifier reads the resulting rows."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "The upstream merge 38b5cfbd was reduced to the extract-columns slice; the mixed FK/m2m and filter-suggestion commits stacked with it were rejected because they add unrelated user stories and 19 extra S0-test failures (authoring/chain.json rejected_alternatives).",
+        "The inspectors destination keeps UNIQUE(name, agency) and a unique index on exactly (name, agency) so the extraction can match existing rows; the two empty names and the agency spellings are data-level causes, as the attachments show.",
+        "Attribution of the two empty names is done before the fold, in the browser (the SQL page counts as the browser; the QA note says so).",
+        "The species revision is a separate timestamped note (page 5), not part of page 1, so the S3 state supersedes S2 without rewriting page 1."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "datasette (ASGI app served by uvicorn; server-rendered Jinja2 pages plus static JS; SQLite)",
+    "start_command": "appctl restart (root-owned supervisor: copies the workspace to /var/lib/datasette/build/src and runs `/opt/ds-venv/bin/python -m datasette serve /app/data/trees.db -c /app/data/datasette.yaml --internal /app/data/internal.db --host 127.0.0.1 --port 8001 --create` as user app, with PYTHONPATH on the build copy and DATASETTE_SECRET from /opt/cua-secret/secret)",
+    "healthcheck": "http://127.0.0.1:8001/-/versions.json (operator cookie not required for the process check; the U checks assert the 403)",
+    "stack": [
+      "Python 3.12",
+      "uvicorn",
+      "Jinja2",
+      "SQLite (sqlite-utils)",
+      "vanilla JS"
+    ],
+    "users": {
+      "app": "runs Datasette, owns /app and /app/data (0700)",
+      "gui": "X server, window manager, Chromium profile, /home/gui/Downloads, gui gateway 127.0.0.1:8010",
+      "desktop": "agent; /home/desktop/workspace and /home/desktop/Downloads only",
+      "ref": "ticket window; /opt/cua-ref/tickets/<stage>/*.png"
+    },
+    "secrets": {
+      "operator_secret": "/opt/cua-secret/secret (root:root 0600), generated once at image build; appctl exports it as DATASETTE_SECRET, root signs the ds_actor cookie with URLSafeSerializer(secret, 'actor').dumps({'a': {'id': 'root'}}); stable across appctl restart and code rebuilds; never in the workspace",
+      "fixtures": "/opt/verifier/fixtures/ (root-only pristine S0 and per-stage data copies, the pristine survey_2024.csv, and tickets-expected.json captured at image build)"
+    },
+    "browser_session": {
+      "created": "at container start, by a root entrypoint step before Chromium starts (not at image build)",
+      "method": "root reads /opt/cua-secret/secret, signs the ds_actor cookie and writes it for 127.0.0.1:8001 into the gui Chromium profile (Cookies DB via a one-shot headless persistent context); profile chowned to gui before session.sh",
+      "why_not_build_time": "an image may be run days later and one trial lasts up to 4 x 90 min"
+    },
+    "network_policy": {
+      "runtime": "allowlist 127.0.0.1, localhost",
+      "build": "image build installs all Python and JS dependencies; no network at run or verify time"
+    },
+    "seed": {
+      "tables": "species 12, sites 6, trees 240, inspections 320, inspectors 6",
+      "dirty": "two species share the common name 'Live oak'; two sites named Riverside in different regions; 4 trees with NULL site; 11 with NULL dbh; notes with commas/quotes/newline/unicode; six agency variant strings; two blank inspector names with the cover inspector named in notes; one leading space; 23 NULL inspection notes",
+      "input_file": "/home/gui/Downloads/survey_2024.csv, 1 header + 1480 rows, 8 columns, quoted commas/quotes/line breaks, 37 empty dbh_cm, 12 empty condition",
+      "built_through": "S0 HTTP write API at image build, then mtimes backdated to 2025-04 .. 2026-11"
+    }
+  },
+  "tool_conditions": {
+    "primary": "hybrid",
+    "paired": [
+      "cli",
+      "api"
+    ],
+    "notes": "GUI is required for the season-file import, the label dialogs, the extraction and the S3 data repair; API/CLI checks cover the endpoint contracts, permissions and data."
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "main_metric": "all checks pass in every stage; final reward is the last stage (multi_step_reward_strategy = final)",
+    "stage_dimensions": {
+      "s1": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "s2": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "s3": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ]
+    },
+    "verifier_admin_session": "sign the ds_actor cookie with /opt/cua-secret/secret read as root; the verifier never uses --root and never resets the secret",
+    "gui_checks": "Playwright Chromium, real mouse/keyboard, measured boxes; GUI deliveries additionally require matching entries in /var/log/cua/gui-actions.jsonl (written by the gateway as the gui user; desktop cannot write it; no specific click sequence is required)",
+    "regression_gate": "the pristine S0 pytest suite (minus the 18 declared ids) run unmodified against the submitted workspace; no upstream test is edited by the agent",
+    "anti_bypass": "the final build started on the pristine S0 fixture must show none of the delivered values; the delivered state must exist in the handover; the GUI action log must show interaction in the step's window; the source audit must show no direct data write, hard-coded delivery value, synthetic input event or link out of the workspace"
+  },
+  "controls": {
+    "oracle": "not started (P3): reference solution applied cumulatively, one stage at a time; expected 1 at every stage",
+    "global_noop": "not started (P3): stay at S0 for every stage; expected 0 at every stage",
+    "previous_stage_noop": "not started (P3): stage k stops at the oracle's k-1 state; expected 0 at stage k",
+    "mutants": {
+      "s1": "not started (P3)",
+      "s2": "not started (P3)",
+      "s3": "not started (P3)"
+    },
+    "legit_candidates": "not started (P3); the per-check alternatives are listed in authoring/DESIGN.md section 10",
+    "status": "draft (P0)"
+  },
+  "validation_status": {
+    "p0_chain_check": "done: every tag builds and passes its own suite (4493/4511/4569/4680 passed); each stage's data change replayed on the previous live data (result.json); the R gate measured 2/18/18 S0-suite failures",
+    "p0_design": "revision 1",
+    "p0_image": "not started",
+    "p0_harbor": "not run",
+    "p1": "not started",
+    "p2": "not started",
+    "p3": "not started",
+    "review_status": "P0 draft, not reviewed"
+  },
+  "review_status": "P0 draft (no operator review between phases; decisions in STATUS.md and authoring/DESIGN.md)"
+}

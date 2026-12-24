@@ -1,0 +1,105 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+
+[[artifacts]]
+source = "/home/desktop/workspace"
+# Harbor tars the workspace with `tar -C <source> .`, so patterns match "./<path>". Only build
+# output, dependency trees and VCS metadata are left out; `handover/` (including handover/data and
+# handover/db) must travel to the separate verifier. node_modules and .cargo/config.toml are
+# restored by the verifier from /opt/wealthfolio/verify (the image's read-only store).
+exclude = ["./.git", "./.cargo", "./node_modules", "./apps/frontend/node_modules", "./packages/addon-dev-tools/node_modules", "./packages/addon-sdk/node_modules", "./packages/ui/node_modules", "./dist", "./packages/addon-sdk/dist", "./packages/ui/dist", "*.tsbuildinfo"]
+
+[metadata]
+workflow_version = "gui-demo-v0.1"
+source = "https://github.com/wealthfolio/wealthfolio"
+source_type = "real_issue"
+stages = ["s1-rule-amount-conditions", "s2-compact-spending-activity-list", "s3-exclude-spending-categories"]
+author_name = "CUA StackWeave strong-GUI demo"
+difficulty = "hard"
+category = "full-stack-computer-use"
+domain = "web"
+tags = ["strong-gui", "multi-step", "full-stack", "upstream-chain", "web", "rust", "react", "sqlite", "wealthfolio", "support-ticket"]
+
+[verifier]
+timeout_sec = 5400.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 5400.0
+user = "desktop"
+
+[environment]
+build_timeout_sec = 5400.0
+cpus = 6
+memory_mb = 10240
+storage_mb = 20480
+network_mode = "allowlist"
+allowed_hosts = ["127.0.0.1", "localhost"]
+
+[environment.healthcheck]
+command = "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/v1/info', timeout=5); urllib.request.urlopen('http://127.0.0.1:8080/api/v1/healthz', timeout=5)\""
+interval_sec = 5.0
+timeout_sec = 15.0
+start_period_sec = 900.0
+start_interval_sec = 5.0
+retries = 3
+
+[[steps]]
+name = "s1-rule-amount-conditions"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s1-rule-amount-conditions"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 5400.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s2-compact-spending-activity-list"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s2-compact-spending-activity-list"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 5400.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s3-exclude-spending-categories"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s3-exclude-spending-categories"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 5400.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0

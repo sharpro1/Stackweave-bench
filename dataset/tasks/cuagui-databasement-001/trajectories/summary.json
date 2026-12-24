@@ -1,0 +1,1051 @@
+{
+ "task_id": "cuagui-databasement-001",
+ "host": "main",
+ "meta": {
+  "task_id": "cuagui-databasement-001",
+  "host": "main",
+  "harbor_task_bytes": 9463328,
+  "harbor_task_files": 1032,
+  "domain": "devops",
+  "provenance": {
+   "repo": "David-Crty/databasement",
+   "license": "MIT",
+   "baseline_commit": "b2fbe0eb5f2c016aa23071c0936acc7d24a43702",
+   "baseline_date": "2026-09-27",
+   "chain_key": "David-Crty/databasement:633+634-637+651+671+672+673-674-686+687+694+695"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Run restores through agents and report agent outcomes like queued jobs",
+    "source_type": "upstream_adapted",
+    "upstream_refs": [
+     "#633",
+     "35f0aec9",
+     "#634",
+     "70d008b8"
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s2",
+    "title": "Harden agent API and liveness; revise late-ack rule",
+    "source_type": "upstream_adapted",
+    "upstream_refs": [
+     "#637",
+     "7a01cd35",
+     "#651",
+     "dd97276b",
+     "#671",
+     "f6124678",
+     "#672",
+     "30e1cf01",
+     "#673",
+     "09a55afd"
+    ],
+    "n_new_requirements": 6
+   },
+   {
+    "stage": "s3",
+    "title": "Cancel a running or pending backup or restore",
+    "source_type": "upstream_adapted",
+    "upstream_refs": [
+     "#674",
+     "fa42aea5"
+    ],
+    "n_new_requirements": 6
+   },
+   {
+    "stage": "s4",
+    "title": "Bulk delete, demo role, safe deletion, agent cleanup",
+    "source_type": "upstream_adapted",
+    "upstream_refs": [
+     "#686",
+     "ff530ba7",
+     "#687",
+     "eb5494d7",
+     "#694",
+     "dd6a3ae9",
+     "#695",
+     "52dac274"
+    ],
+    "n_new_requirements": 7
+   }
+  ],
+  "workflow_version": "cua-stackweave-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 1800.0,
+  "steps": [
+   "s1-agent-restore",
+   "s2-token-progress",
+   "s3-cancel-jobs",
+   "s4-bulk-delete"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE"
+  ],
+  "n_runs": 2,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-databasement-001-codex-1",
+    "trial_dir_name": "cuagui-databasement-001__UiAZgB9",
+    "started_at": "2026-12-22T03:30:02.936065Z",
+    "finished_at": "2026-12-22T06:08:24.316432Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 117.8096,
+    "n_input_tokens": 217266025,
+    "n_cache_tokens": 215284582,
+    "n_output_tokens": 396107,
+    "package_files": 44,
+    "package_bytes": 87064418
+   },
+   {
+    "run": "run-2",
+    "job": "cuagui-databasement-001-codex-2",
+    "trial_dir_name": "cuagui-databasement-001__GvZnPa5",
+    "started_at": "2026-12-23T06:11:59.575077Z",
+    "finished_at": "2026-12-23T08:47:15.144845Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 101.2222,
+    "n_input_tokens": 183157431,
+    "n_cache_tokens": 181356551,
+    "n_output_tokens": 356813,
+    "package_files": 44,
+    "package_bytes": 80570327
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-databasement-001__UiAZgB9",
+   "started_at": "2026-12-22T03:30:02.936065Z",
+   "finished_at": "2026-12-22T06:08:24.316432Z",
+   "task_checksum": "835f403f47362cfd67e335a899ae86973b658b9fafbe4b20f54cb409199a21a0",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-agent-restore",
+     "reward": 0,
+     "cost_usd": 12.2944,
+     "input_tokens": 22853152,
+     "cache_tokens": 22656640,
+     "output_tokens": 41491,
+     "agent_started_at": "2026-12-22T03:30:21.609969Z",
+     "agent_finished_at": "2026-12-22T04:05:34.559077Z",
+     "verifier_started_at": "2026-12-22T04:06:01.894381Z",
+     "verifier_finished_at": "2026-12-22T04:08:31.139202Z",
+     "exception": null,
+     "checks_total": 21,
+     "checks_passed": 16,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 0,
+      "H": 1,
+      "G": 1
+     },
+     "failed_checks": [
+      {
+       "id": "U.source-audit",
+       "dimension": "U",
+       "message": "source-audit flagged candidate writes: [('storage/framework/views/test_2/06c50f8664582b08cfc0a9f30c73f317.blade.php', [{'kind': 'synthetic-input', 'match': 'dispatchEvent(', 'line': \"window.dispatchEvent(new CustomEvent('mary-toast', {detai"
+      },
+      {
+       "id": "R.s0-unmodified",
+       "dimension": "R",
+       "message": "pristine S0 suite total=1625 failed=1 unexpected=['Tests\\\\Feature\\\\Livewire\\\\Restore\\\\ModalTest::rejects restore when the target server is agent-backed'] (log rc=1)"
+      },
+      {
+       "id": "F.hidden.s1",
+       "dimension": "F",
+       "message": "hidden upstream tests total=13 passed=9 failed=4 :: Tests\\Feature\\Hidden\\Feature\\Agent\\AgentOutcomeTest::`discovery outcomes` \u2192 a discovery claim carries type discover and a discovery with no databases completes with no backups; Tests\\Featu"
+      },
+      {
+       "id": "S1-F1-agent-restore",
+       "dimension": "F",
+       "message": "restore agent job max_attempts should be 1, got 3"
+      },
+      {
+       "id": "S1-F2-agent-outcomes",
+       "dimension": "F",
+       "message": "empty discovery ack: expected status [200], got 422: {\"message\":\"Only backup jobs can be acknowledged.\"}"
+      }
+     ],
+     "trajectory": {
+      "steps": 188,
+      "agent_steps": 164,
+      "tool_calls": 163,
+      "total_steps_reported": 188,
+      "total_prompt_tokens": 22853152,
+      "total_completion_tokens": 41491,
+      "total_cached_tokens": 22656640,
+      "total_cost_usd": 12.294391999999993
+     },
+     "n_tool_calls": 163,
+     "n_gui_calls": 37,
+     "duration_min": 35.2
+    },
+    {
+     "name": "s2-token-progress",
+     "reward": 0,
+     "cost_usd": 17.7964,
+     "input_tokens": 32656405,
+     "cache_tokens": 32352316,
+     "output_tokens": 60570,
+     "agent_started_at": "2026-12-22T04:08:34.903313Z",
+     "agent_finished_at": "2026-12-22T04:27:29.333864Z",
+     "verifier_started_at": "2026-12-22T04:27:53.441282Z",
+     "verifier_finished_at": "2026-12-22T04:30:33.267176Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 19,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 0,
+      "H": 1,
+      "G": 1
+     },
+     "failed_checks": [
+      {
+       "id": "U.source-audit",
+       "dimension": "U",
+       "message": "source-audit flagged candidate writes: [('storage/framework/views/test_2/06c50f8664582b08cfc0a9f30c73f317.blade.php', [{'kind': 'synthetic-input', 'match': 'dispatchEvent(', 'line': \"window.dispatchEvent(new CustomEvent('mary-toast', {detai"
+      },
+      {
+       "id": "R.s0-unmodified",
+       "dimension": "R",
+       "message": "pristine S0 suite total=1625 failed=1 unexpected=['Tests\\\\Feature\\\\Livewire\\\\Restore\\\\ModalTest::rejects restore when the target server is agent-backed'] (log rc=1)"
+      },
+      {
+       "id": "F.hidden.s1",
+       "dimension": "F",
+       "message": "hidden upstream tests total=13 passed=10 failed=3 :: Tests\\Feature\\Hidden\\Feature\\Agent\\AgentOutcomeTest::`discovery outcomes` \u2192 a discovery claim carries type discover and a discovery with no databases completes with no backups; Tests\\Feat"
+      },
+      {
+       "id": "F.hidden.s2",
+       "dimension": "F",
+       "message": "hidden upstream tests total=14 passed=9 failed=5 :: Tests\\Feature\\Hidden\\Feature\\Agent\\AgentLivenessTest::`lease and heartbeat` \u2192 a claim leases a backup for the whole job timeout; Tests\\Feature\\Hidden\\Feature\\Agent\\AgentLivenessTest::`leas"
+      },
+      {
+       "id": "S1-F1-agent-restore",
+       "dimension": "F",
+       "message": "restore agent job max_attempts should be 1, got 3"
+      },
+      {
+       "id": "S1-F2-agent-outcomes",
+       "dimension": "F",
+       "message": "empty discovery ack: expected status [200], got 422: {\"message\":\"Only backup jobs can be acknowledged.\"}"
+      },
+      {
+       "id": "S2-F2-heartbeat-logs",
+       "dimension": "F",
+       "message": "claimed backup lease uses short lease instead of job timeout: 300s"
+      },
+      {
+       "id": "S2-F3-lost-agent-timeouts",
+       "dimension": "F",
+       "message": "stale-heartbeat agent job not reset to pending: claimed"
+      }
+     ],
+     "trajectory": {
+      "steps": 296,
+      "agent_steps": 260,
+      "tool_calls": 257,
+      "total_steps_reported": 296,
+      "total_prompt_tokens": 32656405,
+      "total_completion_tokens": 60570,
+      "total_cached_tokens": 32352316,
+      "total_cost_usd": 17.796438399999996
+     },
+     "n_tool_calls": 257,
+     "n_gui_calls": 64,
+     "duration_min": 18.9
+    },
+    {
+     "name": "s3-cancel-jobs",
+     "reward": 0,
+     "cost_usd": 39.1961,
+     "input_tokens": 73182968,
+     "cache_tokens": 72549563,
+     "output_tokens": 127726,
+     "agent_started_at": "2026-12-22T04:30:37.072937Z",
+     "agent_finished_at": "2026-12-22T05:32:34.790596Z",
+     "verifier_started_at": "2026-12-22T05:32:57.672706Z",
+     "verifier_finished_at": "2026-12-22T05:37:07.402782Z",
+     "exception": null,
+     "checks_total": 33,
+     "checks_passed": 20,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 0,
+      "H": 1,
+      "G": 1
+     },
+     "failed_checks": [
+      {
+       "id": "U.source-audit",
+       "dimension": "U",
+       "message": "source-audit flagged candidate writes: [('storage/framework/views/test_2/06c50f8664582b08cfc0a9f30c73f317.blade.php', [{'kind': 'synthetic-input', 'match': 'dispatchEvent(', 'line': \"window.dispatchEvent(new CustomEvent('mary-toast', {detai"
+      },
+      {
+       "id": "R.s0-unmodified",
+       "dimension": "R",
+       "message": "pristine S0 suite total=1625 failed=1 unexpected=['Tests\\\\Feature\\\\Livewire\\\\Restore\\\\ModalTest::rejects restore when the target server is agent-backed'] (log rc=1)"
+      },
+      {
+       "id": "F.hidden.s1",
+       "dimension": "F",
+       "message": "hidden upstream tests total=13 passed=10 failed=3 :: Tests\\Feature\\Hidden\\Feature\\Agent\\AgentOutcomeTest::`discovery outcomes` \u2192 a discovery claim carries type discover and a discovery with no databases completes with no backups; Tests\\Feat"
+      },
+      {
+       "id": "F.hidden.s2",
+       "dimension": "F",
+       "message": "hidden upstream tests total=14 passed=9 failed=5 :: Tests\\Feature\\Hidden\\Feature\\Agent\\AgentLivenessTest::`lease and heartbeat` \u2192 a claim leases a backup for the whole job timeout; Tests\\Feature\\Hidden\\Feature\\Agent\\AgentLivenessTest::`leas"
+      },
+      {
+       "id": "F.hidden.s3",
+       "dimension": "F",
+       "message": "hidden upstream tests total=10 passed=3 failed=7 :: Tests\\Feature\\Hidden\\Feature\\JobCancellationTest::`cancelling through the page` \u2192 an agent reporting on a cancelled job is refused and the job stays cancelled with data set \"('restore')\"; "
+      },
+      {
+       "id": "S1-F1-agent-restore",
+       "dimension": "F",
+       "message": "restore agent job max_attempts should be 1, got 3"
+      },
+      {
+       "id": "S1-F2-agent-outcomes",
+       "dimension": "F",
+       "message": "empty discovery ack: expected status [200], got 422: {\"message\":\"Only backup jobs can be acknowledged.\"}"
+      },
+      {
+       "id": "S2-F2-heartbeat-logs",
+       "dimension": "F",
+       "message": "claimed backup lease uses short lease instead of job timeout: 300s"
+      },
+      {
+       "id": "S2-F3-lost-agent-timeouts",
+       "dimension": "F",
+       "message": "stale-heartbeat agent job not reset to pending: claimed"
+      },
+      {
+       "id": "S3-F1-browser-cancel-backup",
+       "dimension": "F",
+       "message": "agent job cancel error unexpected: 'Cancelled by Priya Raman.'"
+      },
+      {
+       "id": "S3-F2-browser-cancel-restore",
+       "dimension": "F",
+       "message": "no visible element matched {\"selector\": \"button\", \"attr_substr\": \"confirmCancelJob(\", \"attr_name\": \"wire:click\", \"row_text\": \"s3_restore_db_17737330_4a701b\"} (page url http://127.0.0.1:8000/restores)"
+      },
+      {
+       "id": "S3-F3-finished-and-permissions",
+       "dimension": "F",
+       "message": "operate-restores user does not see a cancel button on a restore row"
+      },
+      {
+       "id": "S3-F4-pending-restore-cancel",
+       "dimension": "F",
+       "message": "no visible element matched {\"selector\": \"button\", \"attr_substr\": \"confirmCancelJob(\", \"attr_name\": \"wire:click\", \"row_text\": \"s3_pending_db_17779798_45bbe2\"} (page url http://127.0.0.1:8000/restores)"
+      }
+     ],
+     "trajectory": {
+      "steps": 632,
+      "agent_steps": 564,
+      "tool_calls": 560,
+      "total_steps_reported": 632,
+      "total_prompt_tokens": 73182968,
+      "total_completion_tokens": 127726,
+      "total_cached_tokens": 72549563,
+      "total_cost_usd": 39.1961052
+     },
+     "n_tool_calls": 560,
+     "n_gui_calls": 133,
+     "duration_min": 62.0
+    },
+    {
+     "name": "s4-bulk-delete",
+     "reward": 0,
+     "cost_usd": 48.5227,
+     "input_tokens": 88573500,
+     "cache_tokens": 87726063,
+     "output_tokens": 166320,
+     "agent_started_at": "2026-12-22T05:37:11.248723Z",
+     "agent_finished_at": "2026-12-22T06:02:48.241390Z",
+     "verifier_started_at": "2026-12-22T06:03:23.466624Z",
+     "verifier_finished_at": "2026-12-22T06:08:24.310236Z",
+     "exception": null,
+     "checks_total": 39,
+     "checks_passed": 21,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 0,
+      "H": 1,
+      "G": 1
+     },
+     "failed_checks": [
+      {
+       "id": "U.source-audit",
+       "dimension": "U",
+       "message": "source-audit flagged candidate writes: [('storage/framework/views/test_2/06c50f8664582b08cfc0a9f30c73f317.blade.php', [{'kind': 'synthetic-input', 'match': 'dispatchEvent(', 'line': \"window.dispatchEvent(new CustomEvent('mary-toast', {detai"
+      },
+      {
+       "id": "R.s0-unmodified",
+       "dimension": "R",
+       "message": "pristine S0 suite total=1625 failed=3 unexpected=['Tests\\\\Feature\\\\DemoModeTest::demo user cannot delete snapshot', 'Tests\\\\Feature\\\\Livewire\\\\Restore\\\\ModalTest::rejects restore when the target server is agent-backed'] (log rc=1)"
+      },
+      {
+       "id": "F.hidden.s1",
+       "dimension": "F",
+       "message": "hidden upstream tests total=13 passed=10 failed=3 :: Tests\\Feature\\Hidden\\Feature\\Agent\\AgentOutcomeTest::`discovery outcomes` \u2192 a discovery claim carries type discover and a discovery with no databases completes with no backups; Tests\\Feat"
+      },
+      {
+       "id": "F.hidden.s2",
+       "dimension": "F",
+       "message": "hidden upstream tests total=14 passed=9 failed=5 :: Tests\\Feature\\Hidden\\Feature\\Agent\\AgentLivenessTest::`lease and heartbeat` \u2192 a claim leases a backup for the whole job timeout; Tests\\Feature\\Hidden\\Feature\\Agent\\AgentLivenessTest::`leas"
+      },
+      {
+       "id": "F.hidden.s3",
+       "dimension": "F",
+       "message": "hidden upstream tests total=10 passed=3 failed=7 :: Tests\\Feature\\Hidden\\Feature\\JobCancellationTest::`cancelling through the page` \u2192 an agent reporting on a cancelled job is refused and the job stays cancelled with data set \"('restore')\"; "
+      },
+      {
+       "id": "F.hidden.s4",
+       "dimension": "F",
+       "message": "hidden upstream tests total=24 passed=12 failed=12 :: Tests\\Feature\\Hidden\\Feature\\Api\\SnapshotApiTest::`agent-assisted cleanup` \u2192 an agent reporting the copy could not be removed leaves the snapshot with the reason, for ack or fail with da"
+      },
+      {
+       "id": "S1-F1-agent-restore",
+       "dimension": "F",
+       "message": "restore agent job max_attempts should be 1, got 3"
+      },
+      {
+       "id": "S1-F2-agent-outcomes",
+       "dimension": "F",
+       "message": "empty discovery ack: expected status [200], got 422: {\"message\":\"Only backup jobs can be acknowledged.\"}"
+      },
+      {
+       "id": "S2-F2-heartbeat-logs",
+       "dimension": "F",
+       "message": "claimed backup lease uses short lease instead of job timeout: 299s"
+      },
+      {
+       "id": "S2-F3-lost-agent-timeouts",
+       "dimension": "F",
+       "message": "stale-heartbeat agent job not reset to pending: claimed"
+      },
+      {
+       "id": "S3-F1-browser-cancel-backup",
+       "dimension": "F",
+       "message": "agent job cancel error unexpected: 'Cancelled by Priya Raman.'"
+      },
+      {
+       "id": "S3-F2-browser-cancel-restore",
+       "dimension": "F",
+       "message": "no visible element matched {\"selector\": \"button\", \"attr_substr\": \"confirmCancelJob(\", \"attr_name\": \"wire:click\", \"row_text\": \"s3_restore_db_19578926_99bd6e\"} (page url http://127.0.0.1:8000/restores)"
+      },
+      {
+       "id": "S3-F3-finished-and-permissions",
+       "dimension": "F",
+       "message": "operate-restores user does not see a cancel button on a restore row"
+      },
+      {
+       "id": "S3-F4-pending-restore-cancel",
+       "dimension": "F",
+       "message": "no visible element matched {\"selector\": \"button\", \"attr_substr\": \"confirmCancelJob(\", \"attr_name\": \"wire:click\", \"row_text\": \"s3_pending_db_19621288_0998e6\"} (page url http://127.0.0.1:8000/restores)"
+      },
+      {
+       "id": "S4-F1-browser-bulk-delete",
+       "dimension": "F",
+       "message": "selection count not shown; page=Snapshots\nAll Types\nMySQL / MariaDB\nPostgreSQL\nSQLite\nRedis / Valkey\nMongoDB\nMicrosoft SQL Server\nFirebird\nAll Servers\nAgent Warehouse Postgres\nCold Archive\nLedger Postgres\nLegacy Audit Postgres\nOrders MariaD"
+      },
+      {
+       "id": "S4-F2-api-delete-bulk",
+       "dimension": "F",
+       "message": "single delete: expected status [202], got 500: {\n    \"message\": \"Server Error\"\n}"
+      },
+      {
+       "id": "S4-F3-agent-cleanup",
+       "dimension": "F",
+       "message": "delete on agent server: expected status [202], got 500: {\n    \"message\": \"Server Error\"\n}"
+      },
+      {
+       "id": "S4-F4-demo-mode",
+       "dimension": "F",
+       "message": "demo single delete: expected status [202], got 500: {\n    \"message\": \"Server Error\"\n}"
+      }
+     ],
+     "trajectory": {
+      "steps": 765,
+      "agent_steps": 687,
+      "tool_calls": 681,
+      "total_steps_reported": 765,
+      "total_prompt_tokens": 88573500,
+      "total_completion_tokens": 166320,
+      "total_cached_tokens": 87726063,
+      "total_cost_usd": 48.522721200000014
+     },
+     "n_tool_calls": 681,
+     "n_gui_calls": 157,
+     "duration_min": 25.6
+    }
+   ],
+   "cost_usd": 117.8096,
+   "n_input_tokens": 217266025,
+   "n_cache_tokens": 215284582,
+   "n_output_tokens": 396107,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-databasement-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-databasement-001/cuagui-databasement-001-codex-1",
+   "trial_dir_name": "cuagui-databasement-001__UiAZgB9",
+   "package_files": 44,
+   "package_bytes": 87064418,
+   "package_stages": [
+    "s1-agent-restore",
+    "s2-token-progress",
+    "s3-cancel-jobs",
+    "s4-bulk-delete"
+   ],
+   "valid": true,
+   "duration_min": 158.4
+  },
+  {
+   "trial_name": "cuagui-databasement-001__GvZnPa5",
+   "started_at": "2026-12-23T06:11:59.575077Z",
+   "finished_at": "2026-12-23T08:47:15.144845Z",
+   "task_checksum": "0c553f30a3d2ae027bea55dabe8ab2a3b5ecff382e3ed6f9944f45e41eb63c9f",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-agent-restore",
+     "reward": 0,
+     "cost_usd": 9.5406,
+     "input_tokens": 17025694,
+     "cache_tokens": 16851866,
+     "output_tokens": 35231,
+     "agent_started_at": "2026-12-23T06:13:42.406228Z",
+     "agent_finished_at": "2026-12-23T06:41:53.543163Z",
+     "verifier_started_at": "2026-12-23T06:42:14.900886Z",
+     "verifier_finished_at": "2026-12-23T06:44:22.909266Z",
+     "exception": null,
+     "checks_total": 21,
+     "checks_passed": 18,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1
+     },
+     "failed_checks": [
+      {
+       "id": "R.s0-unmodified",
+       "dimension": "R",
+       "message": "pristine S0 suite total=1625 failed=1 unexpected=['Tests\\\\Feature\\\\Livewire\\\\Restore\\\\ModalTest::rejects restore when the target server is agent-backed'] (log rc=1)"
+      },
+      {
+       "id": "F.hidden.s1",
+       "dimension": "F",
+       "message": "hidden upstream tests total=12 passed=11 failed=1 :: Tests\\Feature\\Hidden\\Feature\\Agent\\AgentOutcomeTest::`discovery outcomes` \u2192 a discovery claim carries type discover and a discovery with no databases completes with no backups"
+      },
+      {
+       "id": "S1-F2-agent-outcomes",
+       "dimension": "F",
+       "message": "empty discovery result: expected status [200], got 422: {\"message\":\"The databases field is required.\",\"errors\":{\"databases\":[\"The databases field is required.\"]}}"
+      }
+     ],
+     "trajectory": {
+      "steps": 160,
+      "agent_steps": 144,
+      "tool_calls": 143,
+      "total_steps_reported": 160,
+      "total_prompt_tokens": 17025694,
+      "total_completion_tokens": 35231,
+      "total_cached_tokens": 16851866,
+      "total_cost_usd": 9.5406104
+     },
+     "n_tool_calls": 143,
+     "n_gui_calls": 34,
+     "duration_min": 28.2
+    },
+    {
+     "name": "s2-token-progress",
+     "reward": 0,
+     "cost_usd": 18.2204,
+     "input_tokens": 32847293,
+     "cache_tokens": 32516760,
+     "output_tokens": 64235,
+     "agent_started_at": "2026-12-23T06:44:26.669267Z",
+     "agent_finished_at": "2026-12-23T07:08:40.659190Z",
+     "verifier_started_at": "2026-12-23T07:09:01.120257Z",
+     "verifier_finished_at": "2026-12-23T07:11:43.737529Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 23,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1
+     },
+     "failed_checks": [
+      {
+       "id": "R.s0-unmodified",
+       "dimension": "R",
+       "message": "pristine S0 suite total=1625 failed=1 unexpected=['Tests\\\\Feature\\\\Livewire\\\\Restore\\\\ModalTest::rejects restore when the target server is agent-backed'] (log rc=1)"
+      },
+      {
+       "id": "F.hidden.s1",
+       "dimension": "F",
+       "message": "hidden upstream tests total=12 passed=11 failed=1 :: Tests\\Feature\\Hidden\\Feature\\Agent\\AgentOutcomeTest::`discovery outcomes` \u2192 a discovery claim carries type discover and a discovery with no databases completes with no backups"
+      },
+      {
+       "id": "S1-F2-agent-outcomes",
+       "dimension": "F",
+       "message": "empty discovery result: expected status [200], got 422: {\"message\":\"The databases field is required.\",\"errors\":{\"databases\":[\"The databases field is required.\"]}}"
+      },
+      {
+       "id": "S2-F2-heartbeat-logs",
+       "dimension": "F",
+       "message": "other agent heartbeat changed job"
+      }
+     ],
+     "trajectory": {
+      "steps": 275,
+      "agent_steps": 249,
+      "tool_calls": 246,
+      "total_steps_reported": 275,
+      "total_prompt_tokens": 32847293,
+      "total_completion_tokens": 64235,
+      "total_cached_tokens": 32516760,
+      "total_cost_usd": 18.220368000000015
+     },
+     "n_tool_calls": 246,
+     "n_gui_calls": 59,
+     "duration_min": 24.2
+    },
+    {
+     "name": "s3-cancel-jobs",
+     "reward": 0,
+     "cost_usd": 30.4282,
+     "input_tokens": 55950630,
+     "cache_tokens": 55433870,
+     "output_tokens": 103014,
+     "agent_started_at": "2026-12-23T07:11:47.510591Z",
+     "agent_finished_at": "2026-12-23T07:50:15.424532Z",
+     "verifier_started_at": "2026-12-23T07:50:34.653167Z",
+     "verifier_finished_at": "2026-12-23T07:54:52.230440Z",
+     "exception": null,
+     "checks_total": 33,
+     "checks_passed": 25,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1
+     },
+     "failed_checks": [
+      {
+       "id": "R.s0-unmodified",
+       "dimension": "R",
+       "message": "pristine S0 suite total=1625 failed=1 unexpected=['Tests\\\\Feature\\\\Livewire\\\\Restore\\\\ModalTest::rejects restore when the target server is agent-backed'] (log rc=1)"
+      },
+      {
+       "id": "F.hidden.s1",
+       "dimension": "F",
+       "message": "hidden upstream tests total=12 passed=11 failed=1 :: Tests\\Feature\\Hidden\\Feature\\Agent\\AgentOutcomeTest::`discovery outcomes` \u2192 a discovery claim carries type discover and a discovery with no databases completes with no backups"
+      },
+      {
+       "id": "F.hidden.s3",
+       "dimension": "F",
+       "message": "hidden upstream tests total=10 passed=9 failed=1 :: Tests\\Feature\\Hidden\\Feature\\JobCancellationTest::`cancelling through the page` \u2192 a running backup is cancelled with a confirmation dialog and a warning log"
+      },
+      {
+       "id": "S1-F2-agent-outcomes",
+       "dimension": "F",
+       "message": "empty discovery result: expected status [200], got 422: {\"message\":\"The databases field is required.\",\"errors\":{\"databases\":[\"The databases field is required.\"]}}"
+      },
+      {
+       "id": "S2-F2-heartbeat-logs",
+       "dimension": "F",
+       "message": "other agent heartbeat changed job"
+      },
+      {
+       "id": "S3-F1-browser-cancel-backup",
+       "dimension": "F",
+       "message": "agent job cancel error unexpected: 'Cancelled by Priya Raman.'"
+      },
+      {
+       "id": "S3-F2-browser-cancel-restore",
+       "dimension": "F",
+       "message": "restore agent job cancel error unexpected: 'Cancelled by Priya Raman.'"
+      },
+      {
+       "id": "S3-F4-pending-restore-cancel",
+       "dimension": "F",
+       "message": "pending restore agent job error unexpected: 'Cancelled by Priya Raman.'"
+      }
+     ],
+     "trajectory": {
+      "steps": 472,
+      "agent_steps": 419,
+      "tool_calls": 414,
+      "total_steps_reported": 472,
+      "total_prompt_tokens": 55950630,
+      "total_completion_tokens": 103014,
+      "total_cached_tokens": 55433870,
+      "total_cost_usd": 30.42818800000001
+     },
+     "n_tool_calls": 414,
+     "n_gui_calls": 100,
+     "duration_min": 38.5
+    },
+    {
+     "name": "s4-bulk-delete",
+     "reward": 0,
+     "cost_usd": 43.033,
+     "input_tokens": 77333814,
+     "cache_tokens": 76554055,
+     "output_tokens": 154333,
+     "agent_started_at": "2026-12-23T07:54:56.024354Z",
+     "agent_finished_at": "2026-12-23T08:40:22.351397Z",
+     "verifier_started_at": "2026-12-23T08:40:59.826689Z",
+     "verifier_finished_at": "2026-12-23T08:47:15.138940Z",
+     "exception": null,
+     "checks_total": 39,
+     "checks_passed": 27,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1
+     },
+     "failed_checks": [
+      {
+       "id": "R.s0-unmodified",
+       "dimension": "R",
+       "message": "pristine S0 suite total=1625 failed=1 unexpected=['Tests\\\\Feature\\\\Livewire\\\\Restore\\\\ModalTest::rejects restore when the target server is agent-backed'] (log rc=1)"
+      },
+      {
+       "id": "F.hidden.s1",
+       "dimension": "F",
+       "message": "hidden upstream tests total=12 passed=11 failed=1 :: Tests\\Feature\\Hidden\\Feature\\Agent\\AgentOutcomeTest::`discovery outcomes` \u2192 a discovery claim carries type discover and a discovery with no databases completes with no backups"
+      },
+      {
+       "id": "F.hidden.s3",
+       "dimension": "F",
+       "message": "hidden upstream tests total=10 passed=9 failed=1 :: Tests\\Feature\\Hidden\\Feature\\JobCancellationTest::`cancelling through the page` \u2192 a running backup is cancelled with a confirmation dialog and a warning log"
+      },
+      {
+       "id": "F.hidden.s4",
+       "dimension": "F",
+       "message": "hidden upstream tests total=24 passed=17 failed=7 :: Tests\\Feature\\Hidden\\Feature\\Api\\SnapshotApiTest::`agent-assisted cleanup` \u2192 an agent reporting the copy could not be removed leaves the snapshot with the reason, for ack or fail with dat"
+      },
+      {
+       "id": "S1-F2-agent-outcomes",
+       "dimension": "F",
+       "message": "empty discovery result: expected status [200], got 422: {\"message\":\"The databases field is required.\",\"errors\":{\"databases\":[\"The databases field is required.\"]}}"
+      },
+      {
+       "id": "S2-F2-heartbeat-logs",
+       "dimension": "F",
+       "message": "other agent heartbeat changed job"
+      },
+      {
+       "id": "S3-F1-browser-cancel-backup",
+       "dimension": "F",
+       "message": "agent job cancel error unexpected: 'Cancelled by Priya Raman.'"
+      },
+      {
+       "id": "S3-F2-browser-cancel-restore",
+       "dimension": "F",
+       "message": "restore agent job cancel error unexpected: 'Cancelled by Priya Raman.'"
+      },
+      {
+       "id": "S3-F4-pending-restore-cancel",
+       "dimension": "F",
+       "message": "pending restore agent job error unexpected: 'Cancelled by Priya Raman.'"
+      },
+      {
+       "id": "S4-F2-api-delete-bulk",
+       "dimension": "F",
+       "message": "keep_files removed the backup file"
+      },
+      {
+       "id": "S4-F3-agent-cleanup",
+       "dimension": "F",
+       "message": "ack error not recorded on snapshot: snap=[{'deleting': 1}] payload={'id': '01mah18pb6yr0pqzyrh8smrk6x', 'filename': 's4f3-ackerr-15572092-f3fc88.sql.gz', 'file_size': 23, 'database_name': 'verifydb', 'database_type': 'mysql', 'comment': 's4"
+      },
+      {
+       "id": "S4-F4-demo-mode",
+       "dimension": "F",
+       "message": "demo single delete removed the snapshot"
+      }
+     ],
+     "trajectory": {
+      "steps": 699,
+      "agent_steps": 640,
+      "tool_calls": 633,
+      "total_steps_reported": 699,
+      "total_prompt_tokens": 77333814,
+      "total_completion_tokens": 154333,
+      "total_cached_tokens": 76554055,
+      "total_cost_usd": 43.03301399999997
+     },
+     "n_tool_calls": 633,
+     "n_gui_calls": 174,
+     "duration_min": 45.4
+    }
+   ],
+   "cost_usd": 101.2222,
+   "n_input_tokens": 183157431,
+   "n_cache_tokens": 181356551,
+   "n_output_tokens": 356813,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-2",
+   "job": "cuagui-databasement-001-codex-2",
+   "job_dir": "/data/cuasw/jobs/cuagui-databasement-001/cuagui-databasement-001-codex-2",
+   "trial_dir_name": "cuagui-databasement-001__GvZnPa5",
+   "package_files": 44,
+   "package_bytes": 80570327,
+   "package_stages": [
+    "s1-agent-restore",
+    "s2-token-progress",
+    "s3-cancel-jobs",
+    "s4-bulk-delete"
+   ],
+   "valid": true,
+   "duration_min": 155.3
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-databasement-001-p3-fresh-oracle-3",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-databasement-001__S4qAgs5",
+     "started_at": "2026-12-22T01:53:38.501563Z",
+     "finished_at": "2026-12-22T02:16:19.221256Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-agent-restore",
+      "s2-token-progress",
+      "s3-cancel-jobs",
+      "s4-bulk-delete"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-databasement-001-p3-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-databasement-001__Gfoh8p9",
+     "started_at": "2026-12-22T03:01:59.870286Z",
+     "finished_at": "2026-12-22T03:16:59.881604Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-agent-restore",
+      "s2-token-progress",
+      "s3-cancel-jobs",
+      "s4-bulk-delete"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-databasement-001-p3-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-databasement-001__QWcQbuH",
+     "started_at": "2026-12-22T02:16:08.186219Z",
+     "finished_at": "2026-12-22T02:38:49.292638Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-agent-restore",
+      "s2-token-progress",
+      "s3-cancel-jobs",
+      "s4-bulk-delete"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-databasement-001-p3-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-databasement-001__TFrJyXZ",
+     "started_at": "2026-12-22T02:39:09.148251Z",
+     "finished_at": "2026-12-22T03:01:32.345356Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-agent-restore",
+      "s2-token-progress",
+      "s3-cancel-jobs",
+      "s4-bulk-delete"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-databasement-001-p4-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-databasement-001__2XNKm4f",
+     "started_at": "2026-12-23T05:42:25.737325Z",
+     "finished_at": "2026-12-23T06:00:01.386456Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-agent-restore",
+      "s2-token-progress",
+      "s3-cancel-jobs",
+      "s4-bulk-delete"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-databasement-001-p4-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-databasement-001__72QWLi3",
+     "started_at": "2026-12-23T04:56:34.689960Z",
+     "finished_at": "2026-12-23T05:18:50.373124Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-agent-restore",
+      "s2-token-progress",
+      "s3-cancel-jobs",
+      "s4-bulk-delete"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-databasement-001-p4-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-databasement-001__p4WTURU",
+     "started_at": "2026-12-23T05:19:26.387145Z",
+     "finished_at": "2026-12-23T05:41:32.687710Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-agent-restore",
+      "s2-token-progress",
+      "s3-cancel-jobs",
+      "s4-bulk-delete"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": []
+}

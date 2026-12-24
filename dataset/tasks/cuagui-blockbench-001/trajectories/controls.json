@@ -1,0 +1,151 @@
+[
+ {
+  "job": "cuagui-blockbench-001-final-nop-1",
+  "role": "nop",
+  "trials": []
+ },
+ {
+  "job": "cuagui-blockbench-001-final-nop-2",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-blockbench-001__Z7sZHZ2",
+    "started_at": "2026-12-17T05:00:07.326235Z",
+    "finished_at": "2026-12-17T05:10:41.533297Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-collision-box",
+     "s2-box-functions",
+     "s3-entity-boxes"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-blockbench-001-final-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-blockbench-001__ZxQrS6t",
+    "started_at": "2026-12-17T04:10:29.573075Z",
+    "finished_at": "2026-12-17T04:27:57.471990Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-collision-box",
+     "s2-box-functions",
+     "s3-entity-boxes"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-blockbench-001-final-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-blockbench-001__2Z4FFVD",
+    "started_at": "2026-12-17T04:28:18.609676Z",
+    "finished_at": "2026-12-17T04:51:13.941903Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-collision-box",
+     "s2-box-functions",
+     "s3-entity-boxes"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-blockbench-001-p4-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-blockbench-001__WV7xfpv",
+    "started_at": "2026-12-17T12:16:49.613093Z",
+    "finished_at": "2026-12-17T12:25:48.624279Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-collision-box",
+     "s2-box-functions",
+     "s3-entity-boxes"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-blockbench-001-p4-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-blockbench-001__Q2Yqtqv",
+    "started_at": "2026-12-17T12:00:57.485346Z",
+    "finished_at": "2026-12-17T12:15:21.766908Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-collision-box",
+     "s2-box-functions",
+     "s3-entity-boxes"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-blockbench-001-p4-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-blockbench-001__P2dUp5k",
+    "started_at": "2026-12-17T12:16:49.562726Z",
+    "finished_at": "2026-12-17T12:32:10.605685Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-collision-box",
+     "s2-box-functions",
+     "s3-entity-boxes"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

@@ -1,0 +1,51 @@
+# Portable desktop stage for generated Harbor tasks. The build context is the
+# task's environment/ directory; the publisher copies runtime assets into
+# environment/runtime/ and appends the task stage as FROM cua-desktop.
+FROM debian:bookworm-slim AS cua-desktop
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    DISPLAY=:101 \
+    CUA_PORT=8002 \
+    XDG_SESSION_TYPE=x11 \
+    XDG_CURRENT_DESKTOP=GNOME \
+    LIBGL_ALWAYS_SOFTWARE=1 \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8
+
+# Keep the packages from the original base/browser/GNOME/coding/agent image
+# chain. Downloads happen during image construction, not in the task session.
+RUN apt-get -o Acquire::Retries=3 update && \
+    apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
+    ca-certificates curl \
+    xvfb fluxbox x11vnc novnc websockify xdotool xterm x11-utils \
+    python3 python3-pil python3-venv python3-pip \
+    chromium fonts-noto-cjk \
+    gnome-shell gnome-session gnome-terminal nautilus dbus-x11 \
+    git nodejs npm build-essential ripgrep ffmpeg && \
+    rm -rf /var/lib/apt/lists/*
+
+# Reuse the repository's pinned VS Code version and architecture-specific
+# SHA-256 checks. Explicit TARGET_ARCH avoids invoking Docker inside the build.
+COPY runtime/fetch-vscode.sh runtime/vscode-package.sh /tmp/cua-vscode/
+RUN TARGET_ARCH="$(dpkg --print-architecture)" sh /tmp/cua-vscode/fetch-vscode.sh && \
+    apt-get -o Acquire::Retries=3 update && \
+    apt-get -o Acquire::Retries=3 install -y --no-install-recommends /tmp/cua-vscode/code.deb && \
+    rm -rf /tmp/cua-vscode /var/lib/apt/lists/* && \
+    rm -f /etc/apt/sources.list.d/vscode.sources && \
+    sed -i 's|^Exec=/usr/share/code/code |Exec=/usr/share/code/code --no-sandbox |' /usr/share/applications/com.microsoft.VSCode.desktop
+
+RUN useradd -m -u 10001 desktop && \
+    install -d -o desktop -g desktop /home/desktop/workspace /logs/agent/cua && \
+    printf 'print("Starting point")\n' > /home/desktop/workspace/hello.py && \
+    chown desktop:desktop /home/desktop/workspace/hello.py
+
+WORKDIR /app
+COPY runtime/server.py runtime/entrypoint.sh \
+    runtime/browser-entrypoint.sh runtime/demo.html \
+    runtime/gnome-entrypoint.sh runtime/gnome-session.sh \
+    runtime/coding-entrypoint.sh runtime/coding-session.sh \
+    runtime/codex-trial-entrypoint.sh runtime/agent_server.py runtime/recorder.py /app/
+
+USER desktop
+EXPOSE 8000 6080
+ENTRYPOINT ["/bin/sh", "/app/coding-entrypoint.sh"]

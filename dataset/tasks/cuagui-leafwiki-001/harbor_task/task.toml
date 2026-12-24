@@ -1,0 +1,125 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+
+[[artifacts]]
+source = "/home/desktop/workspace"
+# Anchored patterns: Harbor tars the workspace with `tar --exclude=<pattern>`, and an unanchored
+# pattern matches at any depth (`data` would drop handover/data, `leafwiki` would drop the Go main
+# package cmd/leafwiki). Only build output and the dependency tree are left out; `handover/` must
+# travel to the separate verifier.
+exclude = ["./.git", "./ui/leafwiki-ui/node_modules", "./ui/leafwiki-ui/dist", "./internal/http/dist", "./leafwiki", "*.tsbuildinfo"]
+
+[metadata]
+workflow_version = "gui-demo-v0.1"
+source = "https://github.com/perber/leafwiki"
+source_type = "real_issue"
+stages = ["s1-viewer-role", "s2-page-metadata", "s3-guest-editing", "s4-branding"]
+author_name = "CUA StackWeave strong-GUI demo"
+difficulty = "hard"
+category = "full-stack-computer-use"
+domain = "web"
+tags = ["strong-gui", "multi-step", "full-stack", "upstream-chain", "web", "go", "react", "sqlite", "leafwiki"]
+
+[verifier]
+timeout_sec = 1500.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 5400.0
+user = "desktop"
+
+[environment]
+build_timeout_sec = 5400.0
+cpus = 6
+memory_mb = 10240
+storage_mb = 20480
+network_mode = "allowlist"
+allowed_hosts = ["127.0.0.1", "localhost"]
+
+[environment.healthcheck]
+command = "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/v1/info', timeout=5); urllib.request.urlopen('http://127.0.0.1:8080/api/config', timeout=5)\""
+interval_sec = 5.0
+timeout_sec = 15.0
+start_period_sec = 900.0
+start_interval_sec = 5.0
+retries = 3
+
+[[steps]]
+name = "s1-viewer-role"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s1-viewer-role"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1500.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "sh /opt/cua/collect-handover.sh"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s2-page-metadata"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s2-page-metadata"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1500.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "sh /opt/cua/collect-handover.sh"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s3-guest-editing"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s3-guest-editing"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "sh /opt/cua/collect-handover.sh"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s4-branding"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s4-branding"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "sh /opt/cua/collect-handover.sh"
+timeout_sec = 300.0

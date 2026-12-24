@@ -1,0 +1,700 @@
+{
+ "task_id": "cuagui-gitea-001",
+ "host": "p3",
+ "meta": {
+  "task_id": "cuagui-gitea-001",
+  "host": "p3",
+  "harbor_task_bytes": 38951192,
+  "harbor_task_files": 6460,
+  "domain": "software-engineering",
+  "provenance": {
+   "repo": "go-gitea/gitea",
+   "license": "MIT",
+   "baseline_commit": "6bb6ce678be87d0e125d8e7ce444771b330484b0",
+   "baseline_date": "2026-08-22",
+   "chain_key": "go-gitea/gitea:36761+39714+39768-38415-40214"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Publication time, list order and contributors",
+    "source_type": "upstream_adapted",
+    "upstream_refs": [
+     "#36761",
+     "#39714",
+     "#39768"
+    ],
+    "n_new_requirements": 4
+   },
+   {
+    "stage": "s2",
+    "title": "Release reactions and the shared reaction bar",
+    "source_type": "upstream_adapted",
+    "upstream_refs": [
+     "#38415",
+     "edd0c0e2cee34e5c13d563ceef83fe65c0e1d089"
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s3",
+    "title": "Explicit latest release",
+    "source_type": "upstream_adapted",
+    "upstream_refs": [
+     "#40214",
+     "a5201dc42783286dd5a72fc967a8e0e046ab830f"
+    ],
+    "n_new_requirements": 4
+   }
+  ],
+  "workflow_version": "cua-stackweave-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 3600.0,
+  "steps": [
+   "s1-release-times",
+   "s2-release-reactions",
+   "s3-latest-pin"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE",
+   "FINAL_DONE.probe1"
+  ],
+  "n_runs": 2,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-gitea-001-codex-1",
+    "trial_dir_name": "cuagui-gitea-001__cBCwiY9",
+    "started_at": "2026-12-17T10:50:34.620844Z",
+    "finished_at": "2026-12-17T11:46:58.272333Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 40.0785,
+    "n_input_tokens": 44279488,
+    "n_cache_tokens": 41806103,
+    "n_output_tokens": 89223,
+    "package_files": 43,
+    "package_bytes": 22878314
+   },
+   {
+    "run": "run-2",
+    "job": "cuagui-gitea-001-codex-2",
+    "trial_dir_name": "cuagui-gitea-001__pp4eZFk",
+    "started_at": "2026-12-18T06:50:33.355804Z",
+    "finished_at": "2026-12-18T08:12:29.788053Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 45.8661,
+    "n_input_tokens": 51737640,
+    "n_cache_tokens": 49005962,
+    "n_output_tokens": 110257,
+    "package_files": 43,
+    "package_bytes": 25448636
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-gitea-001__cBCwiY9",
+   "started_at": "2026-12-17T10:50:34.620844Z",
+   "finished_at": "2026-12-17T11:46:58.272333Z",
+   "task_checksum": "ce90fc4b0fd1375125de39763a8d44de7e5b8bfac01e8ec57c1565434fa2b5e8",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-release-times",
+     "reward": 0,
+     "cost_usd": 7.0856,
+     "input_tokens": 6967604,
+     "cache_tokens": 6485299,
+     "output_tokens": 15826,
+     "agent_started_at": "2026-12-17T10:52:16.263680Z",
+     "agent_finished_at": "2026-12-17T11:07:22.007414Z",
+     "verifier_started_at": "2026-12-17T11:07:32.069048Z",
+     "verifier_finished_at": "2026-12-17T11:13:58.952819Z",
+     "exception": null,
+     "checks_total": 17,
+     "checks_passed": 16,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s1.f4",
+       "dimension": "F",
+       "message": "contributor 'qa505868-blocked' shown in the block"
+      }
+     ],
+     "trajectory": {
+      "steps": 99,
+      "agent_steps": 70,
+      "tool_calls": 69,
+      "total_steps_reported": 99,
+      "total_prompt_tokens": 6967604,
+      "total_completion_tokens": 15826,
+      "total_cached_tokens": 6485299,
+      "total_cost_usd": 7.0855996
+     },
+     "n_tool_calls": 69,
+     "n_gui_calls": 3,
+     "duration_min": 15.1
+    },
+    {
+     "name": "s2-release-reactions",
+     "reward": 0,
+     "cost_usd": 13.7961,
+     "input_tokens": 16183833,
+     "cache_tokens": 15377536,
+     "output_tokens": 29867,
+     "agent_started_at": "2026-12-17T11:14:02.702339Z",
+     "agent_finished_at": "2026-12-17T11:26:28.830352Z",
+     "verifier_started_at": "2026-12-17T11:26:34.008753Z",
+     "verifier_finished_at": "2026-12-17T11:30:20.546865Z",
+     "exception": null,
+     "checks_total": 22,
+     "checks_passed": 16,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 0,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s2.g1",
+       "dimension": "G",
+       "message": "the delivered reaction 'hooray' is not on v2.5.0: {}"
+      },
+      {
+       "id": "d1",
+       "dimension": "D",
+       "message": "the delivered reaction did not survive the restart"
+      },
+      {
+       "id": "s1.f4",
+       "dimension": "F",
+       "message": "contributor 'qa507001-blocked' shown in the block"
+      },
+      {
+       "id": "s2.f1",
+       "dimension": "F",
+       "message": "the release v2.4.0 renders no reaction bar"
+      },
+      {
+       "id": "s2.f4",
+       "dimension": "F",
+       "message": "the prerelease v2.4.0 renders no reaction bar"
+      },
+      {
+       "id": "s2.f6",
+       "dimension": "F",
+       "message": "the reaction count did not grow: {} -> {}"
+      }
+     ],
+     "trajectory": {
+      "steps": 162,
+      "agent_steps": 117,
+      "tool_calls": 115,
+      "total_steps_reported": 162,
+      "total_prompt_tokens": 16183833,
+      "total_completion_tokens": 29867,
+      "total_cached_tokens": 15377536,
+      "total_cost_usd": 13.796070399999994
+     },
+     "n_tool_calls": 115,
+     "n_gui_calls": 4,
+     "duration_min": 12.4
+    },
+    {
+     "name": "s3-latest-pin",
+     "reward": 0,
+     "cost_usd": 19.1968,
+     "input_tokens": 21128051,
+     "cache_tokens": 19943268,
+     "output_tokens": 43530,
+     "agent_started_at": "2026-12-17T11:30:24.778197Z",
+     "agent_finished_at": "2026-12-17T11:41:35.641037Z",
+     "verifier_started_at": "2026-12-17T11:42:05.425589Z",
+     "verifier_finished_at": "2026-12-17T11:46:58.263158Z",
+     "exception": null,
+     "checks_total": 30,
+     "checks_passed": 21,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 0,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s2.g1",
+       "dimension": "G",
+       "message": "the delivered reaction 'hooray' is not on v2.5.0: {}"
+      },
+      {
+       "id": "d1",
+       "dimension": "D",
+       "message": "the delivered reaction did not survive the restart"
+      },
+      {
+       "id": "s1.f4",
+       "dimension": "F",
+       "message": "contributor 'qa507987-blocked' shown in the block"
+      },
+      {
+       "id": "s2.f1",
+       "dimension": "F",
+       "message": "the release v2.4.0 renders no reaction bar"
+      },
+      {
+       "id": "s2.f4",
+       "dimension": "F",
+       "message": "the prerelease v2.4.0 renders no reaction bar"
+      },
+      {
+       "id": "s2.f6",
+       "dimension": "F",
+       "message": "the reaction count did not grow: {} -> {}"
+      },
+      {
+       "id": "s3.f2",
+       "dimension": "F",
+       "message": "legacy chose 'v2.5.0', expected the newest stable v2.6.0"
+      },
+      {
+       "id": "s3.f2b",
+       "dimension": "F",
+       "message": "latest is 'v2.5.0'; an omitted flag should let the newest release win"
+      },
+      {
+       "id": "s3.f6",
+       "dimension": "F",
+       "message": "legacy chose 'v2.5.0'"
+      }
+     ],
+     "trajectory": {
+      "steps": 228,
+      "agent_steps": 168,
+      "tool_calls": 164,
+      "total_steps_reported": 228,
+      "total_prompt_tokens": 21128051,
+      "total_completion_tokens": 43530,
+      "total_cached_tokens": 19943268,
+      "total_cost_usd": 19.196771200000015
+     },
+     "n_tool_calls": 164,
+     "n_gui_calls": 8,
+     "duration_min": 11.2
+    }
+   ],
+   "cost_usd": 40.0785,
+   "n_input_tokens": 44279488,
+   "n_cache_tokens": 41806103,
+   "n_output_tokens": 89223,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-gitea-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-gitea-001/cuagui-gitea-001-codex-1",
+   "trial_dir_name": "cuagui-gitea-001__cBCwiY9",
+   "package_files": 43,
+   "package_bytes": 22878314,
+   "package_stages": [
+    "s1-release-times",
+    "s2-release-reactions",
+    "s3-latest-pin"
+   ],
+   "valid": true,
+   "duration_min": 56.4
+  },
+  {
+   "trial_name": "cuagui-gitea-001__pp4eZFk",
+   "started_at": "2026-12-18T06:50:33.355804Z",
+   "finished_at": "2026-12-18T08:12:29.788053Z",
+   "task_checksum": "6bf4a7f07da277c3daec68bbf5f3a7285da10fc881e28daee26fa066db14a725",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-release-times",
+     "reward": 1,
+     "cost_usd": 8.8168,
+     "input_tokens": 10231985,
+     "cache_tokens": 9731360,
+     "output_tokens": 22981,
+     "agent_started_at": "2026-12-18T06:51:25.316036Z",
+     "agent_finished_at": "2026-12-18T07:25:01.192473Z",
+     "verifier_started_at": "2026-12-18T07:25:15.080830Z",
+     "verifier_finished_at": "2026-12-18T07:40:21.676287Z",
+     "exception": null,
+     "checks_total": 17,
+     "checks_passed": 17,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 104,
+      "agent_steps": 82,
+      "tool_calls": 81,
+      "total_steps_reported": 104,
+      "total_prompt_tokens": 10231985,
+      "total_completion_tokens": 22981,
+      "total_cached_tokens": 9731360,
+      "total_cost_usd": 8.816784000000002
+     },
+     "n_tool_calls": 81,
+     "n_gui_calls": 20,
+     "duration_min": 33.6
+    },
+    {
+     "name": "s2-release-reactions",
+     "reward": 1,
+     "cost_usd": 15.2622,
+     "input_tokens": 16860110,
+     "cache_tokens": 15936190,
+     "output_tokens": 37408,
+     "agent_started_at": "2026-12-18T07:40:26.086051Z",
+     "agent_finished_at": "2026-12-18T07:52:11.491022Z",
+     "verifier_started_at": "2026-12-18T07:52:17.496633Z",
+     "verifier_finished_at": "2026-12-18T07:56:07.656391Z",
+     "exception": null,
+     "checks_total": 22,
+     "checks_passed": 22,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 182,
+      "agent_steps": 143,
+      "tool_calls": 140,
+      "total_steps_reported": 182,
+      "total_prompt_tokens": 16860110,
+      "total_completion_tokens": 37408,
+      "total_cached_tokens": 15936190,
+      "total_cost_usd": 15.262156000000004
+     },
+     "n_tool_calls": 140,
+     "n_gui_calls": 29,
+     "duration_min": 11.8
+    },
+    {
+     "name": "s3-latest-pin",
+     "reward": 0,
+     "cost_usd": 21.7871,
+     "input_tokens": 24645545,
+     "cache_tokens": 23338412,
+     "output_tokens": 49868,
+     "agent_started_at": "2026-12-18T07:56:11.948515Z",
+     "agent_finished_at": "2026-12-18T08:08:14.013102Z",
+     "verifier_started_at": "2026-12-18T08:08:34.219476Z",
+     "verifier_finished_at": "2026-12-18T08:12:29.779872Z",
+     "exception": null,
+     "checks_total": 30,
+     "checks_passed": 27,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s3.f2",
+       "dimension": "F",
+       "message": "legacy chose 'v2.5.0', expected the newest stable v2.6.0"
+      },
+      {
+       "id": "s3.f2b",
+       "dimension": "F",
+       "message": "latest is 'v2.5.0'; an omitted flag should let the newest release win"
+      },
+      {
+       "id": "s3.f6",
+       "dimension": "F",
+       "message": "legacy chose 'v2.5.0'"
+      }
+     ],
+     "trajectory": {
+      "steps": 257,
+      "agent_steps": 201,
+      "tool_calls": 197,
+      "total_steps_reported": 257,
+      "total_prompt_tokens": 24645545,
+      "total_completion_tokens": 49868,
+      "total_cached_tokens": 23338412,
+      "total_cost_usd": 21.787148800000004
+     },
+     "n_tool_calls": 197,
+     "n_gui_calls": 33,
+     "duration_min": 12.0
+    }
+   ],
+   "cost_usd": 45.8661,
+   "n_input_tokens": 51737640,
+   "n_cache_tokens": 49005962,
+   "n_output_tokens": 110257,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-2",
+   "job": "cuagui-gitea-001-codex-2",
+   "job_dir": "/data/cuasw/jobs/cuagui-gitea-001/cuagui-gitea-001-codex-2",
+   "trial_dir_name": "cuagui-gitea-001__pp4eZFk",
+   "package_files": 43,
+   "package_bytes": 25448636,
+   "package_stages": [
+    "s1-release-times",
+    "s2-release-reactions",
+    "s3-latest-pin"
+   ],
+   "valid": true,
+   "duration_min": 81.9
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-gitea-001-fresh-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "gitea-final-task__KMFnMoH",
+     "started_at": "2026-12-17T09:02:01.413026Z",
+     "finished_at": "2026-12-17T09:19:38.068442Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-release-times",
+      "s2-release-reactions",
+      "s3-latest-pin"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-gitea-001-nop1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-gitea-001__k5PWeTx",
+     "started_at": "2026-12-17T10:11:41.539926Z",
+     "finished_at": "2026-12-17T10:40:18.810934Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-release-times",
+      "s2-release-reactions",
+      "s3-latest-pin"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-gitea-001-oracle1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-gitea-001__oSct8iF",
+     "started_at": "2026-12-17T09:19:46.897501Z",
+     "finished_at": "2026-12-17T09:45:07.776569Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-release-times",
+      "s2-release-reactions",
+      "s3-latest-pin"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-gitea-001-oracle2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-gitea-001__piFzGGa",
+     "started_at": "2026-12-17T09:45:16.403634Z",
+     "finished_at": "2026-12-17T10:11:32.813197Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-release-times",
+      "s2-release-reactions",
+      "s3-latest-pin"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-gitea-001-pr-fresh-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "gitea-final-task__jWTTGin",
+     "started_at": "2026-12-18T05:05:47.283692Z",
+     "finished_at": "2026-12-18T05:24:00.377076Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-release-times",
+      "s2-release-reactions",
+      "s3-latest-pin"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-gitea-001-pr-nop1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-gitea-001__2ZKZVc8",
+     "started_at": "2026-12-18T06:03:24.842212Z",
+     "finished_at": "2026-12-18T06:17:33.992633Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-release-times",
+      "s2-release-reactions",
+      "s3-latest-pin"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-gitea-001-pr-oracle1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-gitea-001__eX6A62w",
+     "started_at": "2026-12-18T05:24:11.616837Z",
+     "finished_at": "2026-12-18T05:43:25.622560Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-release-times",
+      "s2-release-reactions",
+      "s3-latest-pin"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-gitea-001-pr-oracle2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-gitea-001__eWqLvi7",
+     "started_at": "2026-12-18T05:43:35.037473Z",
+     "finished_at": "2026-12-18T06:03:13.432521Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-release-times",
+      "s2-release-reactions",
+      "s3-latest-pin"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": []
+}

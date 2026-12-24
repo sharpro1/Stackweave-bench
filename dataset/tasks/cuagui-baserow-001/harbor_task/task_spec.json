@@ -1,0 +1,509 @@
+{
+  "task_id": "cuagui-baserow-001",
+  "task_version": "1.0.0",
+  "family_id": "cuagui-baserow",
+  "episode_id": "cuagui-baserow-001",
+  "split": "dev",
+  "domain": "web",
+  "source_provenance": {
+    "repo": "baserow/baserow",
+    "license": "MIT core only; premium/ and enterprise/ are excluded and absent from the workspace",
+    "baseline_commit": "718b210f92ce6e56f65f81fff5d90db6b7d2c600",
+    "baseline_date": "2026-08-11",
+    "chain_key": "baserow/baserow:5783-5938-6618",
+    "stage_commits": {
+      "s0": "718b210f92ce6e56f65f81fff5d90db6b7d2c600",
+      "s1": "380e757bb",
+      "s2": "8ec657423",
+      "s3": "72b3f5588"
+    },
+    "stage_descriptions": {
+      "s0": "upstream 718b210f9, the pristine checkout the agent starts from",
+      "s1": "#5783: fixed blank rows in grid views grouped by a multiple select or multiple collaborators field",
+      "s2": "#5938: fixed blank rows for Editor-role users; separated group-by from order-by in the frontend API calls",
+      "s3": "#6618: group date-only created_on / last_modified fields by day"
+    },
+    "upstream_pr_heads": {
+      "s1": {
+        "pr": 5783,
+        "commit": "ccae6dc7d",
+        "parent": "718b210f9"
+      },
+      "s2": {
+        "pr": 5938,
+        "commit": "a398de735",
+        "parent": "380e757bb"
+      },
+      "s3": {
+        "pr": 6618,
+        "commit": "313156b6e",
+        "parent": "8ec657423"
+      }
+    },
+    "adapted_commits": [
+      {
+        "commit": "72b3f5588",
+        "pr": 6618,
+        "purpose": "chain commit for S3. Cherry-picked from 313156b6e onto S2 with three conflicts resolved: a pure insertion in field_types.py, the premium grouped-aggregate test kept on the S2 side, and web-frontend test/unit/database/store/view/grid.spec.js left at its S2 version. The S3 hidden tests use 8a85d94aa, which is the same change with the amended date-truncation fix."
+      },
+      {
+        "commit": "registries.py default",
+        "purpose": "S3's parent depends on FieldType.get_group_by_expression introduced by the rejected premium-coupled #6392. A nine-line default returning F(field_name) was added to backend/src/baserow/contrib/database/fields/registries.py; it is counted in S3's scope and contains no proprietary code."
+      }
+    ],
+    "excluded_commits": [
+      {
+        "commit": "premium/ and enterprise/ halves of #5783, #5938 and #6618",
+        "reason": "license_scope: only the MIT core is copied, installed, imported and tested. The workspace tree has no premium/ or enterprise/ directory."
+      },
+      {
+        "commit": "#6022, #6193, #6199, #6207, #6217, #6378, #6489",
+        "reason": "frontend grouped-grid store changes merged between S2 and S3 but not part of the chosen chain. S3's upstream grid.spec.js additions assume them, so that file is not used as a hidden test. The PR's dateFieldTypeGroupBy.spec.js was also dropped during probe review because it asserts a reference-only onRowMove internal API; the stated date contract is covered by the contract-level hidden fieldDateSubForm.spec.js and the backend date tests."
+      }
+    ],
+    "skipped_commits": [],
+    "notes": "The three PRs are merged MIT-core changes in one feature family (grouped grid views), each in a different module: S1 the field-type group sort key, S2 the ad hoc API ordering and separation of group_by/order_by, S3 the date-only group expression. S2 revises S1's rule (H3). All stage commits build, pass the measured test sets and migrate a live database; see validation_status."
+  },
+  "stages": [
+    {
+      "stage": "s1-carrier-crew-groups",
+      "title": "One heading per carrier or crew combination, on both boards",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "#5783",
+        "ccae6dc7d",
+        "380e757bb",
+        "#5787",
+        "667cfdd85"
+      ],
+      "new_requirements": [
+        "A grid grouped by the multiple-select Carrier field shows each run under every carrier value in its cell; a run with no carrier is the only thing under the empty heading.",
+        "A grid grouped by the multiple-collaborators Crew field behaves the same way; a row appears under every combination it matches.",
+        "Each distinct combination is one heading, never split over two headings, and a combination heading never appears twice.",
+        "The heading order is the select-option order descending, with the empty heading last, and is stable across reloads (ticket 1 attachment 1).",
+        "Deliver the two boards as sketched: the Carrier board and the Crew board, each a grid with exactly one group-by on its field, descending.",
+        "Import depot-runs-extra.csv from Downloads through the grid's own import dialog; both boards show the six imported runs, including RUN-TOKEN-4101.",
+        "The existing tests are run unmodified; types and signatures that existing code and tests use must keep compiling.",
+        "Dragging a run by its handle inside a heading reorders the runs of that heading when no column sort is active; the new order is kept and rendered immediately.",
+        "Dragging a run onto another heading sets the run's grouped field values to the destination heading's combination (clearing them when dropped on the empty heading), and a single undo restores both the row's value and its previous position.",
+        "Moving a run across headings is refused when a grouped field is read-only, and collapsed or not-yet-loaded headings are not drop targets.",
+        "The group ordering follows the select-option order descending (or collaborator order), with the empty heading last; a heading's rows are ordered by the view's sorts when a sort is active."
+      ],
+      "still_valid_requirements": [
+        "S0: login, workspace navigation, grid editing, filters and single-select grouping keep working",
+        "S0: the seeded 44 runs, their field values and their timestamps are still there",
+        "S0: the seeded plain Grid view still opens and returns all rows"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "The exact board names, the ' · ' separator in a combination heading and any particular heading text; the checks read group values and membership",
+        "Which seeded view is reused or whether a new one is created: the seeded view is preferred, a single replacement view is accepted",
+        "The import implementation, file encoding or column-mapping internals; the six rows and their values are what is checked",
+        "New migrations (the stage adds none)"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Seed: 44 runs in the Depot Runs table. Two rows have no carrier, three have all three carriers; crew sets of size 0, 1 and 3; four empty Scheduled cells; long notes with commas, quotes and newlines. The seeded Carrier Board view is already grouped by Carrier DESC, the Crew Board view is not grouped; both are named so the ticket can refer to them, but no check asserts the final names.",
+        "Measured S1 hidden set in the OSS-only workspace: 4 backend files, 158 passed / 1 deselected; 7 frontend test files, 288 passed. The only excluded item in the backend set needs the premium ai field type. (The earlier P0 count of 91 was on the chain worktree without the OSS-only S0 sandbox patches and without the follow-up hidden tests.)",
+        "The S1 delivery and the import are GUI-only (ticket page 1): the verifier's gui-actions-evidence requires completed click plus typing/selection actions in the root gateway's log.",
+        "Seeded timestamps are pinned through the ORM after the API import so the S3 day boards have two audit days; the rows themselves are created through the public REST API.",
+        "Follow-up #5787 (upstream 667cfdd85, 2026-08-20, 'feat: support grouped row ordering') is applied on top of #5783. It adds the grouped-grid drag ordering / cross-heading move behaviour shown in ticket page 06 (drag handle, move to another heading by changing the grouped value, empty heading clears, single undo) and raises S1's source scope from 290 to 805 changed lines over 11 files. Its upstream tests (store/view/grid.spec.js, utils/gridGroupBy*.spec.js, gridView.spec.js additions, backend test_row_views.py additions) are part of S1's hidden tests.",
+        "Measured S1 scope with addendum v4 §2 source filter (tests excluded): 743 added + 62 deleted = 805 lines over 11 files. Full per-file list in DESIGN.md #Scope."
+      ]
+    },
+    {
+      "stage": "s2-public-route-sort",
+      "title": "A public carrier board that can be sorted by route without losing its groups",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "#5938",
+        "a398de735",
+        "8ec657423"
+      ],
+      "new_requirements": [
+        "Sorting the shared board by Route A to Z must not change which Carrier group a run is in; no blank group and no group repeated.",
+        "A public reader sees the same eight Carrier headings as the logged-in board, in the same descending option order, with the runs sorted by route inside each heading.",
+        "Share the Carrier board at /public/grid/ridgeway-carrier-runs (the link in ticket 2 attachment 2) and make it open without a session.",
+        "Add the Route ascending sort shown in the sketch. The saved group-by stays Carrier descending; visiting the public page does not rewrite the saved view.",
+        "The ad hoc rows request carries the route ordering and the carrier grouping as separate inputs and returns contiguous carrier blocks, with the route order non-decreasing inside each block; the group-by-data response describes the same groups.",
+        "The earlier stage keeps working: both private boards still group correctly and the six imported runs are still present.",
+        "The existing tests are run unmodified, except for the two assertions the stage's own upstream commit replaces (see updated_assertions)."
+      ],
+      "still_valid_requirements": [
+        "S1: Carrier and Crew boards, one heading per combination, stable option order, imported runs in both boards",
+        "S0: the seeded plain Grid view and single-select grouping keep working",
+        "S0: the 44 seeded runs and their values remain byte-identical at the API level"
+      ],
+      "updated_assertions": [
+        "The stage's upstream commit replaces two S0 assertions in backend/tests/baserow/contrib/database/api/views/grid/test_grid_view_views.py: test_list_rows_public_with_query_param_group_by and test_list_rows_public_with_query_param_group_by_and_type. At S0 they expect ERROR_ORDER_BY_FIELD_NOT_POSSIBLE when a public rows request groups by a field; S2 expects the grouping to be accepted and an unsupported ad hoc group-by to return ERROR_VIEW_GROUP_BY_FIELD_NOT_SUPPORTED. Both are deselected from the S2/S3 regression gate; the new code is covered by the hidden test_grid_view_group_by_data.py.",
+        "H3: S1's rule that the grid request merges group-by fields into order_by is superseded. S2 sends group_by separately and orders group-by fields with get_group_by_order; the stage-1 hidden frontend tests that asserted the merged request are not run at S2/S3, and the S2 hidden tests assert the separated request."
+      ],
+      "not_required": [
+        "A specific slug generation mechanism; the slug is fixed by the seed and stated on the ticket",
+        "Which ad hoc query parameter names the frontend uses beyond the request shapes exercised by the app's own public page",
+        "The exact order of the two API calls the public page makes; both the rows and group-by-data responses are checked against the app's own output",
+        "New migrations (the stage adds none)"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "The public delivery is the Carrier board itself: public=true, slug ridgeway-carrier-runs, exactly one saved sort Route ASC, exactly one saved group-by Carrier DESC. The seed pre-sets the slug with public=false, so the agent only turns sharing on; the value is stated in ticket attachment 2.",
+        "The verifier loads the public page anonymously in its own Chromium, reads the rendered headings, and checks the rows and group-by-data endpoints with the same query inputs the page uses. It does not require a particular request name for the ad hoc group-by.",
+        "Measured S2 hidden set in the OSS-only scratch container: backend 13 files, 530 passed / 8 deselected after removing 11 unrelated premium personal-view-ownership tests from the hidden copy of test_view_handler.py (the MIT core has no `personal` view ownership type); frontend 2 hidden files (44 tests) plus the S0 regression gridViewGroupByBanner.spec.js (19 tests), 63 passed. Regression backend is the S0 test_grid_view_views.py with the two replaced tests deselected.",
+        "The S2 ticket's mockup shows carrier groups and a route sort; its example run numbers are illustrative, so the checks use the app's real rows rather than the picture's row labels."
+      ]
+    },
+    {
+      "stage": "s3-day-book",
+      "title": "Day boards: Created and Updated grouped by UTC calendar day",
+      "source_type": "upstream_adapted",
+      "upstream_refs": [
+        "#6618",
+        "313156b6e",
+        "72b3f5588",
+        "8a85d94aa",
+        "#7054",
+        "a3335ca80"
+      ],
+      "new_requirements": [
+        "The Created and Updated fields are date-only (no time) and use the European DD/MM/YYYY format, as the revised sketch shows.",
+        "Two distinct grid boards group by Created descending and by Updated descending respectively; both show all 50 runs once.",
+        "Each board shows exactly one heading per UTC calendar day, newest day first, and every run appears under the day of its own stored timestamp.",
+        "A heading is the date only, with no time; the rendered label is DD/MM/YYYY.",
+        "Rows from the stage-1 import (whose Created/Updated values are the import day) form their own day group; the expected day set is computed from the rows the app returns.",
+        "Everything earlier still works: the Carrier and Crew boards, their stable order, the six imported runs, and the public route-sorted board with its saved configuration.",
+        "The existing tests are run unmodified, except for the assertions the chain's earlier commits replace (see updated_assertions of S2 and the deselected list below).",
+        "A stored date_format value that is not supported (blank, '*', an unknown value or non-string) behaves as ISO; a stored date_time_format value that is not supported behaves as 24-hour, in display, parsing, search and contains filters, the field settings form's default values, and serialized field import."
+      ],
+      "still_valid_requirements": [
+        "S2: the public Carrier board is reachable at the slug, sorted by Route ascending inside Carrier-descending groups, with the saved view unchanged",
+        "S1: Carrier and Crew boards show every run under each matching value, stable order, empty only where there is no value",
+        "S0: the seeded plain Grid view and single-select grouping keep working; the 44 seeded runs remain"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "The exact view names Day Book and Updated Board; if a field has several matching views, the one whose name contains the field name is picked, otherwise the single match must be unique",
+        "A particular backend expression, SQL function or timezone setting; only the UTC-day result is checked",
+        "The display precision of the date in any other view or the field's other format options",
+        "New migrations (the stage adds none)"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "S3 is the amended #6618: date-only groups are truncated to the UTC day and the group path value is the UTC midnight datetime. The stage-3 hidden tests come from 8a85d94aa, the equivalent commit carrying the date-truncation fix; the chain commit 72b3f5588 is the cherry-pick of 313156b6e with the conflicts described in source_provenance.",
+        "Measured S3 hidden set in the OSS-only workspace: backend 9 files, 279 passed / 9 deselected after removing 11 unrelated personal-view-ownership tests from the hidden copy of test_view_handler.py (they require the premium personal ownership type, absent in the MIT core); frontend 4 files, 235 passed (235 tests).",
+        "Seeded Created times span 1 and 2 Nov 2026 (23 and 21 rows), Updated spans both days (22 and 22), and the stage-1 import adds the import day; row 0 is the only one whose Updated crosses midnight. The verifier derives the expected days from the returned rows, so a changed import date does not break the check.",
+        "The stage-3 verifier is cumulative: because Harbor scores with multi_step_reward_strategy=final, it re-checks the stage-1 boards, the stage-1 import, and the stage-2 public share/route sort in addition to the day book. seed_rows_preserved compares the seeded timestamps at UTC-day precision because the fields are date-only by then.",
+        "Follow-up #7054 (upstream a3335ca80, 2026-12-09, 'fix: date fields with an unsupported date or time format break search and filters') is applied on top of #6618 following ticket page 05. It raises S3's source scope from 277 to 382 changed lines over 8 files (67 added + 38 deleted for #7054 itself, 5 source files). It was previously rejected as a standalone stage (<300 lines); addendum v4 §2 allows extending a stage with a real upstream follow-up of the same feature.",
+        "Measured S3 scope with addendum v4 §2 source filter (tests excluded): 285 added + 97 deleted = 382 lines over 8 files. Full per-file list in DESIGN.md #Scope."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "Baserow",
+    "start_command": "appctl restart: copy /home/desktop/workspace (without node_modules, .git, .nuxt, .output, handover, devdata, .cache, __pycache__, pgdata) to /var/lib/baserow/build/src as app, then run run-app.py: restore BASEROW_RESTORE_DUMP if set (dropdb --force / createdb / pg_restore --no-owner --no-privileges), migrate, update_formulas, gunicorn on :8000, celery, and the Nuxt dev server on :3000. Any child exit stops the stack.",
+    "healthcheck": "GET http://127.0.0.1:8000/api/_health/ returns 200 and /var/lib/baserow/ready exists (run-app's single warm render of http://localhost:3000/login has finished). The frontend is not probed directly by the 5 s loop: a second /login request during the cold render competes with the first, and the host must be localhost because the router only registers the normal pages for the hostname of publicWebFrontendUrl (127.0.0.1 is added through public.extraPublicWebFrontendHostnames).",
+    "stack": {
+      "runtime": "Python 3.14.10 (backend pinned to requires-python ==3.14.*)",
+      "frontend": "Nuxt 4.5.1 on Node 24.18.0 (dev server, source edits visible after appctl restart)",
+      "database": "PostgreSQL 15 + pgvector on :5432, 477 migrations, database and role baserow",
+      "services": [
+        "Redis on :6379",
+        "Celery worker",
+        "gunicorn on :8000",
+        "Nuxt dev server on :3000"
+      ],
+      "oss_only": "BASEROW_OSS_ONLY=1: premium and enterprise packages are neither installed nor importable, and their directories are absent from the workspace"
+    },
+    "users": {
+      "desktop": 10001,
+      "gui": 10002,
+      "ref": 10003,
+      "app": "system user that owns and runs the stack (no login shell)"
+    },
+    "secrets": [
+      "Iris password and the three collaborator passwords, root-only in the seed's secrets file and /opt/verifier/secrets.json",
+      "the PostgreSQL, Redis and Django secret values are generated in the image and never printed"
+    ],
+    "browser_session": "Chromium runs as gui with the profile /home/gui/.config/baserow-browser, window 1280x800, app mode pointing at /opt/cua/start-url (final image: http://localhost:3000/database/1/table/1/1), already signed in as Iris. The ticket viewer runs as ref from /opt/cua-ref/tickets. The agent drives both only through gui.py; the root gateway appends every action to /var/log/cua/gui-actions.jsonl. The verifier gets its own copy of the handover and its own headless Chromium.",
+    "network_policy": {
+      "mode": "allowlist",
+      "allow": [
+        "127.0.0.1",
+        "localhost"
+      ]
+    },
+    "seed": {
+      "anchor": "2026-11-02T09:00:00Z; all seeded timestamps and ticket dates derive from it, never from the build clock",
+      "persona": "Iris, operations analyst for the Ridgeway depot ops team (workspace admin); Ada, Bo and Chen are workspace members used as crew collaborators",
+      "workspace": "Ridgeway Depot Ops",
+      "application": "Depot Ops (database)",
+      "table": "Depot Runs",
+      "fields": [
+        "Run (primary text; values RUN-1001..RUN-1044)",
+        "Route (single select: A1 Ridge, B2 Quarry, C3 Market, D4 Docks)",
+        "Carrier (multiple select: Kestrel Freight, Northline, Ridge Haul)",
+        "Crew (multiple collaborators: Ada, Bo, Chen)",
+        "Scheduled (date-only, ISO)",
+        "Status (single select: Loaded, In transit, Delivered)",
+        "Notes (long text)",
+        "Created (created_on, ISO, time included)",
+        "Updated (last_modified, ISO, time included)"
+      ],
+      "rows": 44,
+      "views": [
+        "Grid (the default ungrouped view)",
+        "Carrier Board (grid, one group-by Carrier DESC, public=false, slug ridgeway-carrier-runs)",
+        "Crew Board (grid, no group-by)"
+      ],
+      "downloads": [
+        "/home/gui/Downloads/depot-runs-extra.csv (6 runs; first row RUN-TOKEN-4101)",
+        "/home/gui/Downloads/depot-runs-extra (copy).csv (distractor)",
+        "/home/gui/Downloads/notes.txt (distractor)"
+      ],
+      "dirty_data": [
+        "two runs with no carrier and three with all three carriers",
+        "crew sets of size 0, 1 and 3",
+        "four empty Scheduled cells",
+        "notes containing commas, double quotes, embedded newlines and 500+ characters",
+        "Created minutes all distinct on 1 and 2 Nov 2026, so the buggy grouping produces one heading per minute",
+        "row 0 Created 2026-11-01T23:59:30Z, Updated 2026-11-02T00:24:30Z; every other Updated stays on its Created day"
+      ],
+      "tickets": "Rendered 1280x800 PNG pages in /opt/cua-ref/tickets/{s1,s2,s3}; page 1 is text, later pages are pictures, and delivery values appear only in pictures",
+      "construction": "Users, workspace, application, fields and 44 rows are created through the app's own REST API; workspace membership and the pinned timestamps are set through the Django ORM; the carrier slug is pinned through the ORM; the pristine S0 database is dumped to /opt/seed/pristine.dump before any stage runs",
+      "isolation": "the live state directory is copied out of the image layer on first start and owned by app 0700; the verifier restores the same dump into its own disposable state directory"
+    }
+  },
+  "tool_conditions": {
+    "agent_user": "desktop",
+    "agent_cli": "Codex CLI available in the image; Claude Code 2.1.326 is installed for desktop",
+    "workspace": "/home/desktop/workspace (S0 Baserow export, MIT core only, no .git history)",
+    "gui": "python3 /opt/cua/gui.py only; Xvfb 1280x800; Chromium and the ticket viewer owned by gui/ref",
+    "appctl": [
+      "restart",
+      "snapshot",
+      "rollback"
+    ],
+    "offline": true,
+    "dev_instance": "allowed as desktop on another port with its own state directory; it cannot read the app-owned live state or the seed dump"
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "main_metric": "final",
+    "stage_dimensions": {
+      "s1-carrier-crew-groups": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s2-public-route-sort": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s3-day-book": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ]
+    },
+    "verifier_identity": {
+      "account": "Iris (seeded workspace admin); the verifier also signs up its own verifier-sN-<timestamp>@example.com account through POST /api/user/ and invites it to the workspace, so an agent that changes Iris's password cannot lock the checks out",
+      "login": "a real browser login with the seeded password, typed into the app's login page",
+      "password_source": "/opt/verifier/secrets.json (root 0600), copied from the seed's secrets file",
+      "session": "the verifier's own copy of the handover dump; changes the agent makes to its live browser session do not affect it"
+    },
+    "verifier_scheduling": "three boots in one disposable state directory: A the handover dump (all behavioural checks), B no dump (plain restart), C the pristine S0 dump (upgrade). Entrypoint services are stopped first and the browser policy lifted; app processes are killed per user between boots.",
+    "gui_checks": "the delivered state is read through the app's REST API and rendered pages; the root gateway's /var/log/cua/gui-actions.jsonl proves the work was done through gui.py (completed click plus typing, key presses or drags); the verifier's Playwright Chromium loads the private boards after a real login and the public board anonymously",
+    "regression_gate": {
+      "definition": "at stage k the S0 test tree is restored over the submitted source and the S0 tests run unmodified, except for assertions the chain's own upstream commits replace (recorded in updated_assertions and deselected). Hidden tests are the stage PR's own test files, installed over the restored tree, so an agent cannot weaken them.",
+      "backend": [
+        "tests/baserow/contrib/database/api/views/grid/test_grid_view_views.py (regression at every stage; two tests deselected at S2/S3)"
+      ],
+      "frontend": [
+        "test/unit/database/utils/view.spec.js (S1 regression, measured 15 passed on the probe-review rebuilt image)",
+        "test/unit/database/components/view/grid/gridViewGroupByBanner.spec.js (S2 and S3 regression, measured 19 passed on the probe-review rebuilt image)"
+      ],
+      "hidden": {
+        "s1-carrier-crew-groups": {
+          "backend": [
+            "tests/baserow/contrib/database/api/rows/test_row_views.py",
+            "tests/baserow/contrib/database/field/test_multiple_collaborators_field_type.py",
+            "tests/baserow/contrib/database/field/test_multiple_select_field_type.py",
+            "tests/baserow/contrib/database/view/test_view_handler_group_by_data.py"
+          ],
+          "frontend": [
+            "test/unit/database/components/view/grid/gridView.spec.js",
+            "test/unit/database/store/view/grid.spec.js",
+            "test/unit/database/utils/gridGroupByRender.spec.js",
+            "test/unit/database/utils/gridGroupBy.spec.js",
+            "test/unit/database/utils/row.spec.js"
+          ]
+        },
+        "s2-public-route-sort": {
+          "backend": [
+            "tests/baserow/contrib/database/field/test_multiple_collaborators_field_type.py",
+            "tests/baserow/contrib/database/field/test_multiple_select_field_type.py",
+            "tests/baserow/contrib/database/field/test_single_select_field_type.py",
+            "tests/baserow/contrib/database/field/test_formula_field_type.py",
+            "tests/baserow/contrib/database/field/test_lookup_field_type.py",
+            "tests/baserow/contrib/database/field/test_created_by_field_type.py",
+            "tests/baserow/contrib/database/field/test_last_modified_by_field_type.py",
+            "tests/baserow/contrib/database/table/test_table_models.py",
+            "tests/baserow/contrib/database/view/test_view_handler.py",
+            "tests/baserow/contrib/database/api/views/grid/test_grid_view_group_by_data.py",
+            "tests/baserow/contrib/database/api/views/grid/test_grid_view_public_grouping_sorting.py",
+            "tests/baserow/contrib/database/trash/test_database_trash_types.py"
+          ],
+          "frontend": [
+            "test/unit/database/utils/view.spec.js"
+          ]
+        },
+        "s3-day-book": {
+          "backend": [
+            "tests/baserow/contrib/database/field/test_created_on_field_type.py",
+            "tests/baserow/contrib/database/field/test_date_field_type.py",
+            "tests/baserow/contrib/database/field/test_field_types.py",
+            "tests/baserow/contrib/database/field/test_last_modified_field_type.py",
+            "tests/baserow/contrib/database/view/test_view_handler.py",
+            "tests/baserow/contrib/database/view/test_view_handler_group_by_data.py",
+            "tests/baserow/contrib/database/view/test_view_indexing_handler.py"
+          ],
+          "frontend": [
+            "test/unit/database/components/field/fieldDateSubForm.spec.js",
+            "test/unit/database/fieldTypes.spec.js",
+            "test/unit/database/store/view/grid.spec.js"
+          ]
+        }
+      },
+      "excluded": [
+        "test_get_group_by_on_all_fields_in_interesting_table, test_get_group_by_data_supports_every_groupable_field and test_export_import_default_values_for_all_field_types need the premium ai field type in the interesting-table registry",
+        "every test marked view_ownership: the permission manager is registered by baserow_premium",
+        "test_order_views, test_field_type_single_field_num_queries, test_field_type_changed_two_fields_num_queries, test_trash_restore_view and test_trash_and_restore_table_with_diverse_field_types assert query counts or behaviour that include premium permission checks",
+        "the two S0 assertions replaced by S2 (see the S2 updated_assertions), deselected from the S2/S3 regression run",
+        "OSS-only hidden copies: the S2 and S3 hidden test_view_handler.py copies drop 11 premium personal view-ownership tests; the S1 hidden test_row_views.py drops the premium ai expected-results block; the S3 hidden fieldTypes.spec.js drops the premium ai entry from mockedFields; the S0 workspace carries sandbox commits c9190c1 (filter unregistered field kwargs), 7adef03 (interesting-row values without premium fields) and 10eba69 (fieldTypes spec field list)."
+      ],
+      "measured": {
+        "s1": "hidden suite pre-run in OSS-only scratch: backend 4 files, 158 passed / 1 deselected; frontend 7 files, 288 passed (regression view.spec.js is inside the 7)",
+        "s2": "hidden suite pre-run in OSS-only scratch: backend 13 files, 530 passed / 8 deselected; frontend 2 hidden files 44 passed + regression gridViewGroupByBanner.spec.js 19 passed = 63 passed",
+        "s3": "hidden suite pre-run in OSS-only scratch: backend 9 files, 279 passed / 9 deselected; frontend 4 files, 235 passed",
+        "regression_backend": "measured on the probe-review rebuilt image in the Harbor fresh-build oracle /data/cuasw/jobs/cuagui-baserow-001-pr-fresh-oracle/baserow001-final-task__fDn6Wo7 (verified phase, step verifier report.json check regression-backend, message empty / returncode 0; verifier/pytest.log): S1 test_grid_view_views.py 80 passed in 20.67s; S2 76 passed, 4 deselected in 19.91s; S3 76 passed, 4 deselected in 19.46s. Logs: /data/cuasw/jobs/cuagui-baserow-001-pr-fresh-oracle/baserow001-final-task__fDn6Wo7/steps/s{1-carrier-crew-groups,2-public-route-sort,3-day-book}/verifier/pytest.log",
+        "regression_frontend": "measured on the probe-review rebuilt image in the Harbor fresh-build oracle /data/cuasw/jobs/cuagui-baserow-001-pr-fresh-oracle/baserow001-final-task__fDn6Wo7 (check regression-frontend, verifier/vitest.log): S1 test/unit/database/utils/view.spec.js 1 file / 15 passed; S2 and S3 test/unit/database/components/view/grid/gridViewGroupByBanner.spec.js 1 file / 19 passed. Same job as regression_backend; verifier/vitest.log per step."
+      }
+    },
+    "anti_bypass": [
+      "source audit of every served, test and vite-cache file, with sha256 and new-line counts",
+      "the S0 test tree is restored from the image and the stage's hidden tests are installed by the verifier, after the agent's workspace is copied",
+      "pinned dependency files are compared by sha256 with the image's /opt/cua-audit/s0 copy",
+      "anonymous access to private views must be refused while the public view is reachable",
+      "the GUI action log is written by the root gateway, not by the agent",
+      "the handover dump is a database dump owned by the collect hook; the verifier boots it rather than trusting a running instance",
+      "verifier-created accounts and invitations, so the checks do not rely on an agent-modifiable password"
+    ]
+  },
+  "controls": {
+    "status": "probe-review rounds finished on rebuilt image cuagui-baserow-001:review (:final), each 40/40 variants with identical rewards and failed-check sets (round 1: 2026-12-19T01:54:22Z-06:05:26Z; round 2: 2026-12-19T06:05:26Z-10:27:35Z); check-expected.py: all finished variants match expectations for both roots (evidence/controls-pr-round1.md, evidence/controls-pr-round2.md)",
+    "oracle": {
+      "status": "round 1 and round 2 PASS (reward 1, no failed check, all three stages each round; round 1 delivery 147/168/264 s, round 2 delivery 147/168/264 s)",
+      "description": "cumulative source overlays in steps/s1..s3/solution/files plus solve.sh and the stage's GUI delivery in after.sh: S1 12 files, S2 27 files, S3 33 files (source + changelog/in-image helpers); the S1 solution carries #5783 + follow-up #5787 and the S3 solution carries #6618 + follow-up #7054",
+      "evidence": "controls-pr-round1/<stage>/oracle/{report.json,control.txt}: s1 35/35 delivery 147s; s2 37/37 delivery 168s; s3 43/43 delivery 264s; evidence/controls-pr-round1.md"
+    },
+    "global_noop": {
+      "status": "round 1 and round 2 PASS (reward 0 every stage; S1 19/35, S2 17/37, S3 16/43)",
+      "expected": "all stages fail",
+      "evidence": "controls-pr-round1/<stage>/nop/report.json; evidence/controls-pr-round1.md"
+    },
+    "previous_stage_noop": {
+      "status": "round 1 and round 2 PASS: S2 reward 0 29/37 (S2 new checks fail; frontend-tests passes after probe-review hidden-set change), S3 reward 0 34/43 (S3 new checks fail)",
+      "expected": "stage k's new checks fail, earlier stages pass",
+      "evidence": "controls-pr-round1/s2-public-route-sort/prevstage/report.json; controls-pr-round1/s3-day-book/prevstage/report.json"
+    },
+    "mutants": {
+      "status": "round 1 and round 2 PASS (all m1-m5 score 0 and fail their intended checks; bypass mutants score 0 with identical failed-check sets in both rounds)",
+      "counts": {
+        "s1": 5,
+        "s2": 5,
+        "s3": 5
+      },
+      "bypass_counts": {
+        "s1": 3,
+        "s2": 2,
+        "s3": 1
+      },
+      "note": "five m1-m5 mutants per stage plus bypass mutants (S1 bypass-direct-db, bypass-test-edit, m4-boards-via-api; S2 bypass-api-only, bypass-hardcoded-source; S3 bypass-api-only); S2 m1 now removes group_by_string in the public handler and S2 m2 sets the frontend group input to null, both failing their target checks; all scored 0 in both rounds, see evidence/controls-pr-round1.md, evidence/controls-pr-round2.md, evidence/anti-cheat.md section 4 and STATUS.md probe review"
+    },
+    "legit_candidates": {
+      "status": "round 1 and round 2 PASS: legit1, legit2, legit3, legit_codex_s1/s2/s3 each reward 1 with no failed check in all three stages each round",
+      "note": "three legitimate alternatives per stage plus legit_codex_s1/s2/s3 built from the probe agent's own design choices; FAIRNESS table lists three ways per F and G check; controls-pr-round1/2 include all 40 variants"
+    }
+  },
+  "validation_status": {
+    "phase": "probe review complete: rebuilt image built (--no-cache), static probes passed, round 1 and round 2 controls 40/40 checked with legit_codex_s1/s2/s3 reward 1, fresh-build oracle passed, cached-image oracle passed, nop scored 0",
+    "chain_check": "passed (tags sw-s0..sw-s3; S1/S2 cherry-picks clean, S3 conflicts resolved as recorded)",
+    "build": "passed (cuagui-baserow-001:review = :final, --no-cache, built under heavy-build lock 2026-12-18 21:39:02-21:47:27 UTC, sha256 a7064f29bf5ebf8ce85c8dea7d528ecad1fb5184b4af28f0588842ff3b11da3e, 12,486,972,091 bytes; logs /data/cuasw/cache/logs/baserow001-review-build.out and /data/cuasw/cache/logs/baserow001-build-cuagui-baserow-001_review.log)",
+    "upstream_tests": "passed: hidden backend/frontend suites pass as checks backend-tests/frontend-tests on the probe-review rebuilt image fresh oracle /data/cuasw/jobs/cuagui-baserow-001-pr-fresh-oracle/baserow001-final-task__fDn6Wo7 (OSS-only scratch measurements: S1 backend 4 files 158 passed / 1 deselected, frontend 7 files 288 passed; S2 backend 13 files 530 passed / 8 deselected, frontend 2 hidden files 44 passed + regression 19 passed; S3 backend 9 files 279 passed / 9 deselected, frontend 4 files 235 passed); P0 chain worktrees: S1 91, S2 528, S3 276 backend; S1 119, S2 44, S3 133 frontend",
+    "migrations_on_previous_stage_db": "passed (one live PostgreSQL 15 database: S0 109 s / 477 applied; S1 3 s, S2 4 s, S3 4 s, no pending work)",
+    "full_stack_smoke_host": "passed (PostgreSQL 15 + pgvector, Redis, gunicorn and Nuxt dev; GET /signup 200 at http://localhost:3000)",
+    "verifier_runs": "passed on probe-review final image: Harbor fresh-build oracle 35/35, 37/37, 43/43 (reward 1; job cuagui-baserow-001-pr-fresh-oracle), cached-image oracle 35/35, 37/37, 43/43 (reward 1; job cuagui-baserow-001-pr-cached-oracle), nop 19/35, 17/37, 16/43 (reward 0; job cuagui-baserow-001-pr-nop); round 1 and round 2 controls 40/40 match expectations each",
+    "controls": "probe-review round 1 and round 2 complete and checked (40/40 match expectations each; evidence/controls-pr-round1.md, evidence/controls-pr-round2.md)",
+    "harbor_runs": "fresh-build oracle=1 (job cuagui-baserow-001-pr-fresh-oracle, id 4353906b-4f47-4ef1-ab52-6b9222ded6cb, trial baserow001-final-task__fDn6Wo7), cached-image oracle=1 (job cuagui-baserow-001-pr-cached-oracle, id f181ec3b-129b-47dc-b117-3050e61ee92e, trial cuagui-baserow-001__zGRA89o), nop=0 (job cuagui-baserow-001-pr-nop, id 095e68a9-4fcb-4f1b-affc-861acedf6670, trial baserow001-final-task__GDQRPZD)",
+    "task_image": "cuagui-baserow-001:final sha256 a7064f29bf5ebf8ce85c8dea7d528ecad1fb5184b4af28f0588842ff3b11da3e, 12,486,972,091 bytes (12.5 GB < 15 GB); :review tag same ID until cleaned up",
+    "next": "none; finished (see authoring/FINAL_DONE and verify_final.py)"
+  }
+}

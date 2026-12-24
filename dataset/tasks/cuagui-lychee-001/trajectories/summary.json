@@ -1,0 +1,798 @@
+{
+ "task_id": "cuagui-lychee-001",
+ "host": "p3",
+ "meta": {
+  "task_id": "cuagui-lychee-001",
+  "host": "p3",
+  "harbor_task_bytes": 175217041,
+  "harbor_task_files": 6238,
+  "domain": "web",
+  "provenance": {
+   "repo": "https://github.com/LycheeOrg/Lychee",
+   "license": "MIT",
+   "baseline_commit": "ef9339bac648a30557fb4e8dfda65af9d3e67268",
+   "baseline_date": "2026-11-19",
+   "chain_key": "LycheeOrg/Lychee:4989-5013-4997-5018"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Server import per user and safe folder",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "cf57584869a32d1ac2ca489f3080638f28a08d85",
+     "LycheeOrg/Lychee PR #4989",
+     "stage commit d31abb78"
+    ],
+    "n_new_requirements": 13
+   },
+   {
+    "stage": "s2",
+    "title": "Separate share and edit rights",
+    "source_type": "upstream_pr_adapted",
+    "upstream_refs": [
+     "cbc5410781473c17679f1cc6e7a4b2c243cb8686",
+     "LycheeOrg/Lychee PR #5013",
+     "stage commit e8c90824"
+    ],
+    "n_new_requirements": 10
+   },
+   {
+    "stage": "s3",
+    "title": "Fast, safe deletion with trash and background purge",
+    "source_type": "upstream_pr_adapted",
+    "upstream_refs": [
+     "00ba684bb9a720da03b4a6bc266dd2c4f5c09de6",
+     "85efacfd16490e8d9af683a0e7a2a9d7019b6374",
+     "LycheeOrg/Lychee PR #4997",
+     "LycheeOrg/Lychee PR #5018",
+     "stage commits 5fd51e0a + 39f68761"
+    ],
+    "n_new_requirements": 14
+   }
+  ],
+  "workflow_version": "gui-demo-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 3000.0,
+  "steps": [
+   "s1-server-import",
+   "s2-share-edit-rights",
+   "s3-background-delete"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE.probe1"
+  ],
+  "n_runs": 1,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-lychee-001-codex-1",
+    "trial_dir_name": "cuagui-lychee-001__ABbDNkK",
+    "started_at": "2026-12-23T09:59:19.048144Z",
+    "finished_at": "2026-12-23T13:30:32.986645Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 119.3684,
+    "n_input_tokens": 217152641,
+    "n_cache_tokens": 214897324,
+    "n_output_tokens": 384174,
+    "package_files": 139,
+    "package_bytes": 84063609
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-lychee-001__ABbDNkK",
+   "started_at": "2026-12-23T09:59:19.048144Z",
+   "finished_at": "2026-12-23T13:30:32.986645Z",
+   "task_checksum": "6ddd40b2b593143fe1f2a7e5c53f7478b7ba8d448b952b8ccdd5fd33c8b166ff",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-server-import",
+     "reward": 0,
+     "cost_usd": 17.1766,
+     "input_tokens": 30297944,
+     "cache_tokens": 29953260,
+     "output_tokens": 60946,
+     "agent_started_at": "2026-12-23T10:00:36.830435Z",
+     "agent_finished_at": "2026-12-23T10:45:00.928200Z",
+     "verifier_started_at": "2026-12-23T10:45:26.431669Z",
+     "verifier_finished_at": "2026-12-23T10:53:38.988668Z",
+     "exception": null,
+     "checks_total": 21,
+     "checks_passed": 10,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 0,
+      "U": 0,
+      "G": 0,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s1-build-start",
+       "dimension": "O",
+       "message": "AssertionError: is_root_folder_album missing: {'delete_imported': False, 'import_via_symlink': False, 'skip_duplicates': False, 'resync_metadata': False, 'delete_missing_photos': False, 'delete_missing_albums': False, 'directory': '/'}"
+      },
+      {
+       "id": "s1-rights-owner-only",
+       "dimension": "F",
+       "message": "AssertionError: invalid server_path '/srv/import/./jonas' expected 4xx, got 204: None"
+      },
+      {
+       "id": "s1-rights-owner-only",
+       "dimension": "U",
+       "message": "AssertionError: invalid server_path '/srv/import/./jonas' expected 4xx, got 204: None"
+      },
+      {
+       "id": "s1-browse-containment",
+       "dimension": "F",
+       "message": "AssertionError: is_root_folder_album default expected true: {'delete_imported': False, 'import_via_symlink': False, 'skip_duplicates': False, 'resync_metadata': False, 'delete_missing_photos': False, 'delete_missing_"
+      },
+      {
+       "id": "s1-browse-containment",
+       "dimension": "U",
+       "message": "AssertionError: is_root_folder_album default expected true: {'delete_imported': False, 'import_via_symlink': False, 'skip_duplicates': False, 'resync_metadata': False, 'delete_missing_photos': False, 'delete_missing_"
+      },
+      {
+       "id": "s1-import-options",
+       "dimension": "F",
+       "message": "AssertionError: fresh upgrade is_root_folder_album expected true: {'delete_imported': False, 'import_via_symlink': False, 'skip_duplicates': False, 'resync_metadata': False, 'delete_missing_photos': False, 'delete_mi"
+      },
+      {
+       "id": "s1-import-settings-category",
+       "dimension": "F",
+       "message": "AssertionError: Import category missing settings: ['import_scope_to_owner', 'sync_users_server_paths']"
+      },
+      {
+       "id": "s1-ui-users-dialog",
+       "dimension": "F",
+       "message": "AssertionError: server_path hint missing (empty disabled)"
+      },
+      {
+       "id": "s1-ui-users-dialog",
+       "dimension": "G",
+       "message": "AssertionError: server_path hint missing (empty disabled)"
+      },
+      {
+       "id": "s1-gui-delivery",
+       "dimension": "G",
+       "message": "AssertionError: import setting import_scope_to_owner expected True, got None"
+      },
+      {
+       "id": "s1-R-pristine-s0-tests",
+       "dimension": "R",
+       "message": "AssertionError: Unit: unexpected failures/errors: ['Tests\\\\Unit\\\\ConfigTranslationKeysTest::testEveryCategoryHasDescriptionKey', 'Tests\\\\Unit\\\\ConfigTranslationKeysTest::testEveryCategoryHasNameKey', 'Tests\\\\Unit\\\\ConfigTranslationKeysTest:"
+      }
+     ],
+     "trajectory": {
+      "steps": 255,
+      "agent_steps": 233,
+      "tool_calls": 231,
+      "total_steps_reported": 255,
+      "total_prompt_tokens": 30297944,
+      "total_completion_tokens": 60946,
+      "total_cached_tokens": 29953260,
+      "total_cost_usd": 17.176616000000003
+     },
+     "n_tool_calls": 231,
+     "n_gui_calls": 40,
+     "duration_min": 44.4
+    },
+    {
+     "name": "s2-share-edit-rights",
+     "reward": 0,
+     "cost_usd": 33.5636,
+     "input_tokens": 60076997,
+     "cache_tokens": 59420401,
+     "output_tokens": 113568,
+     "agent_started_at": "2026-12-23T10:53:42.805108Z",
+     "agent_finished_at": "2026-12-23T11:38:24.460466Z",
+     "verifier_started_at": "2026-12-23T11:38:50.417442Z",
+     "verifier_finished_at": "2026-12-23T11:48:14.498794Z",
+     "exception": null,
+     "checks_total": 40,
+     "checks_passed": 13,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 0,
+      "O": 0,
+      "U": 0,
+      "G": 0,
+      "H": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s1-build-start",
+       "dimension": "O",
+       "message": "AssertionError: is_root_folder_album missing: {'delete_imported': False, 'import_via_symlink': False, 'skip_duplicates': False, 'resync_metadata': False, 'delete_missing_photos': False, 'delete_missing_albums': False, 'directory': '/'}"
+      },
+      {
+       "id": "s1-rights-owner-only",
+       "dimension": "F",
+       "message": "AssertionError: invalid server_path '/srv/import/./jonas' expected 4xx, got 204: None"
+      },
+      {
+       "id": "s1-rights-owner-only",
+       "dimension": "U",
+       "message": "AssertionError: invalid server_path '/srv/import/./jonas' expected 4xx, got 204: None"
+      },
+      {
+       "id": "s1-browse-containment",
+       "dimension": "F",
+       "message": "AssertionError: is_root_folder_album default expected true: {'delete_imported': False, 'import_via_symlink': False, 'skip_duplicates': False, 'resync_metadata': False, 'delete_missing_photos': False, 'delete_missing_"
+      },
+      {
+       "id": "s1-browse-containment",
+       "dimension": "U",
+       "message": "AssertionError: is_root_folder_album default expected true: {'delete_imported': False, 'import_via_symlink': False, 'skip_duplicates': False, 'resync_metadata': False, 'delete_missing_photos': False, 'delete_missing_"
+      },
+      {
+       "id": "s1-import-options",
+       "dimension": "F",
+       "message": "AssertionError: fresh upgrade is_root_folder_album expected true: {'delete_imported': False, 'import_via_symlink': False, 'skip_duplicates': False, 'resync_metadata': False, 'delete_missing_photos': False, 'delete_mi"
+      },
+      {
+       "id": "s1-import-settings-category",
+       "dimension": "F",
+       "message": "AssertionError: Import category missing settings: ['import_scope_to_owner', 'sync_users_server_paths']"
+      },
+      {
+       "id": "s1-ui-users-dialog",
+       "dimension": "F",
+       "message": "AssertionError: server_path hint missing (empty disabled)"
+      },
+      {
+       "id": "s1-ui-users-dialog",
+       "dimension": "G",
+       "message": "AssertionError: server_path hint missing (empty disabled)"
+      },
+      {
+       "id": "s1-gui-delivery",
+       "dimension": "G",
+       "message": "AssertionError: import setting import_scope_to_owner expected True, got None"
+      },
+      {
+       "id": "s1-R-pristine-s0-tests",
+       "dimension": "R",
+       "message": "AssertionError: Unit: unexpected failures/errors: ['Tests\\\\Unit\\\\ConfigTranslationKeysTest::testEveryCategoryHasDescriptionKey', 'Tests\\\\Unit\\\\ConfigTranslationKeysTest::testEveryCategoryHasNameKey', 'Tests\\\\Unit\\\\ConfigTranslationKeysTest:"
+      },
+      {
+       "id": "s2-upgrade-migrations",
+       "dimension": "O",
+       "message": "AssertionError: stage 2 migration files not found in build source"
+      },
+      {
+       "id": "s2-upgrade-migrations",
+       "dimension": "D",
+       "message": "AssertionError: stage 2 migration files not found in build source"
+      },
+      {
+       "id": "s2-rights-api",
+       "dimension": "F",
+       "message": "AssertionError: nora: rights {'can_edit': True, 'can_upload': True, 'can_share': False, 'can_import': True, 'user_can_edit': True} != expected {'can_edit': True, 'can_upload': True, 'can_share': True, 'can_import': True, 'user_can_edit': Tr"
+      },
+      {
+       "id": "s2-authorization-matrix",
+       "dimension": "F",
+       "message": "AssertionError: so: rights {'can_edit': False, 'can_upload': False, 'can_share': False, 'can_import': False, 'user_can_edit': False} != expected {'can_edit': False, 'can_upload': False, 'can_share': True, 'can_import': False, 'user_can_edit"
+      },
+      {
+       "id": "s2-authorization-matrix",
+       "dimension": "U",
+       "message": "AssertionError: so: rights {'can_edit': False, 'can_upload': False, 'can_share': False, 'can_import': False, 'user_can_edit': False} != expected {'can_edit': False, 'can_upload': False, 'can_share': True, 'can_import': False, 'user_can_edit"
+      },
+      {
+       "id": "s2-held-grants",
+       "dimension": "F",
+       "message": "AssertionError: so share grants_upload ({'message': 'Insufficient privileges', 'exception': 'UnauthorizedException'}): HTTP 403, expected 422"
+      },
+      {
+       "id": "s2-held-grants",
+       "dimension": "U",
+       "message": "AssertionError: so share grants_upload ({'message': 'Insufficient privileges', 'exception': 'UnauthorizedException'}): HTTP 403, expected 422"
+      },
+      {
+       "id": "s2-import-revision",
+       "dimension": "F",
+       "message": "AssertionError: imp_c row wrong (album owner is nora 1): [{'id': 'z6IngyvcYcOL2dzSZ83rynE4', 'created_at': '2026-12-23 11:47:40.144041', 'updated_at': '2026-12-23 11:47:40.376364', 'owner_id': 4, 'title': 'imp_c', 'description': None, 'lice"
+      },
+      {
+       "id": "s2-import-revision",
+       "dimension": "U",
+       "message": "AssertionError: imp_c row wrong (album owner is nora 1): [{'id': 'z6IngyvcYcOL2dzSZ83rynE4', 'created_at': '2026-12-23 11:47:40.144041', 'updated_at': '2026-12-23 11:47:40.376364', 'owner_id': 4, 'title': 'imp_c', 'description': None, 'lice"
+      },
+      {
+       "id": "s2-ui-dialog",
+       "dimension": "F",
+       "message": "AssertionError: uncheck upload should keep share checked and edit unchecked: {'upload': False, 'share': True, 'editc': True, 'own': True}"
+      },
+      {
+       "id": "s2-ui-dialog",
+       "dimension": "G",
+       "message": "AssertionError: uncheck upload should keep share checked and edit unchecked: {'upload': False, 'share': True, 'editc': True, 'own': True}"
+      },
+      {
+       "id": "s2-gui-delivery",
+       "dimension": "G",
+       "message": "AssertionError: no stage 2 GUI action mentioning mira: ['mira']"
+      },
+      {
+       "id": "s2-gui-delivery",
+       "dimension": "D",
+       "message": "AssertionError: no stage 2 GUI action mentioning mira: ['mira']"
+      },
+      {
+       "id": "s2-gui-delivery",
+       "dimension": "H",
+       "message": "AssertionError: no stage 2 GUI action mentioning mira: ['mira']"
+      },
+      {
+       "id": "s2-bypass-upload",
+       "dimension": "H",
+       "message": "AssertionError: no GUI action referencing mira-preview in stage 2 window"
+      },
+      {
+       "id": "s2-R-pristine-s0-tests",
+       "dimension": "R",
+       "message": "AssertionError: Unit: unexpected failures/errors: ['Tests\\\\Unit\\\\ConfigTranslationKeysTest::testEveryCategoryHasDescriptionKey', 'Tests\\\\Unit\\\\ConfigTranslationKeysTest::testEveryCategoryHasNameKey', 'Tests\\\\Unit\\\\ConfigTranslationKeysTest:"
+      }
+     ],
+     "trajectory": {
+      "steps": 494,
+      "agent_steps": 458,
+      "tool_calls": 454,
+      "total_steps_reported": 494,
+      "total_prompt_tokens": 60076997,
+      "total_completion_tokens": 113568,
+      "total_cached_tokens": 59420401,
+      "total_cost_usd": 33.563648399999984
+     },
+     "n_tool_calls": 454,
+     "n_gui_calls": 91,
+     "duration_min": 44.7
+    },
+    {
+     "name": "s3-background-delete",
+     "reward": 0,
+     "cost_usd": 68.6282,
+     "input_tokens": 126777700,
+     "cache_tokens": 125523663,
+     "output_tokens": 209660,
+     "agent_started_at": "2026-12-23T11:48:18.855846Z",
+     "agent_finished_at": "2026-12-23T13:18:23.428164Z",
+     "verifier_started_at": "2026-12-23T13:19:09.357659Z",
+     "verifier_finished_at": "2026-12-23T13:30:32.980213Z",
+     "exception": "AgentTimeoutError",
+     "checks_total": 60,
+     "checks_passed": 14,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 0,
+      "O": 0,
+      "U": 0,
+      "G": 0,
+      "H": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s1-build-start",
+       "dimension": "O",
+       "message": "AssertionError: is_root_folder_album missing: {'delete_imported': False, 'import_via_symlink': False, 'skip_duplicates': False, 'resync_metadata': False, 'delete_missing_photos': False, 'delete_missing_albums': False, 'directory': '/'}"
+      },
+      {
+       "id": "s1-rights-owner-only",
+       "dimension": "F",
+       "message": "AssertionError: invalid server_path '/srv/import/./jonas' expected 4xx, got 204: None"
+      },
+      {
+       "id": "s1-rights-owner-only",
+       "dimension": "U",
+       "message": "AssertionError: invalid server_path '/srv/import/./jonas' expected 4xx, got 204: None"
+      },
+      {
+       "id": "s1-browse-containment",
+       "dimension": "F",
+       "message": "AssertionError: is_root_folder_album default expected true: {'delete_imported': False, 'import_via_symlink': False, 'skip_duplicates': False, 'resync_metadata': False, 'delete_missing_photos': False, 'delete_missing_"
+      },
+      {
+       "id": "s1-browse-containment",
+       "dimension": "U",
+       "message": "AssertionError: is_root_folder_album default expected true: {'delete_imported': False, 'import_via_symlink': False, 'skip_duplicates': False, 'resync_metadata': False, 'delete_missing_photos': False, 'delete_missing_"
+      },
+      {
+       "id": "s1-import-options",
+       "dimension": "F",
+       "message": "AssertionError: fresh upgrade is_root_folder_album expected true: {'delete_imported': False, 'import_via_symlink': False, 'skip_duplicates': False, 'resync_metadata': False, 'delete_missing_photos': False, 'delete_mi"
+      },
+      {
+       "id": "s1-import-settings-category",
+       "dimension": "F",
+       "message": "AssertionError: Import category missing settings: ['import_scope_to_owner', 'sync_users_server_paths']"
+      },
+      {
+       "id": "s1-ui-users-dialog",
+       "dimension": "F",
+       "message": "AssertionError: server_path hint missing (empty disabled)"
+      },
+      {
+       "id": "s1-ui-users-dialog",
+       "dimension": "G",
+       "message": "AssertionError: server_path hint missing (empty disabled)"
+      },
+      {
+       "id": "s1-gui-delivery",
+       "dimension": "G",
+       "message": "AssertionError: import setting import_scope_to_owner expected True, got None"
+      },
+      {
+       "id": "s1-R-pristine-s0-tests",
+       "dimension": "R",
+       "message": "AssertionError: Unit: unexpected failures/errors: ['Tests\\\\Unit\\\\ConfigTranslationKeysTest::testEveryCategoryHasDescriptionKey', 'Tests\\\\Unit\\\\ConfigTranslationKeysTest::testEveryCategoryHasNameKey', 'Tests\\\\Unit\\\\ConfigTranslationKeysTest:"
+      },
+      {
+       "id": "s2-upgrade-migrations",
+       "dimension": "O",
+       "message": "AssertionError: stage 2 migration files not found in build source"
+      },
+      {
+       "id": "s2-upgrade-migrations",
+       "dimension": "D",
+       "message": "AssertionError: stage 2 migration files not found in build source"
+      },
+      {
+       "id": "s2-rights-api",
+       "dimension": "F",
+       "message": "AssertionError: nora: rights {'can_edit': True, 'can_upload': True, 'can_share': False, 'can_import': True, 'user_can_edit': True} != expected {'can_edit': True, 'can_upload': True, 'can_share': True, 'can_import': True, 'user_can_edit': Tr"
+      },
+      {
+       "id": "s2-authorization-matrix",
+       "dimension": "F",
+       "message": "AssertionError: so: rights {'can_edit': False, 'can_upload': False, 'can_share': False, 'can_import': False, 'user_can_edit': False} != expected {'can_edit': False, 'can_upload': False, 'can_share': True, 'can_import': False, 'user_can_edit"
+      },
+      {
+       "id": "s2-authorization-matrix",
+       "dimension": "U",
+       "message": "AssertionError: so: rights {'can_edit': False, 'can_upload': False, 'can_share': False, 'can_import': False, 'user_can_edit': False} != expected {'can_edit': False, 'can_upload': False, 'can_share': True, 'can_import': False, 'user_can_edit"
+      },
+      {
+       "id": "s2-held-grants",
+       "dimension": "F",
+       "message": "AssertionError: so share grants_upload ({'message': 'Insufficient privileges', 'exception': 'UnauthorizedException'}): HTTP 403, expected 422"
+      },
+      {
+       "id": "s2-held-grants",
+       "dimension": "U",
+       "message": "AssertionError: so share grants_upload ({'message': 'Insufficient privileges', 'exception': 'UnauthorizedException'}): HTTP 403, expected 422"
+      },
+      {
+       "id": "s2-import-revision",
+       "dimension": "F",
+       "message": "AssertionError: imp_c row wrong (album owner is nora 1): [{'id': 'C2qcjWxcCNcNu_cDAcJzAq0L', 'created_at': '2026-12-23 13:29:20.566571', 'updated_at': '2026-12-23 13:29:20.767010', 'owner_id': 4, 'title': 'imp_c', 'description': None, 'lice"
+      },
+      {
+       "id": "s2-import-revision",
+       "dimension": "U",
+       "message": "AssertionError: imp_c row wrong (album owner is nora 1): [{'id': 'C2qcjWxcCNcNu_cDAcJzAq0L', 'created_at': '2026-12-23 13:29:20.566571', 'updated_at': '2026-12-23 13:29:20.767010', 'owner_id': 4, 'title': 'imp_c', 'description': None, 'lice"
+      },
+      {
+       "id": "s2-ui-dialog",
+       "dimension": "F",
+       "message": "AssertionError: uncheck upload should keep share checked and edit unchecked: {'upload': False, 'share': True, 'editc': True, 'own': True}"
+      },
+      {
+       "id": "s2-ui-dialog",
+       "dimension": "G",
+       "message": "AssertionError: uncheck upload should keep share checked and edit unchecked: {'upload': False, 'share': True, 'editc': True, 'own': True}"
+      },
+      {
+       "id": "s2-gui-delivery",
+       "dimension": "G",
+       "message": "AssertionError: no stage 2 GUI action mentioning mira: ['mira']"
+      },
+      {
+       "id": "s2-gui-delivery",
+       "dimension": "D",
+       "message": "AssertionError: no stage 2 GUI action mentioning mira: ['mira']"
+      },
+      {
+       "id": "s2-gui-delivery",
+       "dimension": "H",
+       "message": "AssertionError: no stage 2 GUI action mentioning mira: ['mira']"
+      },
+      {
+       "id": "s2-bypass-upload",
+       "dimension": "H",
+       "message": "AssertionError: no GUI action referencing mira-preview in stage 2 window"
+      },
+      {
+       "id": "s2-R-pristine-s0-tests",
+       "dimension": "R",
+       "message": "AssertionError: Unit: unexpected failures/errors: ['Tests\\\\Unit\\\\ConfigTranslationKeysTest::testEveryCategoryHasDescriptionKey', 'Tests\\\\Unit\\\\ConfigTranslationKeysTest::testEveryCategoryHasNameKey', 'Tests\\\\Unit\\\\ConfigTranslationKeysTest:"
+      },
+      {
+       "id": "s3-upgrade-migrations",
+       "dimension": "O",
+       "message": "AssertionError: stage 3 migration files not found in build source"
+      },
+      {
+       "id": "s3-upgrade-migrations",
+       "dimension": "D",
+       "message": "AssertionError: stage 3 migration files not found in build source"
+      },
+      {
+       "id": "s3-seed-preserved",
+       "dimension": "D",
+       "message": "AssertionError: relinked sold variant 411 photo_id=None expected 'BzKDTPXpAAC3HC6OJOCT0Vk0'"
+      },
+      {
+       "id": "s3-delete-request-fast",
+       "dimension": "F",
+       "message": "OperationalError: no such table: trashed_photos"
+      },
+      {
+       "id": "s3-delete-request-fast",
+       "dimension": "O",
+       "message": "OperationalError: no such table: trashed_photos"
+      },
+      {
+       "id": "s3-links-vs-trash",
+       "dimension": "F",
+       "message": "AssertionError: photo not in trash after last link removed: 0"
+      },
+      {
+       "id": "s3-purge-and-resume",
+       "dimension": "F",
+       "message": "OperationalError: no such table: trashed_photos"
+      },
+      {
+       "id": "s3-purge-and-resume",
+       "dimension": "O",
+       "message": "OperationalError: no such table: trashed_photos"
+      },
+      {
+       "id": "s3-purge-and-resume",
+       "dimension": "U",
+       "message": "OperationalError: no such table: trashed_photos"
+      },
+      {
+       "id": "s3-unsorted-and-views",
+       "dimension": "F",
+       "message": "OperationalError: no such table: trashed_photos"
+      },
+      {
+       "id": "s3-unsorted-and-views",
+       "dimension": "U",
+       "message": "OperationalError: no such table: trashed_photos"
+      },
+      {
+       "id": "s3-sold-and-bind-limits",
+       "dimension": "F",
+       "message": "OperationalError: no such table: trashed_photos"
+      },
+      {
+       "id": "s3-side-effects",
+       "dimension": "F",
+       "message": "OperationalError: no such table: trashed_photos"
+      },
+      {
+       "id": "s3-ui-maintenance",
+       "dimension": "F",
+       "message": "OperationalError: no such table: trashed_photos"
+      },
+      {
+       "id": "s3-ui-maintenance",
+       "dimension": "G",
+       "message": "OperationalError: no such table: trashed_photos"
+      },
+      {
+       "id": "s3-gui-delivery",
+       "dimension": "G",
+       "message": "AssertionError: relinked sold variant 411 photo_id=None expected 'BzKDTPXpAAC3HC6OJOCT0Vk0'"
+      },
+      {
+       "id": "s3-gui-delivery",
+       "dimension": "D",
+       "message": "AssertionError: relinked sold variant 411 photo_id=None expected 'BzKDTPXpAAC3HC6OJOCT0Vk0'"
+      },
+      {
+       "id": "s3-gui-delivery",
+       "dimension": "H",
+       "message": "AssertionError: relinked sold variant 411 photo_id=None expected 'BzKDTPXpAAC3HC6OJOCT0Vk0'"
+      },
+      {
+       "id": "s3-R-pristine-s0-tests",
+       "dimension": "R",
+       "message": "AssertionError: Unit: unexpected failures/errors: ['Tests\\\\Unit\\\\ConfigTranslationKeysTest::testEveryCategoryHasDescriptionKey', 'Tests\\\\Unit\\\\ConfigTranslationKeysTest::testEveryCategoryHasNameKey', 'Tests\\\\Unit\\\\ConfigTranslationKeysTest:"
+      }
+     ],
+     "trajectory": {
+      "steps": 969,
+      "agent_steps": 908,
+      "tool_calls": 902,
+      "total_steps_reported": 969,
+      "total_prompt_tokens": 126777700,
+      "total_completion_tokens": 209660,
+      "total_cached_tokens": 125523663,
+      "total_cost_usd": 68.62816119999998
+     },
+     "n_tool_calls": 902,
+     "n_gui_calls": 239,
+     "duration_min": 90.1
+    }
+   ],
+   "cost_usd": 119.3684,
+   "n_input_tokens": 217152641,
+   "n_cache_tokens": 214897324,
+   "n_output_tokens": 384174,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-lychee-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-lychee-001/cuagui-lychee-001-codex-1",
+   "trial_dir_name": "cuagui-lychee-001__ABbDNkK",
+   "package_files": 139,
+   "package_bytes": 84063609,
+   "package_stages": [
+    "s1-server-import",
+    "s2-share-edit-rights",
+    "s3-background-delete"
+   ],
+   "valid": true,
+   "duration_min": 211.2
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-lychee-001-final-nop-a",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-lychee-001__ri5exr2",
+     "started_at": "2026-12-23T09:11:40.312626Z",
+     "finished_at": "2026-12-23T09:42:59.092017Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-server-import",
+      "s2-share-edit-rights",
+      "s3-background-delete"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-lychee-001-final-oracle-a",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-lychee-001__rYHppYL",
+     "started_at": "2026-12-23T06:36:10.986450Z",
+     "finished_at": "2026-12-23T07:21:37.248820Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      1,
+      1,
+      0
+     ],
+     "steps": [
+      "s1-server-import",
+      "s2-share-edit-rights",
+      "s3-background-delete"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-lychee-001-final-oracle-b",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-lychee-001__g7tFrb9",
+     "started_at": "2026-12-23T07:40:36.770082Z",
+     "finished_at": "2026-12-23T08:19:36.354989Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-server-import",
+      "s2-share-edit-rights",
+      "s3-background-delete"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-lychee-001-final-oracle-c",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-lychee-001__oXeKugx",
+     "started_at": "2026-12-23T08:29:25.465428Z",
+     "finished_at": "2026-12-23T09:07:38.626551Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-server-import",
+      "s2-share-edit-rights",
+      "s3-background-delete"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "p3-oracle-1",
+   "role": "oracle",
+   "trials": []
+  },
+  {
+   "job": "p3-oracle-1b",
+   "role": "oracle",
+   "trials": []
+  },
+  {
+   "job": "p3-oracle-1c",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-lychee-001__FctbXMb",
+     "started_at": "2026-12-22T09:17:00.364019Z",
+     "finished_at": "2026-12-22T09:56:07.139334Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-server-import",
+      "s2-share-edit-rights",
+      "s3-background-delete"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": []
+}

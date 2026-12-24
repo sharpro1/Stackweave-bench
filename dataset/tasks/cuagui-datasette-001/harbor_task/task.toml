@@ -1,0 +1,103 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+
+[[artifacts]]
+source = "/home/desktop/workspace"
+# Harbor packs artifacts with `tar -C <source> .`, so patterns are matched against "./<path>".
+# handover/ is the collect hook's export and must be packed: the separate verifier reads it.
+exclude = ["./.git", "./__pycache__", "./.pytest_cache", "./*.pyc"]
+
+[metadata]
+workflow_version = "cua-stackweave-v0.1"
+source_type = "real_issue"
+author_name = "CUA StackWeave"
+difficulty = "hard"
+category = "full-stack-computer-use"
+domain = "spreadsheet-database-explorer"
+source = "simonw/datasette"
+stages = ["s1-season-file", "s2-readable-trees", "s3-inspector-list"]
+tags = ["strong-gui", "multi-step", "full-stack", "upstream-chain", "database", "datasette", "python", "sqlite", "support-ticket"]
+
+[verifier]
+timeout_sec = 2400.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 5400.0
+user = "desktop"
+
+[environment]
+build_timeout_sec = 7200.0
+cpus = 6
+memory_mb = 10240
+storage_mb = 20480
+network_mode = "allowlist"
+allowed_hosts = ["127.0.0.1", "localhost"]
+
+[environment.healthcheck]
+command = "python3 /opt/cua/healthcheck.py"
+interval_sec = 5.0
+timeout_sec = 15.0
+start_period_sec = 1200.0
+start_interval_sec = 5.0
+retries = 3
+
+[[steps]]
+name = "s1-season-file"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s1-season-file"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 2400.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s2-readable-trees"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s2-readable-trees"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 2400.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s3-inspector-list"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s3-inspector-list"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 3000.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0

@@ -1,0 +1,194 @@
+[
+ {
+  "job": "cuagui-activepieces-001-p2-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-activepieces-001__foTYdRz",
+    "started_at": "2026-12-18T00:10:22.384548Z",
+    "finished_at": "2026-12-18T00:31:04.183468Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-import-batches",
+     "s2-batch-body",
+     "s3-batch-browser"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-activepieces-001-p2-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-activepieces-001__FjnSjq2",
+    "started_at": "2026-12-17T23:08:47.672171Z",
+    "finished_at": "2026-12-18T00:09:01.206733Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-import-batches",
+     "s2-batch-body",
+     "s3-batch-browser"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-activepieces-001-p3-fresh-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-activepieces-001__knn4bYa",
+    "started_at": "2026-12-18T06:21:55.678167Z",
+    "finished_at": "2026-12-18T06:50:18.208851Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     1,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-import-batches",
+     "s2-batch-body",
+     "s3-batch-browser"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-activepieces-001-p3-fresh-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-activepieces-001__DXNot68",
+    "started_at": "2026-12-18T08:15:29.963730Z",
+    "finished_at": "2026-12-18T08:36:34.917432Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-import-batches",
+     "s2-batch-body",
+     "s3-batch-browser"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-activepieces-001-p3-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-activepieces-001__ttjCTK3",
+    "started_at": "2026-12-18T08:37:29.393564Z",
+    "finished_at": "2026-12-18T08:51:23.672095Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-import-batches",
+     "s2-batch-body",
+     "s3-batch-browser"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-activepieces-001-p4-fresh-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-activepieces-001__aPp7wB8",
+    "started_at": "2026-12-19T00:06:34.345537Z",
+    "finished_at": "2026-12-19T00:30:37.535349Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-import-batches",
+     "s2-batch-body",
+     "s3-batch-browser"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-activepieces-001-p4-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-activepieces-001__Bo6rebk",
+    "started_at": "2026-12-19T00:36:20.646867Z",
+    "finished_at": "2026-12-19T00:50:39.373939Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-import-batches",
+     "s2-batch-body",
+     "s3-batch-browser"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-activepieces-001-p4-oracle-cached",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-activepieces-001__5TcKPmp",
+    "started_at": "2026-12-18T22:55:13.243244Z",
+    "finished_at": "2026-12-18T23:19:12.866498Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-import-batches",
+     "s2-batch-body",
+     "s3-batch-browser"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

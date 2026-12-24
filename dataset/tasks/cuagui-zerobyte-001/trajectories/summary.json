@@ -1,0 +1,1193 @@
+{
+ "task_id": "cuagui-zerobyte-001",
+ "host": "main",
+ "meta": {
+  "task_id": "cuagui-zerobyte-001",
+  "host": "main",
+  "harbor_task_bytes": 7678673,
+  "harbor_task_files": 761,
+  "domain": "devops",
+  "provenance": {
+   "repo": "nicotsx/zerobyte",
+   "license": "AGPL-3.0",
+   "baseline_commit": "ca8248b2a0627db7eb23f22adba677dc8f933fa8",
+   "baseline_date": "2026-02-18",
+   "chain_key": "nicotsx/zerobyte:545+542-550-551-571"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Restore relative to the snapshot's recorded root",
+    "source_type": "upstream_adapted",
+    "upstream_refs": [
+     "#542",
+     "8fcd446926ce"
+    ],
+    "n_new_requirements": 4
+   },
+   {
+    "stage": "s2",
+    "title": "Download a whole snapshot or selected items as a tar archive",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#550",
+     "182d39a887ca"
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s3",
+    "title": "Repository compression statistics card",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#551",
+     "45fd9f9de17b"
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s4",
+    "title": "Server-cached backup progress and multi-select download",
+    "source_type": "upstream_plus_followups",
+    "upstream_refs": [
+     "#571",
+     "cb92d36c958f",
+     "#678"
+    ],
+    "n_new_requirements": 6
+   }
+  ],
+  "workflow_version": "cua-stackweave-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 1800.0,
+  "steps": [
+   "s1-restore-base",
+   "s2-snapshot-download",
+   "s3-compression-stats",
+   "s4-backup-progress"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE",
+   "FINAL_DONE.probe1",
+   "FINAL_DONE.probe2"
+  ],
+  "n_runs": 3,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-zerobyte-001-codex-1",
+    "trial_dir_name": "cuagui-zerobyte-001__BvU6geK",
+    "started_at": "2026-12-12T10:21:00.100810Z",
+    "finished_at": "2026-12-12T12:18:13.977912Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 59.3937,
+    "n_input_tokens": 64206749,
+    "n_cache_tokens": 60426496,
+    "n_output_tokens": 124529,
+    "package_files": 56,
+    "package_bytes": 38211501
+   },
+   {
+    "run": "run-2",
+    "job": "cuagui-zerobyte-001-codex-2",
+    "trial_dir_name": "cuagui-zerobyte-001__KQ7uC53",
+    "started_at": "2026-12-14T08:10:59.541697Z",
+    "finished_at": "2026-12-14T09:25:45.893411Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 75.4925,
+    "n_input_tokens": 83382579,
+    "n_cache_tokens": 78555648,
+    "n_output_tokens": 136368,
+    "package_files": 56,
+    "package_bytes": 51301731
+   },
+   {
+    "run": "run-3",
+    "job": "cuagui-zerobyte-001-codex-3",
+    "trial_dir_name": "cuagui-zerobyte-001__c34zmqa",
+    "started_at": "2026-12-15T16:05:34.300153Z",
+    "finished_at": "2026-12-15T17:20:38.468703Z",
+    "exception": null,
+    "final_reward": 1,
+    "cost_usd": 63.6391,
+    "n_input_tokens": 71603375,
+    "n_cache_tokens": 67692172,
+    "n_output_tokens": 131816,
+    "package_files": 56,
+    "package_bytes": 46373366
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-zerobyte-001__BvU6geK",
+   "started_at": "2026-12-12T10:21:00.100810Z",
+   "finished_at": "2026-12-12T12:18:13.977912Z",
+   "task_checksum": "febf968fcee1197fe694b300c91865e1d3e38931af676a4aecffe76d7433c2ec",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-restore-base",
+     "reward": 1,
+     "cost_usd": 6.6513,
+     "input_tokens": 5821111,
+     "cache_tokens": 5340544,
+     "output_tokens": 16763,
+     "agent_started_at": "2026-12-12T10:21:15.418292Z",
+     "agent_finished_at": "2026-12-12T11:28:17.028441Z",
+     "verifier_started_at": "2026-12-12T11:28:22.764707Z",
+     "verifier_finished_at": "2026-12-12T11:30:36.185678Z",
+     "exception": null,
+     "checks_total": 15,
+     "checks_passed": 15,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 85,
+      "agent_steps": 68,
+      "tool_calls": 67,
+      "total_steps_reported": 85,
+      "total_prompt_tokens": 5821111,
+      "total_completion_tokens": 16763,
+      "total_cached_tokens": 5340544,
+      "total_cost_usd": 6.6512736
+     },
+     "n_tool_calls": 67,
+     "n_gui_calls": 15,
+     "duration_min": 67.0
+    },
+    {
+     "name": "s2-snapshot-download",
+     "reward": 0,
+     "cost_usd": 12.0474,
+     "input_tokens": 12771550,
+     "cache_tokens": 11990784,
+     "output_tokens": 25125,
+     "agent_started_at": "2026-12-12T11:30:39.928316Z",
+     "agent_finished_at": "2026-12-12T11:42:23.520177Z",
+     "verifier_started_at": "2026-12-12T11:42:26.883856Z",
+     "verifier_finished_at": "2026-12-12T11:45:04.974425Z",
+     "exception": null,
+     "checks_total": 25,
+     "checks_passed": 24,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s2.f4",
+       "dimension": "F",
+       "message": "a folder path without a kind: the response carries 1175 bytes of data"
+      }
+     ],
+     "trajectory": {
+      "steps": 138,
+      "agent_steps": 111,
+      "tool_calls": 109,
+      "total_steps_reported": 138,
+      "total_prompt_tokens": 12771550,
+      "total_completion_tokens": 25125,
+      "total_cached_tokens": 11990784,
+      "total_cost_usd": 12.047441599999999
+     },
+     "n_tool_calls": 109,
+     "n_gui_calls": 34,
+     "duration_min": 11.7
+    },
+    {
+     "name": "s3-compression-stats",
+     "reward": 1,
+     "cost_usd": 16.7179,
+     "input_tokens": 19518047,
+     "cache_tokens": 18521728,
+     "output_tokens": 33467,
+     "agent_started_at": "2026-12-12T11:45:08.707997Z",
+     "agent_finished_at": "2026-12-12T11:56:22.723294Z",
+     "verifier_started_at": "2026-12-12T11:56:26.104184Z",
+     "verifier_finished_at": "2026-12-12T11:59:12.849328Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 27,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 179,
+      "agent_steps": 143,
+      "tool_calls": 140,
+      "total_steps_reported": 179,
+      "total_prompt_tokens": 19518047,
+      "total_completion_tokens": 33467,
+      "total_cached_tokens": 18521728,
+      "total_cost_usd": 16.717923199999998
+     },
+     "n_tool_calls": 140,
+     "n_gui_calls": 39,
+     "duration_min": 11.2
+    },
+    {
+     "name": "s4-backup-progress",
+     "reward": 0,
+     "cost_usd": 23.9771,
+     "input_tokens": 26096041,
+     "cache_tokens": 24573440,
+     "output_tokens": 49174,
+     "agent_started_at": "2026-12-12T11:59:16.587695Z",
+     "agent_finished_at": "2026-12-12T12:14:42.894426Z",
+     "verifier_started_at": "2026-12-12T12:14:58.383917Z",
+     "verifier_finished_at": "2026-12-12T12:18:13.971388Z",
+     "exception": null,
+     "checks_total": 35,
+     "checks_passed": 31,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s2.f4",
+       "dimension": "F",
+       "message": "a folder path without a kind: the response carries 1018 bytes of data"
+      },
+      {
+       "id": "s4.f1",
+       "dimension": "F",
+       "message": "progress reports no total files"
+      },
+      {
+       "id": "s4.f2",
+       "dimension": "F",
+       "message": "the progress card did not change in 6 s: 'Backup in progress\\n100%\\n\\nFILES\\n\\n17 / 17\\n\\nDATA\\n\\n34 MiB\\xa0/\\xa034 MiB\\n\\nELAPSED\\n\\n54s\\n\\nSPEED\\n\\n645 KiB/s\\n\\nCURRENT FILE\\n\\n\u2014\\n\\nMirror Repositories\\nConfigure secondary repositories wh"
+      },
+      {
+       "id": "s4.f3",
+       "dimension": "F",
+       "message": "the mid-run check did not leave a running backup to follow"
+      }
+     ],
+     "trajectory": {
+      "steps": 263,
+      "agent_steps": 212,
+      "tool_calls": 207,
+      "total_steps_reported": 263,
+      "total_prompt_tokens": 26096041,
+      "total_completion_tokens": 49174,
+      "total_cached_tokens": 24573440,
+      "total_cost_usd": 23.977143999999978
+     },
+     "n_tool_calls": 207,
+     "n_gui_calls": 49,
+     "duration_min": 15.4
+    }
+   ],
+   "cost_usd": 59.3937,
+   "n_input_tokens": 64206749,
+   "n_cache_tokens": 60426496,
+   "n_output_tokens": 124529,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-zerobyte-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-zerobyte-001/cuagui-zerobyte-001-codex-1",
+   "trial_dir_name": "cuagui-zerobyte-001__BvU6geK",
+   "package_files": 56,
+   "package_bytes": 38211501,
+   "package_stages": [
+    "s1-restore-base",
+    "s2-snapshot-download",
+    "s3-compression-stats",
+    "s4-backup-progress"
+   ],
+   "valid": true,
+   "duration_min": 117.2
+  },
+  {
+   "trial_name": "cuagui-zerobyte-001__KQ7uC53",
+   "started_at": "2026-12-14T08:10:59.541697Z",
+   "finished_at": "2026-12-14T09:25:45.893411Z",
+   "task_checksum": "35356c666494039d406128d7343f8fd715f2db3f5d01aa8b64c3b152f3fc0b15",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-restore-base",
+     "reward": 1,
+     "cost_usd": 9.5803,
+     "input_tokens": 9746441,
+     "cache_tokens": 9090944,
+     "output_tokens": 17498,
+     "agent_started_at": "2026-12-14T08:11:14.544534Z",
+     "agent_finished_at": "2026-12-14T08:30:18.442762Z",
+     "verifier_started_at": "2026-12-14T08:30:26.927313Z",
+     "verifier_finished_at": "2026-12-14T08:33:12.730586Z",
+     "exception": null,
+     "checks_total": 15,
+     "checks_passed": 15,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 113,
+      "agent_steps": 88,
+      "tool_calls": 87,
+      "total_steps_reported": 113,
+      "total_prompt_tokens": 9746441,
+      "total_completion_tokens": 17498,
+      "total_cached_tokens": 9090944,
+      "total_cost_usd": 9.580273600000002
+     },
+     "n_tool_calls": 87,
+     "n_gui_calls": 6,
+     "duration_min": 19.1
+    },
+    {
+     "name": "s2-snapshot-download",
+     "reward": 0,
+     "cost_usd": 15.1466,
+     "input_tokens": 17335168,
+     "cache_tokens": 16395904,
+     "output_tokens": 26853,
+     "agent_started_at": "2026-12-14T08:33:16.484568Z",
+     "agent_finished_at": "2026-12-14T08:44:24.331358Z",
+     "verifier_started_at": "2026-12-14T08:44:27.857678Z",
+     "verifier_finished_at": "2026-12-14T08:47:16.737210Z",
+     "exception": null,
+     "checks_total": 25,
+     "checks_passed": 24,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s2.f4",
+       "dimension": "F",
+       "message": "an unknown snapshot returned HTTP 500, expected 404"
+      }
+     ],
+     "trajectory": {
+      "steps": 162,
+      "agent_steps": 126,
+      "tool_calls": 124,
+      "total_steps_reported": 162,
+      "total_prompt_tokens": 17335168,
+      "total_completion_tokens": 26853,
+      "total_cached_tokens": 16395904,
+      "total_cost_usd": 15.1465936
+     },
+     "n_tool_calls": 124,
+     "n_gui_calls": 8,
+     "duration_min": 11.1
+    },
+    {
+     "name": "s3-compression-stats",
+     "reward": 0,
+     "cost_usd": 21.0839,
+     "input_tokens": 22704924,
+     "cache_tokens": 21332736,
+     "output_tokens": 39332,
+     "agent_started_at": "2026-12-14T08:47:20.544175Z",
+     "agent_finished_at": "2026-12-14T08:59:37.764462Z",
+     "verifier_started_at": "2026-12-14T08:59:41.381956Z",
+     "verifier_finished_at": "2026-12-14T09:02:44.472534Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 26,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s2.f4",
+       "dimension": "F",
+       "message": "an unknown snapshot returned HTTP 500, expected 404"
+      }
+     ],
+     "trajectory": {
+      "steps": 230,
+      "agent_steps": 183,
+      "tool_calls": 179,
+      "total_steps_reported": 230,
+      "total_prompt_tokens": 22704924,
+      "total_completion_tokens": 39332,
+      "total_cached_tokens": 21332736,
+      "total_cost_usd": 21.083878399999982
+     },
+     "n_tool_calls": 179,
+     "n_gui_calls": 10,
+     "duration_min": 12.3
+    },
+    {
+     "name": "s4-backup-progress",
+     "reward": 0,
+     "cost_usd": 29.6817,
+     "input_tokens": 33596046,
+     "cache_tokens": 31736064,
+     "output_tokens": 52685,
+     "agent_started_at": "2026-12-14T09:02:48.242275Z",
+     "agent_finished_at": "2026-12-14T09:18:42.252835Z",
+     "verifier_started_at": "2026-12-14T09:18:59.544255Z",
+     "verifier_finished_at": "2026-12-14T09:25:45.886847Z",
+     "exception": null,
+     "checks_total": 35,
+     "checks_passed": 34,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s2.f4",
+       "dimension": "F",
+       "message": "an unknown snapshot returned HTTP 500, expected 404"
+      }
+     ],
+     "trajectory": {
+      "steps": 314,
+      "agent_steps": 250,
+      "tool_calls": 245,
+      "total_steps_reported": 314,
+      "total_prompt_tokens": 33596046,
+      "total_completion_tokens": 52685,
+      "total_cached_tokens": 31736064,
+      "total_cost_usd": 29.681681599999976
+     },
+     "n_tool_calls": 245,
+     "n_gui_calls": 13,
+     "duration_min": 15.9
+    }
+   ],
+   "cost_usd": 75.4925,
+   "n_input_tokens": 83382579,
+   "n_cache_tokens": 78555648,
+   "n_output_tokens": 136368,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-2",
+   "job": "cuagui-zerobyte-001-codex-2",
+   "job_dir": "/data/cuasw/jobs/cuagui-zerobyte-001/cuagui-zerobyte-001-codex-2",
+   "trial_dir_name": "cuagui-zerobyte-001__KQ7uC53",
+   "package_files": 56,
+   "package_bytes": 51301731,
+   "package_stages": [
+    "s1-restore-base",
+    "s2-snapshot-download",
+    "s3-compression-stats",
+    "s4-backup-progress"
+   ],
+   "valid": true,
+   "duration_min": 74.8
+  },
+  {
+   "trial_name": "cuagui-zerobyte-001__c34zmqa",
+   "started_at": "2026-12-15T16:05:34.300153Z",
+   "finished_at": "2026-12-15T17:20:38.468703Z",
+   "task_checksum": "f242698cb871f5ffc2bbe8bec38c217d3a60943818efbf9a3fe1082bf440f1ca",
+   "exception": null,
+   "final_reward": 1,
+   "steps": [
+    {
+     "name": "s1-restore-base",
+     "reward": 1,
+     "cost_usd": 7.3472,
+     "input_tokens": 7255719,
+     "cache_tokens": 6753989,
+     "output_tokens": 15793,
+     "agent_started_at": "2026-12-15T16:05:47.973083Z",
+     "agent_finished_at": "2026-12-15T16:21:55.785340Z",
+     "verifier_started_at": "2026-12-15T16:22:02.859535Z",
+     "verifier_finished_at": "2026-12-15T16:24:41.496119Z",
+     "exception": null,
+     "checks_total": 15,
+     "checks_passed": 15,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 90,
+      "agent_steps": 74,
+      "tool_calls": 73,
+      "total_steps_reported": 90,
+      "total_prompt_tokens": 7255719,
+      "total_completion_tokens": 15793,
+      "total_cached_tokens": 6753989,
+      "total_cost_usd": 7.3471556000000025
+     },
+     "n_tool_calls": 73,
+     "n_gui_calls": 5,
+     "duration_min": 16.1
+    },
+    {
+     "name": "s2-snapshot-download",
+     "reward": 1,
+     "cost_usd": 13.4836,
+     "input_tokens": 15718927,
+     "cache_tokens": 14916313,
+     "output_tokens": 27404,
+     "agent_started_at": "2026-12-15T16:24:45.757589Z",
+     "agent_finished_at": "2026-12-15T16:39:56.237363Z",
+     "verifier_started_at": "2026-12-15T16:39:59.673729Z",
+     "verifier_finished_at": "2026-12-15T16:42:41.049224Z",
+     "exception": null,
+     "checks_total": 25,
+     "checks_passed": 25,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 141,
+      "agent_steps": 119,
+      "tool_calls": 117,
+      "total_steps_reported": 141,
+      "total_prompt_tokens": 15718927,
+      "total_completion_tokens": 27404,
+      "total_cached_tokens": 14916313,
+      "total_cost_usd": 13.483597200000004
+     },
+     "n_tool_calls": 117,
+     "n_gui_calls": 7,
+     "duration_min": 15.2
+    },
+    {
+     "name": "s3-compression-stats",
+     "reward": 1,
+     "cost_usd": 18.2483,
+     "input_tokens": 20833305,
+     "cache_tokens": 19727972,
+     "output_tokens": 37862,
+     "agent_started_at": "2026-12-15T16:42:44.798824Z",
+     "agent_finished_at": "2026-12-15T16:53:38.447476Z",
+     "verifier_started_at": "2026-12-15T16:53:41.961646Z",
+     "verifier_finished_at": "2026-12-15T16:56:25.215212Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 27,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 197,
+      "agent_steps": 165,
+      "tool_calls": 161,
+      "total_steps_reported": 197,
+      "total_prompt_tokens": 20833305,
+      "total_completion_tokens": 37862,
+      "total_cached_tokens": 19727972,
+      "total_cost_usd": 18.24833279999999
+     },
+     "n_tool_calls": 161,
+     "n_gui_calls": 10,
+     "duration_min": 10.9
+    },
+    {
+     "name": "s4-backup-progress",
+     "reward": 1,
+     "cost_usd": 24.56,
+     "input_tokens": 27795424,
+     "cache_tokens": 26293898,
+     "output_tokens": 50757,
+     "agent_started_at": "2026-12-15T16:56:29.473974Z",
+     "agent_finished_at": "2026-12-15T17:13:52.227272Z",
+     "verifier_started_at": "2026-12-15T17:14:09.579434Z",
+     "verifier_finished_at": "2026-12-15T17:20:38.463275Z",
+     "exception": null,
+     "checks_total": 35,
+     "checks_passed": 35,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 263,
+      "agent_steps": 222,
+      "tool_calls": 217,
+      "total_steps_reported": 263,
+      "total_prompt_tokens": 27795424,
+      "total_completion_tokens": 50757,
+      "total_cached_tokens": 26293898,
+      "total_cost_usd": 24.56004719999998
+     },
+     "n_tool_calls": 217,
+     "n_gui_calls": 12,
+     "duration_min": 17.4
+    }
+   ],
+   "cost_usd": 63.6391,
+   "n_input_tokens": 71603375,
+   "n_cache_tokens": 67692172,
+   "n_output_tokens": 131816,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-3",
+   "job": "cuagui-zerobyte-001-codex-3",
+   "job_dir": "/data/cuasw/jobs/cuagui-zerobyte-001/cuagui-zerobyte-001-codex-3",
+   "trial_dir_name": "cuagui-zerobyte-001__c34zmqa",
+   "package_files": 56,
+   "package_bytes": 46373366,
+   "package_stages": [
+    "s1-restore-base",
+    "s2-snapshot-download",
+    "s3-compression-stats",
+    "s4-backup-progress"
+   ],
+   "valid": true,
+   "duration_min": 75.1
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-zerobyte-001-codex1-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__ZYFRr6W",
+     "started_at": "2026-12-14T06:45:28.845832Z",
+     "finished_at": "2026-12-14T08:01:29.015503Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-codex1-oracle-a",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__27TP3qy",
+     "started_at": "2026-12-14T06:05:14.157449Z",
+     "finished_at": "2026-12-14T06:25:22.775595Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-codex1-oracle-b",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__mEH3jvg",
+     "started_at": "2026-12-14T06:25:27.860982Z",
+     "finished_at": "2026-12-14T06:45:24.590873Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-codex2-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__MQqSFEo",
+     "started_at": "2026-12-15T14:38:56.790067Z",
+     "finished_at": "2026-12-15T15:54:18.561971Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-codex2-oracle-a",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__ajvmQKt",
+     "started_at": "2026-12-15T13:59:50.038241Z",
+     "finished_at": "2026-12-15T14:19:18.180585Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-codex2-oracle-b",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__BsLM6SJ",
+     "started_at": "2026-12-15T14:19:23.132210Z",
+     "finished_at": "2026-12-15T14:38:52.527137Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-p1-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__5ySYA4v",
+     "started_at": "2026-12-10T23:50:58.322055Z",
+     "finished_at": "2026-12-11T00:05:31.502412Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0
+     ],
+     "steps": [
+      "s1-restore-base"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-p1-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__E39XJg8",
+     "started_at": "2026-12-10T23:27:46.769173Z",
+     "finished_at": "2026-12-10T23:38:52.225396Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0
+     ],
+     "steps": [
+      "s1-restore-base"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-p1-oracle-r2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__BoETuav",
+     "started_at": "2026-12-10T23:42:08.302200Z",
+     "finished_at": "2026-12-10T23:45:40.589435Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0
+     ],
+     "steps": [
+      "s1-restore-base"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-p1-oracle-r3",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__r38YCZk",
+     "started_at": "2026-12-10T23:47:06.278199Z",
+     "finished_at": "2026-12-10T23:50:37.830398Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1
+     ],
+     "steps": [
+      "s1-restore-base"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-p2-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__SyFJeMy",
+     "started_at": "2026-12-11T20:01:52.332344Z",
+     "finished_at": "2026-12-11T20:55:22.816036Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-p2-oracle",
+   "role": "oracle",
+   "trials": []
+  },
+  {
+   "job": "cuagui-zerobyte-001-p2-oracle-r2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__bbaYwdZ",
+     "started_at": "2026-12-11T19:33:00.179722Z",
+     "finished_at": "2026-12-11T19:42:15.027650Z",
+     "exception": null,
+     "final_reward": null,
+     "rewards": [
+      1,
+      null
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-p2-oracle-r3",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__SKbX7aS",
+     "started_at": "2026-12-11T19:45:56.311804Z",
+     "finished_at": "2026-12-11T20:01:26.202125Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-p3-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__PhDCNbM",
+     "started_at": "2026-12-12T08:53:04.912721Z",
+     "finished_at": "2026-12-12T10:07:42.669752Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-p3-oracle-r1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__KbdEpU2",
+     "started_at": "2026-12-12T02:58:40.765418Z",
+     "finished_at": "2026-12-12T03:17:49.527562Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-p3-oracle-r1-failed-instruction",
+   "role": "oracle",
+   "trials": []
+  },
+  {
+   "job": "cuagui-zerobyte-001-p3-oracle-r2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__3tQKWYM",
+     "started_at": "2026-12-12T08:12:45.929707Z",
+     "finished_at": "2026-12-12T08:32:52.171915Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-001-p3-oracle-r3",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-001__JkaVjgq",
+     "started_at": "2026-12-12T08:32:56.426739Z",
+     "finished_at": "2026-12-12T08:53:00.833437Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": [
+  {
+   "job": "p1",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p2",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p3",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "probe-review",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "probe2",
+   "role": "other",
+   "trials": []
+  }
+ ]
+}

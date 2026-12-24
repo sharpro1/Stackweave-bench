@@ -1,0 +1,491 @@
+{
+  "task_id": "cuagui-mealie-001",
+  "task_version": "0.1.0-draft",
+  "family_id": "cuagui-mealie",
+  "episode_id": "cuagui-mealie-001",
+  "split": "dev",
+  "domain": "web",
+  "source_provenance": {
+    "repo": "https://github.com/mealie-recipes/mealie",
+    "license": "AGPL-3.0-only",
+    "baseline_commit": "00c2b6b41651c4845bee15e1c05b71bee3c560f1",
+    "baseline_date": "2026-10-16",
+    "chain_key": "mealie-recipes/mealie:8461-8836-8749",
+    "stage_commits": {
+      "s0": "00c2b6b41651c4845bee15e1c05b71bee3c560f1",
+      "s1": "e5503566deb4f199802c558206a4bafee432890b",
+      "s2": "5cb3b43300d88b532d102e49a6492aedba09c7b8",
+      "s3": "7e32975abbfd144e970d26b317c159dda0b37920"
+    },
+    "stage_descriptions": {
+      "s0": "mealie-next baseline 00c2b6b4 (#8745 pillow-heif 1.8.1)",
+      "s1": "PR #8461 subscribe to the meal plan as an iCal calendar feed (bf16ca15)",
+      "s2": "PR #8836 weekly meal planning (3a9d78ef)",
+      "s3": "PR #8749 persist drag-and-drop meal ordering (e4a567c5)"
+    },
+    "upstream_pr_heads": {
+      "s1": {
+        "pr": 8461,
+        "commit": "bf16ca15cf0270891fa11af595ec74833e22d8fc"
+      },
+      "s2": {
+        "pr": 8836,
+        "commit": "3a9d78ef438bb9bb13a69c5fc88c25cc2fa2de7f"
+      },
+      "s3": {
+        "pr": 8749,
+        "commit": "e4a567c5973447f826712d594eca55e15e6fcafb"
+      }
+    },
+    "adapted_commits": [
+      {
+        "commit": "5cb3b43300d88b",
+        "pr": 8836,
+        "purpose": "cherry-picked onto S1; the Alembic migration down_revision is set to S1 revision 1e69ea7cd45e instead of the upstream parent revision"
+      },
+      {
+        "commit": "7e32975abbfd",
+        "pr": 8749,
+        "purpose": "cherry-picked onto S2; the Alembic migration down_revision is set to S2 revision a9f823e9e441"
+      }
+    ],
+    "excluded_commits": [
+      {
+        "commit": "ddf33e22",
+        "pr": 9125,
+        "reason": "2026-12-09 follow-up fix invalid iCal file (empty line at end of file); not shipped in any stage tag, kept in authoring_only_followups, no check requires the trailing-CRLF change"
+      }
+    ],
+    "skipped_commits": [],
+    "alternative_chain": {
+      "key": "",
+      "used": false,
+      "reason": "the selected three-stage chain passed P0 chain/build checks"
+    },
+    "notes": "Three merged upstream PRs from three different modules (iCal feed service/controller, weekly planner + rules + end_date, persisted position/reorder repository + drag UI). Every stage tag is a direct descendant of the previous one. S0 source is 98,778 lines; per-stage reference diffs are 540, 676 and 377 changed source lines. Full chain and adaptation notes are in authoring/chain.json and authoring/DESIGN.md."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Share our meal plan as a calendar",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "mealie-recipes/mealie#8461",
+        "e5503566deb4f199802c558206a4bafee432890b"
+      ],
+      "new_requirements": [
+        "Household manager can GET/POST/DELETE /api/households/mealplans/ical; GET returns mealplanIcalToken (string or null); POST turns it on and replaces any existing token; DELETE turns it off; a non-manager gets 4xx and the token is unchanged.",
+        "Public GET /api/households/mealplans/ical/{token} needs no login, 404 for unknown/disabled, text/calendar success, includes future entries and the last 90 days.",
+        "Query options: repeatable types (breakfast/lunch/dinner/side/snack/drink/dessert), includeNotes=false, per-type start time fields HH:MM, tz IANA timezone; invalid timezone is 4xx; a type with time+tz produces one-hour timed UTC events; types without a time are all-day events.",
+        "Events have SUMMARY '<Type>: <title>', DESCRIPTION note + recipe URL when a recipe exists, URL for recipe entries using BASE_URL, TRANSP:TRANSPARENT, RFC 5545 escaping, <=75-octet folding, CRLF, date order; DTSTAMP is generation time and not compared.",
+        "Planner page menu exposes a calendar-feed dialog that turns the feed on/off, resets the link, selects meal types, toggles notes, sets per-type times and timezone, and displays the feed URL whose query encodes those choices.",
+        "The ticket's delivered dialog choices (Lunch+Dinner, notes excluded, Dinner 18:30, timezone Europe/Berlin, Lunch all-day) are reflected in the delivered app UI/displayed URL and the feed; the database stores only the token."
+      ],
+      "still_valid_requirements": [
+        "S0: all existing household manager meal-plan, rules, preferences, recipe, shopping-list and cookbook routes and the login/session behaviour stay valid.",
+        "S0: seed data and the dirty seed rows stay intact; existing tests run unmodified and existing types/signatures keep compiling.",
+        "S0: the app is served on 127.0.0.1:7745 as one process with the built SPA and persists data and secrets under /app/data."
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "No exact token format or length; any unique string is accepted.",
+        "No exact DTSTAMP value; generation time is not compared.",
+        "No trailing empty line/CRLF fix from the later PR #9125.",
+        "Internal storage location of the token is not asserted; only the API and persistence are."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "budget": {
+        "estimated_gui_minutes": 3,
+        "cap_minutes": 25
+      },
+      "adaptation_notes": [
+        "Upstream follow-up #9125 (invalid iCal file trailing empty line) is excluded from the chain and no check requires it."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Plan whole weeks (and get the recipes ready)",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "mealie-recipes/mealie#8836",
+        "5cb3b43300d88b532d102e49a6492aedba09c7b8"
+      ],
+      "new_requirements": [
+        "A whole-week entry stores date and endDate exactly six days later; other endDate values are rejected with 4xx and nothing is stored; null/omitted endDate is a single-day entry.",
+        "GET /api/households/mealplans hides week entries unless include_week_entries=true; date filters include a week entry overlapping the range; order is by date and position; POST/PUT accept and return endDate.",
+        "Random meal selection for a whole-week entry uses the any-day (unset) meal-plan rule; invalid week range is 4xx.",
+        "iCal publishes a whole-week entry as one all-day event DTSTART;VALUE=DATE start and DTEND;VALUE=DATE end+1 regardless of any start time configured for its meal type; this H3 revision replaces S1's timed rule for week entries while single-day entries keep S1 timing.",
+        "Planner edit/view shows whole-week blocks with the week range and entries; entry and add-recipe dialogs have a 'plan for the whole week' switch; weeks use the household first day of week.",
+        "The export zip provided in Downloads is imported through the app's import page (file chooser) and its content token round-trips into the app recipe; the card recipe is created through the recipe editor with the card's exact name, ingredients, instructions and note.",
+        "Delivered week entries: Lemon Dal (Dinner) covering 2028-06-05..11 using the card recipe; Leftover Buffet (Lunch, note) covering 2028-06-12..18; exactly one each; no other seed data changed."
+      ],
+      "still_valid_requirements": [
+        "All S1 calendar feed rules hold cumulatively, including the query options, permissions, RFC 5545 formatting and dialog.",
+        "S0 meal-plan, rule, recipe and login behaviour stays valid; existing rows keep their values after the migration and seed dirty data is preserved."
+      ],
+      "updated_assertions": [
+        "S1 rule 'a meal type with a configured start time always produces a timed event' is replaced for whole-week entries by: whole-week entries are always all-day blocks from start through end inclusive; single-day entries keep S1 timing.",
+        "S1 implicit default list order is refined: default GET order is date,position ascending."
+      ],
+      "not_required": [
+        "No internal storage column name beyond the API field endDate is asserted.",
+        "No Browser History download row is required for the provided export zip; the Chromium History database must exist with urls rows for http://127.0.0.1:7745 and any download rows must target /home/gui/Downloads/ only.",
+        "No exact 4xx error message is asserted."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "budget": {
+        "estimated_gui_minutes": 10,
+        "cap_minutes": 25
+      },
+      "adaptation_notes": [
+        "The S2 Alembic migration down_revision is adapted to S1 revision 1e69ea7cd45e."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Keep the order I drag meals into",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "mealie-recipes/mealie#8749",
+        "7e32975abbfd144e970d26b317c159dda0b37920"
+      ],
+      "new_requirements": [
+        "Meal-plan entries have a saved position within their day's list (or week's list for a whole-week entry); a week and a day sharing a start date are separate lists; GET /api/households/mealplans returns entries ordered by date then position and GET /{id} includes position.",
+        "PUT /api/households/mealplans/reorder takes a JSON array of {date, endDate, entryIds}, returns 204 (success is any 2xx for fairness) and saves the new order/dates of exactly the entries in those lists; empty array, duplicate day/week bucket or duplicate entry ids return 422; stale ids return 409 and change nothing.",
+        "Creating an entry inserts it after entries of the same meal type or before the first later meal type; moving an entry to another date/type renumbers both lists; changing an entry's schedule/date/endDate updates its position; existing order survives restart and rebuild.",
+        "In the planner edit view dragging a meal card inside a day or to another day saves via the API; view and edit render the saved order; on desktop the drag handle is the card itself.",
+        "Delivered Monday 2028-06-05 day order matches the final picture order; no entries deleted or duplicated; all other seed data intact."
+      ],
+      "still_valid_requirements": [
+        "All S1 and S2 checks remain valid cumulatively (calendar feed, week entries, endDate validation, iCal week blocks, recipe import/creation, planner dialog).",
+        "S0 routes/tests and seed content stay intact."
+      ],
+      "updated_assertions": [
+        "S2/implicit ordering with no explicit order requirement is replaced by persisted position, default GET order date,position ascending, reorder endpoint and insertion/move renumbering rules (QA S3 p4)."
+      ],
+      "not_required": [
+        "Internal storage column name for position/token beyond the API is not required.",
+        "Exact position values after backfill beyond non-null, unique per bucket and deterministic order; delivered Monday order is asserted by card title sequence, not raw position numbers; gap-based or monotonic positions are accepted.",
+        "No exact 4xx error message assertion.",
+        "S1/S3 produce no provided-file downloads; the Chromium History database must exist with urls rows for http://127.0.0.1:7745 and any download rows must target /home/gui/Downloads/ only."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "budget": {
+        "estimated_gui_minutes": 3,
+        "cap_minutes": 25
+      },
+      "adaptation_notes": [
+        "The S3 Alembic migration down_revision is adapted to S2 revision a9f823e9e441."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "mealie",
+    "start_command": "python3 -m mealie (from /home/desktop/workspace) via /opt/mealie/run-server.sh as user app; PRODUCTION=true DATA_DIR=/app/data STATIC_FILES=/home/desktop/workspace/frontend/dist API_HOST=127.0.0.1 API_PORT=7745 BASE_URL=http://127.0.0.1:7745",
+    "healthcheck": "http://127.0.0.1:7745/api/app/about",
+    "stack": {
+      "runtime": "python 3.14.10 + uv 0.13.11",
+      "frontend": "node 24.24.0 + pnpm 11.0.1 + Nuxt SPA (Vue 3 + Vuetify)",
+      "database": "SQLite at /app/data/mealie.db (owned by app user, 0700 dir); Alembic auto-upgrade on start",
+      "binaries": [
+        "python",
+        "node",
+        "npm",
+        "pnpm",
+        "codex 0.175.0",
+        "chromium",
+        "gui.py"
+      ]
+    },
+    "users": {
+      "desktop": 10001,
+      "gui": 10002,
+      "ref": 10003,
+      "app": 10004
+    },
+    "secrets": [
+      "/opt/verifier/priya.password (root-only seeded manager password)",
+      "/app/data/.secret and /app/data/.session_secret (persistent JWT secrets)",
+      "/opt/verifier/expected.json (root-only delivered values)",
+      "/opt/cua-audit/s0 (root-only baseline of workspace S0 files)"
+    ],
+    "browser_session": "gui Chromium persistent profile logged in once at container start through /api/auth/token via bootstrap_cookies.py; cookie mealie.access_token survives idle, appctl restart and rebuild because signing secrets persist in /app/data.",
+    "network_policy": {
+      "mode": "allowlist",
+      "allow": [
+        "127.0.0.1",
+        "localhost"
+      ]
+    },
+    "seed": {
+      "anchor": "ANCHOR_DATE=2028-06-05 (Monday), ANCHOR_TS=2028-06-05T09:00:00Z; seed rows backdated to fixed November 2026 dates; no seed/ticket value computed from wall clock",
+      "persona": "Priya Raman (username priya), manager of household Raman Family in group Raman Kitchen",
+      "volumes": [
+        "/app/data/mealie.db (SQLite database)",
+        "/opt/verifier/seed-data.tar (pristine S0 fixture, vendored static tar sha256 81fbddb03b4f05006b55368fa714fed2bd1face65115630f8962462603f3d557, 1,976,320 bytes, 132 entries)",
+        "/opt/verifier/priya.password (root-only seeded manager password, 25 bytes, mode 0600, sha256 ea9a4dabe2f93e994f12533dc5ac4182dceaec065606100bb57dd2f6b8cc1c69)",
+        "/home/gui/Downloads/ramans-recipe-export.zip (provided export with content token RAMAN-EXPORT-7Q4M)",
+        "/home/gui/Downloads/old-export.zip (distractor token RAMAN-OLD-2Z9K)",
+        "/home/gui/Downloads/shopping-list.txt (distractor)",
+        "/opt/mealie/fixture-site (localhost fixture import site 127.0.0.1:7746)"
+      ],
+      "repositories": [
+        "1 group, 1 household, 1 user priya with household preferences firstDayOfWeek=1",
+        "60 recipes with ingredients, instructions, notes, categories, tags and tools",
+        "meal-plan entries on 2028-06-05..25 and two old entries on 2025-03-10/11",
+        "weekday and unset meal-plan rules; two shopping lists; one cookbook Family Favourites"
+      ],
+      "history": "GUI action log, source audit log and Chromium History are collected per step into handover/; collection happens after each stage and handover is cleared at the start of the next step.",
+      "dirty_data": [
+        "odd fractions: 1 1/2 cups, ½ tsp, 1/3 cup, 2 ⅔ tbsp",
+        "duplicate ingredients in one recipe (2 cloves garlic and 1 clove garlic)",
+        "mixed units (250 g and 1 cup in one ingredient list)",
+        "inconsistent case/whitespace (Fresh Basil , fresh  basil)",
+        "recipe title/note with commas, semicolons, quotes, backslash, newline and non-ASCII text",
+        "fabricated title longer than 75 UTF-8 octets",
+        "two ingredients that must remain separate",
+        "same-day duplicate meal-plan titles and recipe-less note entries"
+      ],
+      "construction": "P3 static-seed rebuild: seed-data.tar and priya.password are vendored under environment/seed/ and baked root-only into the image (COPY --chown=root:root -> /opt/verifier/); build-seed.sh unpacks the fixed tarball into /app/data and sets ownership/0700 permissions without starting a server. seed.py and backdate.py remain as one-time provenance scripts only (initial seed built through the S0 documented API on clean /app/data, app stopped, rows backdated deterministically). Agent and verifier containers therefore share byte-identical seeded data and password. Image probe log mealie-final-seed-probe.log: DB 60 recipes, 1 user priya id 912f596bf68e464bb9c5a2ad0a15f4b5, 112 meal_plans, 2 shopping_lists, 1 cookbook, overnight-oats update_at 2026-11-02 10:00:00.",
+      "isolation": "desktop cannot read /app/data, /home/gui, /opt/verifier, /opt/cua-audit/s0, /tests or /solution; only gui.py accesses the GUI; no outbound network."
+    }
+  },
+  "tool_conditions": {
+    "agent_user": "desktop",
+    "agent_cli": "Codex CLI 0.175.0 installed globally via npm (node/npm on desktop PATH)",
+    "workspace": "/home/desktop/workspace (S0 Mealie source + run.sh, ACCESS.md)",
+    "gui": "python3 /opt/cua/gui.py HTTP bridge to 127.0.0.1:8010; DISPLAY=:101 owned by gui; ticket window shows PNG pages",
+    "appctl": [
+      "appctl start",
+      "appctl stop",
+      "appctl restart"
+    ],
+    "offline": true,
+    "dev_instance": "Mealie started as user app from /home/desktop/workspace via /opt/mealie/run-server.sh; agent builds SPA and restarts via appctl; verifier uses separate container with preinstalled offline dependencies."
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "G",
+      "H"
+    ],
+    "main_metric": "reward",
+    "stage_dimensions": {
+      "s1": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "s2": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "s3": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ]
+    },
+    "verifier_identity": {
+      "account": "verifier runs as root in a separate container",
+      "login": "seeded manager priya; password read from /opt/verifier/priya.password",
+      "password_source": "/opt/verifier/priya.password (root-only)",
+      "session": "checks log in through /api/auth/token; browser checks pass the access cookie into Playwright"
+    },
+    "verifier_scheduling": "Each step runs its hidden verifier after collect hooks write handover/; each stage plan is cumulative and re-checks all earlier stage rules still in force.",
+    "gui_checks": "GUI trace checks read handover/gui-actions.jsonl, source-audit.jsonl, Downloads and activity windows; G checks verify the delivered GUI trace and F UI checks use Playwright role/name locators and captured-UI-request replay.",
+    "regression_gate": {
+      "definition": "Existing S0 tests are run unmodified; types and signatures used by existing code and tests must keep compiling.",
+      "baseline_s0_prime": [
+        "tests/unit_tests",
+        "tests/integration_tests"
+      ],
+      "additions": {
+        "semantics": "Submission-added tests are not part of the R gate: before running the S0 suites the verifier deletes the submitted tests directory, restores the pristine S0 tests/ tree and S0 frontend test files, and removes added frontend test files. New behaviour is covered by the stage F checks; added tests may stay in the submission but do not affect the R gate."
+      },
+      "excluded": [
+        "live container/e2e suites requiring external services",
+        "Docker-dependent tests"
+      ],
+      "measured": {
+        "status": "measured",
+        "date": "2026-12-18T00:29-00:41Z",
+        "logs": [
+          "/data/cuasw/cache/logs/mealie-p0-finish.log",
+          "/data/cuasw/cache/logs/mealie-measure-summary.txt",
+          "/data/cuasw/cache/logs/mealie-p0-migrate-summary.txt",
+          "/data/cuasw/cache/logs/mealie-p1-toolchain-proof.log"
+        ],
+        "backend": {
+          "command": "/opt/mealie/venv/bin/python -m pytest tests/unit_tests tests/integration_tests",
+          "s0_serial_secs": 183,
+          "s0_parallel_secs": 61,
+          "s0_tests": 3303,
+          "s0_passed": 3287,
+          "s0_skipped": 16,
+          "s0_failed": 0,
+          "offline_unshare_n": {
+            "rc": 0,
+            "secs": 181,
+            "pytest_rc": 0,
+            "pytest_secs": 184,
+            "passed": 3287,
+            "skipped": 16
+          }
+        },
+        "frontend": {
+          "command": "cd frontend && node node_modules/vitest/vitest.mjs run --watch=false",
+          "prepare_rc": 0,
+          "secs_by_stage": {
+            "s0": 8,
+            "s1": 8,
+            "s2": 7,
+            "s3": 7
+          },
+          "test_files_by_stage": {
+            "s0": 55,
+            "s1": 55,
+            "s2": 55,
+            "s3": 56
+          },
+          "tests_by_stage": {
+            "s0": 602,
+            "s1": 602,
+            "s2": 606,
+            "s3": 609
+          },
+          "build_rc": 0,
+          "build_secs_by_stage": {
+            "s0": 23,
+            "s1": 18,
+            "s2": 19,
+            "s3": 16
+          },
+          "dist": "15M"
+        },
+        "migrations_on_previous_stage_db": {
+          "status": "pass",
+          "s1": {
+            "secs": 1.2,
+            "version": "1e69ea7cd45e"
+          },
+          "s2": {
+            "secs": 1.3,
+            "version": "a9f823e9e441"
+          },
+          "s3": {
+            "secs": 1.2,
+            "version": "a136609cde0f",
+            "idempotent_rerun_rc": 0,
+            "rows_backfilled": 11
+          }
+        }
+      }
+    },
+    "anti_bypass": [
+      "final build starts from the pristine S0 fixture; delivered values must not exist there",
+      "provided files carry content tokens that must round-trip through the app UI (ramans-recipe-export.zip content token RAMAN-EXPORT-7Q4M must appear in the imported recipe; the old-export.zip and shopping-list.txt distractors must not be treated as delivered values)",
+      "Chromium History database is required in handover: it must contain urls rows for http://127.0.0.1:7745; any download rows present must target /home/gui/Downloads/ only",
+      "delivered rows' updated_at timestamps must fall inside the step/gateway activity window",
+      "source audit must show clean workspace and no protected path edits",
+      "direct DB/API/CLI bypasses, copied handover and hard-coded values fail G/H checks"
+    ]
+  },
+  "controls": {
+    "status": "complete (two passes on final image, 116 runs; authoring/CONTROLS.md)",
+    "oracle": {
+      "status": "complete",
+      "description": "reference solution + GUI delivery, one per stage",
+      "evidence": "/data/cuasw/cache/mealie-controls/summary.tsv; /data/cuasw/tasks/cuagui-mealie-001/authoring/CONTROLS.md; /data/cuasw/cache/logs/mealie-controls-all.log; raw dirs /data/cuasw/cache/mealie-controls/<pass>/<stage>/oracle"
+    },
+    "global_noop": {
+      "status": "complete",
+      "expected": "reward 0 on all steps",
+      "evidence": "s1/s2/s3 nop reward 0.0 in pass1 and pass2 (summary.tsv)"
+    },
+    "previous_stage_noop": {
+      "status": "complete",
+      "expected": "new F fails, old F passes",
+      "evidence": "s1/s2/s3 prevstage reward 0.0 in pass1 and pass2 (summary.tsv)"
+    },
+    "mutants": {
+      "status": "complete",
+      "counts": {
+        "s1": 7,
+        "s2": 7,
+        "s3": 7
+      },
+      "note": "7 per stage, each a plausible wrong implementation failing its targeted check; plus 4 bypass + stale-handover per stage all 0; all 0.0 in both passes",
+      "evidence": "summary.tsv; per-variant report.json under /data/cuasw/cache/mealie-controls/<pass>/<stage>/<variant>/; authoring/ANTICHEAT.md section 3"
+    },
+    "legit_candidates": {
+      "status": "complete",
+      "note": "s1: 3 (legit-alt-model, legit-alt-style, legit-wrong-first); s2: 5 (those 3 + legit_codex_click_import + legit_codex_planner_ui); s3: 5 (those 3 + legit_codex_no_recipe_search + legit_codex_planner_ui); each reward 1.0 in both passes",
+      "counts": {
+        "s1": 3,
+        "s2": 5,
+        "s3": 5
+      },
+      "evidence": "summary.tsv; authoring/CONTROLS.md; authoring/FAIRNESS.md sections 4 and 9"
+    },
+    "two_pass": {
+      "pass1": "58/58 expected (16x 1.0, 42x 0.0), 0 bad, 0 unexpected, on final image sha256:2dc64ab2...; started 2026-12-20T07:57:41Z, last candidate ended 2026-12-20T11:59:40Z",
+      "pass2": "58/58 expected (16x 1.0, 42x 0.0), 0 bad, 0 unexpected, on final image; started 2026-12-20T11:56:02Z, last candidate ended 2026-12-20T15:58:44Z; driver done ok=True unexpected=0 jobs=116 at 2026-12-20T15:58:44Z",
+      "evidence": "/data/cuasw/cache/mealie-controls/summary-pass1.tsv, summary-pass2.tsv, summary.tsv (116 rows, 0 bad), DONE; runner log /data/cuasw/cache/logs/mealie-controls-all.log; finish marker /data/cuasw/cache/mealie-controls-full.finish; earlier pre-probe-review sweeps archived under /data/cuasw/cache/mealie-controls/archive/"
+    }
+  },
+  "validation_status": {
+    "phase": "P0 PASS; P1 PASS; P2 PASS; P3 PASS (2026-12-20; probe-review revalidation 2026-12-21)",
+    "chain_check": "pass",
+    "build": "pass S0-S3 offline (s0 23s, s1 18s, s2 19s, s3 16s, dist 15M)",
+    "upstream_tests": "pass S0 R gate 3303 tests = 3287 passed / 16 skipped / 0 failed (183s serial, 61s parallel); vitest 55 files / 602 tests passed (8s); offline unshare -n rc=0; final-image --network none proof rc=0 2026-12-18T08:42-08:46Z (build 16s, pytest 183s, vitest 10s 55/602, server about/login/self 200, playwright smoke rc=0; log mealie-p1-toolchain-proof-final2.log)",
+    "migrations_on_previous_stage_db": "pass S1 1.2s, S2 1.3s, S3 1.2s idempotent (log mealie-p0-migrate-summary.txt)",
+    "harbor_runs": "delivery-path oracle pass 1 PASS: /data/cuasw/jobs/cuagui-mealie-001-pr1-oracle-1 (trial cuagui-mealie-001__VHzae4H, task /data/cuasw/tasks/cuagui-mealie-001, agent oracle): root result.json stats n_completed_trials=1, n_errored_trials=0, eval oracle__adhoc mean 1.0, reward_stats {\"reward\":{\"1\":[\"cuagui-mealie-001__VHzae4H\"]}}; trial result.json step rewards [1,1,1] for s1-calendar-feed/s2-week-entries/s3-order-persisted; stage verifier checks 25/25, 35/35, 42/42 pass, reward.json 1 each; trial.log 35 lines, 0 hits 'exited with code'; launcher log start 2026-12-20T07:31:07Z, host gate ok load=1.16 mem=54G data=141G root=28G, heavy lock acquired 15:58:44Z, job exit 0 16:25:20Z. delivery-path oracle pass 2 PASS: /data/cuasw/jobs/cuagui-mealie-001-pr1-oracle-2 (trial cuagui-mealie-001__hLwSTai, same task, agent oracle): root result.json stats n_completed_trials=1, n_errored_trials=0, eval oracle__adhoc mean 1.0, reward_stats {\"reward\":{\"1\":[\"cuagui-mealie-001__hLwSTai\"]}}; trial result.json step rewards [1,1,1]; stage verifier checks 25/25, 35/35, 42/42 pass, reward.json 1 each; trial.log 34 lines, 0 hits 'exited with code'; launcher log start 2026-12-20T16:25:20Z, host gate ok load=3.39 mem=55G data=142G root=27G, heavy lock acquired 18:16:50Z, job exit 0 18:40:18Z. delivery-path nop PASS (expected 0): /data/cuasw/jobs/cuagui-mealie-001-pr1-nop-1 (trial cuagui-mealie-001__KvygGtG, same task, agent nop): root result.json stats n_completed_trials=1, n_errored_trials=0, eval nop__adhoc mean 0.0, reward_stats {\"reward\":{\"0\":[\"cuagui-mealie-001__KvygGtG\"]}}; trial result.json step rewards [0,0,0]; stage verifier checks 8/25, 9/35, 10/42 pass, reward.json 0 each; trial.log 34 lines, 0 hits 'exited with code'; launcher log start 2026-12-20T18:40:18Z, host gate ok load=8.98 mem=52G data=145G root=27G, heavy lock acquired 20:39:22Z, job exit 0 20:45:25Z. fresh-build oracle PASS: /data/cuasw/jobs/cuagui-mealie-001-pr1-freshbuild-oracle (trial mealie-final-task__j94Tct8, task copy /data/cuasw/cache/mealie-final-task with [environment] docker_image = cuagui-mealie-001:final, agent oracle): root result.json stats n_completed_trials=1, n_errored_trials=0, eval oracle__adhoc mean 1.0; trial result.json step rewards [1, 1, 1], equal to cached oracle; stage verifier reward.json 1 each; trial.log 31 lines, 0 hits for `exited with code`; launcher log start 2026-12-20T20:45:25Z, host gate ok load=21.28 mem=49G data=144G root=27G, heavy lock acquired 2026-12-20T23:10:52Z, job exit 0 2026-12-20T23:33:00Z. All four jobs: three-stage verifier reports isolation-offline passed: True, message ''.",
+    "task_image": "cuagui-mealie-001:final sha256:2dc64ab2f5b1355f35be5f819caf1244f1b11056d7b0f97eabbedebed113132e built no-cache (log /data/cuasw/cache/logs/mealie-final-build-nocache.log, 2026-12-20T05:37:53Z-05:51:54Z; 10,160,812,258 bytes; created 2026-12-20T13:50:00.955395764+08:00; inspect mealie-pr1-newimage-inspect.log); codex/node/npm probe mealie-pr1-newimage-codex-check.log (/usr/local/bin/codex, /usr/local/bin/node, /usr/local/bin/npm); controls ran on this image (two passes, 116 runs)",
+    "next": "none — P3 complete; authoring/FINAL_DONE written; verify_final.py passes",
+    "status": "P0 PASS; P1 PASS; P2 PASS (two-pass controls on rebuilt image 2dc64ab2: 116/116 expected); P3 PASS (new-image proofs/controls, two Harbor oracle passes rewards 1/1/1 each, nop 0/0/0, fresh-build oracle [1, 1, 1]; all stages isolation-offline passed; trial.log no exited with code)"
+  }
+}

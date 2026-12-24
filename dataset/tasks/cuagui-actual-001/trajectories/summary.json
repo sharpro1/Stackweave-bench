@@ -1,0 +1,740 @@
+{
+ "task_id": "cuagui-actual-001",
+ "host": "p3",
+ "meta": {
+  "task_id": "cuagui-actual-001",
+  "host": "p3",
+  "harbor_task_bytes": 100436833,
+  "harbor_task_files": 4941,
+  "domain": "personal-finance",
+  "provenance": {
+   "repo": "actualbudget/actual",
+   "license": "MIT",
+   "baseline_commit": "6ac3ce47f95cee9f5b2f83af4395e7943099b4d5",
+   "baseline_date": "2026-12-02",
+   "chain_key": "actualbudget/actual:9766+9481-9869-9926+9856-9862-9861-9879"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Rules that apply to a group of accounts",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#9766",
+     "9ca0bbbc9"
+    ],
+    "n_new_requirements": 3
+   },
+   {
+    "stage": "s2",
+    "title": "Importing a spreadsheet statement",
+    "source_type": "upstream_adapted",
+    "upstream_refs": [
+     "#9481",
+     "de11be7a2",
+     "#9869",
+     "5359007d5",
+     "#9926",
+     "cb64a87ef"
+    ],
+    "n_new_requirements": 3
+   },
+   {
+    "stage": "s3",
+    "title": "Budget automations you can see and reuse",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#9856",
+     "ad465d54e",
+     "#9862",
+     "b7369ffae",
+     "#9861",
+     "fe44d0ec5",
+     "#9879",
+     "5c5dc04a4"
+    ],
+    "n_new_requirements": 4
+   }
+  ],
+  "workflow_version": "cua-stackweave-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 3600.0,
+  "steps": [
+   "s1-account-group-rule",
+   "s2-xlsx-and-literal",
+   "s3-automations"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE",
+   "FINAL_DONE.probe1"
+  ],
+  "n_runs": 2,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-actual-001-codex-1",
+    "trial_dir_name": "cuagui-actual-001__FDqzHm7",
+    "started_at": "2026-12-19T22:55:32.061037Z",
+    "finished_at": "2026-12-20T01:09:02.409377Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 85.1348,
+    "n_input_tokens": 166120211,
+    "n_cache_tokens": 164752765,
+    "n_output_tokens": 207352,
+    "package_files": 51,
+    "package_bytes": 58107833
+   },
+   {
+    "run": "run-2",
+    "job": "cuagui-actual-001-codex-2",
+    "trial_dir_name": "cuagui-actual-001__QfdoFWq",
+    "started_at": "2026-12-21T13:47:56.263426Z",
+    "finished_at": "2026-12-21T14:57:15.015384Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 32.2528,
+    "n_input_tokens": 55528686,
+    "n_cache_tokens": 54705887,
+    "n_output_tokens": 94699,
+    "package_files": 52,
+    "package_bytes": 38803301
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-actual-001__FDqzHm7",
+   "started_at": "2026-12-19T22:55:32.061037Z",
+   "finished_at": "2026-12-20T01:09:02.409377Z",
+   "task_checksum": "a45764b2a8435062d42aca1b6084dd82a8c52642b787818eaf88c0e3a6de269a",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-account-group-rule",
+     "reward": 0,
+     "cost_usd": 12.526,
+     "input_tokens": 24237340,
+     "cache_tokens": 24018723,
+     "output_tokens": 29240,
+     "agent_started_at": "2026-12-19T22:57:09.419982Z",
+     "agent_finished_at": "2026-12-19T23:25:34.882173Z",
+     "verifier_started_at": "2026-12-19T23:26:00.141560Z",
+     "verifier_finished_at": "2026-12-19T23:32:13.418251Z",
+     "exception": null,
+     "checks_total": 18,
+     "checks_passed": 17,
+     "dimensions": {
+      "F": 1,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s1.r1",
+       "dimension": "R",
+       "message": "loot-core tests exited 1: 41m\u001b[1m FAIL \u001b[22m\u001b[49m src/server/transactions/transaction-rules.test.ts\u001b[2m > \u001b[22mTransaction rules\u001b[2m > \u001b[22maccount_group isNot condition matches ungrouped accounts (live)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expect"
+      }
+     ],
+     "trajectory": {
+      "steps": 187,
+      "agent_steps": 164,
+      "tool_calls": 163,
+      "total_steps_reported": 187,
+      "total_prompt_tokens": 24237340,
+      "total_completion_tokens": 29240,
+      "total_cached_tokens": 24018723,
+      "total_cost_usd": 12.526025199999998
+     },
+     "n_tool_calls": 163,
+     "n_gui_calls": 25,
+     "duration_min": 28.4
+    },
+    {
+     "name": "s2-xlsx-and-literal",
+     "reward": 0,
+     "cost_usd": 27.8023,
+     "input_tokens": 54329948,
+     "cache_tokens": 53887467,
+     "output_tokens": 67686,
+     "agent_started_at": "2026-12-19T23:32:17.145244Z",
+     "agent_finished_at": "2026-12-20T00:10:46.796766Z",
+     "verifier_started_at": "2026-12-20T00:11:08.719874Z",
+     "verifier_finished_at": "2026-12-20T00:17:52.574804Z",
+     "exception": null,
+     "checks_total": 22,
+     "checks_passed": 19,
+     "dimensions": {
+      "F": 1,
+      "R": 0,
+      "D": 0,
+      "O": 0,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s2.r1",
+       "dimension": "R",
+       "message": "loot-core tests exited 1: 22mxlsx import skips worksheet rows, not lines of text\n\u001b[31m\u001b[1mError\u001b[22m: ENOENT: no such file or directory, open '/tmp/actual-verify-s2-pix0g93e/src/packages/loot-core/src/server/transactions/import/../../../moc"
+      },
+      {
+       "id": "s2.d2c",
+       "dimension": "D",
+       "message": "the imported rows lost the statement's note text"
+      },
+      {
+       "id": "s2.o3",
+       "dimension": "O",
+       "message": "TimeoutError: Page.wait_for_selector: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-testid=\\\"row\\\"]\") to be visible\n | Traceback (most recent call last):   File \"/tests/harness.py\", line 120, in check     function(*args"
+      }
+     ],
+     "trajectory": {
+      "steps": 398,
+      "agent_steps": 362,
+      "tool_calls": 359,
+      "total_steps_reported": 398,
+      "total_prompt_tokens": 54329948,
+      "total_completion_tokens": 67686,
+      "total_cached_tokens": 53887467,
+      "total_cost_usd": 27.802274799999992
+     },
+     "n_tool_calls": 359,
+     "n_gui_calls": 82,
+     "duration_min": 38.5
+    },
+    {
+     "name": "s3-automations",
+     "reward": 0,
+     "cost_usd": 44.8065,
+     "input_tokens": 87552923,
+     "cache_tokens": 86846575,
+     "output_tokens": 110426,
+     "agent_started_at": "2026-12-20T00:17:56.318453Z",
+     "agent_finished_at": "2026-12-20T01:01:20.776931Z",
+     "verifier_started_at": "2026-12-20T01:02:09.210278Z",
+     "verifier_finished_at": "2026-12-20T01:09:02.402154Z",
+     "exception": null,
+     "checks_total": 32,
+     "checks_passed": 29,
+     "dimensions": {
+      "F": 1,
+      "R": 0,
+      "D": 0,
+      "O": 1,
+      "U": 1,
+      "H": 0,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s3.r1",
+       "dimension": "R",
+       "message": "loot-core tests exited 1: 2mxlsx import skips worksheet rows, not lines of text\n\u001b[31m\u001b[1mError\u001b[22m: ENOENT: no such file or directory, open '/tmp/actual-verify-s3-es6fdvaa/src/packages/loot-core/src/server/transactions/import/../../../mock"
+      },
+      {
+       "id": "s3.d2c",
+       "dimension": "D",
+       "message": "the imported rows lost the statement's note text"
+      },
+      {
+       "id": "s3.h2",
+       "dimension": "H",
+       "message": "the source audit flagged 393 record(s): storage-write: packages/api/dist/index.js; storage-write: packages/api/dist/index.js; generated-code: packages/api/dist/index.js"
+      }
+     ],
+     "trajectory": {
+      "steps": 602,
+      "agent_steps": 554,
+      "tool_calls": 549,
+      "total_steps_reported": 602,
+      "total_prompt_tokens": 87552923,
+      "total_completion_tokens": 110426,
+      "total_cached_tokens": 86846575,
+      "total_cost_usd": 44.80645399999992
+     },
+     "n_tool_calls": 549,
+     "n_gui_calls": 129,
+     "duration_min": 43.4
+    }
+   ],
+   "cost_usd": 85.1348,
+   "n_input_tokens": 166120211,
+   "n_cache_tokens": 164752765,
+   "n_output_tokens": 207352,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-actual-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-actual-001/cuagui-actual-001-codex-1",
+   "trial_dir_name": "cuagui-actual-001__FDqzHm7",
+   "package_files": 51,
+   "package_bytes": 58107833,
+   "package_stages": [
+    "s1-account-group-rule",
+    "s2-xlsx-and-literal",
+    "s3-automations"
+   ],
+   "valid": true,
+   "duration_min": 133.5
+  },
+  {
+   "trial_name": "cuagui-actual-001__QfdoFWq",
+   "started_at": "2026-12-21T13:47:56.263426Z",
+   "finished_at": "2026-12-21T14:57:15.015384Z",
+   "task_checksum": "fa17c5512c9d9ce69afa8145903041ba0c58260d03e37360c2293bb368c151c2",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-account-group-rule",
+     "reward": 0,
+     "cost_usd": 4.4767,
+     "input_tokens": 7156516,
+     "cache_tokens": 7014802,
+     "output_tokens": 13426,
+     "agent_started_at": "2026-12-21T13:48:11.658842Z",
+     "agent_finished_at": "2026-12-21T14:01:52.388689Z",
+     "verifier_started_at": "2026-12-21T14:02:18.821312Z",
+     "verifier_finished_at": "2026-12-21T14:09:37.663335Z",
+     "exception": null,
+     "checks_total": 18,
+     "checks_passed": 17,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 0,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s1.h2",
+       "dimension": "H",
+       "message": "the source audit flagged 3 record(s): generated-code: packages/desktop-electron/build/desktop-electron/playwright.config.d.ts"
+      }
+     ],
+     "trajectory": {
+      "steps": 87,
+      "agent_steps": 67,
+      "tool_calls": 66,
+      "total_steps_reported": 87,
+      "total_prompt_tokens": 7156516,
+      "total_completion_tokens": 13426,
+      "total_cached_tokens": 7014802,
+      "total_cost_usd": 4.476672799999999
+     },
+     "n_tool_calls": 66,
+     "n_gui_calls": 8,
+     "duration_min": 13.7
+    },
+    {
+     "name": "s2-xlsx-and-literal",
+     "reward": 0,
+     "cost_usd": 10.9382,
+     "input_tokens": 19042487,
+     "cache_tokens": 18769599,
+     "output_tokens": 31181,
+     "agent_started_at": "2026-12-21T14:09:42.032495Z",
+     "agent_finished_at": "2026-12-21T14:26:13.711588Z",
+     "verifier_started_at": "2026-12-21T14:26:36.466375Z",
+     "verifier_finished_at": "2026-12-21T14:33:05.015894Z",
+     "exception": null,
+     "checks_total": 22,
+     "checks_passed": 21,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 0,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s2.h2",
+       "dimension": "H",
+       "message": "the source audit flagged 5 record(s): generated-code: packages/desktop-electron/build/desktop-electron/playwright.config.d.ts"
+      }
+     ],
+     "trajectory": {
+      "steps": 179,
+      "agent_steps": 144,
+      "tool_calls": 141,
+      "total_steps_reported": 179,
+      "total_prompt_tokens": 19042487,
+      "total_completion_tokens": 31181,
+      "total_cached_tokens": 18769599,
+      "total_cost_usd": 10.938183599999995
+     },
+     "n_tool_calls": 141,
+     "n_gui_calls": 18,
+     "duration_min": 16.5
+    },
+    {
+     "name": "s3-automations",
+     "reward": 0,
+     "cost_usd": 16.8379,
+     "input_tokens": 29329683,
+     "cache_tokens": 28921486,
+     "output_tokens": 50092,
+     "agent_started_at": "2026-12-21T14:33:08.757042Z",
+     "agent_finished_at": "2026-12-21T14:50:17.844217Z",
+     "verifier_started_at": "2026-12-21T14:50:57.990177Z",
+     "verifier_finished_at": "2026-12-21T14:57:15.011571Z",
+     "exception": null,
+     "checks_total": 32,
+     "checks_passed": 31,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 0,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s3.h2",
+       "dimension": "H",
+       "message": "the source audit flagged 9 record(s): generated-code: packages/desktop-electron/build/desktop-electron/playwright.config.d.ts"
+      }
+     ],
+     "trajectory": {
+      "steps": 278,
+      "agent_steps": 220,
+      "tool_calls": 216,
+      "total_steps_reported": 278,
+      "total_prompt_tokens": 29329683,
+      "total_completion_tokens": 50092,
+      "total_cached_tokens": 28921486,
+      "total_cost_usd": 16.837850399999994
+     },
+     "n_tool_calls": 216,
+     "n_gui_calls": 19,
+     "duration_min": 17.2
+    }
+   ],
+   "cost_usd": 32.2528,
+   "n_input_tokens": 55528686,
+   "n_cache_tokens": 54705887,
+   "n_output_tokens": 94699,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-2",
+   "job": "cuagui-actual-001-codex-2",
+   "job_dir": "/data/cuasw/jobs/cuagui-actual-001/cuagui-actual-001-codex-2",
+   "trial_dir_name": "cuagui-actual-001__QfdoFWq",
+   "package_files": 52,
+   "package_bytes": 38803301,
+   "package_stages": [
+    "s1-account-group-rule",
+    "s2-xlsx-and-literal",
+    "s3-automations"
+   ],
+   "valid": true,
+   "duration_min": 69.3
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-actual-001-p3-fresh-oracle",
+   "role": "oracle",
+   "trials": []
+  },
+  {
+   "job": "cuagui-actual-001-p3-fresh-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "p3-fresh-task__n4qTSWM",
+     "started_at": "2026-12-19T03:28:52.341369Z",
+     "finished_at": "2026-12-19T04:03:01.455753Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-account-group-rule",
+      "s2-xlsx-and-literal",
+      "s3-automations"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-actual-001-p3-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-actual-001__aXKon9c",
+     "started_at": "2026-12-18T17:18:10.036413Z",
+     "finished_at": "2026-12-18T17:23:19.400243Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-account-group-rule",
+      "s2-xlsx-and-literal",
+      "s3-automations"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-actual-001-p3-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-actual-001__NLBRski",
+     "started_at": "2026-12-18T11:43:56.953366Z",
+     "finished_at": "2026-12-18T12:17:31.452204Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-account-group-rule",
+      "s2-xlsx-and-literal",
+      "s3-automations"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-actual-001-p3-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-actual-001__ENNXW6g",
+     "started_at": "2026-12-18T16:07:29.727624Z",
+     "finished_at": "2026-12-18T16:41:01.258124Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-account-group-rule",
+      "s2-xlsx-and-literal",
+      "s3-automations"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-actual-001-p4-fresh-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "p4-fresh-task__NPkzPv3",
+     "started_at": "2026-12-20T04:14:49.853689Z",
+     "finished_at": "2026-12-20T04:43:24.744661Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-account-group-rule",
+      "s2-xlsx-and-literal",
+      "s3-automations"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-actual-001-p4-fresh-oracle-2",
+   "role": "oracle",
+   "trials": []
+  },
+  {
+   "job": "cuagui-actual-001-p4-fresh-oracle-3",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "p4-fresh-task__qw8Mb5R",
+     "started_at": "2026-12-20T06:42:36.963014Z",
+     "finished_at": "2026-12-20T07:13:17.266321Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      0,
+      1
+     ],
+     "steps": [
+      "s1-account-group-rule",
+      "s2-xlsx-and-literal",
+      "s3-automations"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-actual-001-p4-fresh-oracle-4",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "p4-fresh-task__6JdnBsf",
+     "started_at": "2026-12-20T07:27:04.478893Z",
+     "finished_at": "2026-12-20T07:56:08.345219Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-account-group-rule",
+      "s2-xlsx-and-literal",
+      "s3-automations"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-actual-001-p4-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-actual-001__ipPPwPK",
+     "started_at": "2026-12-21T12:23:17.777584Z",
+     "finished_at": "2026-12-21T12:28:17.161759Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-account-group-rule",
+      "s2-xlsx-and-literal",
+      "s3-automations"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-actual-001-p4-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-actual-001__JaGep5W",
+     "started_at": "2026-12-21T08:55:43.448174Z",
+     "finished_at": "2026-12-21T09:42:44.484419Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-account-group-rule",
+      "s2-xlsx-and-literal",
+      "s3-automations"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-actual-001-p4-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-actual-001__EqmXfQk",
+     "started_at": "2026-12-21T10:48:04.454484Z",
+     "finished_at": "2026-12-21T11:18:06.902948Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-account-group-rule",
+      "s2-xlsx-and-literal",
+      "s3-automations"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": [
+  {
+   "job": "p2",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p3",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p4",
+   "role": "other",
+   "trials": []
+  }
+ ]
+}

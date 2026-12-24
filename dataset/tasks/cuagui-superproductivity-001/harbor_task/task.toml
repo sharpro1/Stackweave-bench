@@ -1,0 +1,125 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+
+[[artifacts]]
+source = "/home/desktop/workspace"
+# Harbor tars the workspace with `tar --exclude=<pattern>`. Only the dependency tree and build output
+# are left out; `handover/` (written by the collect hook at step end) must travel to the separate
+# verifier. `.git` is excluded too: no check needs history, and the verifier compares the tree
+# against the image's S0 baseline instead.
+exclude = ["./.git", "./node_modules", "./dist", "./packages/*/dist", "./.angular", "./.tmp", "./tmp", "./logs", "./output", "./app-builds", "./coverage", "./devdata", "*.tsbuildinfo"]
+
+[metadata]
+workflow_version = "gui-demo-v0.1"
+source = "https://github.com/super-productivity/super-productivity"
+source_type = "real_issue"
+stages = ["s1", "s2", "s3", "s4"]
+author_name = "CUA StackWeave strong-GUI demo"
+difficulty = "hard"
+category = "full-stack-computer-use"
+domain = "web"
+tags = ["strong-gui", "multi-step", "full-stack", "upstream-chain", "web", "angular", "typescript", "indexeddb", "super-productivity"]
+
+[verifier]
+timeout_sec = 2400.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 5400.0
+user = "desktop"
+
+[environment]
+build_timeout_sec = 5400.0
+cpus = 6
+memory_mb = 10240
+storage_mb = 20480
+network_mode = "allowlist"
+allowed_hosts = ["127.0.0.1", "localhost"]
+
+[environment.healthcheck]
+command = "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/v1/info', timeout=5); urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=5)\""
+interval_sec = 5.0
+timeout_sec = 15.0
+start_period_sec = 900.0
+start_interval_sec = 5.0
+retries = 3
+
+[[steps]]
+name = "s1"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s1"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 2400.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "/opt/verifier/bin/python -I /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s2"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s2"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 2400.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "/opt/verifier/bin/python -I /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s3"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s3"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 2400.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "/opt/verifier/bin/python -I /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s4"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s4"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 2400.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "/opt/verifier/bin/python -I /opt/cua/collect-handover.py"
+timeout_sec = 300.0

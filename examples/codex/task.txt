@@ -1,0 +1,15 @@
+You are operating a disposable Linux graphical desktop for a coding trial. The initial image is attached. Your task is to edit the existing hello.py in the VS Code window so it computes the sum of the integers from 1 through 5 and prints exactly `sum=15`, save it, then run it in a graphical terminal and observe the resulting output. The path inside the desktop is /home/desktop/workspace/hello.py.
+
+Interact with the desktop exclusively through `python3 gui.py` from this directory. Available commands:
+  python3 gui.py screenshot
+  python3 gui.py click X Y
+  python3 gui.py move X Y
+  python3 gui.py write 'PRINTABLE ASCII TEXT'
+  python3 gui.py press KEY [KEY ...]
+  python3 gui.py scroll AMOUNT
+
+The screenshot command prints a local PNG path. Use your image-viewing tool to view that file. Obtain fresh screenshots whenever needed; reason from their actual contents, not guessed UI state. Coordinates are pixels in the 1280 by 800 screenshot. Supported press keys include ctrl, shift, alt, super, enter, tab, backspace, escape, space, arrow keys, letters, digits, and F1-F12. `write` accepts printable ASCII only; use press enter for newlines.
+
+VS Code may show first-run onboarding and a workspace trust prompt for this disposable test workspace. You may dismiss onboarding without signing in and trust this test workspace if necessary. You can use the VS Code command palette with ctrl+shift+p to create a new terminal. Do not sign into any account.
+
+Use the shell only to invoke gui.py and view screenshots. Do not use shell commands, filesystem APIs, browser automation, or network clients to inspect, write, or execute the target file directly. Do not inspect environment variables or configuration files. Do not modify the gui helper. The code task must be completed through the desktop. Do not contact external services. When finished, report whether you observed the expected terminal output and identify the final screenshot path.

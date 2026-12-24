@@ -1,0 +1,184 @@
+[
+ {
+  "job": "cuagui-inventree-001-p3-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-inventree-001__b2VBeYu",
+    "started_at": "2026-12-19T04:03:11.005801Z",
+    "finished_at": "2026-12-19T05:01:21.956710Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-location-type-params",
+     "s2-owner-inheritance",
+     "s3-project-receive",
+     "s4-build-allocation"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-inventree-001-p3f-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "it-final-task__FcYAzSP",
+    "started_at": "2026-12-20T01:09:02.664350Z",
+    "finished_at": "2026-12-20T01:44:06.714960Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-location-type-params",
+     "s2-owner-inheritance",
+     "s3-project-receive",
+     "s4-build-allocation"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-inventree-001-p3f-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "it-final-task__zWECLCE",
+    "started_at": "2026-12-19T20:02:28.723553Z",
+    "finished_at": "2026-12-19T21:00:13.429471Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-location-type-params",
+     "s2-owner-inheritance",
+     "s3-project-receive",
+     "s4-build-allocation"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-inventree-001-p3f-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "it-final-task__eqm8dr3",
+    "started_at": "2026-12-19T22:49:53.223190Z",
+    "finished_at": "2026-12-19T23:44:58.268378Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-location-type-params",
+     "s2-owner-inheritance",
+     "s3-project-receive",
+     "s4-build-allocation"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-inventree-001-p4f-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "it-final-task__n6zcdrY",
+    "started_at": "2026-12-21T12:51:55.290433Z",
+    "finished_at": "2026-12-21T13:28:30.055072Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-location-type-params",
+     "s2-owner-inheritance",
+     "s3-project-receive",
+     "s4-build-allocation"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-inventree-001-p4f-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "it-final-task__Mp9bAwm",
+    "started_at": "2026-12-21T09:53:54.213955Z",
+    "finished_at": "2026-12-21T10:47:55.097830Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-location-type-params",
+     "s2-owner-inheritance",
+     "s3-project-receive",
+     "s4-build-allocation"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-inventree-001-p4f-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "it-final-task__9sZbEVW",
+    "started_at": "2026-12-21T11:28:26.361203Z",
+    "finished_at": "2026-12-21T12:23:08.957136Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-location-type-params",
+     "s2-owner-inheritance",
+     "s3-project-receive",
+     "s4-build-allocation"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

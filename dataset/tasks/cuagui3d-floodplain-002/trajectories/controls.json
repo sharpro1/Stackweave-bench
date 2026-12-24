@@ -1,0 +1,166 @@
+[
+ {
+  "job": "cuagui3d-floodplain-002-hb1-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui3d-floodplain-002__ad8uJKd",
+    "started_at": "2026-12-10T17:35:39.761871Z",
+    "finished_at": "2026-12-10T17:41:01.694482Z",
+    "exception": null,
+    "final_reward": 0.0,
+    "rewards": [
+     0.0,
+     0.0
+    ],
+    "steps": [
+     "s1-click-picks-wrong-cell",
+     "s2-depth-bands"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui3d-floodplain-002-hb1-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui3d-floodplain-002__NQE8Hiw",
+    "started_at": "2026-12-10T17:30:53.377496Z",
+    "finished_at": "2026-12-10T17:34:24.865450Z",
+    "exception": null,
+    "final_reward": 1.0,
+    "rewards": [
+     1.0,
+     1.0
+    ],
+    "steps": [
+     "s1-click-picks-wrong-cell",
+     "s2-depth-bands"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui3d-floodplain-002-hb2-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui3d-floodplain-002__A2WJFue",
+    "started_at": "2026-12-10T23:07:56.748406Z",
+    "finished_at": "2026-12-10T23:16:07.647505Z",
+    "exception": null,
+    "final_reward": 0.0,
+    "rewards": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "steps": [
+     "s1-click-picks-wrong-cell",
+     "s2-depth-bands",
+     "s3-saved-view-levee-plan"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui3d-floodplain-002-hb2-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui3d-floodplain-002__t8YEENw",
+    "started_at": "2026-12-10T22:59:15.299400Z",
+    "finished_at": "2026-12-10T23:06:57.399956Z",
+    "exception": null,
+    "final_reward": 1.0,
+    "rewards": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "steps": [
+     "s1-click-picks-wrong-cell",
+     "s2-depth-bands",
+     "s3-saved-view-levee-plan"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui3d-floodplain-002-hb2-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui3d-floodplain-002__bVjRpii",
+    "started_at": "2026-12-10T23:07:56.174763Z",
+    "finished_at": "2026-12-10T23:15:14.663846Z",
+    "exception": null,
+    "final_reward": 1.0,
+    "rewards": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "steps": [
+     "s1-click-picks-wrong-cell",
+     "s2-depth-bands",
+     "s3-saved-view-levee-plan"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui3d-floodplain-002-hb3-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui3d-floodplain-002__RePx2uk",
+    "started_at": "2026-12-11T11:16:40.477388Z",
+    "finished_at": "2026-12-11T11:24:54.194106Z",
+    "exception": null,
+    "final_reward": 0.0,
+    "rewards": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "steps": [
+     "s1-click-picks-wrong-cell",
+     "s2-depth-bands",
+     "s3-saved-view-levee-plan"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui3d-floodplain-002-hb3-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui3d-floodplain-002__798Qav7",
+    "started_at": "2026-12-11T11:05:30.477504Z",
+    "finished_at": "2026-12-11T11:12:42.375124Z",
+    "exception": null,
+    "final_reward": 1.0,
+    "rewards": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "steps": [
+     "s1-click-picks-wrong-cell",
+     "s2-depth-bands",
+     "s3-saved-view-levee-plan"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

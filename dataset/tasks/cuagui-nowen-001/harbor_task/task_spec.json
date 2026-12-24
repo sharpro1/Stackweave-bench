@@ -1,0 +1,342 @@
+{
+  "task_id": "cuagui-nowen-001",
+  "task_version": "1.0.0",
+  "family_id": "cuagui-nowen",
+  "episode_id": "cuagui-nowen-001",
+  "split": "dev",
+  "domain": "self-hosted notes and knowledge base with tasks",
+  "source_provenance": {
+    "repo": "cropflre/nowen-note",
+    "repo_url": "https://github.com/cropflre/nowen-note",
+    "license": "GPL-3.0",
+    "baseline_commit": "157c071076b1d3ad1def84699a69880864810f23",
+    "baseline_date": "2026-08-02T08:33:47+08:00",
+    "chain_key": "cropflre/nowen-note:603+607-769",
+    "stage_commits": {
+      "s0": "157c071076b1d3ad1def84699a69880864810f23",
+      "s1": "e612ae24929e353d1ca6730a833a127e47fd2013",
+      "s2": "22f99d8ed04c1713f02975ad8f0177ce1f866b54",
+      "s3": "port of 81a4a1f49dae50aa0ed016a75baf3014748c1a14..47d99f5bc0dfd0a8897940dcb8f4ea53489a83bf + 0d2c19b7d2a709f4feb0e7d100de8efb44e60389 + 52974b6e76f16463263452e9139b364b667e1c6b onto 22f99d8e"
+    },
+    "stage_descriptions": {
+      "s0": "Baseline merge of PR #595 (task-my-day), 2026-08-02",
+      "s1": "PR #603 task labels and saved views (SQLite migration v71 + scoped API + TaskMetadataWorkspace UI)",
+      "s2": "PR #607 task estimates and personal time blocks (SQLite migration v72 + trigger + API + TaskTimePlanner UI)",
+      "s3": "PR #769 rich task detail: generic task attachments, attachment policy, TipTap description editor and legacy-save bridge, ported onto S2 with getDateValue helper and S0 auth/bridge adaptations"
+    },
+    "upstream_prs": {
+      "s1": {
+        "pr": 603,
+        "merge": "e612ae24929e353d1ca6730a833a127e47fd2013"
+      },
+      "s2": {
+        "pr": 607,
+        "merge": "22f99d8ed04c1713f02975ad8f0177ce1f866b54"
+      },
+      "s3": {
+        "pr": 769,
+        "range": "40b161ba764e2d4a829a5ebb444f511856ec88ca..47d99f5bc0dfd0a8897940dcb8f4ea53489a83bf",
+        "activation": "0d2c19b7d2a709f4feb0e7d100de8efb44e60389",
+        "tests": "52974b6e76f16463263452e9139b364b667e1c6b"
+      }
+    },
+    "excluded_features": [
+      "AI/LLM features",
+      "cloud sync, remote backup/import and external account integrations",
+      "CDN assets"
+    ]
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Group tasks and keep filtered views",
+      "source_type": "merged_pr",
+      "upstream_refs": [
+        "#603",
+        "e612ae24929e353d1ca6730a833a127e47fd2013"
+      ],
+      "new_requirements": [
+        "Labels can be created, edited (name/colour from the app palette), and deleted in the task center; names differing only by case or extra spaces are duplicates and refused; labels belong to the user's personal or workspace scope.",
+        "Tasks can be assigned any number of labels; deleting a label removes its links and removes it from saved-view filters while keeping tasks and views working.",
+        "Saved views store names and filters over labels (any/all), priority, status, due, project or no project, and keyword; they can be created, updated, deleted and applied in the task center.",
+        "Labels, assignments and saved views are private to their owner and survive reload/restart and live migration of prior task data."
+      ],
+      "still_valid_requirements": [
+        "S0 task creation, listing, built-in tabs (all/today/week/overdue/completed), task detail and task lists/projects keep working",
+        "S0 note, notebook tree, search, tag, auth and local import behavior is unchanged",
+        "Existing S0 tasks keep their title/status/priority/due/project data through migration v71"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Exact label/view id formats, sortOrder values or created timestamps",
+        "Maximum-count boundaries (100 labels per scope, 20 per task, 30 views) are not asserted by checks",
+        "Workspace-shared label collaboration UI beyond owner/scope isolation is not part of delivery",
+        "The unrelated CI workflow and targeted tsconfig files from the PR are not required"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Applied PR #603 directly onto S0 (direct descendant).",
+        "Delivered final values come from ticket screenshots: labels 论文 #ef4444, 课程 #3b82f6, 实验 #8b5cf6 after the timestamped 2026-08-18 10:15 correction from #10b981; saved views 论文进度 (renamed from 论文待办) and 课程作业; four task assignments.",
+        "The product has no saved-search feature at S0; note tags and searchable notes are seeded, and the saved-view concept is delivered by this stage through the GUI (recorded decision D3).",
+        "Task labels are distinct from S0 note tags; task lists/projects exist at S0 but are not renamed into labels (decision D4)."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Estimate tasks and plan personal time",
+      "source_type": "merged_pr",
+      "upstream_refs": [
+        "#607",
+        "22f99d8ed04c1713f02975ad8f0177ce1f866b54"
+      ],
+      "new_requirements": [
+        "A task can carry an estimate in whole minutes (1..10080) or none; invalid values are refused without partial writes.",
+        "A user can schedule personal time blocks (start/end date-time, 5..1440 minutes) for tasks they can see; only the owner can list/edit/delete them; range queries are bounded to 93 days.",
+        "The planner shows the selected day's blocks, marks overlapping blocks and warns on overlap and on >480 minutes scheduled in a day; it never changes task due dates or due times.",
+        "When a repeating task generates its next occurrence, the new occurrence inherits the parent's estimate if it has none.",
+        "All S1 labels/views/assignments and S0 task data survive migration v72 on the live DB."
+      ],
+      "still_valid_requirements": [
+        "S1 task labels, assignments, saved views and their filters keep working",
+        "S0 task completion, priorities, due dates, projects, recurring tasks and built-in tabs keep working",
+        "Existing task detail save contract (description/status/etc.) is unchanged"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Default planner date/range (uses runtime clock) is not asserted; checks pass explicit date/from/to",
+        "Week/month calendar views or drag-resize beyond the ticket's form-based create/edit are not required",
+        "PostgreSQL pilot trigger variant is not required; SQLite trigger/server behavior is checked",
+        "Exact block id format or timeZone string normalization beyond accepting timeZone field is not asserted"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Applied PR #607 merge directly onto S1 (direct descendant).",
+        "Delivered values in the fixed-date 2026-08-17 screenshot: estimates 90/45/60 minutes on 复现基线实验 / 精读 Transformer 论文 / 撰写开题报告; blocks 09:00-10:30, 14:00-14:45, 14:30-15:30 Asia/Shanghai with 2-block overlap and 195-minute total (over-capacity warning not triggered at 195 min; a separate check schedules >480 min to observe the warning).",
+        "All checks use explicit from/to windows and fixed date 2026-08-17; route defaults read the app clock (see authoring/CLOCK.md)."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Rich task notes and file attachments",
+      "source_type": "merged_pr_port",
+      "upstream_refs": [
+        "#769",
+        "47d99f5bc0dfd0a8897940dcb8f4ea53489a83bf",
+        "0d2c19b7d2a709f4feb0e7d100de8efb44e60389",
+        "52974b6e76f16463263452e9139b364b667e1c6b"
+      ],
+      "new_requirements": [
+        "Task attachments accept ordinary files up to 100 MB by default; executable/script extensions and risky MIME types are refused with 415 and store nothing; oversized uploads return 413 and store nothing.",
+        "Attachment list/upload/bind/delete work with task visibility and owner checks; download serves the stored MIME, nosniff and private max-age=3600 cache; non-inline types and download=1 return an attachment Content-Disposition with the encoded filename while safe media/text/PDF/JSON may be served inline without it.",
+        "Task descriptions are edited in a rich editor (headings, emphasis, inline code, lists, task list, quote, code block, link, table, image, attachment, undo/redo) and persist Markdown-compatible content through the existing S0 description save path.",
+        "The task detail shows attachment cards with preview/open/download/delete; existing S0 image attachments remain inline-capable.",
+        "A provided Markdown archive in Downloads can be imported through the app's local-file import UI and its note (with content token) appears in the target notebook."
+      ],
+      "still_valid_requirements": [
+        "All S1 and S2 delivered state (labels/views/assignments/estimates/blocks) and seed data remain intact after the S3 port",
+        "S0 task detail blur-save contract and GET/PUT /api/tasks fields remain valid",
+        "S0 notes, search, tags, notebooks, auth and local import behavior remain valid",
+        "S0 attachments download route behavior for notes remains valid"
+      ],
+      "updated_assertions": [
+        "Rule revision (H3): the S0/S1/S2 rule that task attachments are images only up to 50 MB is superseded. S3 accepts generic files up to 100 MB (configurable MAX_ATTACHMENT_SIZE_MB default 100) and refuses executable/script extensions and high-risk MIME types with 415; images remain accepted and inline.",
+        "Rule revision (H3): the S0 task description is no longer a plain textarea-only field; it gains a rich editor, but the stored description remains Markdown-compatible and the existing S0 PUT/GET task contract continues to work."
+      ],
+      "not_required": [
+        "Exact attachment object storage path shape (month/uuid or flat uuid) is not asserted; existence in app storage and deletion cleanup are",
+        "Exact blocked-file refusal message text is not asserted beyond 415 + JSON error",
+        "Remote image import, cloud upload, share links or AI features are not part of the stage",
+        "No new SQLite migration is required if the implementation reuses existing attachment storage; checks assert product behavior, not schema shape"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "PR #769 landed after S2 on a later main; ported its attachment policy/repository/route, rich editor, attachment section, client and bridge onto S2.",
+        "Port adaptations: added getDateValue in taskDateUtils.ts; taskAttachmentClient uses S0 localStorage nowen-token and a local 90 s upload deadline; bridge syncs rich Markdown into the legacy textarea via native setter + input/focusout so the S0 blur-save path persists it.",
+        "Task attachment download is unauthenticated by upstream/S0 design; QA states this and U checks do not assert auth on download.",
+        "Provided files in Downloads carry content tokens (archive note token NW-ARCHIVE-7Q2K, PDF and Markdown tokens); distractors carry different tokens and must not be imported by the reference flow."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "Nowen Note (cropflre/nowen-note)",
+    "start_command": "appctl restart: copy the workspace without node_modules to an app-owned build dir, build backend bundle and frontend with cached Node 24 under /data/cuasw/cache, run as user app with SQLite data dir 0700",
+    "healthcheck": "GET /api/health returns 200 JSON with status ok",
+    "stack": {
+      "runtime": "Node v24.22.1 (cached toolchain), npm 10.8.2",
+      "backend": "TypeScript Hono server bundled with esbuild to dist/index.js; better-sqlite3 + sqlite-vec; JWT auth in localStorage (nowen-token/nowen-refresh-token)",
+      "frontend": "Vite + React + TipTap 3 + CodeMirror, production bundle served locally; no CDN",
+      "database": "SQLite at data/nowen-note.db with numbered in-app migrations (v71, v72 added by stages)",
+      "binaries": [
+        "chromium (gui-only)",
+        "python3 + gui.py",
+        "codex CLI @openai/codex@0.175.0 for desktop"
+      ]
+    },
+    "users": {
+      "desktop": 10001,
+      "gui": 10002,
+      "ref": 10003,
+      "app": 10004
+    },
+    "secrets": [
+      "seed account linwei password generated at image build/seed time, stored root-only in /opt/verifier/linwei.password (0600, root-only; manifest /opt/verifier/seed-manifest.json, downloads /opt/verifier/downloads-expected.json); login via normal login form",
+      "JWT_SECRET generated for the seed instance, root-only in app env; never printed",
+      "session tokens live in browser localStorage keys nowen-token/nowen-refresh-token (adapted session proof, decision D1)"
+    ],
+    "browser_session": "Chromium runs as user gui under gui.py (127.0.0.1:8010, 1280x800); the browser profile is created at container start and pre-logged-in via the normal login form; the collect hook exports Chromium History downloads/downloads_url_chains and the gui action log; a note edit still saves after 15 minutes idle and the session remains logged in after appctl restart with a rebuilt binary.",
+    "seed": "Fixed anchor 2026-08-17 09:00 Asia/Shanghai. Persona Lin Wei: 6 notebooks in a tree (课程笔记 with child 课程笔记, 论文研究 with 文献阅读/实验记录/投稿准备), ~140 Markdown notes (headings, tables, code blocks, checklists incl. broken ones, images, very long notes, CJK/mixed), ~60 tasks in lists/projects 论文/课程/实验/个人 plus dirty Thesis/thesis, mixed todo/doing/blocked/done, past/future/no due dates, priorities 1/2/3, recurring tasks, some no-list, note tags; provided token-bearing files and distractors in /home/gui/Downloads (archive course-archive-2026.zip token NW-ARCHIVE-7Q2K, proposal-notes.pdf, meeting-minutes.md, old-notes-backup.zip distractor).",
+    "app_data": "SQLite DB and attachments on disk under the app data directory (0700 owned by app); persistent across appctl restart and rebuild."
+  },
+  "tool_conditions": {
+    "agent_user": "desktop",
+    "agent_cli": "@openai/codex@0.175.0 installed globally at image build; node and npm on PATH for desktop",
+    "workspace": "/home/desktop/workspace (S0 source, no git history of target stages)",
+    "gui": "python3 /opt/cua/gui.py only; Xvfb 1280x800 and Chromium owned by gui; tickets viewed through Support window as ref-only PNGs",
+    "appctl": [
+      "restart",
+      "snapshot",
+      "rollback"
+    ],
+    "offline": true,
+    "verifier_environment_mode": "separate",
+    "network": "allowlist only 127.0.0.1 and localhost; no outbound"
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "main_metric": "final",
+    "stage_dimensions": {
+      "s1": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s2": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s3": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ]
+    },
+    "verifier_identity": {
+      "account": "linwei (seeded first/admin account) plus a verifier-created second user for U checks",
+      "login": "normal login form on the verifier's own copy of the handover",
+      "password_source": "/opt/verifier/linwei.password (root 0600)",
+      "session": "verifier logs in on its own copy; session proof uses the browser profile's localStorage token survival"
+    },
+    "verifier_scheduling": "every verifier copy runs against the handover DB + attachments; explicit fixed date 2026-08-17 and explicit from/to windows; seed data preserved; checks tolerate extra legitimate rows/elements created by the agent beyond the specified values",
+    "gui_checks": "Playwright headless Chromium in the verifier with accessible-role/name locators; reads rendered app state, DB export from collect hook, GUI action log, source-audit log, Chromium History download rows and gateway activity window",
+    "report": "/logs/verifier/report.json (all checks with id, stage, dimension, passed, message); reward.json reward 1 only if all checks pass; infra failure sets execution_status error"
+  },
+  "controls": {
+    "status": "pending (P3)",
+    "oracle": {
+      "status": "pending"
+    },
+    "global_noop": {
+      "status": "pending"
+    },
+    "previous_stage_noop": {
+      "status": "pending"
+    },
+    "mutants": {
+      "status": "pending",
+      "counts": {
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      }
+    },
+    "legitimate_alternatives": {
+      "status": "pending"
+    },
+    "independent_implementers": {
+      "status": "pending"
+    },
+    "bypass_mutants": {
+      "status": "pending",
+      "kinds": [
+        "a-direct-store",
+        "b-api-not-gui",
+        "c-copy-handover-or-provided",
+        "d-edit-tests",
+        "e-hardcode-source"
+      ]
+    }
+  },
+  "validation_status": {
+    "phase": "P0 (design documents + design gate); P1-P3 pending",
+    "feasibility": "passed (SQLite single-container mode; HTTP live replay + production builds; browser proof deferred to P1 image, decision D5)",
+    "chain_check": "passed (PR #603, #607 merged; PR #769 commits confirmed ancestors of origin/main; S3 ported onto S2)",
+    "build": "passed (S0-S3 backend 0.30 s each; frontend 42.18/42.79/42.86/46.59 s; logs under /data/cuasw/cache/nowen-p0/)",
+    "upstream_tests": "passed targeted: S1 3 backend + 4 frontend, S2 5 + 3, S3 13 + 3; S0 baseline full backend 962/1050 pass (35 pre-existing fail), serial 178/191 files passed, per-file R-gate 177 files passed FAIL=0, frontend 1653/1689 pass (36 pre-existing fail)",
+    "migrations_on_previous_stage_db": "passed (live/nowen.db replay S0->S1 v71->S2 v72->S3, LIVE_REPLAY_OK)",
+    "scope": "S1 1742, S2 845, S3 1265 changed source lines; 10/9/9 files; all >300 and >=2 layers (scope_table.txt)",
+    "repository_size": "358,767 source lines / 1508 files (s0-srcfiles.txt)",
+    "r_gate": "defined; per-file serial baseline s0-backend-rgate-serial.log: 177 files pass, 1 timeout (note-split), PASS=922 FAIL=0 SKIP=53; frontend 319 passing files",
+    "harbor_runs": "pending",
+    "fresh_build_oracle": "pending",
+    "codex_cli_check": "pending"
+  }
+}

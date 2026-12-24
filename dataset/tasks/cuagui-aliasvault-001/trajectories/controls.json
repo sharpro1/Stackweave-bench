@@ -1,0 +1,124 @@
+[
+ {
+  "job": "cuagui-aliasvault-001-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-aliasvault-001__2wuyAuy",
+    "started_at": "2026-12-22T10:11:11.315981Z",
+    "finished_at": "2026-12-22T10:30:31.843283Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-import-old-vaults",
+     "s2-2fa-codes",
+     "s3-move-to-folder"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-aliasvault-001-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-aliasvault-001__3adnS29",
+    "started_at": "2026-12-22T08:51:40.406423Z",
+    "finished_at": "2026-12-22T08:55:14.169383Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-import-old-vaults",
+     "s2-2fa-codes",
+     "s3-move-to-folder"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-aliasvault-001-oracle-2",
+  "role": "oracle",
+  "trials": []
+ },
+ {
+  "job": "cuagui-aliasvault-001-oracle-3",
+  "role": "oracle",
+  "trials": []
+ },
+ {
+  "job": "cuagui-aliasvault-001-oracle-4",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-aliasvault-001__U8AQRoh",
+    "started_at": "2026-12-22T09:42:53.993674Z",
+    "finished_at": "2026-12-22T10:10:47.039564Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-import-old-vaults",
+     "s2-2fa-codes",
+     "s3-move-to-folder"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-aliasvault-001-oracle-5-fresh",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-aliasvault-001__vpboWZu",
+    "started_at": "2026-12-22T10:45:17.184571Z",
+    "finished_at": "2026-12-22T11:12:22.834334Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-import-old-vaults",
+     "s2-2fa-codes",
+     "s3-move-to-folder"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-aliasvault-001-oracle-a",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-aliasvault-001__USHBY3i",
+    "started_at": "2026-12-22T08:47:34.879902Z",
+    "finished_at": "2026-12-22T08:47:37.200590Z",
+    "exception": "RuntimeError",
+    "final_reward": null,
+    "rewards": [],
+    "steps": [],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

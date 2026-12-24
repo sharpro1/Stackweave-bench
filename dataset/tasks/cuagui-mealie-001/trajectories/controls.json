@@ -1,0 +1,170 @@
+[
+ {
+  "job": "cuagui-mealie-001-deliver-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-mealie-001__KicGsMz",
+    "started_at": "2026-12-19T21:00:19.094047Z",
+    "finished_at": "2026-12-19T21:09:43.021489Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-calendar-feed",
+     "s2-week-entries",
+     "s3-order-persisted"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-mealie-001-deliver-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-mealie-001__j4royhr",
+    "started_at": "2026-12-19T16:39:16.775207Z",
+    "finished_at": "2026-12-19T17:06:42.912568Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-calendar-feed",
+     "s2-week-entries",
+     "s3-order-persisted"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-mealie-001-freshbuild-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "mealie-final-task__XsQYeXu",
+    "started_at": "2026-12-19T23:45:03.611809Z",
+    "finished_at": "2026-12-20T00:06:18.176243Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-calendar-feed",
+     "s2-week-entries",
+     "s3-order-persisted"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-mealie-001-pr1-freshbuild-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "mealie-final-task__j94Tct8",
+    "started_at": "2026-12-20T23:10:55.971211Z",
+    "finished_at": "2026-12-20T23:32:56.218873Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-calendar-feed",
+     "s2-week-entries",
+     "s3-order-persisted"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-mealie-001-pr1-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-mealie-001__KvygGtG",
+    "started_at": "2026-12-20T20:39:24.554358Z",
+    "finished_at": "2026-12-20T20:45:20.338239Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-calendar-feed",
+     "s2-week-entries",
+     "s3-order-persisted"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-mealie-001-pr1-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-mealie-001__VHzae4H",
+    "started_at": "2026-12-20T15:58:47.788344Z",
+    "finished_at": "2026-12-20T16:25:17.106058Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-calendar-feed",
+     "s2-week-entries",
+     "s3-order-persisted"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-mealie-001-pr1-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-mealie-001__hLwSTai",
+    "started_at": "2026-12-20T18:17:11.433532Z",
+    "finished_at": "2026-12-20T18:40:15.833538Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-calendar-feed",
+     "s2-week-entries",
+     "s3-order-persisted"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

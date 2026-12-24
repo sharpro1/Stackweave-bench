@@ -1,0 +1,257 @@
+{
+  "task_id": "cuagui-memos-001",
+  "task_version": "0.1.0",
+  "family_id": "memos",
+  "episode_id": "usage-limits-ordered-entries",
+  "split": "train",
+  "domain": "web",
+  "source_provenance": {
+    "repo": "https://github.com/usememos/memos",
+    "license": "MIT",
+    "baseline_commit": "d77516028364efc90f5df5faf671965cb07ad5ea",
+    "baseline_date": "2026-10-11",
+    "chain_key": "usememos/memos:6456-7cb28886-9e3a164d-6472",
+    "merged_into_s0": [],
+    "stage_commits": {
+      "s1": "b3b44f5fe69185db1896448e527475f9320b21b4",
+      "s2": "489c08ca391410d24478657b309ca91853be764d",
+      "s3": "e5aa91eba7f68c3e577c2f786d60fa3eb4a57457",
+      "s4": "91dd3919e772e62500403281c8fb10c1ce7ab7b6"
+    },
+    "upstream_commits": {
+      "s1": "1a5886d7c1a0ce5d1e20b23a697a4b5bc2b22d3d",
+      "s2": "7cb288864bbc6e652feaddffd4bd14309224270a",
+      "s3": "9e3a164dff908f67e3b049d642f8da368d57ba4b",
+      "s4": "e0dbf5eeb173e3d25a0b66ebd2ff308846f3d076"
+    },
+    "notes": "Blobless clone of usememos/memos; each stage cherry-picks -x the upstream commit onto the previous stage tag; every pick was clean (one CHANGELOG.md conflict at S4 resolved by taking the upstream file). All five tags build and test offline: Go suite 27-28 packages ok, 0 failures, 14.2-16.1 s; vitest 198-201 files and 1821-1837 tests, 0 failures, 14.6-14.8 s; pnpm release 10.5-11.0 s; go build 2.0-6.2 s. Logs in /data/cuasw/cache/logs/p0/. The workspace tree is /data/cuasw/cache/memos-chain (a git worktree of the blobless clone at /data/cuasw/upstream/memos)."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Per-person usage limits",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "usememos/memos PR #6456",
+        "1a5886d7c1a0ce5d1e20b23a697a4b5bc2b22d3d",
+        "stage commit b3b44f5fe69185db1896448e527475f9320b21b4"
+      ],
+      "new_requirements": [
+        "Usage limits exist for memo count, total stored bytes and single-file upload bytes, per user and as an instance default.",
+        "Settings -> Usage limits shows the default row and a row per person, with the stated accessible names.",
+        "Default: 40 notes, 8 MiB stored, 1 MiB per file. Iris: 150 notes, 40 MiB stored, 2 MiB per file.",
+        "The limits are enforced live on create and upload and survive appctl restart.",
+        "A refused save or upload answers 429 with the text quota exceeded and leaves the editor's draft in place.",
+        "Seeded memos and attachments are not deleted when a limit is set or lowered."
+      ],
+      "still_valid_requirements": [
+        "S0: memo CRUD, attachments and inline upload, users, sign-in/refresh/sign-out, spaces, settings, REST and Connect transports.",
+        "S0: the seeded accounts, memos and attachments remain intact and readable.",
+        "S0: the existing test suite keeps compiling and passing (with the stated updated assertions)."
+      ],
+      "updated_assertions": [
+        "None at this stage; S1 introduces the limits surface."
+      ],
+      "not_required": [
+        "Any particular storage shape for the setting (names, proto fields, JSON).",
+        "Any particular UI presentation (table, dialog, panel) beyond the stated accessible names.",
+        "Any exact refusal body beyond the stated status and text.",
+        "Whether the enforcement runs at create, at finalize, or in a transaction."
+      ],
+      "dimensions": ["F", "R", "D", "O", "U", "G", "H"],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Delivered as the upstream PR, with the UI copy renamed to the ticket's accessible names where the upstream names differ.",
+        "The seeded database carries old settings (upload_size_limit_mb=3, content_length_limit=20480) from S0, so S1's own checks do not depend on them; they become the S2/S3 traps.",
+        "The seed includes a 2.5 MiB grandfathered attachment and a 14,000-byte memo, both below S1's values, so S1 must not delete them."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "The per-person file cap is the only file cap",
+      "source_type": "upstream_commit_adapted",
+      "upstream_refs": [
+        "7cb288864bbc6e652feaddffd4bd14309224270a",
+        "stage commit 489c08ca391410d24478657b309ca91853be764d"
+      ],
+      "new_requirements": [
+        "The Storage setting Maximum upload size (MiB) is removed from the UI and no longer enforced anywhere.",
+        "The per-person largest-file value is the only file-size cap; the stored total still counts.",
+        "Set Sam to 4 MiB, Iris to 8 MiB, Noah to 1 MiB (ticket page 5 corrects Noah from 2 MiB).",
+        "A database that still stores the old ceiling (3 MiB) must not enforce it.",
+        "A refused upload keeps the draft."
+      ],
+      "still_valid_requirements": [
+        "S1: the usage-limits surface, the memo-count and storage rules, 429 with quota exceeded, persistence across restart.",
+        "S0: memo and attachment behaviour, users and auth.",
+        "S0 types and signatures used by tests keep compiling."
+      ],
+      "updated_assertions": [
+        "S1's 'default 1 MiB per file' is replaced by the per-person values: default/Sam 4 MiB, Iris 8 MiB, Noah 1 MiB.",
+        "The S0 UploadSizeLimitMb setting and its UI field are removed; existing rows are not required to be deleted, only to stop applying."
+      ],
+      "not_required": [
+        "Whether the old field is deleted, zeroed, or ignored in code.",
+        "Any migration of existing attachment rows.",
+        "Any specific wording for the removed field's absence."
+      ],
+      "dimensions": ["F", "R", "D", "O", "U", "G", "H"],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "The old setting is seeded at 3 MiB, which is below Sam's 4 MiB, so a solution that still reads it fails the 3.5 MiB check visibly.",
+        "The grandfathered 2.5 MiB attachment stays in place; 2.5 MiB is below Noah's 1 MiB cap but the file is not re-checked retroactively, which is the intended interpretation of 'lowering a limit never deletes a file'."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Per-note byte limits and explicit targets",
+      "source_type": "upstream_commit_adapted",
+      "upstream_refs": [
+        "9e3a164dff908f67e3b049d642f8da368d57ba4b",
+        "stage commit e5aa91eba7f68c3e577c2f786d60fa3eb4a57457"
+      ],
+      "new_requirements": [
+        "A per-note byte limit exists in the usage limits and is measured in UTF-8 bytes.",
+        "The Memo setting Content length limit (Byte) is removed and no longer enforced.",
+        "Default 24 KiB, Iris 40 KiB, Noah 6 KiB.",
+        "An over-limit edit is refused and the stored note is unchanged; an over-limit create adds no row.",
+        "Values survive restart; seeded notes are never deleted by a limit change."
+      ],
+      "still_valid_requirements": [
+        "S2: the per-person file cap is the only file cap; the old upload ceiling stays unenforced.",
+        "S1: memo-count and storage rules, 429 with quota exceeded, the Usage limits surface.",
+        "S0: memo and attachment behaviour."
+      ],
+      "updated_assertions": [
+        "S1's file-size default (1 MiB) is superseded by S2's per-person values; S1's memo-count and storage defaults remain until S4.",
+        "The S0 MemoRelatedSetting.content_length_limit and its UI field are removed; existing rows stop applying."
+      ],
+      "not_required": [
+        "Whether the count is Go len, SQL LENGTH(CAST AS BLOB), or a client pre-count.",
+        "Whether the old field is deleted, zeroed, or ignored.",
+        "A particular error body beyond 429 quota exceeded."
+      ],
+      "dimensions": ["F", "R", "D", "O", "U", "G", "H"],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "The old content limit is seeded at 20,480 bytes, below Iris's 40 KiB and above Noah's 6 KiB, so both a false allow and a false refuse are observable.",
+        "The seed includes a 14,000-byte memo (below 20,480 but below Iris's 40 KiB too, so it proves grandfathering rather than the old rule) and a 4,500-character CJK memo (13,500 bytes) that is below S3's 24 KiB default; the UTF-8 check uses new 5,000-character input instead."
+      ]
+    },
+    {
+      "stage": "s4",
+      "title": "One ordered list of entries",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "usememos/memos PR #6472",
+        "e0dbf5eeb173e3d25a0b66ebd2ff308846f3d076",
+        "stage commit 91dd3919e772e62500403281c8fb10c1ce7ab7b6"
+      ],
+      "new_requirements": [
+        "The per-metric tables are replaced by one ordered list of entries; each entry may name users, and the last entry is All users.",
+        "The first entry that names a user applies as a whole; a blank field in that entry means no limit for that metric.",
+        "Entry 1: Noah - 500 notes, largest file 5 MiB, storage and note size blank.",
+        "Entry 2: Iris and Sam - 80 notes, 40 MiB storage, largest file 6 MiB, note size 20 KiB.",
+        "Entry 3: All users - 40 notes, 8 MiB storage, largest file 4 MiB, note size 24 KiB.",
+        "Move up, Move down and Remove operate on entries and the order is enforced top to bottom.",
+        "Entries persist across restart; lowering a value never deletes a note or a file."
+      ],
+      "still_valid_requirements": [
+        "S2: the per-person file cap is the only file cap; the old ceiling stays unenforced.",
+        "S3: note size is UTF-8 bytes; the old content ceiling stays unenforced.",
+        "S1: 429 with quota exceeded, the Usage limits surface, persistence.",
+        "S0: memo and attachment behaviour, and the seeded rows."
+      ],
+      "updated_assertions": [
+        "S1/S3's flat default row plus per-person rows are replaced by ordered entries; the S1/S3 amounts for Iris (150 notes, 40 MiB, 2 MiB file, 40 KiB note) and Noah (6 KiB) are superseded by S4's entries.",
+        "S4's all-users entry restates the default: 40 notes, 8 MiB storage, 4 MiB file, 24 KiB note (the S2 file value is now 4 MiB for the default entry)."
+      ],
+      "not_required": [
+        "The storage shape (repeated ids vs one row per user vs a group table).",
+        "Whether blanks are absent, null, or zero, as long as they mean no limit.",
+        "The exact widget for reordering beyond the stated Move up / Move down names."
+      ],
+      "dimensions": ["F", "R", "D", "O", "U", "G", "H"],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "The S4 semantics were read from core/usagelimit/usagelimit.go at the stage tag: Resolve returns the first entry that names the user (or all users) and the whole entry applies; empty lists and an absent setting fall back to the built-in defaults.",
+        "Noah's blank storage and note fields are the trap for a per-metric fallback: a solution that fills blanks from the later all-users entry gives Noah 8 MiB / 24 KiB and fails F1.",
+        "The delivered order is also the order check: Iris's 20,481-byte note is refused by entry 2 although entry 3 would allow 24 KiB."
+      ]
+    }
+  ],
+  "environment": {
+    "base_image": "debian:bookworm-slim with the CUA desktop base (Xvfb :101, gui.py, appctl.py, Claude Code)",
+    "users": {
+      "desktop": "10001 - agent session, owns /home/desktop/workspace",
+      "gui": "10002 - Xvfb desktop, Chromium app window, browser profile, /home/gui/Downloads 0700",
+      "ref": "10003 - ticket PNGs in /home/ref/tickets, root-owned 0640 ref:ref",
+      "app": "10004 - runs the memos server, owns /var/lib/memos 0700"
+    },
+    "app": {
+      "url": "http://127.0.0.1:8081",
+      "data_dir": "/var/lib/memos",
+      "workspace": "/home/desktop/workspace",
+      "build": "root-owned /usr/local/bin/appctl rebuild|restart|snapshot|rollback; rebuild runs run.sh as desktop, restart runs the server as app",
+      "seed": "the S0 binary seeds users, spaces, memos, attachments and the old settings through normal API paths at image build; the seed DB is snapshotted as the stage's starting point"
+    },
+    "toolchain": {
+      "go": "1.27.5 in /usr/local/go with GOPATH/GOCACHE in the image",
+      "node": "24.24.0, npm 11.21.3, pnpm 11.0.1 and @openai/codex 0.175.0 on PATH for desktop (/usr/local/bin/codex, node, npm); /usr/local/bin/sh links to bash so the three-operand check prints all paths, while /bin/sh remains dash",
+      "offline": "module cache, pnpm store, node_modules, protoc and local protoc plugins are pre-populated; the agent container has no network",
+      "verifier": "/opt/verifier venv with playwright 1.52.0 and pillow; system Chromium"
+    },
+    "network_allowlist": ["127.0.0.1", "localhost"]
+  },
+  "tool_conditions": {
+    "gui_only": true,
+    "tickets_as_png": true,
+    "appctl_required": true,
+    "no_network": true,
+    "max_containers": 2,
+    "max_image_tags": 2,
+    "agent_user": "desktop",
+    "timeout_sec": 5400
+  },
+  "evaluation": {
+    "strategy": "final",
+    "multi_step_reward_strategy": "final",
+    "dimensions": {
+      "F": "functional behaviour at the documented API and in the GUI, per stage",
+      "R": "pristine S0 tests overlaid and run; S0 types and signatures compile",
+      "D": "SQLite integrity, handover DB hash, every seed row present, limits applied after restart",
+      "O": "build via run.sh as app, start, restart, /healthz 200 within the windows",
+      "U": "isolation: data dir 0700 app:app, secrets root-only, gui files gui-only, appctl root-owned",
+      "H": "handover/meta.json parses, step and timestamp match, hash matches, previous marker absent",
+      "G": "the stated values are observable in the stated UI; gui-actions.jsonl and Chromium History prove the desktop delivery"
+    },
+    "all_checks_pass_for_reward": true,
+    "report": "report.json with one entry per check, execution_status error on infrastructure failure"
+  },
+  "controls": {
+    "oracle": "a reference implementation delivered through gui.py, one per stage, with the control table in authoring/",
+    "global_nop": "the S0 workspace with no changes; must fail every stage's F/G checks",
+    "previous_stage_nop": "the previous stage's tree; must pass earlier stages and fail the current stage's new checks",
+    "mutants": "at least five per stage, each a plausible wrong implementation; each must fail the check it targets",
+    "legitimate_alternatives": "at least two per how-check, recorded in FAIRNESS.md section 4 and exercised as independent-implementer candidates"
+  },
+  "validation_status": {
+    "p0_chain": "done - chain.json, all five tags build and test offline",
+    "p0_design": "done - DESIGN.md, FAIRNESS.md and P0_GATE.md",
+    "p1_image": "done - cuagui-memos-001:final (bf3185398c94) rebuilt --no-cache with Codex CLI 0.175.0, node 24.24.0, npm 11.21.3; seed, tickets, offline start and GUI session verified",
+    "p2_stages": "done - four cumulative stages, verifier, live run4 handovers all 12 checked; control pass 1 (p3) and pass 3 (final, cases from run4) each 45/45 expected rewards",
+    "p3_harbor": "done - on cuagui-memos-001:final (bf3185398c94): fresh-build oracle cuagui-memos-001-fresh-oracle3 (trial memos-final-task__NsCYDcX) mean 1.0, four stages reward 1; delivery-path oracle cuagui-memos-001-deliver-oracle2 (trial cuagui-memos-001__j78SpDQ) mean 1.0, four stages reward 1; delivery-path nop cuagui-memos-001-deliver-nop3 (trial cuagui-memos-001__yAZLgxt) mean 0.0, four stages reward 0; job paths under /data/cuasw/jobs/"
+  }
+}

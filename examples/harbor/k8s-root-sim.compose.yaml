@@ -1,0 +1,12 @@
+# Harbor Docker-backend overlay that reproduces how Kubernetes backends start a task container:
+# as root (runAsUser: 0) whatever the image USER says. The entrypoint and every hook without an
+# explicit user then run as root, the agent and collect hooks as their configured user, as with su.
+# Use it through a job config:
+#   environment:
+#     type: docker
+#     extra_docker_compose: [/absolute/path/to/k8s-root-sim.compose.yaml]
+# Harbor applies extra_docker_compose to the agent environment only; the separate verifier container
+# keeps the image user.
+services:
+  main:
+    user: "0:0"

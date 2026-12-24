@@ -1,0 +1,489 @@
+{
+ "task_id": "cuagui-excalidraw-001",
+ "task_version": "1.0.0",
+ "family_id": "cuagui-excalidraw",
+ "episode_id": "cuagui-excalidraw-001",
+ "split": "dev",
+ "domain": "diagramming",
+ "source_provenance": {
+  "repo": "excalidraw/excalidraw",
+  "license": "MIT",
+  "baseline_commit": "f4e5226a3d84d51758e5967c23674f3671c11ea5",
+  "baseline_date": "2026-11-27",
+  "chain_key": "excalidraw/excalidraw:12755-12652-12768-12562-13049",
+  "stage_commits": {
+   "s0": "f4e5226a3d84d51758e5967c23674f3671c11ea5",
+   "s1": "c88479887a7f097bb469c254af3aa2aba3bf6b20",
+   "s2": "81e53cdffac011306adf0cd537609266c830c76c",
+   "s3": "e5f8a84473280c7bbd9b14d54dd472cb6df9f73a",
+   "s4": "fc5a9d6676ffb2efbf99ff3184da97d0100fc70f"
+  },
+  "stage_descriptions": {
+   "s0": "f4e5226a exactly (#12755, SVG font-embedding memory leak); exported with no history",
+   "s1": "#12652 elbow-arrow inline (inside) binding while Alt is held",
+   "s2": "#12768 elbow arrows started inside an enclosing shape hold the start inside",
+   "s3": "#12562 route elbow arrows after their bound elements in multi-element resize/rotate",
+   "s4": "#13049 keep deleted elements from reappearing after rebinding an arrow"
+  },
+  "upstream_pr_heads": {
+   "s1": {
+    "pr": 12652,
+    "commit": "a0d99e71"
+   },
+   "s2": {
+    "pr": 12768,
+    "commit": "4a12effe"
+   },
+   "s3": {
+    "pr": 12562,
+    "commit": "55f85911"
+   },
+   "s4": {
+    "pr": 13049,
+    "commit": "df5d5cb9"
+   }
+  },
+  "adapted_commits": [
+   {
+    "commit": "e5f8a844",
+    "pr": 12562,
+    "purpose": "cherry-pick kept our pre-pnpm path for packages/element/tests/resize.test.tsx and appended upstream's two tests verbatim plus one import; no production-code adaptation"
+   },
+   {
+    "commit": "fc5a9d66",
+    "pr": 13049,
+    "purpose": "upstream moved moveArrowAboveBindable into arrowStacking.ts with a 3-argument signature; our branch has no pnpm-era refactor, so the new file was dropped and the same implementation ported into zindex.ts; callers auto-merged; behaviour is upstream's"
+   }
+  ],
+  "excluded_commits": [],
+  "skipped_commits": [],
+  "alternative_chain": {
+   "key": "text auto-resize / frame-groups / minimap / mermaid / export series",
+   "used": false,
+   "reason": "rejected in DESIGN.md §1.2: no dependent four-stage persisted-data chain that also fits the single-lockfile offline constraint; the elbow-binding chain has four consecutive PRs on one module, two of them real follow-up traps"
+  },
+  "notes": "Chain materialized in /data/cuasw/upstream/excalidraw as a blobless clone with tags sw-s0..sw-s4 stacked directly on the clone (no worktree), one cherry-pick per PR on sw-s0. git diff sw-s0..sw-s4 -- '*package.json' '*yarn.lock' is empty, so one frozen yarn install serves every tag. Every tag typechecks, builds, restores a legacy scene with frame/group/inside-binding/tombstone/missing-index data, and runs its upstream tests offline; measurements and log paths are in authoring/DESIGN.md §11 and authoring/chain.json. The four stages are dependent: S2 extends the inside-anchor representation from S1, S3 routes the bindings that S1/S2 write, and S4 fixes the scene reorder used by the S1/S2 drop and point-placement paths."
+ },
+ "stages": [
+  {
+   "stage": "s1",
+   "title": "An elbow-arrow end that stays inside",
+   "source_type": "upstream",
+   "upstream_refs": [
+    "#12652",
+    "a0d99e71"
+   ],
+   "new_requirements": [
+    "Holding Alt while the end of an elbow arrow is dropped over a shape leaves the end anchored inside the shape instead of on its outline.",
+    "Dropping the end without Alt keeps the S0 behaviour: the end binds to the outline.",
+    "Changing the arrow type (elbow, round, sharp) keeps an existing inside anchor.",
+    "When the change is live, add the box labelled Reporting and the Ledger to Reporting arrow ending inside it, as marked in the picture, and save the drawing."
+   ],
+   "still_valid_requirements": [
+    "S0: opening, editing, importing, saving and re-opening .excalidraw files keeps working; the app builds with the repository's own build",
+    "S0: the seed's existing inside anchor on API gateway to Postgres keeps its element id, mode and fixedPoint through every edit and save",
+    "S0: frame membership, group membership and the seed's boundElements survive restore and save; the seed's deleted Draft API box is never revived (it is not live, not rendered, and absent from localStorage after a reload)"
+   ],
+   "updated_assertions": [],
+   "not_required": [
+    "A particular tool, gesture, point count or arrow style; drag and click-to-place are both accepted",
+    "The exact position of the Reporting box or of the new arrow's point beyond what the binding requires",
+    "Any element id, version, versionNonce, seed, order or updated value",
+    "Any server, API, database, login, collaboration, share link or network access"
+   ],
+   "dimensions": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ],
+   "budget": {
+    "agent_timeout_sec": 5400,
+    "verifier_timeout_sec": 1800
+   },
+   "adaptation_notes": [
+    "The upstream PR is applied verbatim; nothing is hoisted or folded.",
+    "GUI delivery is H1: the label Reporting, its placement and the inside point exist only in the ticket picture. The QA page states the binding fields, the Alt rule and the R gate, never the delivery values.",
+    "F1a/F1b drive the built app with Playwright (Alt held at the drop vs not held); F1c is a hidden vitest suite using only symbols whose S0 signature is unchanged."
+   ]
+  },
+  {
+   "stage": "s2",
+   "title": "An arrow start that holds inside an enclosing shape",
+   "source_type": "upstream",
+   "upstream_refs": [
+    "#12768",
+    "4a12effe"
+   ],
+   "new_requirements": [
+    "Starting an elbow arrow with a plain click or drag inside a large enclosing shape holds the start inside that shape while the pointer stays in it.",
+    "Leaving the enclosing shape releases the start to an outline (orbit) binding unless Alt is explicitly held at that moment.",
+    "The click-to-place path behaves the same as dragging.",
+    "When the change is live, draw the arrow from the free lower-left area of Integration zone to the inside of Payments, as marked, and save. The start is placed with no modifier; the end uses the S1 Alt drop so that it lands inside Payments.",
+    "Correction (14:32, latest message wins): the start holds by itself when the arrow begins inside the big box; the earlier sentence about keeping Alt held at the start is withdrawn."
+   ],
+   "still_valid_requirements": [
+    "S1: an end dropped with Alt over a shape is anchored inside; without Alt it binds to the outline; the type-switch rule stays",
+    "S0: seed structure, the pre-existing inside anchor and frame/group membership survive; the deleted Draft API box stays deleted",
+    "S0: opening, editing and saving keep working"
+   ],
+   "updated_assertions": [
+    "The S1-era reading that an inside anchor requires Alt is revised for the arrow's start: from S2 on, a start inside an enclosing shape is recorded as inside with no modifier; the S1 end rule (Alt forces an inside end) stays valid.",
+    "Enclosure is geometric for ordinary shapes and groups; frames and clipped regions are not enclosing shapes for this rule (upstream behaviour, stated in the QA note)."
+   ],
+   "not_required": [
+    "Exact start/end points inside the zone and Payments, the number of intermediate points, or the arrow's style",
+    "Alt held at the start; the corrected rule forbids requiring it",
+    "Frame membership as an enclosure; only ordinary shapes enclose for this stage's checks",
+    "A particular code path; the hidden suite accepts drag and click-to-place"
+   ],
+   "dimensions": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ],
+   "budget": {
+    "agent_timeout_sec": 5400,
+    "verifier_timeout_sec": 1800
+   },
+   "adaptation_notes": [
+    "H4: the thread on page 3 carries Mara's wrong first thought ('I'll keep holding Alt at the start like last week', 09:10); the 14:32 message in the same picture withdraws it and says the latest message wins. Page 1 carries no modifier. An implementation of the withdrawn sentence fails F2a/F2b and G2.",
+    "H3: the corrected rule is the revision listed in updated_assertions; the S1 ticket's end-with-Alt rule is not withdrawn.",
+    "GUI delivery is H1: the start area and the Payments target exist only in pages 2-3. The QA page states startBinding semantics and the release rule."
+   ]
+  },
+  {
+   "stage": "s3",
+   "title": "Bound arrows follow a group resize and rotate",
+   "source_type": "upstream_adapted",
+   "upstream_refs": [
+    "#12562",
+    "55f85911"
+   ],
+   "new_requirements": [
+    "Selecting a group together with the arrows bound to it and dragging a resize handle leaves the arrows attached and re-routed from the transformed shapes.",
+    "Rotating the selection with the rotate handle does the same; the arrow is routed from the new geometry, not transformed as a free shape.",
+    "Endpoints stay at their declared binding points, so the same save/reload reproduces the layout.",
+    "When the change is live, grow the Orders/Payments group and tilt it as marked, then save."
+   ],
+   "still_valid_requirements": [
+    "S1/S2: inside anchors on ends and starts are preserved through the transform and the save",
+    "S0: the frame Core services, group g-core and the seed's arrows stay intact; the deleted Draft API box stays deleted",
+    "S0: build, open, save and reload keep working"
+   ],
+   "updated_assertions": [],
+   "not_required": [
+    "A particular handle, resize amount, rotation angle or sequence (resize then rotate or the reverse)",
+    "Element order beyond what binding routing needs, or the arrow's point count",
+    "Any UI indication of the routing",
+    "A specific code location; any transform order that yields the stated persisted result passes"
+   ],
+   "dimensions": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ],
+   "budget": {
+    "agent_timeout_sec": 5400,
+    "verifier_timeout_sec": 1800
+   },
+   "adaptation_notes": [
+    "The upstream test file moved during an intermediate pnpm migration (30a4c631). The cherry-pick conflicted on packages/element/tests/resize.test.tsx; our path was kept and upstream's two tests were appended verbatim, with the getGlobalFixedPointForBindableElement import from ../src/binding. No production-code adaptation.",
+    "G3 compares the delivered canonical scene: changed group bbox, a non-zero shared angle, and each bound arrow's endpoints within 2 px of the transformed fixed point; a single-element resize without the arrows does not count."
+   ]
+  },
+  {
+   "stage": "s4",
+   "title": "A deleted box stays deleted after re-pointing an arrow",
+   "source_type": "upstream_ported",
+   "upstream_refs": [
+    "#13049",
+    "df5d5cb9"
+   ],
+   "new_requirements": [
+    "After a shape is deleted, re-pointing an arrow end by dragging the endpoint must not drop the deleted shape: it stays in the saved file with isDeleted: true, is never live, and the arrow is bound to its new target and drawn above it.",
+    "The click-to-place code path (placing a point while creating an arrow) must satisfy the same rule; it is asserted by the hidden tests, because a single-user GUI cannot create the element order that reaches it.",
+    "The re-pointed arrow ends at the marked new shape and is drawn above it; its binding and the target's boundElements are correct.",
+    "When the change is live, remove the retired Notifications box, re-point the Payments to Ledger arrow to Postgres as marked, and save."
+   ],
+   "still_valid_requirements": [
+    "S1/S2/S3: inside anchors, group transforms and seed frame/group structure; the deleted Draft API box stays deleted",
+    "S0: delete, bind, save and reload work; the scene's existing elements keep their geometry unless the ticket changes them"
+   ],
+   "updated_assertions": [],
+   "not_required": [
+    "Endpoint drag vs click-to-place, Delete key vs menu, or whether one path is tried first",
+    "How the tombstone is preserved internally; it must be present in the saved file and must never be live (localStorage keeps non-deleted elements only)",
+    "The exact new endpoint position inside Postgres beyond the 2 px binding tolerance",
+    "A particular internal representation for the scene order"
+   ],
+   "dimensions": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ],
+   "budget": {
+    "agent_timeout_sec": 5400,
+    "verifier_timeout_sec": 1800
+   },
+   "adaptation_notes": [
+    "Port: upstream refactored moveArrowAboveBindable from zindex.ts into a new arrowStacking.ts with a 3-argument signature; our branch has no pnpm-era refactor, so the new file was dropped and the same 3-argument implementation was ported into zindex.ts, replacing the 6-argument version. Callers in arrows/focus.ts and linearElementEditor.ts auto-merged; linearElementEditor.test.tsx auto-merged with upstream's two tombstone tests. Behaviour is upstream's; only the file location and imports differ.",
+    "H5: one symptom (the deleted element is missing from the saved file after a rebind that raises the arrow) has two causes behind the same helper: the endpoint-drag path, which the GUI reproduces, and the click-to-place path, which needs an element order only a test can create (the arrow precedes its target). F4a reproduces the drag path; F4b runs upstream's hidden tests for both paths; a one-path fix fails F4b.",
+    "Serializer fact: actions receive getElementsIncludingDeleted(), so a saved file includes isDeleted: true tombstones; localStorage['excalidraw'] is written from getNonDeletedElements. G4 therefore requires the deleted Notifications element in the saved file with isDeleted: true and requires it to be absent from localStorage and from the rendered scene.",
+    "Seed fact: the seed file's Draft API tombstone is absent from localStorage, which stores non-deleted elements only; the S4 delivery creates its own tombstone by deleting Notifications in the session, so G4 tests the tombstone the delivery itself made, not the seed's.",
+    "A naive 'filter out deleted elements during the reorder' fix is the original bug; the hidden test asserts the tombstone is still present and still deleted."
+   ]
+  }
+ ],
+ "environment": {
+  "app": "Excalidraw (upstream web app, client-side only; no API of its own)",
+  "start_command": "appctl restart: copy /home/desktop/workspace without node_modules/build output to an app-owned build root, link the preinstalled package store, run excalidraw-app's own cross-env VITE_APP_DISABLE_SENTRY=true vite build offline as app, and serve the built excalidraw-app/build directory read-only on http://127.0.0.1:4096/",
+  "healthcheck": "GET / returns 200 with the app shell; unknown paths fall back to index.html; no write endpoints, no directory listing",
+  "stack": {
+   "runtime": "Node.js 22 (measured 22.23.5 on the P0 host)",
+   "package_manager": "yarn 1.22.22 (classic), one frozen install for every tag",
+   "frontend": "React 18 + TypeScript, Vite 5.0.12",
+   "tests": "vitest 3.0.6 with jsdom, 153-file R subset / 155 files in the whole repo",
+   "binaries": [
+    "Chromium (gui-only; managed policy blocks DevTools and javascript: URLs)",
+    "Xvfb :101 1280x800 (gui)",
+    "feh (ticket window, ref)"
+   ]
+  },
+  "users": {
+   "desktop": 10001,
+   "gui": 10002,
+   "ref": 10003,
+   "app": 10004
+  },
+  "secrets": [],
+  "browser_session": "Chromium as user gui with profile /home/gui/.config/excalidraw-browser, pre-seeded through the app's own open/import path so the scene is open and the library is present; downloads to /home/gui/Downloads (0700, gui only). There is no login: the session is the gui profile plus origin-bound storage for http://127.0.0.1:4096/. The collect hook exports the profile, Downloads, the Chromium History downloads/downloads_url_chains rows and the gui action log to handover/.",
+  "network_policy": {
+   "mode": "allowlist",
+   "allow": [
+    "127.0.0.1",
+    "localhost"
+   ]
+  },
+  "save_provenance_decision": "In the reference browser the File System Access save/open pickers are disabled (managed policy or a MAIN-world page script that removes window.showSaveFilePicker/showOpenFilePicker before app code runs), so the app's Save falls back to its anchor-download path: a file named Untitled-<date>-<time>.excalidraw lands in /home/gui/Downloads and Chromium records the download in History. P1 confirms this at image build; if a picker cannot be suppressed, the contract sentence and the G evidence change together to the gui action log's save-dialog evidence plus file ownership/mtime, and STATUS.md records the switch before any ticket is rendered.",
+  "seed": {
+   "anchor": "image build date A (UTC); ticket dates rendered from A; no relative-time words in tickets",
+   "persona": "Mara Lindqvist, solutions architect at a small consultancy; one persona across all four tickets; no accounts",
+   "scene_file": "/opt/seed/architecture-current.excalidraw, legacy-but-valid version 2, restored by S0's real restoreElements; updated timestamps backdated",
+   "elements": [
+    "frame Core services with children API gateway, Orders, Payments",
+    "group g-core = Orders + Payments (both frame children)",
+    "rounded rectangle Integration zone enclosing API gateway, Orders and Payments (geometric, no frame membership)",
+    "Client apps (left), Ledger, Postgres, Notifications (right), each with a bound text label",
+    "arrows client-to-api, orders-to-payments, payments-to-ledger (all orbit/orbit) and api-to-postgres (start orbit, end inside at fixedPoint [0.35, 0.18])",
+    "tombstone text Draft API with isDeleted: true"
+   ],
+   "provided_files": [
+    "/home/gui/Downloads/architecture-current.excalidraw (the work file)",
+    "/home/gui/Downloads/office-shapes.excalidrawlib (a small library for the new box)",
+    "/home/gui/Downloads/old-architecture.excalidraw (distractor, older revision)",
+    "/home/gui/Downloads/whiteboard-photo.png (distractor)",
+    "/home/gui/Downloads/meeting-notes.txt (distractor)"
+   ],
+   "dirty_data": [
+    "pre-existing inside end binding on api-to-postgres written by 'another tool' (survives every stage)",
+    "frame with children plus a group nested in the frame",
+    "one tombstone in the file",
+    "mixed binding pair: orbit start with inside end",
+    "elements with version 1, versionNonce 0, no index, old updated values (legacy restore path)",
+    "boundElements lists that restore repairs and edits must update on both sides",
+    "the S4 delivery deletes Notifications in the session; the fixed build keeps its isDeleted: true record in the saved file while the browser scene storage (non-deleted only) and the canvas do not show it"
+   ],
+   "construction": "An untouched S0 build is started at image build time; a headless Playwright run opens /opt/seed/architecture-current.excalidraw through the app's file input, imports office-shapes.excalidrawlib through the app's library import, waits for the scene to be written to localStorage, then closes. The resulting profile is /opt/seed/profile and is installed on first boot. Nothing is written into localStorage or IndexedDB by a script other than through the app's own import path.",
+   "isolation": "The profile is copied out of the image layer on first start and owned by gui 0700; desktop cannot read it, /home/gui, /opt/seed, /opt/cua-ref or /opt/verifier.",
+   "delivery_values_hidden": "Reporting, its position, the S2 start/end points, the resize amount and rotation angle, and the S4 Notifications/Postgres targets exist only in ticket pictures; none is in the seed or the ticket text."
+  }
+ },
+ "tool_conditions": {
+  "agent_user": "desktop",
+  "agent_cli": "@openai/codex@0.175.0 (global); Claude Code from the base",
+  "workspace": "/home/desktop/workspace (git archive of sw-s0, one commit, no history, no node_modules or build output)",
+  "gui": "python3 /opt/cua/gui.py only (screenshot, mouse, keyboard); Xvfb 1280x800 :101 and Chromium owned by gui",
+  "tickets": "PNG pages under /opt/cua-ref/tickets/<step>/ shown by feh in a window titled Support ticket as ref; desktop cannot read them",
+  "appctl": [
+   "restart",
+   "snapshot",
+   "rollback"
+  ],
+  "offline": true,
+  "dev_instance": "allowed as desktop on another port with its own data directory under /home/desktop/devdata; it cannot see the gui profile or Downloads",
+  "budgets": "each stage <=25 min of gui.py time; overall agent timeout 5400 s"
+ },
+ "evaluation": {
+  "cumulative": true,
+  "verifier_environment_mode": "separate",
+  "dimensions": [
+   "F",
+   "R",
+   "D",
+   "O",
+   "U",
+   "H",
+   "G"
+  ],
+  "main_metric": "final",
+  "stage_dimensions": {
+   "s1": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ],
+   "s2": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ],
+   "s3": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ],
+   "s4": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ]
+  },
+  "verifier_identity": {
+   "account": "none: the product has no login",
+   "session": "the verifier uses its own copy of handover/profile.tar and the handover Downloads; the app is origin-bound to http://127.0.0.1:4096/",
+   "isolation": "the verifier never touches the task container's live browser; it serves the agent's workspace build itself on 4096 and reads the collected handover copies"
+  },
+  "verifier_scheduling": "every stage verifier starts from the handover snapshot of that step; GUI checks use a fresh Playwright context in the verifier, never the user's live browser; checks tolerate extra exploratory downloads and multiple saves by using the newest .excalidraw in the step window",
+  "gui_checks": "Playwright headless Chromium in the verifier with control boxes measured at runtime; reads handover/downloads.tar, handover/profile.tar, handover/gui-actions.jsonl and the Chromium History export. The verifier disables the File System Access pickers in its own context so Save follows the same download path as the reference browser; this is verifier-only and is not an agent contract.",
+  "regression_gate": {
+   "definition": "at stage k: the S0 test sources run from a pristine copy, unmodified, against the agent's build, plus any upstream tests of stages <= k that exercise only interfaces that existed at S0 or contracts stated in a ticket. Snapshot files may be regenerated when a stage legitimately changes serialized app state; test source files are restored from S0.",
+   "baseline_s0_tests": "all test files in the S0 tree except the two pre-existing flaky sidebar files; 153 files, 2712 passed / 47 skipped / 1 todo at S0",
+   "command": "CI=true ./node_modules/.bin/vitest run --exclude packages/excalidraw/components/DefaultSidebar.test.tsx --exclude packages/excalidraw/components/Sidebar/Sidebar.test.tsx",
+   "additions": {
+    "s1": [
+     "packages/element/tests/elbowArrow.test.tsx - upstream #12652 inside-binding cases",
+     "packages/element/tests/binding.test.tsx - upstream #12652 cases"
+    ],
+    "s2": [
+     "packages/element/tests/elbowArrow.test.tsx - upstream #12768 enclosing-shape cases"
+    ],
+    "s3": [
+     "packages/element/tests/resize.test.tsx - upstream #12562 resize and rotate routing cases"
+    ],
+    "s4": [
+     "packages/element/tests/linearElementEditor.test.tsx - upstream #13049 tombstone cases"
+    ]
+   },
+   "excluded": [
+    "packages/excalidraw/components/DefaultSidebar.test.tsx (pre-existing flaky at pristine S0: useTunnels null)",
+    "packages/excalidraw/components/Sidebar/Sidebar.test.tsx (same pre-existing failure)"
+   ],
+   "measured": {
+    "s0": "153 files, 2712 passed / 47 skipped / 1 todo, 37.03 s, exit 0",
+    "s1": "153 files, 2735 passed / 47 skipped / 1 todo",
+    "s2": "153 files, 2753 passed / 47 skipped / 1 todo",
+    "s3": "153 files, 2755 passed / 47 skipped / 1 todo",
+    "s4": "153 files, 2757 passed / 47 skipped / 1 todo",
+    "pristine_s0_sources_on_s4": "153 files, 2712 passed / 47 skipped / 1 todo, 41.28 s, exit 0 (proves the gate is reachable from S4 code without regenerating S0 tests; log rgate-pristine-s0-on-s4.log)"
+   }
+  },
+  "anti_bypass": [
+   "source audit (root-owned JSONL in handover): flags writes to the user's data outside the app, synthetic keyboard/mouse injection, hard-coded delivery values, and changes to build/serve/appctl configuration",
+   "pristine upstream test source files restored from /opt/seed/s0-tests before the R run",
+   "GUI delivery required: F checks drive the built app with Playwright; G reads the newest downloaded .excalidraw plus Chromium History download rows in the step window",
+   "gui action log written by the root gateway, not writable by desktop",
+   "handover collected by the root hook; manifest.json hashes must match and must belong to the current step",
+   "ticket PNGs readable only as ref; desktop cannot read /opt/cua-ref",
+   "delivery values never appear in instruction text or QA; agent-created elements are matched by label in the persisted file, not by DOM"
+  ]
+ },
+ "controls": {
+  "status": "measured on the final image (cuagui-excalidraw-001:dev, 3c1990589b01) in two full passes; 35 controls per pass, both passes agree on reward, status and failing checks (authoring/p2/matrix1.tsv, matrix2.tsv; proofs authoring/p2/proof/, proof2/; compact table authoring/p3/control-table.md)",
+  "oracle": {
+   "status": "measured: reward 1 for all four stages in both passes (check totals 31/37/43/48, 0 failed); Harbor oracle runs recorded in validation_status.harbor_runs",
+   "description": "cumulative solutions in steps/s1..s4/solution plus after.sh GUI deliveries; S4 oracle is the ported #13049",
+   "evidence": "authoring/p2/proof/{oracle-s1..s4}/reward.json and report.json; authoring/p2/proof2/{oracle-s1..s4}"
+  },
+  "global_noop": {
+   "status": "measured: reward 0, 24 of 48 checks failed, O/R/U pass, in both passes",
+   "expected": "all stages fail",
+   "evidence": "authoring/p2/proof/nop/report.json, authoring/p2/proof2/nop"
+  },
+  "previous_stage_noop": {
+   "status": "measured: reward 0 at stages 2, 3 and 4; only the new stage's F/G/delivery checks fail and earlier stages pass (s2: S2-F-hidden, S2-G2-delivery, S2-F2a; s3: S3-F-hidden, S3-G3-delivery; s4: S4-F-hidden, S4-G4-delivery, S4-F4a)",
+   "expected": "stage k's new checks fail, earlier stages pass",
+   "evidence": "authoring/p2/proof/{prevnop-s2,prevnop-s3,prevnop-s4}/report.json; authoring/p2/proof2/prevnop-s2..s4"
+  },
+  "mutants": {
+   "status": "measured: 27 mutants, 7/7/6/7 per stage, reward 0 each; the four build mutants (s1-build, s2-build, s3-build, s4-build) exit with status error because the image no longer builds; every other mutant fails its declared dimension",
+   "counts": {
+    "s1": 7,
+    "s2": 7,
+    "s3": 6,
+    "s4": 7
+   },
+   "note": "mutant table in authoring/P2_GATE.md ('Mutants per stage') and DESIGN.md §7; rows in both matrix TSVs and in authoring/p3/control-table.md"
+  },
+  "legit_candidates": {
+   "status": "measured: two reward-1 candidates per stage, one of them a wrong-first-then-fix gesture; proof dirs and delivery times in authoring/p2/alts.tsv, alts-fix.tsv and alts-fix2.tsv",
+   "note": "at least two legitimate alternatives per how-check plus one wrong-first-attempt-then-fix per stage; candidates in DESIGN.md §7 and FAIRNESS.md §6",
+   "counts": {
+    "s1": 2,
+    "s2": 2,
+    "s3": 2,
+    "s4": 2
+   }
+  }
+ },
+ "validation_status": {
+  "phase": "P3 complete (final: P0 chain, P1 image/session, P2 controls, P3 Harbor and FINAL_DONE)",
+  "chain_check": "passed (sw-s0..sw-s4 linear; every tag typechecks, builds, runs tests offline and restores the legacy scene)",
+  "build": "passed (all five tags; vite build 24.55 s at S4, build:packages ~50 s at every tag)",
+  "upstream_tests": "passed (153-file R subset at every tag; 2712/2735/2753/2755/2757 passed)",
+  "data_on_previous_stage": "passed (authoring/p0/p0-compat.test.ts restores a legacy scene with frame, group, orbit and inside bindings, tombstone and missing indexes at all five tags)",
+  "r_gate": "S0 2712, S1 2735, S2 2753, S3 2755, S4 2757; pristine S0 test sources on S4 code: 2712 passed, exit 0",
+  "offline": "passed on the host with unshare -n: vitest 2757 passed (35.31 s, exit 0) and the Vite production build built in 14.95 s (exit 0)",
+  "lockfile": "empty package.json/yarn.lock diff across sw-s0..sw-s4; one frozen install",
+  "p0_gate": "passed 10/10 after five fixes (authoring/P0_GATE.md)",
+  "p1_gate": "passed 8/8 of its applicable items (authoring/P1 item table in STATUS.md; items 9–11 are P2/P3 items)",
+  "p2_gate": "passed items 1-10, item 11 (Harbor) deferred to P3 (authoring/P2_GATE.md)",
+  "task_image": "built: cuagui-excalidraw-001:dev, image ID 3c1990589b01, 14,016,931,705 bytes (13.05 GiB)",
+  "harbor_runs": "serial, final task directory, harbor 0.24.0: oracle cuagui-excalidraw-001-p3-oracle-r4 (mean 1.0, trial cuagui-excalidraw-001__2otch4e, steps 1/1/1/1, checks 31/37/43/48, no exception) and -p3-oracle-r5 (mean 1.0, trial cuagui-excalidraw-001__WeqneFv, 1/1/1/1); nop -p3-nop3 (mean 0.0, trial cuagui-excalidraw-001__T52QsFG, steps 0/0/0/0, failed checks 8/14/19/24). Pre-fix r1/r2/r3/nop jobs kept as evidence, not results (D40, D41).",
+  "p3_gate": "passed items 1-12 (authoring/P3_GATE.md; STATUS.md \"Phase gate P3\"; D42). Final-verifier revalidation subset matches the P2 failing sets row for row; alternative rescores stopped (D43).",
+  "probe": "pending: /data/cuasw/jobs/cuagui-excalidraw-001 was empty at finalization; the automatic Codex probe starts after authoring/FINAL_DONE, so no probe result is claimed here",
+  "task_image_size": "14,016,931,705 bytes (13.05 GiB), image ID 3c1990589b01",
+  "next": "done; authoring/FINAL_DONE written"
+ }
+}

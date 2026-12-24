@@ -1,0 +1,7 @@
+*
+!Dockerfile*
+!*.py
+!*.sh
+!demo.html
+!code.deb
+!evolution-requirements.txt

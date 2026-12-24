@@ -1,0 +1,11 @@
+# Build once, then build the task images offline from this image.
+# The desktop runtime (Chromium, VS Code, X11, gui.py) comes from runtime/build.sh.
+ARG BASE_IMAGE=cua-local:agent-recording
+FROM ${BASE_IMAGE}
+USER root
+COPY evolution-requirements.txt /opt/cua-evolution-requirements.txt
+RUN python3 -m pip install --no-cache-dir --break-system-packages -r /opt/cua-evolution-requirements.txt
+# Playwright launches the already installed Chromium; no browser download is used.
+ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 CUA_RECORD=0
+USER desktop
+WORKDIR /home/desktop/workspace

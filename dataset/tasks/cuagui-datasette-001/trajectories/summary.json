@@ -1,0 +1,492 @@
+{
+ "task_id": "cuagui-datasette-001",
+ "host": "main",
+ "meta": {
+  "task_id": "cuagui-datasette-001",
+  "host": "main",
+  "harbor_task_bytes": 14081421,
+  "harbor_task_files": 609,
+  "domain": "web",
+  "provenance": {
+   "repo": "https://github.com/simonw/datasette",
+   "license": "Apache-2.0",
+   "baseline_commit": "302f60aa7d7493cc32a9a1c3d7850ed785864480",
+   "baseline_date": "2026-12-01",
+   "chain_key": "simonw/datasette:3160-3163-3165-3225extract"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "A season file of any size",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "simonw/datasette PR #3160",
+     "stage commit 67830a56e6238a1df9f8e812e0b5d25efb65fc43"
+    ],
+    "n_new_requirements": 6
+   },
+   {
+    "stage": "s2",
+    "title": "Readable species and sites",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "simonw/datasette PR #3165 (label templates and set-label-column)",
+     "simonw/datasette PR #3163 (label detection order fix)",
+     "stage commits 023558c3c64d41d6eff226a881a46b991d8e200f and 079bfb5b3aef13518a166dcc02cf862b387ee556"
+    ],
+    "n_new_requirements": 6
+   },
+   {
+    "stage": "s3",
+    "title": "Inspector list and species revision",
+    "source_type": "upstream_pr_adapted",
+    "upstream_refs": [
+     "simonw/datasette PR #3225 (extract columns)",
+     "upstream merge 38b5cfbdd19b8576df9bd8f81e0a5b21d425e16e (first parent 421d60ec, second parent ce060236)",
+     "stage commit 1c5a82cd172b6466fc853669df30cbe4327ed9ea"
+    ],
+    "n_new_requirements": 10
+   }
+  ],
+  "workflow_version": "cua-stackweave-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 2400.0,
+  "steps": [
+   "s1-season-file",
+   "s2-readable-trees",
+   "s3-inspector-list"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE",
+   "FINAL_DONE.probe1"
+  ],
+  "n_runs": 2,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-datasette-001-codex-1",
+    "trial_dir_name": "cuagui-datasette-001__Gp29xQr",
+    "started_at": "2026-12-16T07:26:44.128637Z",
+    "finished_at": "2026-12-16T07:27:23.686579Z",
+    "exception": {
+     "type": "NonZeroAgentExitCodeError",
+     "message": "Command failed (exit 100): apt-get update && apt-get install -y nodejs npm\nstdout: Ign:1 http://deb.debian.org/debian bookworm InRelease\nIgn:2 http://deb.debian.org/debian bookworm-updates InRelease\nIgn:3 http://deb.debian.org/debian-security bookworm-security InRelease\nIgn:1 http://deb.debian.org/debian bookworm InRelease\nIgn:2 ht ... [528 chars truncated] ... tp://deb.debian.org/debian-security bookworm-security InRelease\n  Connection failed [IP: 199.232.114.132 80]\nReading package lists...\nW: Failed to fetch http://deb.debian.org/debian/dists/bookworm/InRelease  Connection failed [IP: 140.2",
+     "occurred_at": "2026-12-16T07:27:12.317151Z"
+    },
+    "final_reward": null,
+    "cost_usd": 0.0,
+    "n_input_tokens": 0,
+    "n_cache_tokens": 0,
+    "n_output_tokens": 0,
+    "package_files": 0,
+    "package_bytes": 0
+   },
+   {
+    "run": "run-2",
+    "job": "cuagui-datasette-001-codex-2",
+    "trial_dir_name": "cuagui-datasette-001__iFuPywk",
+    "started_at": "2026-12-16T09:05:31.059718Z",
+    "finished_at": "2026-12-16T10:02:56.745171Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 35.9365,
+    "n_input_tokens": 38884055,
+    "n_cache_tokens": 36661765,
+    "n_output_tokens": 87337,
+    "package_files": 43,
+    "package_bytes": 26471212
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-datasette-001__Gp29xQr",
+   "started_at": "2026-12-16T07:26:44.128637Z",
+   "finished_at": "2026-12-16T07:27:23.686579Z",
+   "task_checksum": "687d88fd57c65bae3faaa977595143b2c589a5cf136c0339531df99274249bc5",
+   "exception": {
+    "type": "NonZeroAgentExitCodeError",
+    "message": "Command failed (exit 100): apt-get update && apt-get install -y nodejs npm\nstdout: Ign:1 http://deb.debian.org/debian bookworm InRelease\nIgn:2 http://deb.debian.org/debian bookworm-updates InRelease\nIgn:3 http://deb.debian.org/debian-security bookworm-security InRelease\nIgn:1 http://deb.debian.org/debian bookworm InRelease\nIgn:2 ht ... [528 chars truncated] ... tp://deb.debian.org/debian-security bookworm-security InRelease\n  Connection failed [IP: 199.232.114.132 80]\nReading package lists...\nW: Failed to fetch http://deb.debian.org/debian/dists/bookworm/InRelease  Connection failed [IP: 140.2",
+    "occurred_at": "2026-12-16T07:27:12.317151Z"
+   },
+   "final_reward": null,
+   "steps": [],
+   "cost_usd": 0.0,
+   "n_input_tokens": 0,
+   "n_cache_tokens": 0,
+   "n_output_tokens": 0,
+   "agent_info": {
+    "name": "codex",
+    "version": "unknown",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-datasette-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-datasette-001/cuagui-datasette-001-codex-1",
+   "trial_dir_name": "cuagui-datasette-001__Gp29xQr",
+   "package_files": 0,
+   "package_bytes": 0,
+   "package_stages": [],
+   "valid": false,
+   "duration_min": 0.7
+  },
+  {
+   "trial_name": "cuagui-datasette-001__iFuPywk",
+   "started_at": "2026-12-16T09:05:31.059718Z",
+   "finished_at": "2026-12-16T10:02:56.745171Z",
+   "task_checksum": "db973f431a3e8193e6c473a9858edc30fbdfa24c53642b134ffebfe99f771bba",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-season-file",
+     "reward": 0,
+     "cost_usd": 3.9958,
+     "input_tokens": 3136999,
+     "cache_tokens": 2838472,
+     "output_tokens": 11805,
+     "agent_started_at": "2026-12-16T09:05:55.684237Z",
+     "agent_finished_at": "2026-12-16T09:22:54.410637Z",
+     "verifier_started_at": "2026-12-16T09:23:38.670190Z",
+     "verifier_finished_at": "2026-12-16T09:25:12.526913Z",
+     "exception": null,
+     "checks_total": 19,
+     "checks_passed": 18,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "ui-import-dialog",
+       "dimension": "G",
+       "message": "TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded. | Traceback (most recent call last):   File \"/tests/harness.py\", line 107, in check     function(*args)   File \"/tests/checks_ui.py\", line 230, in check_ui_import_dialog     pa"
+      }
+     ],
+     "trajectory": {
+      "steps": 59,
+      "agent_steps": 48,
+      "tool_calls": 47,
+      "total_steps_reported": 59,
+      "total_prompt_tokens": 3136999,
+      "total_completion_tokens": 11805,
+      "total_cached_tokens": 2838472,
+      "total_cost_usd": 3.9958048
+     },
+     "n_tool_calls": 47,
+     "n_gui_calls": 8,
+     "duration_min": 17.0
+    },
+    {
+     "name": "s2-readable-trees",
+     "reward": 1,
+     "cost_usd": 12.4626,
+     "input_tokens": 14166099,
+     "cache_tokens": 13429134,
+     "output_tokens": 29881,
+     "agent_started_at": "2026-12-16T09:25:16.257503Z",
+     "agent_finished_at": "2026-12-16T09:42:31.883708Z",
+     "verifier_started_at": "2026-12-16T09:43:13.648905Z",
+     "verifier_finished_at": "2026-12-16T09:44:16.071000Z",
+     "exception": null,
+     "checks_total": 24,
+     "checks_passed": 24,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 148,
+      "agent_steps": 115,
+      "tool_calls": 113,
+      "total_steps_reported": 148,
+      "total_prompt_tokens": 14166099,
+      "total_completion_tokens": 29881,
+      "total_cached_tokens": 13429134,
+      "total_cost_usd": 12.46261359999999
+     },
+     "n_tool_calls": 113,
+     "n_gui_calls": 10,
+     "duration_min": 17.3
+    },
+    {
+     "name": "s3-inspector-list",
+     "reward": 0,
+     "cost_usd": 19.4781,
+     "input_tokens": 21580957,
+     "cache_tokens": 20394159,
+     "output_tokens": 45651,
+     "agent_started_at": "2026-12-16T09:44:19.819205Z",
+     "agent_finished_at": "2026-12-16T09:59:26.470591Z",
+     "verifier_started_at": "2026-12-16T10:00:24.860849Z",
+     "verifier_finished_at": "2026-12-16T10:02:56.739748Z",
+     "exception": null,
+     "checks_total": 31,
+     "checks_passed": 27,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 0,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "inspectors-label",
+       "dimension": "D",
+       "message": "the saved label renders 'Miguel Santos', expected the common name 'Miguel Santos (Parks)'"
+      },
+      {
+       "id": "extract-preview",
+       "dimension": "F",
+       "message": "the preview refused a valid extraction: {'ok': True, 'can_extract': False, 'table': 'probe_extract_dest', 'table_exists': True, 'fk_column': 'probe_extract_dest_id', 'columns': ['name', 'agency'], 'distinct_count': 9, 'new_row_count': 3, 'n"
+      },
+      {
+       "id": "extract-confirm",
+       "dimension": "F",
+       "message": "the confirmed extraction returned HTTP 400: {'ok': False, 'error': 'Fill the missing values in 1 source rows before extracting.', 'errors': ['Fill the missing values in 1 source rows before extracting.'], 'status': 400}"
+      },
+      {
+       "id": "ui-extract-column",
+       "dimension": "G",
+       "message": "timed out after 90s waiting for the dialog to preview the planned extract"
+      }
+     ],
+     "trajectory": {
+      "steps": 218,
+      "agent_steps": 180,
+      "tool_calls": 176,
+      "total_steps_reported": 218,
+      "total_prompt_tokens": 21580957,
+      "total_completion_tokens": 45651,
+      "total_cached_tokens": 20394159,
+      "total_cost_usd": 19.47808759999999
+     },
+     "n_tool_calls": 176,
+     "n_gui_calls": 13,
+     "duration_min": 15.1
+    }
+   ],
+   "cost_usd": 35.9365,
+   "n_input_tokens": 38884055,
+   "n_cache_tokens": 36661765,
+   "n_output_tokens": 87337,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-2",
+   "job": "cuagui-datasette-001-codex-2",
+   "job_dir": "/data/cuasw/jobs/cuagui-datasette-001/cuagui-datasette-001-codex-2",
+   "trial_dir_name": "cuagui-datasette-001__iFuPywk",
+   "package_files": 43,
+   "package_bytes": 26471212,
+   "package_stages": [
+    "s1-season-file",
+    "s2-readable-trees",
+    "s3-inspector-list"
+   ],
+   "valid": true,
+   "duration_min": 57.4
+  }
+ ],
+ "controls": [
+  {
+   "job": "p3-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-datasette-001__Z6JaT3c",
+     "started_at": "2026-12-16T02:28:42.690099Z",
+     "finished_at": "2026-12-16T02:37:07.334488Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-season-file",
+      "s2-readable-trees",
+      "s3-inspector-list"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "p3-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-datasette-001__U2ke7os",
+     "started_at": "2026-12-16T00:11:11.064934Z",
+     "finished_at": "2026-12-16T00:18:36.455085Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-season-file",
+      "s2-readable-trees",
+      "s3-inspector-list"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "p3-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-datasette-001__qp56G5k",
+     "started_at": "2026-12-16T01:49:40.139760Z",
+     "finished_at": "2026-12-16T01:51:19.843363Z",
+     "exception": "CancelledError",
+     "final_reward": null,
+     "rewards": [
+      null
+     ],
+     "steps": [
+      "s1-season-file"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "p3-oracle-3",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-datasette-001__GeXyAVP",
+     "started_at": "2026-12-16T02:06:35.400824Z",
+     "finished_at": "2026-12-16T02:16:31.501076Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-season-file",
+      "s2-readable-trees",
+      "s3-inspector-list"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "p3-oracle-4",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-datasette-001__W7Fu8Ez",
+     "started_at": "2026-12-16T02:18:12.638545Z",
+     "finished_at": "2026-12-16T02:28:16.026366Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-season-file",
+      "s2-readable-trees",
+      "s3-inspector-list"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "p4-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-datasette-001__r42vx27",
+     "started_at": "2026-12-16T08:49:09.401994Z",
+     "finished_at": "2026-12-16T08:57:23.239023Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-season-file",
+      "s2-readable-trees",
+      "s3-inspector-list"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "p4-oracle-1",
+   "role": "oracle",
+   "trials": []
+  },
+  {
+   "job": "p4-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-datasette-001__eTVKkwS",
+     "started_at": "2026-12-16T08:34:57.040578Z",
+     "finished_at": "2026-12-16T08:44:52.674787Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-season-file",
+      "s2-readable-trees",
+      "s3-inspector-list"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": []
+}

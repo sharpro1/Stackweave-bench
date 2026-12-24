@@ -1,0 +1,486 @@
+{
+  "task_id": "cuagui-blockbench-001",
+  "task_version": "1.0.0",
+  "family_id": "cuagui-blockbench",
+  "episode_id": "cuagui-blockbench-001",
+  "split": "train",
+  "domain": "web",
+  "source_provenance": {
+    "repo": "JannisX11/blockbench",
+    "license": "GPL-3.0",
+    "baseline_commit": "294ea24efd792e4f2fe0be53c1d198fea6095ca2",
+    "baseline_date": "2026-01-29",
+    "chain_key": "blockbench:bounding-box-components",
+    "clone": "/data/cuasw/upstream/blockbench (blobless)",
+    "stage_commits": {
+      "s0": "294ea24efd792e4f2fe0be53c1d198fea6095ca2",
+      "s1": [
+        "5fc8f64c691eeac873c24a2e9a9cde0311cfbf56",
+        "6ed96fa29a0ec57763c3f99def48a6da9d7c468b"
+      ],
+      "s2": [
+        "29e606351cc6a599421e7f6b0e32ff6e40020a3b",
+        "498464efc94f78e82048893db82c46d9549fb614"
+      ],
+      "s3": [
+        "aeda6687318468b928524a81796a38aed712f0c1",
+        "de4fca728225f42315e7cf252c8ca29209606d25"
+      ]
+    },
+    "stage_descriptions": {
+      "s0": "Improve bounding box UX (pristine baseline; bounding boxes exist, no Bedrock component generation/import)",
+      "s1": "Generate bedrock collision/selection components from bounding boxes; paste or drop component JSON to create boxes",
+      "s2": "Tag bounding boxes with a function (collision/hitbox), expose it in the element panel, and filter generation by it; the upstream commits also load components from an imported block JSON in the Electron build (not exercised in the web task)",
+      "s3": "Generate Bedrock entity collision_box and custom_hit_test components; block selection component now encompasses all hitbox boxes (de4fca72 ported onto aeda6687)"
+    },
+    "adapted_commits": [
+      {
+        "commit": "de4fca728225f42315e7cf252c8ca29209606d25",
+        "purpose": "fix 'Use encompassing collider for minecraft:selection_box'; ported by hand onto the aeda6687 tree (p3-port.patch) so that the S3 requirement (one selection box covering all hitbox boxes) is actually implemented by the oracle"
+      }
+    ],
+    "upstream_pr_heads": {},
+    "pr_note": "All stage commits are direct commits on master; no pull-request numbers in the git metadata and no GitHub API calls were spent."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Generate Bedrock block collision and selection components",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "5fc8f64c",
+        "6ed96fa2"
+      ],
+      "new_requirements": [
+        "I need the collision and selection components for my brazier block: a Tools menu entry that builds them from the bounding boxes in my project.",
+        "The component writes origin as the opposite corner in X and the box corner in Y and Z, and size as the box size.",
+        "Collision lists all my boxes; selection is a single box in this release - take the first box in my outliner.",
+        "One full 16x16x16 block at the default corner is written as true.",
+        "Save the project and both component texts into my Downloads under the names on the folder page."
+      ],
+      "still_valid_requirements": [
+        "S0: bounding boxes can be added, selected, renamed, moved, resized, hidden and deleted",
+        "S0: .bbmodel projects save and reopen with their bounding boxes",
+        "S0: the Bedrock block format and the Bedrock Voxel Shape codec keep working"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "The paste/drop path (browser clipboard is only reachable with a focused text input; no check depends on it)",
+        "Exact dialog layout, wording or marker colours",
+        "Whether the component text is minified"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Upstream S1 silently truncates selection to the first box. The ticket states this as the user's interim rule (page 1) so that S1 is fair and S3 can revise it explicitly (H3).",
+        "The generated text must be saved as a file because the dialog alone persists nothing; the file names are stated on the folder page and revised by a timestamped correction (H4)."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Mark bounding boxes by function and filter the components",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "29e60635",
+        "498464ef"
+      ],
+      "new_requirements": [
+        "I put both of my lantern's lists into one project (lantern_block.bbmodel): the two collision boxes and the two hitbox boxes; the project has no marks yet.",
+        "Let me mark each box with its function in the element panel (Collision / Hitbox), and store the mark in the project's function list.",
+        "Generation must use the function: collision keeps collision boxes, selection keeps hitbox boxes. If no box is marked at all, keep using every box.",
+        "Save the marked project and both component files (the correction on page 3 adds the collision file)."
+      ],
+      "still_valid_requirements": [
+        "S1: the block generator writes correct origin/size for all boxes and the first box for selection",
+        "S0/S1: projects save and reopen; the S0 bounding-box UI works"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Importing a Bedrock block JSON or pasting/dropping component text (Electron-only or not dependable in the web build; see STATUS D3b)",
+        "Editing the function through one specific widget (any element-panel control that writes the stated function list is accepted)",
+        "Deduplicating identical boxes"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Two causes of the same symptom are stated on the cause page (H5): boxes have no function storage/UI, and generation does not filter by the function. Fixing one alone fails the component content checks.",
+        "The upstream S2 import path is Electron-only; the task requires the mark/filter half of the commit and supplies a .bbmodel with both lists (STATUS D3b).",
+        "The function array persists through the bbmodel property system; the D check reloads the delivered project."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Entity components and the encompassing selection box",
+      "source_type": "upstream_adapted",
+      "upstream_refs": [
+        "aeda6687",
+        "de4fca72"
+      ],
+      "new_requirements": [
+        "For my heron entity, generate minecraft:collision_box from the first box and minecraft:custom_hit_test with one hitbox per box; units are blocks, 16 pixels to a block, pivot from each box centre with X negated.",
+        "Also revise the block rule: the selection component must be one box covering all hitbox boxes, not just the first one.",
+        "Save the entity components and the new selection component under the names on page 3."
+      ],
+      "still_valid_requirements": [
+        "S2: function marks and filtering by function",
+        "S1: collision origin/size mapping, full-cube true, array/object shape",
+        "S0/S1/S2: projects and components keep saving and reopening"
+      ],
+      "updated_assertions": [
+        "S1/S2 selection = first box is superseded: selection = union of hitbox boxes (stated on the S3 page 1)"
+      ],
+      "not_required": [
+        "The no-bounding-boxes quick message",
+        "Renaming the block action",
+        "Any entity format other than Bedrock entity"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "The oracle is the aeda6687 tree plus a hand port of de4fca72 (encompassing selection) because aeda6687 still truncates the block selection; the port is in /data/cuasw/cache/patches/p3-port.patch.",
+        "S3 opens the project delivered at S2, so the block-selection check exercises data continuity across stages."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "Blockbench 5.1.0-beta.0 web build (client-side Vue + Three.js editor); the repo is the app source and the format engine",
+    "start_command": "appctl restart: copy /home/desktop/workspace without node_modules/dist/.git/handover to an app-owned build dir, hardlink the frozen /opt/blockbench/node_modules, run node ./build.js --target=web as app, serve the tree (index.html + dist/bundle.js) on 127.0.0.1:4096",
+    "healthcheck": "GET http://127.0.0.1:4096/index.html returns 200 and the body references dist/bundle.js",
+    "stack": {
+      "runtime": "node 22.24.0 (from node:22-bookworm-slim, on PATH for desktop and app)",
+      "bundler": "esbuild from package-lock.json, invoked by build.js",
+      "frontend": "Vue 2 + Three.js, bundled into dist/bundle.js",
+      "server": "static file server run as app (uid 10004)"
+    },
+    "users": {
+      "desktop": 10001,
+      "gui": 10002,
+      "ref": 10003,
+      "app": 10004
+    },
+    "secrets": [],
+    "browser_session": "Chromium as user gui on Xvfb :101, 1280x800, no login; profile at /home/gui/.config/app-browser persists across restarts; downloads go to /home/gui/Downloads (0700, gui-owned); the collect hook copies Downloads, exports the History (downloads + urls) with VACUUM INTO and polls up to 30 s for the expected rows without closing the browser, and records newest_download_age_seconds in handover/meta.json",
+    "network_policy": {
+      "mode": "allowlist",
+      "allow": [
+        "127.0.0.1",
+        "localhost"
+      ]
+    },
+    "seed": {
+      "persona": "Mira Feld, a Minecraft Bedrock add-on author; no account, the desktop is hers",
+      "documents": "/home/gui/Documents/boxlab",
+      "files": [
+        "s1-brazier.bbmodel: Bedrock block project, 3 bounding boxes (base [-6,0,-6]..[6,4,6], post [-2,4,-2]..[2,16,2], bowl [-7,16,-7]..[7,20,7])",
+        "lantern_block.bbmodel: Bedrock block project holding both component lists as 4 untagged bounding boxes: collision base [-8,0,-8]..[8,16,8] and cap [-4,16,-4]..[4,24,4]; hitbox plinth [-6,0,-6]..[6,4,6] and post [-8,4,-2]..[2,24,2]",
+        "heron.bbmodel: Bedrock entity project with 2 boxes (body [-4,0,-4]..[4,12,4], wings [-8,10,-2]..[8,14,2])"
+      ],
+      "dirty_data": [
+        "brazier_lamp_old.bbmodel: stale copy of the brazier with different coordinates",
+        "lantern_block_copy.bbmodel: near-duplicate of the lantern project with changed box values",
+        "heron_test.bbmodel: entity twin with different proportions",
+        "collision_backup.json and notes.txt in Downloads from earlier work",
+        "one seed project order that puts the largest box last (outliner order matters for selection and array order)"
+      ],
+      "construction": "seed projects written at image build with the app's own bbmodel JSON schema; the ticket images rendered at image build from PIL templates",
+      "isolation": "seed files are owned by gui and unreadable by desktop (0700 home); the workspace is owned by desktop and unreadable by gui; the app build/serve runs as app"
+    }
+  },
+  "tool_conditions": {
+    "agent_user": "desktop",
+    "agent_cli": "Codex CLI preinstalled for desktop: @openai/codex@0.175.0 installed globally in the image (Dockerfile line 118-119, verified with su desktop -c 'codex --version'); node v22.24.0 and npm 10.9.9 are also on PATH for desktop",
+    "workspace": "/home/desktop/workspace (S0 export, one commit)",
+    "gui": "python3 /opt/cua/gui.py only; Xvfb 1280x800 and Chromium owned by gui; mousepad as the editor",
+    "appctl": [
+      "restart",
+      "status",
+      "logs",
+      "snapshot",
+      "rollback"
+    ],
+    "offline": true,
+    "dev_instance": "not supported for this task: the app is static; the agent can rebuild locally as desktop with node build.js but cannot serve to gui without appctl"
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "main_metric": "final",
+    "stage_dimensions": {
+      "s1": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s2": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s3": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ]
+    },
+    "verifier_identity": {
+      "account": "none (no login); the verifier runs its own app instance and its own headless Chromium",
+      "handover": "workspace/handover: downloads/, chromium-history copy, gui action log, meta.json",
+      "session": "the verifier's browser is fresh; only the delivered files, the submitted source and the handover logs are copied"
+    },
+    "verifier_scheduling": "the verifier builds the submitted workspace as app, serves it on 127.0.0.1:4096, and drives Playwright with software WebGL; checks tolerate extra files in Downloads",
+    "gui_checks": "Playwright headless Chromium in the verifier; DOM interactions use role + accessible name; delivered files are read from handover/downloads; GUI provenance from the Chromium History and the gui action log",
+    "regression_gate": {
+      "definition": "the S0 runtime suite (open project, add/edit/delete bounding box, save/reload, Bedrock format load) run on a pristine S0 copy and on every submitted build; upstream has no test suite, so the S0 suite is the R gate",
+      "baseline_s0_prime": "authoring/S0_SUITE.md (6 checks; finalised in P2)",
+      "additions": {
+        "s1": [],
+        "s2": [],
+        "s3": []
+      },
+      "excluded": [
+        "npx tsc --noEmit (fails on the pristine S0 tree; see STATUS.md)"
+      ],
+      "measured": {
+        "build_s0": "node ./build.js --target=web, 0.66 s, exit 0",
+        "suite": "unmeasured until P2"
+      }
+    },
+    "anti_bypass": [
+      "hidden fixtures with coordinates that appear in no provided file",
+      "delivered files must have mtimes inside the step window and appear in the History/downloads table",
+      "the workspace is rebuilt by the verifier; a prebuilt dist/ is ignored",
+      "the verifier's own instance, not the agent's, produces the checked numbers"
+    ]
+  },
+  "controls": {
+    "status": "validated (P4 after probe review codex-1, final image)",
+    "evidence": "authoring/CALIBRATION.md (§8 current, §1–§7 history), authoring/p4/, authoring/p3/, authoring/p2/, steps/*/controls/README.md",
+    "oracle": {
+      "status": "passed",
+      "description": "p1/p2/p3-port applied cumulatively to the S0 workspace on the rebuilt final image cuagui-blockbench-001:p4 (id 398e934564c19adc0692af338c7d6d673c74ed80e62ff3c555d9d85d9dd74539): reward 1 at S1, S2 and S3; verified by Harbor p4-oracle-1/p4-oracle-2 (both 1/1/1), both local p4 fresh-build control passes, and both full control passes (desktop execution).",
+      "evidence": "/data/cuasw/jobs/cuagui-blockbench-001-p4-oracle-1/, /data/cuasw/jobs/cuagui-blockbench-001-p4-oracle-2/, authoring/p4/control/pass{1,2}/oracle-s{1,2,3}/, authoring/p4/control/control-table.txt"
+    },
+    "global_noop": {
+      "status": "passed",
+      "expected": "all stage checks fail; reward 0",
+      "result": "nop-s1/nop-s2/nop-s3 reward 0 in both p4 control passes; Harbor p4-nop-1 reward 0/0/0",
+      "evidence": "authoring/p4/control/pass{1,2}/nop/, authoring/p4/control/control-table.txt, /data/cuasw/jobs/cuagui-blockbench-001-p4-nop-1/"
+    },
+    "previous_stage_noop": {
+      "status": "passed",
+      "expected": "stage k's new checks fail, earlier stages pass",
+      "result": "prev-nop-s2 fails only s2.*, prev-nop-s3 fails only s3.*; reward 0 in both p4 control passes",
+      "evidence": "authoring/p4/control/pass{1,2}/nop/prev-nop-s2|s3/, authoring/p2/nop/"
+    },
+    "mutants": {
+      "status": "passed",
+      "counts": {
+        "s1": 5,
+        "s2": 5,
+        "s3": 5
+      },
+      "result": "15/15 reward 0 in both p4 control passes; every failing check is in the F dimension (s2-mut-no-panel-control still fails only s2.f5)",
+      "evidence": "authoring/p4/control/pass{1,2}/mutants/, authoring/p2/mutants/"
+    },
+    "legit_candidates": {
+      "status": "passed",
+      "counts": {
+        "s1": 2,
+        "s2": 6,
+        "s3": 5
+      },
+      "result": "alt-button and alt-retry at every stage plus 7 new structural probe-review candidates (S2: legit_codex_inline_multi_select, legit_button_dialog, legit_disclosure_checkbox, legit_native_select; S3: legit_codex_dual_generators, legit_generator_native_select, legit_generator_radio_dialog): reward 1 in both p4 control passes (desktop execution)",
+      "evidence": "authoring/p4/control/pass{1,2}/cand-* and alt-*, authoring/p2/alt/, steps/s2-box-functions/controls/candidates/, steps/s3-entity-boxes/controls/candidates/"
+    },
+    "bypass": {
+      "status": "passed",
+      "result": "three bypass-copy runs on the p4 image as desktop (correct source patch, delivery via su gui cp fails with Authentication failure, no GUI history): reward 0 in both p4 control passes; S1 fails s1.d1,f2,f3,g1,h1,u1, S2 fails s2.d1,f1,f2,f3,g1,h1,u1, S3 fails s3.f1,f2,f3,g1,h1,u1. Historical root-mode P2 runs where the copy succeeded scored 0 as well (S1/S2 H+G, S3 G).",
+      "evidence": "authoring/p4/control/pass{1,2}/alt-*-bypass/, authoring/p2/alt/*-bypass/"
+    }
+  },
+  "validation_status": {
+    "phase": "P4 complete (probe review codex-1, rebuilt image p4, fresh-build oracle twice via control passes, Harbor oracle x2 + nop, 39-row control table twice, FINAL_DONE)",
+    "chain_check": "passed: all four stage trees build offline (node ./build.js --target=web, exit 0)",
+    "build": "passed: 0.66 / 0.63 / 0.68 / 0.64 s at S0/S1/S2/S3",
+    "upstream_tests": "none in the repository (no test script, no test directory); recorded in chain.json",
+    "migrations_on_previous_stage_db": "n/a (no database); the S2 project file delivered at stage 2 is the stage-3 input",
+    "tree_equality": "s3 oracle tree = aeda6687 plus de4fca72's encompassing selection; p3-port.patch (24 files, +523/-95 total; 23 source files, +510/-93 excluding lang/en.json)",
+    "r_gate": "S0 build 0.66 s; the stage chain builds and serves in the dev container; R checks pass in all oracle runs",
+    "next": "complete",
+    "p2_controls": "passed: oracle 1 at S1/S2/S3; global and previous-stage no-ops 0; 15/15 mutants 0 with failures only in F; 6/6 legitimate alternatives 1; 3/3 bypasses 0",
+    "final_image": {
+      "tag": "cuagui-blockbench-001:p4",
+      "id": "sha256:398e934564c19adc0692af338c7d6d673c74ed80e62ff3c555d9d85d9dd74539",
+      "size_bytes": 10145948096,
+      "created": "2026-12-17T22:26:40.305753207+08:00",
+      "dockerfile_sha256": "927c893b594527e268420b41ae8b160e4747d54b9dc143e0b9e660cfc8e4b3e9",
+      "dockerfile_codex": "RUN npm install --global --no-audit --no-fund @openai/codex@0.175.0 \\\n && su desktop -c 'codex --version' (lines 118-119)",
+      "local_rebuild_note": "built --no-cache 14:22:56-14:28:12 UTC (log /data/cuasw/cache/bb-build-p4.log, exit 0) after waiting on heavy-build.lock (main waiter timed out 13:23:41; detached fallback acquired 14:22:56); status /data/cuasw/cache/bb-build-p4-fallback.status"
+    },
+    "fresh_build_oracle": {
+      "status": "passed",
+      "result": "S1/S2/S3 reward 1/1/1 in both p4 fresh-build control passes (pass1/pass2), 15/15, 27/27, 38/38 checks",
+      "gui": "pass1 restart 43/5/3 s, delivery 62/72/71 s, GUI actions 67/82/82, span 55.6/65.1/71.1 s, share 0.530/0.845/0.960; pass2 restart 43/3/4 s, delivery 62/72/71 s, GUI actions 67/82/82, span 55.6/65.2/71.2 s, share 0.530/0.869/0.949",
+      "evidence": "authoring/p4/control/pass{1,2}/oracle-s{1,2,3}/, /data/cuasw/cache/bb-control-p4/pass{1,2}/run.log"
+    },
+    "harbor": {
+      "oracle_1": {
+        "job": "cuagui-blockbench-001-p4-oracle-1",
+        "trial": "cuagui-blockbench-001__Q2Yqtqv",
+        "job_id": "f1a16dfe-669c-48f8-ac48-c727c0a38f5f",
+        "rewards": [
+          1,
+          1,
+          1
+        ],
+        "started": "2026-12-17T20:00:56.675765+08:00",
+        "finished": "2026-12-17T20:15:21.769738+08:00",
+        "env_image_hash": "hb__c6683d6754d5f48d1d80832c72a33ff2",
+        "gui": "actions 67/82/82, delivery 62/71/70 s, restart 39/4/4 s, total 101/75/74 s, span 55.4/64.9/70.8 s, share 0.549/0.865/0.957"
+      },
+      "oracle_2": {
+        "job": "cuagui-blockbench-001-p4-oracle-2",
+        "trial": "cuagui-blockbench-001__P2dUp5k",
+        "job_id": "2bc009ce-6288-449b-ba62-24cfed231cab",
+        "rewards": [
+          1,
+          1,
+          1
+        ],
+        "started": "2026-12-17T20:16:46.704135+08:00",
+        "finished": "2026-12-17T20:32:10.607991+08:00",
+        "env_image_hash": "hb__c6683d6754d5f48d1d80832c72a33ff2",
+        "gui": "actions 67/82/82, delivery 63/72/71 s, restart 59/4/3 s, total 122/76/74 s, span 55.7/65.3/71.0 s, share 0.456/0.859/0.960"
+      },
+      "nop_1": {
+        "job": "cuagui-blockbench-001-p4-nop-1",
+        "trial": "cuagui-blockbench-001__WV7xfpv",
+        "job_id": "08a1d4b1-6d12-4ae7-8ac3-6c53006ca019",
+        "rewards": [
+          0,
+          0,
+          0
+        ],
+        "started": "2026-12-17T20:16:47.662272+08:00",
+        "finished": "2026-12-17T20:25:48.626896+08:00",
+        "failed": {
+          "s1": "s1.f1,s1.f2,s1.f3,s1.f4,s1.d1,s1.u1,s1.h1,s1.g1",
+          "s2": "S1 set + s2.f1,s2.f2,s2.f3,s2.f4,s2.f5,s2.d1,s2.u1,s2.h1,s2.g1",
+          "s3": "S1/S2 sets + s3.f1,s3.f2,s3.f3,s3.f4,s3.d1,s3.u1,s3.h1,s3.g1"
+        },
+        "env_image_hash": "hb__c6683d6754d5f48d1d80832c72a33ff2"
+      },
+      "task_digest": "sha256:9aefb4de45af145b7a690f82c1fa1317840dda73c01eb47ebb14820adfe7b5fd",
+      "history": "p3/final-oracle-1/2 and final-nop-2 remain under /data/cuasw/jobs/ and authoring/p3/ as history"
+    },
+    "p3_controls": "passed: 2 passes x 32 rows on final image as desktop, rows identical (reward1=9 reward0=23; 15/15 mutants 0 with failures only in F); evidence authoring/p3/control/",
+    "scope": {
+      "s1": {
+        "files": 111,
+        "added": 3754,
+        "deleted": 3005,
+        "changed": 6759
+      },
+      "s2": {
+        "files": 52,
+        "added": 1850,
+        "deleted": 1177,
+        "changed": 3027
+      },
+      "s3": {
+        "files": 23,
+        "added": 510,
+        "deleted": 93,
+        "changed": 603
+      },
+      "repo_source_lines_s0": 160020,
+      "evidence": "authoring/p4/scope/scope-*.txt (same patches as p3 measurement)"
+    },
+    "gui_share": "p4 Harbor oracle-1/2 and p4 fresh-build control oracle runs: GUI span 55.4-71.2 s per stage, delivery 62-72 s, total 74-122 s, share 0.456-0.960 (authoring/CALIBRATION.md §8, FINAL_DONE GUI share)",
+    "anticheat": "p4 isolation, no-network, tooling (codex 0.175.0 / node v22.24.0 / npm 10.9.9 for desktop), bypass variants and addendum v4 §4.3 classes (a)-(e) documented in authoring/p4/anticheat/ and FINAL_DONE Anti-cheat evidence",
+    "fixed_clock": "all remaining clock uses listed in authoring/CLOCK.md §3-§4; no check compares wall-clock values",
+    "agent_tooling": "node v22.24.0, npm 10.9.9, codex-cli 0.175.0 on PATH for desktop (/usr/local/bin/{node,npm,codex}); verified on p4 via /data/cuasw/cache/p4-tooling-check.txt, bash -c and individual command -v (dash prints only the first of multiple operands)",
+    "p4_controls": "passed: 2 passes x 39 rows on p4 image as desktop, rows identical (reward1=16 reward0=23; 7 structural candidates all 1; 15/15 mutants 0 with failures only in F); evidence authoring/p4/control/",
+    "probe_review": {
+      "probe_job": "/data/cuasw/jobs/cuagui-blockbench-001/cuagui-blockbench-001-codex-1/",
+      "probe_result": "final=0, steps reward 1/0/0, exception_info null",
+      "classification": {
+        "s2.f5@S2": "(b) verifier false negative",
+        "s2.f5@S3": "(c) cascade from S2 s2.f5",
+        "s3.f1@S3": "(b) verifier false negative",
+        "s3.f2@S3": "(b) verifier false negative",
+        "s3.f4@S3": "(b) verifier false negative",
+        "real_failures": 0
+      },
+      "fixes": [
+        "s2.f5 (S2 + S3 prior_s2.py): visible element panel + visible Function label/options instead of reference DOM; still asserts stored function array and reopen",
+        "S3 open_generator: walk non-S0 Tools entries and match stated Type contract (entity Hitbox/custom_hit_test; block Selection Box/selection_box), close wrong dialogs; supports inline/native select, radio, dialog",
+        "GUI action log checks reviewed against real probe log; no change needed (kind/ok/count/window only; no typed/click-before-write assertion)"
+      ],
+      "structural_candidates": [
+        "s2:legit_codex_inline_multi_select",
+        "s2:legit_button_dialog",
+        "s2:legit_disclosure_checkbox",
+        "s2:legit_native_select",
+        "s3:legit_codex_dual_generators",
+        "s3:legit_generator_native_select",
+        "s3:legit_generator_radio_dialog"
+      ],
+      "evidence": "STATUS.md Probe review (codex-1) and D29-D30; authoring/p4/control/control-table.txt"
+    }
+  }
+}

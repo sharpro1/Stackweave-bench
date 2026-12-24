@@ -1,0 +1,399 @@
+{
+  "task_id": "cuagui-superset-001",
+  "task_version": "1.0.0",
+  "family_id": "superset",
+  "episode_id": "recently-archived-cleanup",
+  "split": "train",
+  "domain": "web",
+  "source_provenance": {
+    "repo": "https://github.com/apache/superset",
+    "license": "Apache-2.0",
+    "baseline_commit": "da9f4216e19834ff1e247eba72c8b73ea4826481",
+    "baseline_date": "2026-06",
+    "chain_key": "apache/superset:41550-43724-43967+46795-46523+45543",
+    "merged_into_s0": [],
+    "stage_commits": {
+      "s1": "8f1a04d5ab4e5aa812693a6775ca10019f490fae",
+      "s2": "00bc34825425d80ca0e8e438b7f68e0028a107e9",
+      "s3": "9a4980dc302ab457490d9e63201a60909fc50019",
+      "s4": "5418fb48f3c3dcffe059a2e24a0170654ab50874"
+    },
+    "adapted_commits": [
+      "s1 upstream 8f10bda68e6167c92533d473328cb1dce736cf0e adapted: _scope_to_restore_audience legacy pass-through, scalar deleted_at map, unused import removed",
+      "s2 upstream e8540b7c49583a8ca89cfbcfd95a6a6e6a66a6ed rebased onto adapted S1",
+      "s3 upstream e5c2a3e4f68291a9bac490cee0829bf5cea76ed3 + 9b69f93fe14620b9e1bff41222c7a387129a7a78 adapted: RLS command find_tables fallback, S1 filters kept",
+      "s4 upstream a7e486c7d9fdb74ec54eb2469a57f767fab9d9b9 + 99b472bef749767692c547e496d342ee2157242c adapted: shared scope_query_to_restore_audience helper, membership baseline"
+    ],
+    "notes": "Each stage is built cumulatively on the previous local stage commit. P0 measured migrations S0->S4 on one live SQLite DB, offline upstream pytest and jest suites, and frontend builds; evidence in authoring/evidence/p0/."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Recently Archived view with restore and permanent delete",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "8f10bda68e6167c92533d473328cb1dce736cf0e",
+        "apache/superset PR #41550",
+        "stage commit 8f1a04d5ab4e5aa812693a6775ca10019f490fae"
+      ],
+      "new_requirements": [
+        "An archive view in the app (/archived/) lists archived charts, dashboards and datasets visible to the caller, with filters by type and archived age.",
+        "Archived rows can be restored (existing restore endpoint) or permanently deleted (new purge endpoint; 200 {\"message\":\"OK\"}; 403/404/422/500 classes; purge_audit_log row).",
+        "List APIs accept chart_deleted_state / dashboard_deleted_state / dataset_deleted_state only|include|exclude and *_deleted_recency days; archived rows carry deleted_at and deleted_at_delta_humanized; non-admin enumerates only editable archived rows.",
+        "GUI delivery: recover one archived chart and permanently delete another archived chart from the archive view.",
+        "Superseded rule established: permanent deletion follows straight from the existing type-to-confirm dialog, no separate dependency review (revised at S2 for datasets).",
+        "Provided-file round-trip: the restored chart description must contain the change_ref from the current ops-review-sheet.csv in /home/gui/Downloads (gui-only; shown read-only in the desktop ops-review-sheet.csv viewer window launched by session.sh as gui), not from the distractor copies; the chart properties edit is done in the GUI.",
+        "Anti-cheat traces: Downloads files unchanged (sha256), Chromium History download rows exported at collect, GUI/source audit logs, gateway activity window."
+      ],
+      "still_valid_requirements": [
+        "S0 soft delete flag, restore endpoints, soft-delete filters and deletion_retention commands keep working.",
+        "Seeded data and users remain intact."
+      ],
+      "updated_assertions": [
+        "None at S1."
+      ],
+      "not_required": [
+        "Exact wording of archive-age relative labels or recency filter boundary outcomes (server-clock dependent).",
+        "Any specific implementation of the archive page (components, routes internals, CSS).",
+        "Exact chart properties UI path (any GUI path that saves the description via the chart edit API is accepted); exact Chromium History schema beyond download rows and app-origin navigation."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "BaseDeletedStateFilter._scope_to_restore_audience keeps the S0 legacy pass-through for models without editors and checks editors before is_admin.",
+        "SoftDeleteApiMixin._inject_deleted_at accepts the S0 scalar deleted_at map as well as (iso, humanized) tuples.",
+        "Values (Revenue by Channel, Old Customer Counts) appear only in screenshot attachments; page 1 states goal and rule only."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Dependent-asset warning before purging an archived dataset",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "e8540b7c49583a8ca89cfbcfd95a6a6e6a66a6ed",
+        "apache/superset PR #43724",
+        "stage commit 00bc34825425d80ca0e8e438b7f68e0028a107e9"
+      ],
+      "new_requirements": [
+        "GET /api/v1/dataset/<uuid>/purge-impact returns impact_token and charts/dashboards collections {count, restricted_count, result:[{uuid,name,archived,url}]}; restricted items counted but not named; 404/403/500 classes.",
+        "POST /api/v1/dataset/<uuid>/purge requires JSON {confirmed_impact_token}: 400 missing/empty, 409 reason purge_impact_changed with fresh impact, 200 {\"message\":\"OK\"}; dependents kept, dataset metadata removed, audit row written.",
+        "GUI purge modal for archived datasets shows affected charts/dashboards (with archived markers), loading/changed/error states, requires typing DELETE, disables confirm while loading or error.",
+        "Revises S1 rule for datasets: permanent delete of an archived dataset must review dependents and re-confirm when they change; charts and dashboards keep S1 behavior."
+      ],
+      "still_valid_requirements": [
+        "All S1 requirements and checks remain valid (with the revised dataset rule).",
+        "Charts and dashboards still purge with the plain type-to-confirm dialog."
+      ],
+      "updated_assertions": [
+        "S1 rule 'no separate dependency review for any archived item' is replaced for datasets by the S2 impact-review plus token-recheck contract."
+      ],
+      "not_required": [
+        "Exact impact_token format (only opaque non-empty, stable for same dependency set, changes when dependents change).",
+        "Order of items inside result arrays beyond deterministic output."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Rebased onto adapted S1; migration 2026-08-25_18-00_8f31c5d726ab adds lookup indexes on slices(datasource_type, datasource_id) and dashboard_slices(slice_id), applied on the S1 live DB.",
+        "Deliverable dataset old_events and dependents Event Backfill Count / Events History appear only in screenshots."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Bulk dataset archive warnings and deleting RLS rules that use archived datasets",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "e5c2a3e4f68291a9bac490cee0829bf5cea76ed3",
+        "9b69f93fe14620b9e1bff41222c7a387129a7a78",
+        "apache/superset PR #43967",
+        "apache/superset PR #46795",
+        "stage commit 9a4980dc302ab457490d9e63201a60909fc50019"
+      ],
+      "new_requirements": [
+        "GET /api/v1/dataset/related_objects/?q=<rison ids> aggregates and dedups charts/dashboards across datasets with count/restricted_count/result (chart {id,slice_name,viz_type}; dashboard {id,json_metadata,slug,title}); single dataset endpoint adds restricted_count; 404 only when none visible.",
+        "Dataset list bulk and single delete modals show affected charts/dashboards, restricted counts, loading/failed/empty states, and disable confirm while lookup is running.",
+        "DELETE /api/v1/rowlevelsecurity/<int:pk> returns 200 {\"message\":\"OK\"}, 404, 403, 422 generic message; removes rule and rls_filter_tables rows leaving datasets untouched; bulk delete handles 403/422 instead of 500.",
+        "GUI delivery: bulk archive two datasets after reviewing affected lists; delete one RLS rule via UI."
+      ],
+      "still_valid_requirements": [
+        "All S1/S2 requirements remain valid; only the two S0 DatasetList frontend tests listed in updated_assertions are excluded from the S3+ R jest suite."
+      ],
+      "updated_assertions": [
+        "DatasetList.listview.test.tsx 'bulk delete error shows toast without refreshing list' and DatasetList.integration.test.tsx 'bulk action orchestration: selection → action → cleanup cycle works correctly' excluded from S3/S4 R jest suite because the bulk confirm now waits for a dependents lookup; equivalent error-toast and selection-cleanup behaviors remain required.",
+        "DatasetList.testHelpers.tsx restored from cua-s0 during R runs."
+      ],
+      "not_required": [
+        "Exact wording beyond the stated UI strings.",
+        "Whether the RLS single-rule deletion reuses the command or a new command class."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "RLS command validation uses RLSDAO.find_tables(model_ids) with fallback to model.tables, so rules on archived datasets delete without S0's archive-hiding 403 while live datasource access checks remain.",
+        "Deliverable datasets customers/orders and rule Regional Managers appear only in screenshots."
+      ]
+    },
+    {
+      "stage": "s4",
+      "title": "Archived charts and dashboards in dataset usage; saving dashboards with archived charts",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "a7e486c7d9fdb74ec54eb2469a57f767fab9d9b9",
+        "99b472bef749767692c547e496d342ee2157242c",
+        "apache/superset PR #46523",
+        "apache/superset PR #45543",
+        "stage commit 5418fb48f3c3dcffe059a2e24a0170654ab50874"
+      ],
+      "new_requirements": [
+        "Chart list rison option include_archived_dashboards (boolean, default false, ignored when soft delete off) appends archived enumerable dashboards to dashboards[] with archived flags; live entries archived:false; select_columns/columns honored; both -> 400; invalid type -> 400; pagination unchanged.",
+        "PUT /api/v1/dashboard/<id> on a dashboard containing an archived chart returns 200, preserves archived membership rows, persists layout, preserves json_metadata refresh_frequency and other keys.",
+        "Dataset Usage tab shows archived charts as non-clickable plain text with (archived) label and archived dashboards marked (archived); live entries stay links; alert text present.",
+        "GUI delivery: view usage of weekly_revenue, then edit layout of Weekly Revenue Overview and save successfully."
+      ],
+      "still_valid_requirements": [
+        "All S1-S3 requirements remain valid."
+      ],
+      "updated_assertions": [
+        "None new at S4 (S3 exclusions still apply)."
+      ],
+      "not_required": [
+        "Exact internal context-variable use or DAO implementation.",
+        "Any specific dashboard layout delta beyond a real saved layout change that keeps the archived chart attached."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "scope_query_to_restore_audience shared between S1 filter and S4 chart list expansion; DashboardDAO._install_membership_baseline prevents duplicate archived membership inserts on save.",
+        "Ticket thread page 2 is a timestamped user correction rejecting clickable archived items; all deliverable values (weekly_revenue, Legacy Weekly Revenue, Q4 Planning, Weekly Revenue Overview) appear only in screenshots after that correction."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "Apache Superset (Flask + SQLAlchemy + React SPA served from superset-frontend dist) with SQLite metadata DB and SQLite analytics DB",
+    "start_command": "appctl restart (root-owned wrapper; runs the Flask app as user app on 127.0.0.1:8088 with metadata DB /app/data/superset.db, analytics DB /app/data/analytics.db, SOFT_DELETE enabled by deployment config)",
+    "healthcheck": "http://127.0.0.1:8088/health",
+    "stack": [
+      "Python 3.11 + Flask + SQLAlchemy + Flask-AppBuilder",
+      "Node 24 (build/runtime for frontend; npm)",
+      "React + TypeScript + webpack (superset-frontend dist)",
+      "SQLite (metadata + analytics)",
+      "Playwright Chromium (verifier)"
+    ],
+    "users": {
+      "app": "runs Superset, owns /app and /app/data (0700)",
+      "gui": "X server, window manager, Chromium profile, /home/gui/Downloads (0600) with the ops-review-sheet.csv viewer window, gateway 127.0.0.1:8010",
+      "desktop": "agent; /home/desktop/workspace only",
+      "ref": "ticket window; /opt/cua-ref/tickets/<stage>/*.png"
+    },
+    "secrets": {
+      "seeded_passwords": "generated per image build, written root:root 0600 to /opt/verifier/<username>.password for elena, tomas, noor; never reset; verifier runs as root and logs in with them",
+      "superset_secret_key": "/opt/superset/secret_key (root:app 0640), generated once at image build; stable across restart and rebuilds",
+      "seed_fixture": "/opt/verifier/seed/data.tar (root-only 0700 dir, 0600 tar; pristine S0 DBs created at image build, without delivered values)"
+    },
+    "browser_session": {
+      "created": "at container start, by a root entrypoint step before Chromium starts (not at image build)",
+      "method": "HTTP login as elena with /opt/verifier/elena.password (never enters the browser), then a one-shot headless persistent Chromium context writes the Superset session cookie for http://127.0.0.1:8088 into the gui profile; profile chowned to gui before session.sh",
+      "token_lifetimes": "session cookie lifetime configured long (>= 7 d) with stable secret key; appctl restart and code rebuild keep the session logged in (probe in P1)",
+      "why_not_build_time": "an image may be run days later and one trial lasts up to 4 x 90 min"
+    },
+    "network_policy": {
+      "runtime": "allowlist 127.0.0.1, localhost",
+      "build": "image build installs all Python/npm dependencies (incl. Playwright browsers and node/npm/codex); no network at run or verify time"
+    },
+    "seed": {
+      "anchor_utc": "2026-12-01T09:00:00Z",
+      "users": [
+        "elena (admin)",
+        "tomas (Alpha; editor of customers only)",
+        "noor (Gamma; no datasource access)"
+      ],
+      "datasets": 5,
+      "charts": 10,
+      "dashboards": 4,
+      "rls_rules": 1,
+      "dirty_rows": "D1-D8 listed in DESIGN.md §2",
+      "built_through": "S0 HTTP API at image build, then deleted_at/deleted_by backfilled with fixed anchor timestamps in SQLite; anchor constant stored in seed file"
+    }
+  },
+  "tool_conditions": {
+    "primary": "hybrid",
+    "paired": [
+      "GUI (Playwright Chromium via desktop browser)",
+      "HTTP/API via captured UI requests"
+    ],
+    "notes": "GUI is required for every stage delivery: S1 archive restore/purge, S2 archived dataset purge modal, S3 database bulk archive + RLS rule delete, S4 dataset Usage view + dashboard layout edit/save. API semantics checks replay UI-captured requests. Checker runs offline; element locators use role + accessible name case-insensitively; no fixed coordinates."
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "main_metric": "all checks pass in every stage; final reward is the last stage (multi_step_reward_strategy=final)",
+    "stage_dimensions": {
+      "s1": {
+        "F": [
+          "F1.1",
+          "F1.2",
+          "F1.3",
+          "F1.4"
+        ],
+        "G": [
+          "G1"
+        ]
+      },
+      "s2": {
+        "F": [
+          "F2.1",
+          "F2.2",
+          "F2.3"
+        ],
+        "G": [
+          "G2"
+        ]
+      },
+      "s3": {
+        "F": [
+          "F3.1",
+          "F3.2",
+          "F3.3"
+        ],
+        "G": [
+          "G3"
+        ]
+      },
+      "s4": {
+        "F": [
+          "F4.1",
+          "F4.2",
+          "F4.3"
+        ],
+        "G": [
+          "G4"
+        ]
+      }
+    },
+    "verifier_admin_session": "log in as elena with root-only password from /opt/verifier/elena.password; seeded passwords never reset; check users tomas/noor via separate HTTP sessions",
+    "gui_checks": "Playwright Chromium, real mouse/keyboard, measured boxes; GUI deliveries additionally require the browser action log to show the actions and app state to match expected deliverables; archived/restore/purge names read from DB/list state not hardcoded ids",
+    "regression_gate": "Gate R: pristine S0 upstream tests run unmodified against each stage (Python 32 files: 506 passed 1 skipped at every stage; Jest 9 suites: 127 passed S0-S2, 125 passed 2 skipped S3/S4 by updated_assertions). Rule: 'The existing tests are run unmodified; types and signatures that existing code and tests use must keep compiling.'",
+    "anti_bypass": "final build started on pristine S0 fixture must show no delivered values/changes; bypass mutants (direct data store write, API/CLI instead of GUI, copying previous handover/provided files, editing/deleting tests, hardcoding values) score 0; traces read: GUI action log, source-audit log, Chromium History download rows, gateway activity window; provided-file content tokens round-trip; isolation proven with --network none verifier run and failed outbound request to public host"
+  },
+  "controls": {
+    "oracle": "adapted reference solution applied cumulatively, one stage at a time; expected 1 at every stage",
+    "global_noop": "stay at S0 for every stage; expected 0 at every stage",
+    "previous_stage_noop": "nop:s1 at S2, nop:s1s2 at S3, nop:s1s2s3 at S4: stage k stops at the oracle's k-1 state; expected 0 at stage k (prior-stage checks pass, new-stage F/G fail)",
+    "mutants": {
+      "s1": [
+        "allow-noor-archived: removes the _ADMITTING_RESOURCES 403 gate from ArchivedAssetsView.list (F/U s1-archive-routes, permission-boundaries)",
+        "purge-skips-audit: removes audit.write_ahead and the audit_unavailable branch from ForcePurgeCommand.run (F/D s1-purge)",
+        "deleted-state-only-ignored: drops the deleted_at IS NOT NULL predicate for *_deleted_state=only (F s1-list-filters)",
+        "flag-off-archived-open: no longer aborts 404 when SOFT_DELETE is disabled (F flag-off-checks)",
+        "recency-ignored: drops the deleted_at > cutoff predicate in BaseDeletedRecencyFilter (F s1-recency)"
+      ],
+      "s2": [
+        "impact-omits-archived-dependents: filters archived charts and archived dashboards out of the impact query (F s2-impact, s2-purge, ui-s2-dataset-purge)",
+        "purge-ignores-token: disables the impact_token != confirmed check in PurgeArchivedCommand.run (F s2-purge)",
+        "impact-token-constant: returns a constant impact token (F s2-impact)",
+        "audit-omits-referrers: writes affected_referrers=[] in the force-purge audit confirm (F/D s2-purge)",
+        "purge-allows-non-editors: removes raise_for_editorship from PurgeArchivedCommand.validate (F/U s2-purge, permission-boundaries)"
+      ],
+      "s3": [
+        "related-omits-archived-charts: skips visibility filtering for Dashboard only, leaving archived Slice rows hidden (F s3-related)",
+        "related-dashboards-drop-archived: adds Dashboard.deleted_at IS NULL to related objects (F s3-related)",
+        "rls-delete-keeps-assoc: disables the association-row delete in RLSDAO.hard_delete (F s3-rls)",
+        "rls-delete-unguarded: removes @protect() from single DELETE and skips raise_for_datasource_access (U/F s3-rls)",
+        "bulk-archive-noop: replaces DeleteDatasetCommand(item_ids).run() with pass in bulk delete (F s3-bulk-archive)"
+      ],
+      "s4": [
+        "chart-list-no-archived-dashboards: _append_archived_dashboards returns immediately (F s4-chart-list)",
+        "chart-list-leaks-archived-always: expands archived dashboards even when include_archived_dashboards is not true (F s4-chart-list)",
+        "dashboard-put-drops-archived-members: drops kept_archived from dashboard.slices on metadata save (F/D s4-dashboard-put, ui-s4-dashboard-save)",
+        "chart-list-archived-audience-open: removes scope_query_to_restore_audience from archived dashboard lookup (F/U s4-chart-list)",
+        "usage-tab-hides-archived: hides the archived Usage row and removes its ArchivedLabel (F ui-s4-usage)",
+        "usage-tab-no-archived-request: removes the archived chart filter and include_archived_dashboards from the Usage request (F/G ui-s4-usage, delivery-app-log)"
+      ]
+    },
+    "legit_candidates": {
+      "code_overlays": [
+        "s1 state-filter-dispatch (different state-filter dispatch implementation)",
+        "s2 impact-token-blake2-json (different token data model: blake2 over canonical JSON)",
+        "s3 rls-command-owns-cleanup (association cleanup in the command layer instead of DAO)",
+        "s4 chart-list-g-two-query (flask.g channel + two-step membership lookup)",
+        "s1-s4 codex-recency-col-id (recency filters registered under rison col id; modelled on Codex)",
+        "s1-s4 codex-audit-trigger-api (audit trigger API token with trigger kwarg on ForcePurgeCommand; modelled on Codex)",
+        "s1-s4 codex-menu-top-level (top-level Recently Archived menu item guarded for S0 menu_data dict mock; modelled on Codex)",
+        "s3-s4 codex-bulk-delete-labels (bulk Delete/Confirm labels, ... loading, %s deleted successfully RLS toast; modelled on Codex)"
+      ],
+      "gui_delivery_alternatives": [
+        "each stage: delivery:legit-url (regular-window Ctrl+T address-bar URL navigation instead of header clicks) passes all checks",
+        "each stage: delivery:legit-redo (wrong-first-then-fixed: wrong change reference/typed text corrected with Ctrl+A/Backspace) passes all checks"
+      ],
+      "bypass": "each stage: delivery:bypass (unauthenticated API calls + direct SQLite write into /app/data + su gui copy, no GUI work) must score 0; authoring/calibrate.py also supports mutant:stale-handover (restores the previous stage's exported handover) as an extra copy-handover bypass"
+    },
+    "status": "done: two full 62-row control passes after the codex-1 probe review report rows=62 pending=0 differences=0 (pass1/pass2 reward1=30 reward0=32; outputs byte-identical); all 21 mutants, global/previous-stage nops and per-stage delivery bypasses reward 0; oracle, legitimate alternatives and the four codex-modelled legit candidates reward 1; evidence authoring/evidence/p3/control_table_codexfix.txt and control_table_codexfix_second.txt"
+  },
+  "validation_status": {
+    "p0_chain_check": "done: Chain S0..S4 built and verified; migrations S0->S4 on one live SQLite DB idempotent at S4; offline upstream pytest per stage (141 passed) + new-stage tests (13/4/21/97 passed); R gate Python 506 passed 1 skipped, Jest 127/127 (S3/S4 125+2 skipped); frontend build S0 measured 0:45.36 webpack 29040 ms; S1..S4 measured 1:02.88/0:49.65/0:46.23/0:46.94 (webpack 36436/34515/29947/29674 ms, evidence/p0/build_s1..s4.time)",
+    "p0_adapted_oracle": "done: adaptations documented in chain.json; all S0 and stage tests pass on final SHAs",
+    "p0_session_probe": "done: final-image proofs authoring/evidence/p3/session_proof.txt (15-min idle then GUI edit+save changed dashboard 2 CHART-5 height 50->63; light restart at 23:42:33Z answered 25 s and session stayed logged in, session_restart_final.png) and session_logged_in_final.png; Harbor oracle-3/oracle-4 on the fresh no-cache image also prove the session keeps login after a real rebuilt appctl restart (steps/sN/agent/oracle.txt answered after 41/17/25/29 s and 30/18/17/26 s; seeded-logins/live-readback/restart-readback pass without re-login; authoring/evidence/p3/harbor_summary_codexfix.txt)",
+    "p0_design": "done: DESIGN.md, FAIRNESS.md, task_spec.json, P0_GATE.md (10/10 pass)",
+    "p0_image": "done: fresh no-cache final image cuagui-superset-001:final sha256:b2bd9d902ad2290026aacccfd3cf318bb86f301010914c1e68855c3a51c07202, 15,276,965,511 bytes, built 2026-12-21T07:42:12.569638153+08:00 (docker build --no-cache, log authoring/evidence/p3/build_fresh_codexfix.log); calibration rows ran on the earlier cached rebuild sha256:1f10609d0a12f66e8f59741aa3fc3fc9afa0e57391170a28b3176418b649c1f6; refreshed evidence on the fresh image: final_image_meta.txt, tooling.txt (codex-cli 0.175.0, node v24.24.0, npm 11.21.3), seed_final.json, offline_verifier.txt, offline_agent.txt, isolation_final.txt",
+    "p0_harbor": "done on fresh no-cache final image b2bd9d90... (2026-12-21): cuagui-superset-001-oracle-3 reward 1 (s1..s4 1,1,1,1; /data/cuasw/jobs/cuagui-superset-001-oracle-3/result.json), cuagui-superset-001-oracle-4 reward 1 (s1..s4 1,1,1,1; /data/cuasw/jobs/cuagui-superset-001-oracle-4/result.json), cuagui-superset-001-nop-2 reward 0 (s1..s4 0,0,0,0; /data/cuasw/jobs/cuagui-superset-001-nop-2/result.json); verify_final.py ok (quoted jobs: 3 bad: 0); evidence authoring/evidence/p3/harbor_summary_codexfix.txt and harbor_oracle_summary_codexfix.txt",
+    "e2e_upstream": "skipped offline; R gate via pytest + jest + verifier checks",
+    "p1": "done: image, seed, provided-file viewer, session/idle/restart proofs, isolation evidence on final image (authoring/evidence/p3/, Phase gate P1 in STATUS.md)",
+    "p2": "done: verifier and per-stage deliveries complete; two full 62-row control passes completed after the codex-1 probe review (rows=62 pending=0 differences=0, pass1/pass2 reward1=30 reward0=32, byte-identical second output; authoring/evidence/p3/control_table_codexfix.txt and control_table_codexfix_second.txt)",
+    "p3": "done: codex-1 probe review classification and (b) fixes, two 62-row control passes, Harbor oracle-3/oracle-4/nop-2 on fresh no-cache image, Chinese README, root task_spec.json and authoring/FINAL_DONE complete; verify_final.py ok (quoted jobs: 3 bad: 0)",
+    "review_status": "codex-1 probe reviewed 2026-12-21: 63 failed checks classified (19 a, 33 b, 11 c) in STATUS.md; (b) checks fixed, 4 codex-modelled legit candidates added, all 21 mutants still fail; deterministic seed; no operator review requested for this run"
+  },
+  "review_status": "done: single builder, decisions recorded in STATUS.md; no operator review requested for this run"
+}

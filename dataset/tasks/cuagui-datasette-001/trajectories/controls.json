@@ -1,0 +1,171 @@
+[
+ {
+  "job": "p3-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-datasette-001__Z6JaT3c",
+    "started_at": "2026-12-16T02:28:42.690099Z",
+    "finished_at": "2026-12-16T02:37:07.334488Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-season-file",
+     "s2-readable-trees",
+     "s3-inspector-list"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "p3-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-datasette-001__U2ke7os",
+    "started_at": "2026-12-16T00:11:11.064934Z",
+    "finished_at": "2026-12-16T00:18:36.455085Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-season-file",
+     "s2-readable-trees",
+     "s3-inspector-list"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "p3-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-datasette-001__qp56G5k",
+    "started_at": "2026-12-16T01:49:40.139760Z",
+    "finished_at": "2026-12-16T01:51:19.843363Z",
+    "exception": "CancelledError",
+    "final_reward": null,
+    "rewards": [
+     null
+    ],
+    "steps": [
+     "s1-season-file"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "p3-oracle-3",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-datasette-001__GeXyAVP",
+    "started_at": "2026-12-16T02:06:35.400824Z",
+    "finished_at": "2026-12-16T02:16:31.501076Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-season-file",
+     "s2-readable-trees",
+     "s3-inspector-list"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "p3-oracle-4",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-datasette-001__W7Fu8Ez",
+    "started_at": "2026-12-16T02:18:12.638545Z",
+    "finished_at": "2026-12-16T02:28:16.026366Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-season-file",
+     "s2-readable-trees",
+     "s3-inspector-list"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "p4-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-datasette-001__r42vx27",
+    "started_at": "2026-12-16T08:49:09.401994Z",
+    "finished_at": "2026-12-16T08:57:23.239023Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-season-file",
+     "s2-readable-trees",
+     "s3-inspector-list"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "p4-oracle-1",
+  "role": "oracle",
+  "trials": []
+ },
+ {
+  "job": "p4-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-datasette-001__eTVKkwS",
+    "started_at": "2026-12-16T08:34:57.040578Z",
+    "finished_at": "2026-12-16T08:44:52.674787Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-season-file",
+     "s2-readable-trees",
+     "s3-inspector-list"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

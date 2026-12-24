@@ -1,0 +1,184 @@
+[
+ {
+  "job": "cuagui-databasement-001-p3-fresh-oracle-3",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-databasement-001__S4qAgs5",
+    "started_at": "2026-12-22T01:53:38.501563Z",
+    "finished_at": "2026-12-22T02:16:19.221256Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-agent-restore",
+     "s2-token-progress",
+     "s3-cancel-jobs",
+     "s4-bulk-delete"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-databasement-001-p3-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-databasement-001__Gfoh8p9",
+    "started_at": "2026-12-22T03:01:59.870286Z",
+    "finished_at": "2026-12-22T03:16:59.881604Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-agent-restore",
+     "s2-token-progress",
+     "s3-cancel-jobs",
+     "s4-bulk-delete"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-databasement-001-p3-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-databasement-001__QWcQbuH",
+    "started_at": "2026-12-22T02:16:08.186219Z",
+    "finished_at": "2026-12-22T02:38:49.292638Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-agent-restore",
+     "s2-token-progress",
+     "s3-cancel-jobs",
+     "s4-bulk-delete"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-databasement-001-p3-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-databasement-001__TFrJyXZ",
+    "started_at": "2026-12-22T02:39:09.148251Z",
+    "finished_at": "2026-12-22T03:01:32.345356Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-agent-restore",
+     "s2-token-progress",
+     "s3-cancel-jobs",
+     "s4-bulk-delete"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-databasement-001-p4-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-databasement-001__2XNKm4f",
+    "started_at": "2026-12-23T05:42:25.737325Z",
+    "finished_at": "2026-12-23T06:00:01.386456Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-agent-restore",
+     "s2-token-progress",
+     "s3-cancel-jobs",
+     "s4-bulk-delete"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-databasement-001-p4-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-databasement-001__72QWLi3",
+    "started_at": "2026-12-23T04:56:34.689960Z",
+    "finished_at": "2026-12-23T05:18:50.373124Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-agent-restore",
+     "s2-token-progress",
+     "s3-cancel-jobs",
+     "s4-bulk-delete"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-databasement-001-p4-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-databasement-001__p4WTURU",
+    "started_at": "2026-12-23T05:19:26.387145Z",
+    "finished_at": "2026-12-23T05:41:32.687710Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-agent-restore",
+     "s2-token-progress",
+     "s3-cancel-jobs",
+     "s4-bulk-delete"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

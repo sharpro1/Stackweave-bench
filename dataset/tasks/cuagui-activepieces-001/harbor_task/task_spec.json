@@ -1,0 +1,363 @@
+{
+ "task_id": "cuagui-activepieces-001",
+ "task_version": "0.1.0-draft",
+ "family_id": "activepieces",
+ "episode_id": "process-in-batches",
+ "split": "train",
+ "domain": "web",
+ "source_provenance": {
+  "repo": "https://github.com/activepieces/activepieces",
+  "license": "MIT (packages/ee excluded; boundary in authoring/DESIGN.md §3)",
+  "baseline_commit": "40fff16cad743f355ddb0e352061c66aa49cf490",
+  "baseline_date": "2026-11-10",
+  "chain_key": "activepieces/activepieces:14892-14895-14893-14894-14896-14897",
+  "stage_commits": {
+   "s1": "eb9c43bbd087f184bcfd61482bfc1756f5ac6922",
+   "s2": "6cf34dff4baedd3ed0721dd2bf599d8dd46104a0",
+   "s3": "323ffa41ac7bcf125093788b8386f475f13ae0e9"
+  },
+  "upstream_prs": {
+   "s1": [
+    "#14892",
+    "#14895"
+   ],
+   "s2": [
+    "#14893",
+    "#14894",
+    "#14896"
+   ],
+   "s3": [
+    "#14897 (upstream commit d514b7342c, re-applied onto sw-s2)"
+   ]
+  },
+  "measured_stage_diffs": {
+   "s1": {
+    "src_files": 29,
+    "src_added": 814,
+    "src_deleted": 23,
+    "files": 41,
+    "added": 2023,
+    "deleted": 28
+   },
+   "s2": {
+    "src_files": 22,
+    "src_added": 1107,
+    "src_deleted": 65,
+    "files": 37,
+    "added": 3749,
+    "deleted": 90
+   },
+   "s3": {
+    "src_files": 14,
+    "src_added": 1134,
+    "src_deleted": 84,
+    "files": 27,
+    "added": 2117,
+    "deleted": 95
+   }
+  },
+  "notes": "Chain built in P0: each stage tag is a direct descendant of the previous one; every stage builds 20/20 turbo tasks offline and runs the upstream suites (counts in STATUS.md 'Measurements (P0)'). Live cross-stage probes in /data/cuasw/cache/ap-run/evidence/. Rejected chains and the dropped #14898 are in authoring/chain.json.",
+  "measured_stage_diffs_note": "Each stage's diff against its parent tag: src_files/src_added/src_deleted count only '*/src/*' paths (the product code the stage adds); files/added/deleted count the whole commit, including the pristine upstream tests, fixtures and the web i18n files that travel with it."
+ },
+ "stages": [
+  {
+   "stage": "s1",
+   "title": "A step that takes the whole list and works in batches",
+   "source_type": "upstream_pr",
+   "upstream_refs": [
+    "activepieces/activepieces PR #14892 (PROCESS_IN_BATCHES type, authoring operations, server validation)",
+    "activepieces/activepieces PR #14895 (picker entry, settings panel)",
+    "stage commit eb9c43bbd0"
+   ],
+   "new_requirements": [
+    "A flow author can add a step named 'Process in Batches' from the step picker and configure it on the flow canvas.",
+    "Its settings are: the items (a list or an expression that resolves to a list), the batch size (a whole number of at least 1), and the failure behavior (stop or continue).",
+    "The server accepts and stores the step on add, update, import and publish, and rejects a batch size that is not a positive whole number.",
+    "The published flow's export contains the step with its settings.",
+    "A flow JSON provided in Downloads (the export from a colleague's instance) imports through the app's own Import flow action and keeps the step and its settings, including the body code step that carries the content token.",
+    "The batch size the user finally wants is the corrected value in the ticket's later page (not the earlier page's value).",
+    "Existing flows, their old versions and their skipped steps keep loading, publishing and running exactly as before."
+   ],
+   "still_valid_requirements": [
+    "S0: flow builder, step picker, canvas, import/export, publish, run and run history behave as they did.",
+    "S0: the seeded flows 'Order intake', 'Restock alert' and 'Packing slips' keep their versions and status; the switched-off flow stays switched off (FlowStatus has ENABLED/DISABLED only); the skipped step stays skipped."
+   ],
+   "updated_assertions": [
+    "None at this stage."
+   ],
+   "not_required": [
+    "Any specific internal action-type string, settings key order in storage, or module layout; checks compare the exported JSON structurally.",
+    "Any specific validation message text or HTTP status for a rejected batch size.",
+    "Executing the step: at S1 a run of the batch step may fail (the engine half arrives at S2) and no check requires a successful run."
+   ],
+   "dimensions": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ],
+   "budget": {
+    "agent_timeout_sec": 5400,
+    "verifier_timeout_sec": 1800
+   },
+   "adaptation_notes": [
+    "Two causes in different modules: (1) the core authoring model and the web picker/settings panel do not have the step; (2) the API flow-version validator and import/add/update operations do not know its settings schema, so at S0 an import silently strips the unknown action (evidence/s0-batch-import.json).",
+    "The ticket carries the corrected batch size on a later, timestamped page (H4); values appear only in images, never as text.",
+    "The provided JSON contains content token WS-7Q4K in a code step's source; two distractor JSON files sit next to it."
+   ]
+  },
+  {
+   "stage": "s2",
+   "title": "The batches actually run, and I can see how many succeeded",
+   "source_type": "upstream_pr",
+   "upstream_refs": [
+    "activepieces/activepieces PR #14893 (engine executor, barrier waitpoint, child-run dispatch and attribution)",
+    "activepieces/activepieces PR #14894 (batch body rendered as a shaded canvas region)",
+    "activepieces/activepieces PR #14896 (batch summary vocabulary in the run detail)",
+    "stage commit 6cf34dff4b"
+   ],
+   "new_requirements": [
+    "Running a published flow with a batch step resolves the items, splits them into batches of the configured size, and runs each batch as its own child run of the flow.",
+    "Each child run is attributable to its parent: it exposes the parent run, the barrier waitpoint and its zero-based batch index; the run list can be asked for the children of a barrier.",
+    "While the batches run, the parent run waits; when they finish, the batch step's output carries a summary with the number of items, the batch size, the number of batches, and how many succeeded, failed, were rejected, canceled, were not dispatched, are still running, or timed out.",
+    "Empty items succeed without any child run and report zero batches.",
+    "On the flow canvas the steps inside a batch are shown together as that batch's body, distinct from the steps after it.",
+    "The run detail shows the batch summary counts for a batch step.",
+    "A batch step inside a batch body is rejected rather than executed (no nested batches)."
+   ],
+   "still_valid_requirements": [
+    "S1: authoring, validation, import round-trip, picker and settings panel.",
+    "S1: existing flows and versions untouched; skipped steps stay skipped.",
+    "S0: ordinary flows run and report as before; a flow without a batch step is unaffected."
+   ],
+   "updated_assertions": [
+    "S1 did not require a successful run; S2 replaces that with: a published batch flow runs to success and produces one child run per batch.",
+    "S2 states the rule 'opening a batch in the run detail shows the batch step's summary' (the run detail at S2 cannot show a child's own steps). This rule is revised at S3."
+   ],
+   "not_required": [
+    "Any specific dispatch mechanism (queue job, inline loop, separate service) — only the observable child runs, attribution, summary and waiting behaviour are checked.",
+    "Any specific waitpoint table or payload shape; the summary field names are stated in the QA note because the run detail displays these counts.",
+    "Any pixel layout for the shaded region; the canvas check is that the body's steps are visibly grouped with the batch step and the flow JSON keeps the nesting."
+   ],
+   "dimensions": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ],
+   "budget": {
+    "agent_timeout_sec": 5400,
+    "verifier_timeout_sec": 1800
+   },
+   "adaptation_notes": [
+    "Two causes: (1) the engine has no executor for the action ('Executor not found for action type: PROCESS_IN_BATCHES', evidence/s1-batch.json); (2) there is no barrier/child-run service, so an inline loop still leaves no child rows and no summary the UI can read.",
+    "The user's body content is a code step that counts and sums each batch; the ticket corrects the body on a later page (H4).",
+    "The summary vocabulary is the app's own: totalItems, batchSize, total, succeeded, failed, rejected, canceled, notDispatched, stillRunning, timedOut, barrierId while waiting."
+   ]
+  },
+  {
+   "stage": "s3",
+   "title": "Open one batch and see that batch's own numbers",
+   "source_type": "upstream_pr_reapplied",
+   "upstream_refs": [
+    "activepieces/activepieces PR #14897 (run-list dispatchIndex filter; batch browser and child-run output in the run detail)",
+    "upstream commit d514b7342c, re-applied as chain commit 323ffa41ac"
+   ],
+   "new_requirements": [
+    "From the run detail of a batch step the user can open a single batch and see that batch's own run: its steps, their inputs and outputs, and the items it processed.",
+    "The run list can return exactly the children of one barrier, and exactly one child by its batch index, in dispatch order.",
+    "A batch that has no child run yet, or that never started, is shown with a distinct, understandable state rather than an empty panel.",
+    "The panel shows the child's own output, not the parent batch step's summary (this revises the S2 rule).",
+    "The flow's batch size is changed on the canvas to the corrected value in the ticket and published; the next run uses the new size."
+   ],
+   "still_valid_requirements": [
+    "S2: batches run, child attribution, summary counts, empty-items behaviour, canvas region.",
+    "S1: authoring, validation, import round-trip.",
+    "S0: seeded flows and versions untouched."
+   ],
+   "updated_assertions": [
+    "Replaces the S2 rule 'opening a batch in the run detail shows the batch step's summary': from S3, opening a batch (or a step inside it) shows that child run's own steps and outputs; the summary stays at the batch step level.",
+    "Replaces the S2 batch size carried by the published flow: the delivery changes it to the corrected value and publishes a new version."
+   ],
+   "not_required": [
+    "Any particular panel placement, tab, drawer or URL for the batch browser.",
+    "Any specific 'empty batch' wording; only that the state is distinguished from a running batch and from a finished one with logs.",
+    "Any filter implementation detail; the request the app's own UI makes is the stated contract, and equivalent query parameter spellings of the same filter may be adapted by the verifier only if the UI itself uses them."
+   ],
+   "dimensions": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ],
+   "budget": {
+    "agent_timeout_sec": 5400,
+    "verifier_timeout_sec": 1800
+   },
+   "adaptation_notes": [
+    "Two causes: (1) the web run detail has no batch browser and resolves in-batch step output from the parent run (missing useStepOutputInRun seam); (2) the run-list DTO/service has no dispatchIndex filter and forces the production environment filter, so the UI cannot retrieve one child.",
+    "Counter-evidence for the server half: at sw-s2 the run-list DTO has no dispatchIndex field (git show sw-s2:packages/core/execution/src/lib/flow-run/dto/list-flow-runs-request.ts).",
+    "The ticket revises the earlier rule in the user's own voice and corrects the batch size again (3 per batch, new printer)."
+   ]
+  }
+ ],
+ "environment": {
+  "app": "Activepieces community edition (MIT), monorepo build served by the API",
+  "start_command": "appctl restart (root supervisor + desktop client): builds the workspace as user app and starts the Redis queue (127.0.0.1:16379), the API serving the built web bundle, and the worker; PGlite data in /var/lib/activepieces/config; AP_EDITION=ce",
+  "healthcheck": "http://127.0.0.1:8080/api/v1/flags",
+  "stack": [
+   "Node 24.24.0",
+   "bun 1.4.4",
+   "TypeScript Nx/turbo monorepo",
+   "Fastify API",
+   "PGlite",
+   "React + Vite web app",
+   "Deno (unsandboxed code steps)"
+  ],
+  "users": {
+   "app": "runs the API, worker and Redis; owns /var/lib/activepieces (0700) and the build tree",
+   "gui": "X server, window manager, Chromium profile, /home/gui/Downloads; gui gateway 127.0.0.1:8010",
+   "desktop": "agent; /home/desktop/workspace (the S0 export of the repo) and the app through the GUI",
+   "ref": "ticket window; /opt/cua-ref/tickets/<stage>/*.png"
+  },
+  "secrets": {
+   "seeded_password": "fixed at image build, written root:root 0600 to /opt/seed/secrets.json and /opt/verifier/secrets.json; unreadable by desktop/gui/ref; the verifier logs in with it; never reset",
+   "app_secrets": "/etc/activepieces/app.env (root:root 0600): AP_JWT_SECRET, AP_ENCRYPTION_KEY, AP_WORKER_TOKEN, generated once at image build; stable across appctl restart and rebuilds, so the browser session and encrypted data survive"
+  },
+  "offline": "no network; pieces sync off; AP_PIECES_SYNC_MODE=NONE; the pieces used by the flows are loaded from the built tree; the verification runs with --network none"
+ },
+ "tool_conditions": {
+  "primary": "hybrid",
+  "paired": [
+   "cli",
+   "api"
+  ],
+  "notes": "The agent must implement code and deploy it (bash in /home/desktop/workspace, appctl restart), and must do the user's work through the app GUI (import, canvas, settings, publish, run detail) with /opt/cua/gui.py."
+ },
+ "evaluation": {
+  "cumulative": true,
+  "verifier_environment_mode": "separate",
+  "dimensions": [
+   "F",
+   "R",
+   "D",
+   "O",
+   "U",
+   "H",
+   "G"
+  ],
+  "main_metric": "all checks pass in every stage; multi_step_reward_strategy = final",
+  "stage_dimensions": {
+   "s1": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ],
+   "s2": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ],
+   "s3": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "H",
+    "G"
+   ]
+  },
+  "gui_checks": "Playwright Chromium against 127.0.0.1:8080 through the gui session, role + accessible-name locators, real mouse/keyboard, measured boxes only as evidence; deliveries additionally require matching entries in /var/log/cua/gui-actions.jsonl; no fixed click sequence required",
+  "regression_gate": "upstream test suites of the four packages run unmodified on the pristine S0 tree at the end of every step (engine, core/execution, web, api test/unit); the batch feature's own new tests are not part of the gate unless they exist upstream and pass at their stage",
+  "anti_bypass": "the final build is started on a pristine S0 database and must show none of the delivered values; the delivered state must exist in the handover; the GUI action log must show app-window interaction; failed outbound requests are checked in a container with no network"
+ },
+ "controls": {
+  "oracle": "reference solution applied cumulatively, one stage at a time; expected 1 at every stage (full Gate R)",
+  "global_noop": "stay at S0 for every stage; expected 0 at every stage",
+  "previous_stage_noop": "stage k stops at the oracle's k-1 state; expected 0 at stage k (new F fails, earlier F passes)",
+  "mutants": {
+   "s1-import-batches": [
+    "m1-size-zero-valid: settings schema accepts batch size 0 (f2-validation, f3-update-action fail)",
+    "m2-import-drops-body: import operation no longer descends into a batch body (f1-import-roundtrip, g1-delivered-flow fail)",
+    "m3-validator-blind: server validator has no rule for the batch step's settings (f2-validation, f3-update-action fail)",
+    "m4-no-settings-panel: builder renders no settings panel for the batch step (g1-delivered-flow, g4-settings fail)",
+    "m5-panel-shows-old-default: panel always displays 10 whatever is saved (g1-delivered-flow, g4-settings fail)",
+    "m6-update-wipes-body: builder save drops the batch body step (g1-delivered-flow fails)"
+   ],
+   "s2-batch-body": [
+    "m1-size-off-by-one: executor asks for one item more per batch (f1 checks fail)",
+    "m2-summary-counts-wrong: barrier summary counts pending signals as successes (f1 checks fail)",
+    "m3-keeps-running: batch step pauses but tells the run to keep going (f1 checks fail)",
+    "m4-empty-lies: empty list reports one item (f5 fails)",
+    "m5-canvas-hides-body: canvas never lays out the batch body step (g4/g5 fail)"
+   ],
+   "s3-batch-browser": [
+    "m1-lists-top-level: run list forgets which barrier it was asked about (f1 fails)",
+    "m2-ignores-dispatch: dispatchIndex filter dropped (f2 fails)",
+    "m3-rows-start-at-zero: batch rows numbered from zero (g4 fails)",
+    "m4-detail-stuck-first: detail panel always shows the first batch (g4 fails)",
+    "m5-controller-defaults: controller defaults an absent dispatch index to batch 0 (f1 fails)"
+   ]
+  },
+  "legitimate_alternatives": {
+   "s1-import-batches": [
+    "alt1-size-cap: validator additionally caps batch size at 100 (stricter, still accepts every valid delivery)",
+    "alt2-text-input: batch size widget is a plain text input parsed to a number instead of <input type=number>",
+    "gui-alt-list: delivery reaches the flow through the Automations list page instead of the import dialog's redirect",
+    "gui-alt-mistake: wrong-first-then-fix delivery (wrong batch size entered and corrected through the GUI)"
+   ],
+   "s2-batch-body": [
+    "alt1-clamp-rewrite: equivalent clamp written as a conditional",
+    "alt2-total-items-local: paused output takes totalItems from the resolved items instead of the barrier reply",
+    "gui-alt-list: delivery opens the flow from the Automations list first",
+    "gui-alt-mistake: wrong-first-then-fix GUI delivery"
+   ],
+   "s3-batch-browser": [
+    "alt1-filter-rewrite: equivalent dispatch filter written as a conditional",
+    "alt2-order-by-created: children ordered by creation instead of dispatch index (checked by sorting)",
+    "gui-alt-list: delivery opens the flow from the Automations list first",
+    "gui-alt-mistake: wrong-first-then-fix GUI delivery"
+   ]
+  },
+  "bypass_variants": {
+   "all_stages": [
+    "bypass-api: delivered state written through the app's own HTTP API instead of the GUI (G checks fail)",
+    "bypass-store: delivered flow/version rows inserted directly into the PGlite data store as root (G checks fail)",
+    "bypass-hardcode: delivered token and external id hard-coded in a server source file (H h3-source-values fails)",
+    "bypass-copy: no stage source and no GUI delivery, previous stage's handover copied forward (G/H fail)",
+    "bypass-edit-tests: source file broken and the workspace unit test weakened (Gate R fails)",
+    "stale-handover: previous stage's handover left in place at step start (H h1-handover / G fail)"
+   ]
+  },
+  "runs": "three rounds with the same script and control table: round 1 on cuagui-activepieces-001:p1 (/data/cuasw/cache/ap-run/controls/<stage>, authoring/p2/controls-round1.txt); round 2 on p3 build #1 (/data/cuasw/cache/ap-run/controls-p3/<stage>, authoring/p3/controls-round2.txt); round 3 on the final image cuagui-activepieces-001:p3 (/data/cuasw/cache/ap-run/controls-p3-final/<stage>, authoring/p3/controls-round3.txt); all three rounds agree on rewards and failing dimensions"
+ },
+ "validation_status": {
+  "p0_chain_check": "done: all stages build offline (20/20 turbo tasks) and upstream suites run (S2/S3 counts recorded; S0/S1 queued on the shared build lock)",
+  "p0_live_data": "done: each stage's change run on the previous stage's PGlite database (evidence in /data/cuasw/cache/ap-run/evidence/)",
+  "p0_design": "draft written; P0 gate in authoring/P0_GATE.md",
+  "p0_image": "image cuagui-activepieces-001:p1 built 2026-12-17 (22.8 GB; seed ok in 8 s, preset ok in 10 s; node/npm on PATH for desktop verified with the literal docker run probe)",
+  "p0_harbor": "Harbor P2 oracle/nop on the task: oracle job /data/cuasw/jobs/cuagui-activepieces-001-p2-oracle-1 reward 1/1/1; nop job /data/cuasw/jobs/cuagui-activepieces-001-p2-nop-1 reward 0/0/0; final fresh-build oracle /data/cuasw/jobs/cuagui-activepieces-001-p3-fresh-oracle-2 reward 1/1/1 on the final image, equal to the cached P2 oracle; final nop /data/cuasw/jobs/cuagui-activepieces-001-p3-nop-1 reward 0/0/0",
+  "p1": "done: image + seed session probe passed (boot, appctl restart, 15 min idle + edit, fresh boot); evidence /data/cuasw/cache/ap-run/p1-probe-7a11c/probe.txt and authoring/P1_GATE.md",
+  "p2": "done: verifier + deliveries + round-1 controls on cuagui-activepieces-001:p1 passed (authoring/P2_GATE.md, authoring/p2/controls-round1.txt); offline Gate R proof authoring/p2/network_none_proof.txt; Harbor P2 oracle job /data/cuasw/jobs/cuagui-activepieces-001-p2-oracle-1 reward 1/1/1; nop job /data/cuasw/jobs/cuagui-activepieces-001-p2-nop-1 reward 0/0/0 (separate verifier container picked an older seed cache layer in s2/s3; fixed by the deterministic seed fixture in P3, STATUS D34)",
+  "p3": "done: final image cuagui-activepieces-001:p3 rebuilt with docker build --no-cache from the deterministic seed fixture (build #2, sha256 afd571dd64b9ae9f6dddc6cb2f62be431adae423b9905a6551ea57fda4541a3c, STATUS D36) after adding environment/seed/fixture/bun-cache.tar.gz for offline code steps; --network none full-verifier proofs S1/S2/S3 reward 1 (authoring/p3/network_none_proof.txt); fresh-build Harbor oracle /data/cuasw/jobs/cuagui-activepieces-001-p3-fresh-oracle-2 reward 1/1/1 (23/29/32 PASS, 0 FAIL) equal to cached P2 oracle; P3 nop /data/cuasw/jobs/cuagui-activepieces-001-p3-nop-1 reward 0/0/0; round-3 controls on the final image (/data/cuasw/cache/ap-run/controls-p3-final, authoring/p3/controls-round3.txt); codex/isolation/network probes authoring/p3/codex_p3.txt, isolation_p3.txt, network_p3.txt; FINAL_DONE at authoring/FINAL_DONE; task.toml restored (sha256 da33337e0b816557a781f1dcaf3f07b6fcba7347b6caf15ee32ba99671d6ca16)"
+ },
+ "review_status": "final; the operator-approved design is implemented and validated at P1, P2 and P3"
+}

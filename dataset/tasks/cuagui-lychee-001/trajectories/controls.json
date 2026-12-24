@@ -1,0 +1,132 @@
+[
+ {
+  "job": "cuagui-lychee-001-final-nop-a",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-lychee-001__ri5exr2",
+    "started_at": "2026-12-23T09:11:40.312626Z",
+    "finished_at": "2026-12-23T09:42:59.092017Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-server-import",
+     "s2-share-edit-rights",
+     "s3-background-delete"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-lychee-001-final-oracle-a",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-lychee-001__rYHppYL",
+    "started_at": "2026-12-23T06:36:10.986450Z",
+    "finished_at": "2026-12-23T07:21:37.248820Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     1,
+     1,
+     0
+    ],
+    "steps": [
+     "s1-server-import",
+     "s2-share-edit-rights",
+     "s3-background-delete"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-lychee-001-final-oracle-b",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-lychee-001__g7tFrb9",
+    "started_at": "2026-12-23T07:40:36.770082Z",
+    "finished_at": "2026-12-23T08:19:36.354989Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-server-import",
+     "s2-share-edit-rights",
+     "s3-background-delete"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-lychee-001-final-oracle-c",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-lychee-001__oXeKugx",
+    "started_at": "2026-12-23T08:29:25.465428Z",
+    "finished_at": "2026-12-23T09:07:38.626551Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-server-import",
+     "s2-share-edit-rights",
+     "s3-background-delete"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "p3-oracle-1",
+  "role": "oracle",
+  "trials": []
+ },
+ {
+  "job": "p3-oracle-1b",
+  "role": "oracle",
+  "trials": []
+ },
+ {
+  "job": "p3-oracle-1c",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-lychee-001__FctbXMb",
+    "started_at": "2026-12-22T09:17:00.364019Z",
+    "finished_at": "2026-12-22T09:56:07.139334Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-server-import",
+     "s2-share-edit-rights",
+     "s3-background-delete"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

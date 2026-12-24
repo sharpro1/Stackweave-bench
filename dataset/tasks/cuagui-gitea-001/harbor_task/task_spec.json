@@ -1,0 +1,318 @@
+{
+  "task_id": "cuagui-gitea-001",
+  "task_version": "1.0.0",
+  "family_id": "cuagui-gitea",
+  "episode_id": "cuagui-gitea-001",
+  "split": "dev",
+  "domain": "software-engineering",
+  "source_provenance": {
+    "repo": "go-gitea/gitea",
+    "license": "MIT",
+    "baseline_commit": "6bb6ce678be87d0e125d8e7ce444771b330484b0",
+    "baseline_date": "2026-08-22",
+    "chain_key": "go-gitea/gitea:36761+39714+39768-38415-40214",
+    "stage_commits": {
+      "s0": "6bb6ce678be87d0e125d8e7ce444771b330484b0",
+      "s1": "de5e1af20f8e9736acdd9d2cb23ef37378eeaf5d",
+      "s2": "9c4efd1796c0394268c32a2d0ac9679500299b9b",
+      "s3": "075e66b0abbf7c3bed30cfaad7da9c8dc6201581"
+    },
+    "stage_descriptions": {
+      "s0": "6bb6ce678 (fix(api): hide limited users from restricted viewers #39004)",
+      "s1": "#36761 publication time + #39714 list order + #39768 contributors mentioned in release notes",
+      "s2": "#38415 release reactions and the GitHub-like reaction bar",
+      "s3": "#40214 explicit latest release (make_latest, repository.latest_release_id)"
+    },
+    "upstream_pr_heads": {
+      "s1": {
+        "prs": [
+          36761,
+          39714,
+          39768
+        ],
+        "commits": [
+          "fa0b39a42ba1448f381194a1856f776d7b71f7f1",
+          "02b5bbacab71c6690c194d12cd6618119d9b5aeb",
+          "e03fcadc6"
+        ]
+      },
+      "s2": {
+        "pr": 38415,
+        "commit": "edd0c0e2cee34e5c13d563ceef83fe65c0e1d089"
+      },
+      "s3": {
+        "pr": 40214,
+        "commit": "a5201dc42783286dd5a72fc967a8e0e046ab830f"
+      }
+    },
+    "adapted_commits": [
+      {
+        "commit": "62bc13799",
+        "purpose": "S1 #36761 adapted: migration 363 -> 350, release.published_unix added without #39424's migration refactor"
+      },
+      {
+        "commit": "673e992d3",
+        "purpose": "S1 #39714 adapted onto the S0 release model: list ordered by published_unix"
+      },
+      {
+        "commit": "de5e1af20",
+        "purpose": "S1 #39768 adapted: per-name GetUserByName, IsUserVisibleToViewer gate kept from S0"
+      },
+      {
+        "commit": "9c4efd179",
+        "purpose": "S2 #38415 adapted: migration 363 -> 351, X-Gitea-Fetch-Action header, ctx.ServerError, S0 context_menu kept, RedirectForLogin JSON, diff/comments.tmpl reaction call uses $.root (S0 has no $root local)"
+      },
+      {
+        "commit": "d30eee71b",
+        "purpose": "S3 #40214 adapted: migration 367 -> 352, setRate on non-nil response, forgejo downloader test removed (#39424)"
+      },
+      {
+        "commit": "075e66b0a",
+        "purpose": "S3 task adaptation: an unticked 'Set as Latest Release' box on the new-release form maps to make_latest=false (unticked on the edit form keeps legacy), so the office workflow can publish v2.6.0 without moving the pin"
+      }
+    ],
+    "excluded_commits": [
+      {
+        "commit": "39424",
+        "reason": "migration rework series is after S0 and rewrites downloader tests; excluded from stage and oracle. Its asset-failure and dumper test paths are not assumed (TestCreateReleases adapted)."
+      },
+      {
+        "commit": "39743",
+        "reason": "release attachment cleanup is not in the chain; the S0-era TestRelease_Update assertion is kept and the unsaved-release assertion is listed as updated_assertions."
+      }
+    ],
+    "notes": "Chain materialized in the worktree /data/cuasw/cache/gitea-chain/s0, branch chain-s3. Every stage compiles and the selected upstream unit packages pass; migrations are contiguous 350/351/352 (calcDBVersion = minDBVersion + len(migrations))."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Publication time, list order and contributors",
+      "source_type": "upstream_adapted",
+      "upstream_refs": [
+        "#36761",
+        "#39714",
+        "#39768"
+      ],
+      "new_requirements": [
+        "Publishing a release records a publication time separate from the tag/commit date, and the list shows it as 'released <time>'.",
+        "Old releases keep their original date as the publication time (backfill).",
+        "The release list is ordered by publication time, newest first.",
+        "Users mentioned in a release note are listed as contributors on that release, if they are visible to the viewer."
+      ],
+      "updated_assertions": [
+        "tests/integration/release_test.go: publishing now records published_unix (creation time) and the list is ordered by published_unix; the S0 assertions on ordering were rewritten and the contributor list is asserted.",
+        "services/convert/release_test.go: a converted release carries the publication fields.",
+        "modules/git/repo_tag_test.go: tag dates are asserted through the new helper.",
+        "services/release/release_test.go: new publication-time cases; the S0 cases that passed are kept.",
+        "tests/integration/release_test.go (S1 #39714): list-order expectations updated from created_unix to published_unix."
+      ],
+      "not_required": [
+        "The release date shown for a tag without a release record",
+        "Attachment behaviour changed by #39743 (not in the chain)"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 3600
+      },
+      "adaptation_notes": [
+        "TestRelease_Update keeps the S0-era attachment reload assertion; the unsaved-release attachment assertion (behaviour of #39743) is removed and recorded here.",
+        "Contributors are resolved with one GetUserByName per distinct lowercase mention instead of the upstream map query."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Release reactions and the shared reaction bar",
+      "source_type": "upstream_adapted",
+      "upstream_refs": [
+        "#38415",
+        "edd0c0e2cee34e5c13d563ceef83fe65c0e1d089"
+      ],
+      "new_requirements": [
+        "Releases get the same reaction bar as issues and comments, with the release set (no thumbs-down, no confused).",
+        "Drafts and tag-only entries cannot be reacted to.",
+        "Prereleases can be reacted to.",
+        "Issue and comment reaction bars keep working.",
+        "Deleting a release or a user removes the related reaction rows."
+      ],
+      "updated_assertions": [
+        "services/issue/reaction_test.go: the comment/issue reaction bar is rendered through the shared reactions template; the expected template name changed.",
+        "services/repository/delete_test.go: deleting a repository now also deletes its release reaction rows.",
+        "services/release/release_test.go: new reaction cases added; the S0 release cases are unchanged."
+      ],
+      "not_required": [
+        "Reactions on release comments (releases have no comments)",
+        "A public API for release reactions (the web endpoint is the contract)"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 3600
+      },
+      "adaptation_notes": [
+        "Migration 363 -> 351 with the S0 migration chain (contiguous ids).",
+        "The S0 context_menu template dict is kept; the fetch action header is X-Gitea-Fetch-Action.",
+        "The CustomEmojis template function is kept (upstream removed it in a later commit that is not in the chain)."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Explicit latest release",
+      "source_type": "upstream_adapted",
+      "upstream_refs": [
+        "#40214",
+        "a5201dc42783286dd5a72fc967a8e0e046ab830f"
+      ],
+      "new_requirements": [
+        "A release can be marked as the latest explicitly (form checkbox 'Set as Latest Release').",
+        "The pin survives later releases; legacy (no flag) chooses the newest stable release by commit date.",
+        "Deleting, drafting or prerelease-marking the pinned release clears or re-elects the latest.",
+        "GET /repos/{owner}/{repo}/releases/latest returns the pinned release, else the newest stable by created_at."
+      ],
+      "updated_assertions": [
+        "S1-era expectation that the first list entry is what /releases/latest returns is superseded once a pin exists (H3).",
+        "tests/integration/api_releases_test.go: a create with MakeLatest=true stores repository.latest_release_id.",
+        "services/migrations/gitea_downloader_test.go: expected releases are ordered latest-first and carry the Latest flag.",
+        "tests/integration/mirror_pull_test.go: the downloader signature gained the latest-release result (the S0 call site is updated)."
+      ],
+      "not_required": [
+        "Migrating a Forgejo instance (test removed with #39424)",
+        "Release asset attachment behaviour"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 3600
+      },
+      "adaptation_notes": [
+        "Migration 367 -> 352; modelmigration ids contiguous.",
+        "TestCreateReleases keeps only latest pinning; the asset-download-failure and RepositoryDumper parts (behaviour of #39424) are removed.",
+        "gitea_downloader_forgejo_test.go is deleted (file added after S0 by #39424) and the forgejo downloader latest mock data is dropped."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "Gitea",
+    "start_command": "appctl restart: copy /home/desktop/workspace to an app-owned build dir as app, build backend (go build) and frontend (pnpm/vite) offline from root-owned caches, install into the app data dir and restart; never build inside /home/desktop/workspace as root",
+    "healthcheck": "GET /api/healthz returns 200",
+    "stack": {
+      "runtime": "Go 1.27.5 (go.mod go 1.26.0/toolchain go1.26.7)",
+      "frontend": "Node >=22.18.0, pnpm 11.21.0, vite",
+      "database": "SQLite (xorm), migration ids 350/351/352 in the chain (DB versions 351/352/353)",
+      "users": {
+        "desktop": 10001,
+        "gui": 10002,
+        "ref": 10003,
+        "app": 10004
+      }
+    },
+    "secrets": [
+      "gitea SECRET_KEY / INTERNAL_TOKEN (root-only config, /home/app 0700)",
+      "lan password (root-only; browser session pre-seeded)",
+      "verifier test-user password (/opt/verifier/secrets.json, root 0600)"
+    ],
+    "browser_session": "Chromium as gui, pre-logged-in as lan; the user's instance is reached only through /opt/cua/gui.py; the collect hook exports the browser action log and the app DB/files from handover/",
+    "network_policy": {
+      "mode": "allowlist",
+      "allow": [
+        "127.0.0.1",
+        "localhost"
+      ]
+    },
+    "seed": {
+      "anchor": "2026-11-20T09:00:00Z fixed constant in the seed builder; all seeded dates derive from it, no wall clock",
+      "persona": "Lin Lan (林岚), release manager at Star Bridge Software; user lan; colleagues chen, mei, zhao; org starbridge; repo portal",
+      "releases": [
+        {
+          "tag": "v2.1.0",
+          "kind": "published",
+          "commit_date": "2026-10-05",
+          "note_mentions": [
+            "mei"
+          ]
+        },
+        {
+          "tag": "v2.2.0",
+          "kind": "tag_only",
+          "commit_date": "2026-10-18"
+        },
+        {
+          "tag": "v2.3.0",
+          "kind": "published",
+          "commit_date": "2026-10-30",
+          "note_mentions": []
+        },
+        {
+          "tag": "v2.3.1",
+          "kind": "draft",
+          "commit_date": "2026-11-01",
+          "note_mentions": [
+            "chen"
+          ]
+        },
+        {
+          "tag": "v2.4.0",
+          "kind": "prerelease",
+          "commit_date": "2026-11-02",
+          "note_mentions": [
+            "zhao"
+          ]
+        }
+      ],
+      "issues": [
+        {
+          "index": 12,
+          "reactions": [
+            "+1",
+            "+1",
+            "hooray"
+          ]
+        }
+      ],
+      "deliveries": {
+        "s1": "publish v2.5.0 (values in ticket T2) with a note mentioning mei",
+        "s2": "react to v2.5.0 with the emoji named in ticket T2",
+        "s3": "pin v2.5.0 with 'Set as Latest Release', then publish v2.6.0 without the pin"
+      }
+    }
+  },
+  "verification": {
+    "report": "report.json lists every check (id, stage, dimension, passed, message); infrastructure failures set execution_status=error",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "cumulative": true,
+    "multi_step_reward_strategy": "final",
+    "verifier_timeout_sec": 3600
+  }
+}

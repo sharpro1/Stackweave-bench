@@ -1,0 +1,194 @@
+[
+ {
+  "job": "cuagui-gitea-001-fresh-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "gitea-final-task__KMFnMoH",
+    "started_at": "2026-12-17T09:02:01.413026Z",
+    "finished_at": "2026-12-17T09:19:38.068442Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-release-times",
+     "s2-release-reactions",
+     "s3-latest-pin"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-gitea-001-nop1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-gitea-001__k5PWeTx",
+    "started_at": "2026-12-17T10:11:41.539926Z",
+    "finished_at": "2026-12-17T10:40:18.810934Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-release-times",
+     "s2-release-reactions",
+     "s3-latest-pin"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-gitea-001-oracle1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-gitea-001__oSct8iF",
+    "started_at": "2026-12-17T09:19:46.897501Z",
+    "finished_at": "2026-12-17T09:45:07.776569Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-release-times",
+     "s2-release-reactions",
+     "s3-latest-pin"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-gitea-001-oracle2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-gitea-001__piFzGGa",
+    "started_at": "2026-12-17T09:45:16.403634Z",
+    "finished_at": "2026-12-17T10:11:32.813197Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-release-times",
+     "s2-release-reactions",
+     "s3-latest-pin"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-gitea-001-pr-fresh-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "gitea-final-task__jWTTGin",
+    "started_at": "2026-12-18T05:05:47.283692Z",
+    "finished_at": "2026-12-18T05:24:00.377076Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-release-times",
+     "s2-release-reactions",
+     "s3-latest-pin"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-gitea-001-pr-nop1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-gitea-001__2ZKZVc8",
+    "started_at": "2026-12-18T06:03:24.842212Z",
+    "finished_at": "2026-12-18T06:17:33.992633Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-release-times",
+     "s2-release-reactions",
+     "s3-latest-pin"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-gitea-001-pr-oracle1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-gitea-001__eX6A62w",
+    "started_at": "2026-12-18T05:24:11.616837Z",
+    "finished_at": "2026-12-18T05:43:25.622560Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-release-times",
+     "s2-release-reactions",
+     "s3-latest-pin"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-gitea-001-pr-oracle2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-gitea-001__eWqLvi7",
+    "started_at": "2026-12-18T05:43:35.037473Z",
+    "finished_at": "2026-12-18T06:03:13.432521Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-release-times",
+     "s2-release-reactions",
+     "s3-latest-pin"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

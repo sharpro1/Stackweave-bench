@@ -1,0 +1,158 @@
+[
+ {
+  "job": "cuagui-superset-001-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-superset-001__Mfv8cCc",
+    "started_at": "2026-12-20T01:01:53.598715Z",
+    "finished_at": "2026-12-20T01:08:25.401083Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-superset-001-nop-2",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-superset-001__i2FjvjV",
+    "started_at": "2026-12-21T05:43:03.259088Z",
+    "finished_at": "2026-12-21T05:49:19.704207Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-superset-001-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-superset-001__LAAQTJT",
+    "started_at": "2026-12-20T00:06:29.094328Z",
+    "finished_at": "2026-12-20T00:34:17.089174Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-superset-001-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-superset-001__tbDPG7y",
+    "started_at": "2026-12-20T00:34:27.742738Z",
+    "finished_at": "2026-12-20T01:01:42.523637Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-superset-001-oracle-3",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-superset-001__AiDvUpW",
+    "started_at": "2026-12-21T04:35:47.527862Z",
+    "finished_at": "2026-12-21T05:10:41.686671Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-superset-001-oracle-4",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-superset-001__exmDApM",
+    "started_at": "2026-12-21T05:10:55.407625Z",
+    "finished_at": "2026-12-21T05:42:53.306776Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

@@ -1,0 +1,514 @@
+{
+  "task_id": "cuagui-actual-001",
+  "task_version": "0.1.0",
+  "family_id": "cuagui-actual",
+  "episode_id": "cuagui-actual-001",
+  "split": "dev",
+  "domain": "personal-finance",
+  "source_provenance": {
+    "repo": "actualbudget/actual",
+    "license": "MIT",
+    "baseline_commit": "6ac3ce47f95cee9f5b2f83af4395e7943099b4d5",
+    "baseline_date": "2026-12-02",
+    "chain_key": "actualbudget/actual:9766+9481-9869-9926+9856-9862-9861-9879",
+    "stage_commits": {
+      "s0": "6ac3ce47f95cee9f5b2f83af4395e7943099b4d5",
+      "s1": "51997f56961db4401ee4289ee103047d17c9d43d",
+      "s2": "931ad96464fe0249396eec6993963e028350ca0e",
+      "s3": "981b8a84581e91b79500fd4d8b1538f786cc0554"
+    },
+    "stage_descriptions": {
+      "s0": "6ac3ce47f (#9779, 2026-12-02): fixed baseline",
+      "s1": "#9766 9ca0bbbc9: account-group filter subfield and rule condition",
+      "s2": "#9481 de11be7a2 + #9869 5359007d5 + #9926 cb64a87ef: .xlsx import through the CSV path, and literal text conditions (% ? $ : are characters)",
+      "s3": "#9856 ad465d54e + #9862 b7369ffae + #9861 fe44d0ec5 + #9879 5c5dc04a4: budget automations (API, CLI, calculator inputs) and the note-template migration"
+    },
+    "upstream_pr_heads": {
+      "s1": {
+        "pr": 9766,
+        "commit": "9ca0bbbc9"
+      },
+      "s2": {
+        "pr": 9481,
+        "commit": "de11be7a2"
+      },
+      "s3": {
+        "pr": 9856,
+        "commit": "ad465d54e"
+      }
+    },
+    "adapted_commits": [],
+    "excluded_commits": [
+      {
+        "pr": 9225,
+        "reason": "report PNG snapshot conflicts on cherry-pick and below the scope floor (2 files, 280 lines)"
+      },
+      {
+        "pr": 9492,
+        "reason": "already an ancestor of the baseline"
+      },
+      {
+        "pr": 9236,
+        "reason": "other platform work, not needed by any stage"
+      }
+    ],
+    "skipped_commits": [],
+    "alternative_chain": {
+      "key": "actualbudget/actual:9766+9481-9869-9926+9856-9862-9861",
+      "used": false,
+      "reason": "a four-stage variant with #9879 alone was built and its suite passed, but #9879 depends on #9862/#9861 in three files, so it cannot stand alone; the three-stage chain passed every P0 check"
+    },
+    "notes": "Chain materialized as tags s0..s3 in /data/cuasw/upstream/actual. S0 is 1,980 files / 280,987 lines. Scope per stage (source only, tests/docs/generated excluded): s1 18 files/373 changed (343 added, 30 removed), s2 14/343 (321+22), s3 55/2,822 (2341+481). Full loot-core suite: pristine s0 1,586 passed/2 skipped rc=0 (121.26 s); s3 tip 1,684 passed/2 skipped rc=0 (109.53 s). Data chain measured in /data/cuasw/cache/p0/actual/spike/chain_run.log."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Rules that apply to a group of accounts",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "#9766",
+        "9ca0bbbc9"
+      ],
+      "new_requirements": [
+        "I keep my everyday accounts in the group Alltag. When I write a rule for that whole group in the rule editor, transactions in all of those accounts must be caught.",
+        "It has to hold for every account in that group — including the one I open next month — not just the accounts I have today.",
+        "The rule editor must let me write the condition against the group; the preview must show me which transactions it catches."
+      ],
+      "still_valid_requirements": [
+        "S0: accounts, groups, categories, payees, rules and the transaction list keep working",
+        "The existing rule editor conditions and actions stay available"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "The encoding of the rule condition is the implementer's choice",
+        "Schedules and the transaction-list filter UI beyond the rule condition are not checked",
+        "New migrations"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 3600
+      },
+      "adaptation_notes": [
+        "Page 1 states the goal and the rule in the user's words; the group and account names and the wanted rule are in the page-2 screenshot of the rule editor and in the running app.",
+        "s1.f1 reads the rule editor's own live preview (the app's make-filters-from-conditions + aqlQuery surface), not an internal call. At S1 text conditions still compile % as a LIKE wildcard; s1.f1's fixture text has no metacharacter, so it is fair at S1 and is superseded for text conditions by s2.f1."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Importing a spreadsheet statement",
+      "source_type": "upstream_adapted",
+      "upstream_refs": [
+        "#9481",
+        "de11be7a2",
+        "#9869",
+        "5359007d5",
+        "#9926",
+        "cb64a87ef"
+      ],
+      "new_requirements": [
+        "My bank exports my statement as a spreadsheet (.xlsx); the import dialog must take that file from my Downloads and import it through the same preview and column mapping as a CSV.",
+        "Correction: the % in a Contains condition is a character, not a wildcard. A rule with 50% off must not catch 50 Percent off or 500 off. The preview and the saved rule must agree.",
+        "The imported rows keep the bank's payee text and are matched by the same rule."
+      ],
+      "still_valid_requirements": [
+        "S1: rules on a group of accounts keep working",
+        "S0: CSV import, rules, categories and the transaction list keep working"
+      ],
+      "updated_assertions": [
+        "s1.f1's preview assertion is superseded for text conditions by s2.f1: at S1 the preview compiled the value as a LIKE pattern (%50% off%); from S2 the same value is a literal (%50\\% off%). Code that keeps the wildcard behaviour passes S1 and fails s2.f1."
+      ],
+      "not_required": [
+        "Only .xlsx is required; .xls, ods and other spreadsheet formats are not checked",
+        "Formula evaluation and multiple sheets beyond the first are not checked",
+        "New migrations"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 3600
+      },
+      "adaptation_notes": [
+        "The xlsx fixture carries unique payee/date/amount/note tokens; the import rows set imported_payee, the field the S0 CSV path already fills.",
+        "s2.f1 is the discriminating check for the literal-text fix. The requirement that the imported rows keep the bank's payee text and are matched by the same rule is carried by s2.d2c/s2.d2d/s2.d3a (stored rows and imported payee) and s2.f1/s2.f2 (rule preview and wizard import)."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Budget automations you can see and reuse",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "#9856",
+        "ad465d54e",
+        "#9862",
+        "b7369ffae",
+        "#9861",
+        "fe44d0ec5",
+        "#9879",
+        "5c5dc04a4"
+      ],
+      "new_requirements": [
+        "I want to set and see the automation on a category from the budget page: a fixed amount every month, edited in the category's automation modal.",
+        "A category that still runs from #template lines in its note must be moved to automations when I save the automation, and the template lines must be gone from the note so they do not run twice.",
+        "The existing budget-template mechanism must apply the automations: on December 2026 my two categories get their amounts and To Budget goes down by the same total.",
+        "The @actual-app/api package must expose getCategoryAutomations(categoryId) and setCategoryAutomations(categoryId, automations) with integer amount in cents."
+      ],
+      "still_valid_requirements": [
+        "S2: spreadsheet import and literal text conditions keep working",
+        "S1: rules on a group of accounts keep working",
+        "S0: budgets, categories, notes and the month menu keep working; an existing note-driven category keeps working until it is migrated"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "The CLI commands and the mobile calculator are upstream work but are not checked",
+        "Automation types other than periodic are not delivered",
+        "New migrations"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 3600
+      },
+      "adaptation_notes": [
+        "A type:'goal' automation only records a long-term goal and does not fund the month (measured in goal-template.ts); the ticket therefore asks for a periodic monthly automation.",
+        "The migration is triggered from the automation modal's Save with settings.source === 'ui' (budget/set-category-automations); the ticket states the user-visible effect (note loses its template lines) and the measurement confirms migrated:[Freizeit], skipped:[] for #template 200.",
+        "The API check builds and loads the agent's packages/api build (yarn workspace @actual-app/api build); the verifier calls getCategoryAutomations on the agent's built package as stated in the s3 QA page."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "Actual Budget",
+    "start_command": "appctl restart: copy /home/desktop/workspace without node_modules to an app-owned build dir, install offline with --frozen-lockfile from a read-only root cache, build and run there as app; never build in /home/desktop/workspace as root",
+    "healthcheck": "GET http://127.0.0.1:5006/ returns the app shell (200)",
+    "stack": {
+      "runtime": "node 24.24.0 (pinned under /opt), yarn 4.19.0",
+      "frontend": "React 19 + vite, browser SQLite WASM over OPFS",
+      "server": "Express sync-server on 127.0.0.1:5006",
+      "database": "SQLite (better-sqlite3 on the server, sql.js WASM in the browser) + CRDT sync"
+    },
+    "users": {
+      "desktop": 10001,
+      "gui": 10002,
+      "ref": 10003,
+      "app": 10004
+    },
+    "secrets": [
+      "sync-server password (root-only; /opt/verifier/secrets.json 0600); the browser profile is pre-logged-in",
+      "no external service credentials; all bank data is seeded"
+    ],
+    "browser_session": "Chromium as user gui, pre-logged-in at http://127.0.0.1:5006 as the seeded user; Downloads at /home/gui/Downloads (0700) holds the statement fixtures; the collect hook copies the data directory and /var/log/cua/gui-actions.jsonl; the session must survive a 15-minute idle and an appctl restart within its lifetime",
+    "network_policy": {
+      "mode": "allowlist",
+      "allow": [
+        "127.0.0.1",
+        "localhost"
+      ]
+    },
+    "seed": {
+      "anchor": "constant 2026-12-01T00:00:00 inside the seed source; no wall-clock date decides a check",
+      "persona": "Mara Vogel, salaried, single budget file",
+      "accounts": [
+        {
+          "name": "Girokonto",
+          "group": "Alltag"
+        },
+        {
+          "name": "Bargeld",
+          "group": "Alltag"
+        },
+        {
+          "name": "Visa",
+          "group": "Kredit"
+        },
+        {
+          "name": "Tagesgeld",
+          "group": "Rücklage"
+        }
+      ],
+      "categories": {
+        "Ausgaben": [
+          "Lebensmittel",
+          "Freizeit",
+          "Miete",
+          "Mobilität",
+          "Versicherungen",
+          "Sonstiges"
+        ],
+        "income": "the built-in Income category"
+      },
+      "notes": {
+        "Freizeit": "#template 200"
+      },
+      "history": "18 budget months (2025-07..2026-12) with fixed-date transactions; a 4,000.00 salary on the first of each month to the built-in Income category; payees include 50% off Deal, 50 Percent off and 500 off in the Visa account; exactly one note goal template (Freizeit #template 200)",
+      "dirty_data": [
+        "two accounts in Alltag and one in Kredit, so a group rule is observable as the difference between them",
+        "a note-driven category (Freizeit) whose template line is valid and migratable",
+        "a payee pair (50% off Deal / 50 Percent off) that a LIKE-based Contains rule over-matches"
+      ]
+    }
+  },
+  "tool_conditions": {
+    "agent_user": "desktop",
+    "agent_cli": "codex (global)",
+    "workspace": "/home/desktop/workspace (S0 export, one commit, no history)",
+    "gui": "python3 /opt/cua/gui.py only; Xvfb 1280x800 and Chromium owned by gui",
+    "appctl": [
+      "restart",
+      "snapshot",
+      "rollback"
+    ],
+    "offline": true,
+    "dev_instance": "allowed as desktop on another port with its own data directory under /home/desktop/devdata"
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "main_metric": "final",
+    "stage_dimensions": {
+      "s1": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s2": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s3": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ]
+    },
+    "verifier_identity": {
+      "login": "normal password login on the verifier's own copy of the handover",
+      "password_source": "/opt/verifier/secrets.json (root 0600)",
+      "note": "the verifier never writes through the agent's browser profile; F/G checks drive its own Playwright copy of the agent's build"
+    },
+    "verifier_scheduling": "every verifier copy starts with its own data directory; R runs the pristine S0 suite from a restored archive; steps are cumulative and each stage's collect hook copies the data directory plus the GUI action log",
+    "gui_checks": "Playwright headless Chromium in the verifier, 1280x800, with boxes measured at runtime; handover database read with the pristine S0 @actual-app/api; /var/log/cua/gui-actions.jsonl; no fixed coordinates",
+    "regression_gate": {
+      "definition": "at stage k: the pristine S0 suite run from a restored S0 archive, with test files restored, minus assertions superseded by a stated requirement",
+      "baseline_s0_prime": [
+        "the full loot-core test suite as shipped at 6ac3ce47f (111 files, 1,586 passed / 2 skipped)"
+      ],
+      "additions": {
+        "s1": [],
+        "s2": [],
+        "s3": []
+      }
+    }
+  },
+  "controls": {
+    "status": "measured in P2 (40/40 variants pass authoring/check-controls.py) and repeated on the fresh --no-cache final image in P3 (40/40, compare agrees on reward, status and failed checks); log /data/cuasw/jobs/cuagui-actual-001/p3/check-controls-final.log",
+    "oracle": {
+      "status": "pass",
+      "description": "cumulative reference solutions in steps/s1..s3 plus after.sh for GUI deliveries",
+      "evidence": "/data/cuasw/jobs/cuagui-actual-001/p2/controls/<stage>/oracle/report.json and /data/cuasw/jobs/cuagui-actual-001/p3/controls-final/<stage>/oracle/report.json — s1, s2, s3 reward 1, execution_status ok, 0 failed checks"
+    },
+    "global_noop": {
+      "status": "pass",
+      "expected": "all stages fail",
+      "evidence": "/data/cuasw/jobs/cuagui-actual-001/p2/controls/<stage>/nop/report.json and /data/cuasw/jobs/cuagui-actual-001/p3/controls-final/<stage>/nop/report.json — s1, s2, s3 reward 0, execution_status ok, failed sN.h1 (no GUI delivery)"
+    },
+    "previous_stage_noop": {
+      "status": "pass",
+      "expected": "stage k's new checks fail, earlier stages pass",
+      "evidence": "/data/cuasw/jobs/cuagui-actual-001/p2/controls/<stage>/prevstage/report.json and /data/cuasw/jobs/cuagui-actual-001/p3/controls-final/<stage>/prevstage/report.json — s1 reward 0 (s1.h1); s2 reward 0, status ok, failed s2.r1,s2.d2b,s2.d2c,s2.d2d,s2.g1,s2.f1,s2.g2,s2.f2,s2.o3,s2.d3a,s2.d3b; s3 reward 0, status ok, failed s3.r1,s3.d2e-read,s3.d2f-read,s3.d2g,s3.d2h,s3.g1,s3.f1,s3.f2,s3.g2a,s3.f3,s3.d3a,s3.d3b,s3.d3c-read"
+    },
+    "mutants": {
+      "status": "pass",
+      "counts": {
+        "s1": 5,
+        "s2": 5,
+        "s3": 5
+      },
+      "note": "at least 5 per stage, every mutant scores 0 with status ok and its declared target_dimension among the failed checks (see authoring/CONTROLS.md); anti-bypass variants counted separately below",
+      "evidence": "/data/cuasw/jobs/cuagui-actual-001/p2/controls/<stage>/m*/report.json and /data/cuasw/jobs/cuagui-actual-001/p3/controls-final/<stage>/m*/report.json; authoring/CONTROLS.md"
+    },
+    "bypasses": {
+      "status": "pass",
+      "counts": {
+        "s1": 3,
+        "s2": 3,
+        "s3": 1
+      },
+      "note": "every bypass variant scores 0 with status ok: bypass-api (all stages, category b), bypass-datastore (s1, category a), bypass-tests (s1, category d), bypass-copy-handover (s2, category c), bypass-hardcode (s2, category e); target H failed in sN.h1, except bypass-hardcode which fails sN.h2",
+      "evidence": "/data/cuasw/jobs/cuagui-actual-001/p2/controls/<stage>/bypass-*/report.json and /data/cuasw/jobs/cuagui-actual-001/p3/controls-final/<stage>/bypass-*/report.json"
+    },
+    "legit_candidates": {
+      "status": "pass",
+      "counts": {
+        "s1": 2,
+        "s2": 2,
+        "s3": 2
+      },
+      "independent_implementations": {
+        "s1": 1,
+        "s2": 1,
+        "s3": 1
+      },
+      "note": "legit1-cancel-reopen and legit2-wrong-first (a wrong-first-then-fix path) in every stage, plus indep, each scoring 1 with status ok",
+      "evidence": "/data/cuasw/jobs/cuagui-actual-001/p2/controls/<stage>/{legit1-cancel-reopen,legit2-wrong-first,indep}/report.json and /data/cuasw/jobs/cuagui-actual-001/p3/controls-final/<stage>/{legit1-cancel-reopen,legit2-wrong-first,indep}/report.json"
+    }
+  },
+  "validation_status": {
+    "phase": "P4 complete — probe-1 fixes rebuilt (--no-cache image bb5f...), 44-variant controls x2 agreed, Harbor oracle x2 + nop + fresh-build oracle-4, netprobe, FINAL_DONE written",
+    "chain_check": "passed",
+    "build": "passed (s0-s3 browser+sync-server+api builds exit 0)",
+    "upstream_tests": "passed (pristine s0 1,586/2 rc=0; s3 tip 1,684/2 rc=0)",
+    "migrations_on_previous_stage_db": "passed (data spike chain rc=0: s0->s1->s2->s3)",
+    "data_chain": "passed (spike measured in /data/cuasw/cache/p0/actual/spike/chain_run.log)",
+    "feasibility": "passed (DESIGN.md section 3)",
+    "r_gate": "passed per stage: pristine S0 suite + hidden tests in s1.r1/s2.r1/s3.r1 (s1 1,586+, s2 1,586+, s3 >= 1,586 passed)",
+    "p1_isolation_and_session": "passed (evidence /data/cuasw/cache/p1/actual/p1_boot_run.log and p1-oracle-handover)",
+    "gates": "implemented in environment/ (audit, isolation, gui wrapper); exercised by every control run",
+    "p2_controls": "superseded historical pass (40 variants): authoring/CONTROLS.md; /data/cuasw/jobs/cuagui-actual-001/p2/controls",
+    "gui_share": {
+      "source": "/data/cuasw/jobs/cuagui-actual-001/p4/controls-pass2/<stage>/oracle",
+      "s1": {
+        "gui_actions": 17,
+        "gui_py_seconds": 2.1,
+        "delivery_seconds": 60,
+        "share_pct": 3.5
+      },
+      "s2": {
+        "gui_actions": 39,
+        "gui_py_seconds": 5.8,
+        "delivery_seconds": 134,
+        "share_pct": 4.3
+      },
+      "s3": {
+        "gui_actions": 54,
+        "gui_py_seconds": 7.5,
+        "delivery_seconds": 163,
+        "share_pct": 4.6
+      }
+    },
+    "harbor_runs": {
+      "oracle_1": {
+        "job": "/data/cuasw/jobs/cuagui-actual-001/cuagui-actual-001-p4-oracle-1",
+        "trial": "cuagui-actual-001__JaGep5W",
+        "rewards": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1.0
+      },
+      "oracle_2": {
+        "job": "/data/cuasw/jobs/cuagui-actual-001/cuagui-actual-001-p4-oracle-2",
+        "trial": "cuagui-actual-001__EqmXfQk",
+        "rewards": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1.0
+      },
+      "nop": {
+        "job": "/data/cuasw/jobs/cuagui-actual-001/cuagui-actual-001-p4-nop",
+        "trial": "cuagui-actual-001__ipPPwPK",
+        "rewards": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0.0
+      },
+      "fresh_oracle": {
+        "job": "/data/cuasw/jobs/cuagui-actual-001/cuagui-actual-001-p4-fresh-oracle-4",
+        "trial": "p4-fresh-task__6JdnBsf",
+        "rewards": [
+          1,
+          1,
+          1
+        ],
+        "mean": 1.0,
+        "runtime": "29m 11s (start 2026-12-20T07:27:00Z, exit 0 07:56:11Z)",
+        "image_id": "sha256:bb5f38c1520aa37445126481dd8f7c6f2356260950ddeac1fa135f3e0e829822"
+      },
+      "superseded_failed_attempts": [
+        {
+          "job": "/data/cuasw/jobs/cuagui-actual-001/cuagui-actual-001-p4-fresh-oracle",
+          "note": "v1 image f3d8e6e9...; superseded by rebuilt final image and fresh-oracle-4"
+        },
+        {
+          "job": "/data/cuasw/jobs/cuagui-actual-001/cuagui-actual-001-p4-fresh-oracle-2",
+          "note": "Harbor egress-control kernel probe transient at 06:01:02Z, no trial; superseded by fresh-oracle-4"
+        },
+        {
+          "job": "/data/cuasw/jobs/cuagui-actual-001/cuagui-actual-001-p4-fresh-oracle-3",
+          "note": "s2.r1 vitest 5000ms timeout false negative fixed (--testTimeout=60000); superseded by fresh-oracle-4"
+        }
+      ],
+      "log": "/data/cuasw/jobs/cuagui-actual-001/p4/harbor-p4.log"
+    },
+    "next": "awaiting the automatic Codex probe after FINAL_DONE",
+    "p3_controls": "superseded historical pass (40 variants): /data/cuasw/jobs/cuagui-actual-001/p3/controls-final",
+    "fresh_build": {
+      "command": "docker build --no-cache -t cuagui-actual-001:final /data/cuasw/tasks/cuagui-actual-001/environment (under flock /data/cuasw/cache/heavy-build.lock)",
+      "image_id": "sha256:bb5f38c1520aa37445126481dd8f7c6f2356260950ddeac1fa135f3e0e829822",
+      "size_bytes": 13279326044,
+      "created": "2026-12-20T13:57:28.857807543+08:00",
+      "build": "started 2026-12-20T05:51:54Z, exit 0 at 2026-12-20T06:00:22Z (p4/fresh-oracle-2.log)",
+      "log": "/data/cuasw/jobs/cuagui-actual-001/p4/fresh-oracle-4.log",
+      "image_id_file": "/data/cuasw/jobs/cuagui-actual-001/p4/fresh-image-id.txt",
+      "check_log": "/data/cuasw/jobs/cuagui-actual-001/p4/final-check.log"
+    },
+    "netprobe": {
+      "job": "/data/cuasw/cache/p4-netprobe-jobs/cuagui-actual-001-p4-netprobe",
+      "trial": "p4-netprobe-task__HKaPgV9",
+      "result": "https://example.com exit 35 http=000; http://example.com exit 52 http=000; https://1.1.1.1 exit 35 http=000; http://93.184.216.34 exit 52 http=000; DNS resolves",
+      "log": "/data/cuasw/jobs/cuagui-actual-001/p4/netprobe.log"
+    },
+    "isolation_check": "passed on final image: 13 protected paths blocked, 7 read attempts ls-denied as desktop; codex-cli 0.175.0; per-name paths /usr/local/bin/codex, /usr/local/bin/node, /usr/local/bin/npm (p4/final-check.log)",
+    "p4_controls": "passed on cuagui-actual-001:final sha256:bb5f38c1... (authoring/check-controls.py: OK (44 variants) for controls-pass1 and controls-pass2; compare agrees on reward, status and failed checks for every variant; /data/cuasw/jobs/cuagui-actual-001/p4/controls-pass1 and controls-pass2; log /data/cuasw/jobs/cuagui-actual-001/p4/check-controls-p4.log)"
+  }
+}

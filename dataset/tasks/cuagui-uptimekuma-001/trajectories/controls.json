@@ -1,0 +1,122 @@
+[
+ {
+  "job": "cuagui-uptimekuma-001-p3-fresh-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-uptimekuma-001__5oUBjJe",
+    "started_at": "2026-12-16T20:55:04.350368Z",
+    "finished_at": "2026-12-16T21:13:27.738412Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-uptimekuma-001-p3-fresh-oracle-b",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-uptimekuma-001__rsMEaqu",
+    "started_at": "2026-12-16T21:26:06.406786Z",
+    "finished_at": "2026-12-16T21:44:20.830581Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-uptimekuma-001-p3-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-uptimekuma-001__K7YUX8f",
+    "started_at": "2026-12-16T18:46:15.334630Z",
+    "finished_at": "2026-12-16T19:03:13.237768Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-uptimekuma-001-p3-oracle-a",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-uptimekuma-001__7f46zcC",
+    "started_at": "2026-12-16T17:55:57.698043Z",
+    "finished_at": "2026-12-16T18:14:38.707871Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-uptimekuma-001-p3-oracle-b",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-uptimekuma-001__biUGkZV",
+    "started_at": "2026-12-16T18:19:22.696381Z",
+    "finished_at": "2026-12-16T18:38:03.875951Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

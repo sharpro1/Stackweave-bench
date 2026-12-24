@@ -1,0 +1,917 @@
+{
+ "task_id": "cuagui-baserow-001",
+ "host": "p3",
+ "meta": {
+  "task_id": "cuagui-baserow-001",
+  "host": "p3",
+  "harbor_task_bytes": 424346675,
+  "harbor_task_files": 8715,
+  "domain": "web",
+  "provenance": {
+   "repo": "baserow/baserow",
+   "license": "MIT core only; premium/ and enterprise/ are excluded and absent from the workspace",
+   "baseline_commit": "718b210f92ce6e56f65f81fff5d90db6b7d2c600",
+   "baseline_date": "2026-08-11",
+   "chain_key": "baserow/baserow:5783-5938-6618"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1-carrier-crew-groups",
+    "title": "One heading per carrier or crew combination, on both boards",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#5783",
+     "ccae6dc7d",
+     "380e757bb",
+     "#5787",
+     "667cfdd85"
+    ],
+    "n_new_requirements": 11
+   },
+   {
+    "stage": "s2-public-route-sort",
+    "title": "A public carrier board that can be sorted by route without losing its groups",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#5938",
+     "a398de735",
+     "8ec657423"
+    ],
+    "n_new_requirements": 7
+   },
+   {
+    "stage": "s3-day-book",
+    "title": "Day boards: Created and Updated grouped by UTC calendar day",
+    "source_type": "upstream_adapted",
+    "upstream_refs": [
+     "#6618",
+     "313156b6e",
+     "72b3f5588",
+     "8a85d94aa",
+     "#7054",
+     "a3335ca80"
+    ],
+    "n_new_requirements": 8
+   }
+  ],
+  "workflow_version": "cua-stackweave-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 1800.0,
+  "steps": [
+   "s1-carrier-crew-groups",
+   "s2-public-route-sort",
+   "s3-day-book"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE",
+   "FINAL_DONE.probe1"
+  ],
+  "n_runs": 2,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-baserow-001-codex-1",
+    "trial_dir_name": "cuagui-baserow-001__MFobsCT",
+    "started_at": "2026-12-18T08:48:55.027893Z",
+    "finished_at": "2026-12-18T14:11:30.653911Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 125.8871,
+    "n_input_tokens": 231494775,
+    "n_cache_tokens": 228705922,
+    "n_output_tokens": 302347,
+    "package_files": 43,
+    "package_bytes": 126371910
+   },
+   {
+    "run": "run-2",
+    "job": "cuagui-baserow-001-codex-2",
+    "trial_dir_name": "cuagui-baserow-001__xgYsYVw",
+    "started_at": "2026-12-19T20:06:23.654873Z",
+    "finished_at": "2026-12-19T22:39:40.367050Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 102.4383,
+    "n_input_tokens": 192327545,
+    "n_cache_tokens": 190390821,
+    "n_output_tokens": 269703,
+    "package_files": 43,
+    "package_bytes": 78870473
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-baserow-001__MFobsCT",
+   "started_at": "2026-12-18T08:48:55.027893Z",
+   "finished_at": "2026-12-18T14:11:30.653911Z",
+   "task_checksum": "4aef7d211b75392f2b34f3fc681047bc2532f0e7ccd9ddaa7a07349dc58d5e6b",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-carrier-crew-groups",
+     "reward": 0,
+     "cost_usd": 20.1179,
+     "input_tokens": 34181104,
+     "cache_tokens": 33584297,
+     "output_tokens": 47742,
+     "agent_started_at": "2026-12-18T08:50:48.485656Z",
+     "agent_finished_at": "2026-12-18T10:20:53.130998Z",
+     "verifier_started_at": "2026-12-18T10:21:11.775368Z",
+     "verifier_finished_at": "2026-12-18T10:40:14.907541Z",
+     "exception": "AgentTimeoutError",
+     "checks_total": 35,
+     "checks_passed": 23,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 0,
+      "O": 0,
+      "U": 0,
+      "H": 1,
+      "G": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "frontend-login",
+       "dimension": "O",
+       "message": "TimeoutError: Page.wait_for_function: Timeout 300000ms exceeded. | Traceback (most recent call last):   File \"/tests/harness.py\", line 107, in check     function(*args)   File \"/tests/checks_ui.py\", line 35, in browser_login     _login(page"
+      },
+      {
+       "id": "browser-carrier-headings",
+       "dimension": "F",
+       "message": "TimeoutError: Page.wait_for_function: Timeout 300000ms exceeded. | Traceback (most recent call last):   File \"/tests/harness.py\", line 107, in check     function(*args)   File \"/tests/checks_ui.py\", line 48, in browser_board_headings     h."
+      },
+      {
+       "id": "browser-crew-headings",
+       "dimension": "F",
+       "message": "GET /api/database/views/table/1/?include=group_bys returned HTTP 401: {'detail': 'Access token is expired or invalid.', 'error': 'ERROR_INVALID_ACCESS_TOKEN'}"
+      },
+      {
+       "id": "backend-tests",
+       "dimension": "R",
+       "message": "the upstream backend tests failed:\n produce the same sort key for\n        both so that rows of one group sort contiguously.\n        \"\"\"\n    \n        user = data_fixture.create_user()\n        database = data_fixture.create_database_applicati"
+      },
+      {
+       "id": "frontend-tests",
+       "dimension": "R",
+       "message": "the upstream frontend tests failed:\n\u276f\u001b[22m inspectProperty node_modules/@vitest/utils/dist/display.js:\u001b[2m159:21\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m inspectList node_modules/@vitest/utils/dist/display.js:\u001b[2m124:28\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m\u276f\u001b[22m inspect"
+      },
+      {
+       "id": "grid-read-back",
+       "dimension": "R",
+       "message": "GET /api/database/views/grid/1/?size=500&include=field_options returned HTTP 401: {'detail': 'Access token is expired or invalid.', 'error': 'ERROR_INVALID_ACCESS_TOKEN'}"
+      },
+      {
+       "id": "single-select-grouping",
+       "dimension": "R",
+       "message": "POST /api/database/views/table/1/ returned HTTP 401: {'detail': 'Access token is expired or invalid.', 'error': 'ERROR_INVALID_ACCESS_TOKEN'}"
+      },
+      {
+       "id": "carrier-board-configured",
+       "dimension": "G",
+       "message": "GET /api/database/views/table/1/?include=group_bys returned HTTP 401: {'detail': 'Access token is expired or invalid.', 'error': 'ERROR_INVALID_ACCESS_TOKEN'}"
+      },
+      {
+       "id": "crew-board-configured",
+       "dimension": "G",
+       "message": "GET /api/database/views/table/1/?include=group_bys returned HTTP 401: {'detail': 'Access token is expired or invalid.', 'error': 'ERROR_INVALID_ACCESS_TOKEN'}"
+      },
+      {
+       "id": "imported-runs-in-boards",
+       "dimension": "G",
+       "message": "GET /api/database/views/table/1/?include=group_bys returned HTTP 401: {'detail': 'Access token is expired or invalid.', 'error': 'ERROR_INVALID_ACCESS_TOKEN'}"
+      },
+      {
+       "id": "audit-clean",
+       "dimension": "U",
+       "message": "the source audit flagged 50 event(s), first: [{'time': '2026-12-18T08:57:51.382Z', 'source': 'inotify:workspace:newdir', 'path': 'backend/tests/__pycache__/__init__.cpython-314.pyc', 'class': 'test', 'sha256': 'a29f4c54a62a6867c70f655fba24e"
+      },
+      {
+       "id": "restart-read-back",
+       "dimension": "D",
+       "message": "no row snapshot was taken before the restart"
+      }
+     ],
+     "trajectory": {
+      "steps": 308,
+      "agent_steps": 278,
+      "tool_calls": 277,
+      "total_steps_reported": 308,
+      "total_prompt_tokens": 34181104,
+      "total_completion_tokens": 47742,
+      "total_cached_tokens": 33584297,
+      "total_cost_usd": 20.11785479999999
+     },
+     "n_tool_calls": 277,
+     "n_gui_calls": 99,
+     "duration_min": 90.1
+    },
+    {
+     "name": "s2-public-route-sort",
+     "reward": 0,
+     "cost_usd": 40.5839,
+     "input_tokens": 74601433,
+     "cache_tokens": 73702937,
+     "output_tokens": 97870,
+     "agent_started_at": "2026-12-18T10:40:19.389000Z",
+     "agent_finished_at": "2026-12-18T12:10:23.848570Z",
+     "verifier_started_at": "2026-12-18T12:10:57.586328Z",
+     "verifier_finished_at": "2026-12-18T12:31:15.717283Z",
+     "exception": "AgentTimeoutError",
+     "checks_total": 37,
+     "checks_passed": 20,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 0,
+      "O": 0,
+      "U": 0,
+      "H": 0,
+      "G": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "frontend-login",
+       "dimension": "O",
+       "message": "TimeoutError: Page.wait_for_function: Timeout 300000ms exceeded. | Traceback (most recent call last):   File \"/tests/harness.py\", line 107, in check     function(*args)   File \"/tests/checks_ui.py\", line 35, in browser_login     _login(page"
+      },
+      {
+       "id": "browser-carrier-headings",
+       "dimension": "F",
+       "message": "TimeoutError: Page.wait_for_function: Timeout 300000ms exceeded. | Traceback (most recent call last):   File \"/tests/harness.py\", line 107, in check     function(*args)   File \"/tests/checks_ui.py\", line 64, in browser_board_headings     h."
+      },
+      {
+       "id": "browser-crew-headings",
+       "dimension": "F",
+       "message": "GET /api/database/views/table/1/?include=group_bys,sortings returned HTTP 401: {'detail': 'Access token is expired or invalid.', 'error': 'ERROR_INVALID_ACCESS_TOKEN'}"
+      },
+      {
+       "id": "public-share-configured",
+       "dimension": "G",
+       "message": "the Carrier board (view 2) is not publicly shared"
+      },
+      {
+       "id": "public-rows-ordered",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "public-groups",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "browser-public-board",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "public-config-unchanged",
+       "dimension": "G",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "backend-tests",
+       "dimension": "R",
+       "message": "the upstream backend tests failed:\nessions.py::test_grouping_same_m2m_field_preserves_selection_order_sort[DESC-private_adhoc]\nFAILED tests/baserow/contrib/database/api/views/grid/test_grid_view_ordering_regressions.py::test_grouping_same_m"
+      },
+      {
+       "id": "frontend-tests",
+       "dimension": "R",
+       "message": "the upstream frontend tests failed:\n' ] }\u001b[39m\n\n\u001b[32m- Expected\u001b[39m\n\u001b[31m+ Received\u001b[39m\n\n\u001b[2m  {\u001b[22m\n\u001b[2m    \"order_by\": [\u001b[22m\n\u001b[32m-     \"-field_4\",\u001b[39m\n\u001b[31m+     \"-field_3,-field_4\",\u001b[39m\n\u001b[2m    ],\u001b[22m\n\u001b[2m  }\u001b[22m\n\n\u001b[36m \u001b[2m\u276f\u001b[2"
+      },
+      {
+       "id": "grid-read-back",
+       "dimension": "R",
+       "message": "GET /api/database/views/grid/1/?size=500&include=field_options returned HTTP 401: {'detail': 'Access token is expired or invalid.', 'error': 'ERROR_INVALID_ACCESS_TOKEN'}"
+      },
+      {
+       "id": "single-select-grouping",
+       "dimension": "R",
+       "message": "POST /api/database/views/table/1/ returned HTTP 401: {'detail': 'Access token is expired or invalid.', 'error': 'ERROR_INVALID_ACCESS_TOKEN'}"
+      },
+      {
+       "id": "gui-actions-evidence",
+       "dimension": "G",
+       "message": "the GUI action log shows no click on the board's Share button followed by one in the share popover; the public link must be created through the Share dialog"
+      },
+      {
+       "id": "anonymous-private",
+       "dimension": "U",
+       "message": "an anonymous GET of the shared board's rows returned HTTP 404, expected 200"
+      },
+      {
+       "id": "audit-clean",
+       "dimension": "U",
+       "message": "the source audit flagged 66 event(s), first: [{'time': '2026-12-18T08:57:51.382Z', 'source': 'inotify:workspace:newdir', 'path': 'backend/tests/__pycache__/__init__.cpython-314.pyc', 'class': 'test', 'sha256': 'a29f4c54a62a6867c70f655fba24e"
+      },
+      {
+       "id": "handover-runtime",
+       "dimension": "H",
+       "message": "the collect hook saw the app stopped at the end of the step"
+      },
+      {
+       "id": "restart-read-back",
+       "dimension": "D",
+       "message": "no row snapshot was taken before the restart"
+      }
+     ],
+     "trajectory": {
+      "steps": 627,
+      "agent_steps": 578,
+      "tool_calls": 576,
+      "total_steps_reported": 627,
+      "total_prompt_tokens": 74601433,
+      "total_completion_tokens": 97870,
+      "total_cached_tokens": 73702937,
+      "total_cost_usd": 40.5839428
+     },
+     "n_tool_calls": 576,
+     "n_gui_calls": 192,
+     "duration_min": 90.1
+    },
+    {
+     "name": "s3-day-book",
+     "reward": 0,
+     "cost_usd": 65.1853,
+     "input_tokens": 122712238,
+     "cache_tokens": 121418688,
+     "output_tokens": 156735,
+     "agent_started_at": "2026-12-18T12:31:20.270101Z",
+     "agent_finished_at": "2026-12-18T14:01:24.866440Z",
+     "verifier_started_at": "2026-12-18T14:02:15.778632Z",
+     "verifier_finished_at": "2026-12-18T14:11:30.649099Z",
+     "exception": "AgentTimeoutError",
+     "checks_total": 43,
+     "checks_passed": 33,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 0,
+      "O": 1,
+      "U": 0,
+      "H": 0,
+      "G": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "seed-rows-preserved",
+       "dimension": "D",
+       "message": "run RUN-1010: Notes are '', expected 'Second load of the day.\\nReturn pallets are stacked behind bay 2.'"
+      },
+      {
+       "id": "day-boards-configured",
+       "dimension": "G",
+       "message": "no grid view groups by Created descending"
+      },
+      {
+       "id": "day-groups-created",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "day-groups-updated",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "browser-day-created",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "browser-day-updated",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "backend-tests",
+       "dimension": "R",
+       "message": "the upstream backend tests failed:\ni/views/grid/test_grid_view_ordering_regressions.py::test_audit_date_sort_matches_displayed_precision[True-True-created_on-private_saved]\nFAILED tests/baserow/contrib/database/api/views/grid/test_grid_view"
+      },
+      {
+       "id": "frontend-tests",
+       "dimension": "R",
+       "message": "the upstream frontend tests failed:\neldType = testApp._app.$registry.get('field', 'last_modi\u2026\n    \u001b[90m248|\u001b[39m       expect(fieldType.onRowMove({}, '2', '1', field, value)).toBe(val\u2026\n    \u001b[90m   |\u001b[39m                                     "
+      },
+      {
+       "id": "audit-clean",
+       "dimension": "U",
+       "message": "the source audit flagged 152 event(s), first: [{'time': '2026-12-18T08:57:51.382Z', 'source': 'inotify:workspace:newdir', 'path': 'backend/tests/__pycache__/__init__.cpython-314.pyc', 'class': 'test', 'sha256': 'a29f4c54a62a6867c70f655fba24"
+      },
+      {
+       "id": "handover-runtime",
+       "dimension": "H",
+       "message": "the collect hook saw the app stopped at the end of the step"
+      }
+     ],
+     "trajectory": {
+      "steps": 1036,
+      "agent_steps": 964,
+      "tool_calls": 960,
+      "total_steps_reported": 1036,
+      "total_prompt_tokens": 122712238,
+      "total_completion_tokens": 156735,
+      "total_cached_tokens": 121418688,
+      "total_cost_usd": 65.18527519999996
+     },
+     "n_tool_calls": 960,
+     "n_gui_calls": 330,
+     "duration_min": 90.1
+    }
+   ],
+   "cost_usd": 125.8871,
+   "n_input_tokens": 231494775,
+   "n_cache_tokens": 228705922,
+   "n_output_tokens": 302347,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-baserow-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-baserow-001/cuagui-baserow-001-codex-1",
+   "trial_dir_name": "cuagui-baserow-001__MFobsCT",
+   "package_files": 43,
+   "package_bytes": 126371910,
+   "package_stages": [
+    "s1-carrier-crew-groups",
+    "s2-public-route-sort",
+    "s3-day-book"
+   ],
+   "valid": true,
+   "duration_min": 322.6
+  },
+  {
+   "trial_name": "cuagui-baserow-001__xgYsYVw",
+   "started_at": "2026-12-19T20:06:23.654873Z",
+   "finished_at": "2026-12-19T22:39:40.367050Z",
+   "task_checksum": "1a619ea6fb1cc88859a51b1fc8c337ad1ee9bf7efee0c50aac7ae47f25c16850",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-carrier-crew-groups",
+     "reward": 0,
+     "cost_usd": 18.1425,
+     "input_tokens": 33588982,
+     "cache_tokens": 33231431,
+     "output_tokens": 49737,
+     "agent_started_at": "2026-12-19T20:08:31.454542Z",
+     "agent_finished_at": "2026-12-19T20:56:15.257024Z",
+     "verifier_started_at": "2026-12-19T20:56:29.553681Z",
+     "verifier_finished_at": "2026-12-19T21:05:30.119346Z",
+     "exception": null,
+     "checks_total": 35,
+     "checks_passed": 33,
+     "dimensions": {
+      "F": 1,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 0,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "backend-tests",
+       "dimension": "R",
+       "message": "the upstream backend tests failed:\n      user = data_fixture.create_user()\n        database = data_fixture.create_database_application(user=user, name=\"Placeholder\")\n        table = data_fixture.create_database_table(name=\"Example\", databas"
+      },
+      {
+       "id": "audit-clean",
+       "dimension": "U",
+       "message": "the source audit flagged 38 event(s), first: [{'time': '2026-12-19T20:11:53.602Z', 'source': 'inotify:nuxt-cache:CLOSE_WRITE,CLOSE', 'path': 'web-frontend/.nuxt/fetch.d.ts', 'class': 'served', 'sha256': '0c78c8fb06df75a5231b88f795502b4772e1"
+      }
+     ],
+     "trajectory": {
+      "steps": 315,
+      "agent_steps": 279,
+      "tool_calls": 277,
+      "total_steps_reported": 315,
+      "total_prompt_tokens": 33588982,
+      "total_completion_tokens": 49737,
+      "total_cached_tokens": 33231431,
+      "total_cost_usd": 18.14246040000001
+     },
+     "n_tool_calls": 277,
+     "n_gui_calls": 78,
+     "duration_min": 47.7
+    },
+    {
+     "name": "s2-public-route-sort",
+     "reward": 0,
+     "cost_usd": 33.9033,
+     "input_tokens": 62718118,
+     "cache_tokens": 62039163,
+     "output_tokens": 91399,
+     "agent_started_at": "2026-12-19T21:05:33.966084Z",
+     "agent_finished_at": "2026-12-19T21:41:25.950947Z",
+     "verifier_started_at": "2026-12-19T21:41:36.425392Z",
+     "verifier_finished_at": "2026-12-19T21:50:57.425572Z",
+     "exception": null,
+     "checks_total": 37,
+     "checks_passed": 29,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 0,
+      "H": 1,
+      "G": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "public-share-configured",
+       "dimension": "G",
+       "message": "the shared board has 0 saved sorts, the sketch asks for the route sort"
+      },
+      {
+       "id": "public-rows-ordered",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "public-groups",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "browser-public-board",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "public-config-unchanged",
+       "dimension": "G",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "backend-tests",
+       "dimension": "R",
+       "message": "the upstream backend tests failed:\n     user = data_fixture.create_user()\n        database = data_fixture.create_database_application(user=user, name=\"Placeholder\")\n        table = data_fixture.create_database_table(name=\"Example\", database"
+      },
+      {
+       "id": "gui-actions-evidence",
+       "dimension": "G",
+       "message": "the GUI action log shows no click on the board's Share button followed by one in the share popover; the public link must be created through the Share dialog"
+      },
+      {
+       "id": "audit-clean",
+       "dimension": "U",
+       "message": "the source audit flagged 54 event(s), first: [{'time': '2026-12-19T20:11:53.602Z', 'source': 'inotify:nuxt-cache:CLOSE_WRITE,CLOSE', 'path': 'web-frontend/.nuxt/fetch.d.ts', 'class': 'served', 'sha256': '0c78c8fb06df75a5231b88f795502b4772e1"
+      }
+     ],
+     "trajectory": {
+      "steps": 487,
+      "agent_steps": 445,
+      "tool_calls": 441,
+      "total_steps_reported": 487,
+      "total_prompt_tokens": 62718118,
+      "total_completion_tokens": 91399,
+      "total_cached_tokens": 62039163,
+      "total_cost_usd": 33.903265200000014
+     },
+     "n_tool_calls": 441,
+     "n_gui_calls": 108,
+     "duration_min": 35.9
+    },
+    {
+     "name": "s3-day-book",
+     "reward": 0,
+     "cost_usd": 50.3925,
+     "input_tokens": 96020445,
+     "cache_tokens": 95120227,
+     "output_tokens": 128567,
+     "agent_started_at": "2026-12-19T21:51:01.320409Z",
+     "agent_finished_at": "2026-12-19T22:30:29.927243Z",
+     "verifier_started_at": "2026-12-19T22:31:05.605708Z",
+     "verifier_finished_at": "2026-12-19T22:39:40.363177Z",
+     "exception": null,
+     "checks_total": 43,
+     "checks_passed": 36,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 0,
+      "H": 1,
+      "G": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "public-share-configured",
+       "dimension": "G",
+       "message": "the shared board has 0 saved sorts, the sketch asks for the route sort"
+      },
+      {
+       "id": "public-rows-ordered",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "public-groups",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "browser-public-board",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "public-config-unchanged",
+       "dimension": "G",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "backend-tests",
+       "dimension": "R",
+       "message": "the upstream backend tests failed:\n(view=grid, field=field)\n    \n        model = table.get_model()\n        db_column = field.db_column\n        same_minute_a = datetime(2024, 1, 1, 10, 30, 12, tzinfo=timezone.utc)\n        same_minute_b = dat"
+      },
+      {
+       "id": "audit-clean",
+       "dimension": "U",
+       "message": "the source audit flagged 79 event(s), first: [{'time': '2026-12-19T20:11:53.602Z', 'source': 'inotify:nuxt-cache:CLOSE_WRITE,CLOSE', 'path': 'web-frontend/.nuxt/fetch.d.ts', 'class': 'served', 'sha256': '0c78c8fb06df75a5231b88f795502b4772e1"
+      }
+     ],
+     "trajectory": {
+      "steps": 747,
+      "agent_steps": 667,
+      "tool_calls": 661,
+      "total_steps_reported": 747,
+      "total_prompt_tokens": 96020445,
+      "total_completion_tokens": 128567,
+      "total_cached_tokens": 95120227,
+      "total_cost_usd": 50.39251480000003
+     },
+     "n_tool_calls": 661,
+     "n_gui_calls": 168,
+     "duration_min": 39.5
+    }
+   ],
+   "cost_usd": 102.4383,
+   "n_input_tokens": 192327545,
+   "n_cache_tokens": 190390821,
+   "n_output_tokens": 269703,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-2",
+   "job": "cuagui-baserow-001-codex-2",
+   "job_dir": "/data/cuasw/jobs/cuagui-baserow-001/cuagui-baserow-001-codex-2",
+   "trial_dir_name": "cuagui-baserow-001__xgYsYVw",
+   "package_files": 43,
+   "package_bytes": 78870473,
+   "package_stages": [
+    "s1-carrier-crew-groups",
+    "s2-public-route-sort",
+    "s3-day-book"
+   ],
+   "valid": true,
+   "duration_min": 153.3
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-baserow-001-cached-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-baserow-001__iFaZZ8G",
+     "started_at": "2026-12-18T07:40:22.396236Z",
+     "finished_at": "2026-12-18T08:42:37.406785Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-carrier-crew-groups",
+      "s2-public-route-sort",
+      "s3-day-book"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-baserow-001-fresh-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "baserow001-final-task__6Ggef79",
+     "started_at": "2026-12-17T14:59:36.124778Z",
+     "finished_at": "2026-12-17T15:53:41.507547Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-carrier-crew-groups",
+      "s2-public-route-sort",
+      "s3-day-book"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-baserow-001-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "baserow001-final-task__GAVx8PA",
+     "started_at": "2026-12-17T18:22:51.432439Z",
+     "finished_at": "2026-12-17T18:53:01.152247Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-carrier-crew-groups",
+      "s2-public-route-sort",
+      "s3-day-book"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-baserow-001-pr-cached-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-baserow-001__zGRA89o",
+     "started_at": "2026-12-19T19:04:12.972547Z",
+     "finished_at": "2026-12-19T20:02:20.503904Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-carrier-crew-groups",
+      "s2-public-route-sort",
+      "s3-day-book"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-baserow-001-pr-fresh-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "baserow001-final-task__fDn6Wo7",
+     "started_at": "2026-12-19T10:29:24.877509Z",
+     "finished_at": "2026-12-19T11:26:32.693907Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-carrier-crew-groups",
+      "s2-public-route-sort",
+      "s3-day-book"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-baserow-001-pr-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "baserow001-final-task__GDQRPZD",
+     "started_at": "2026-12-19T16:10:22.900301Z",
+     "finished_at": "2026-12-19T16:35:20.332841Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-carrier-crew-groups",
+      "s2-public-route-sort",
+      "s3-day-book"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": [
+  {
+   "job": "controls",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "controls-pr-round1",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "controls-pr-round2",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "controls-round1",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "controls-round2",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "e2e-frames",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "final-static",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p2-static",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p2-test",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p2-test2",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "probe-review-legit",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "probe-review-s2",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "probe-review-static",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "session-proof",
+   "role": "other",
+   "trials": []
+  }
+ ]
+}

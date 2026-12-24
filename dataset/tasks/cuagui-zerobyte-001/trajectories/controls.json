@@ -1,0 +1,422 @@
+[
+ {
+  "job": "cuagui-zerobyte-001-codex1-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__ZYFRr6W",
+    "started_at": "2026-12-14T06:45:28.845832Z",
+    "finished_at": "2026-12-14T08:01:29.015503Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-restore-base",
+     "s2-snapshot-download",
+     "s3-compression-stats",
+     "s4-backup-progress"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-codex1-oracle-a",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__27TP3qy",
+    "started_at": "2026-12-14T06:05:14.157449Z",
+    "finished_at": "2026-12-14T06:25:22.775595Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-restore-base",
+     "s2-snapshot-download",
+     "s3-compression-stats",
+     "s4-backup-progress"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-codex1-oracle-b",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__mEH3jvg",
+    "started_at": "2026-12-14T06:25:27.860982Z",
+    "finished_at": "2026-12-14T06:45:24.590873Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-restore-base",
+     "s2-snapshot-download",
+     "s3-compression-stats",
+     "s4-backup-progress"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-codex2-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__MQqSFEo",
+    "started_at": "2026-12-15T14:38:56.790067Z",
+    "finished_at": "2026-12-15T15:54:18.561971Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-restore-base",
+     "s2-snapshot-download",
+     "s3-compression-stats",
+     "s4-backup-progress"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-codex2-oracle-a",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__ajvmQKt",
+    "started_at": "2026-12-15T13:59:50.038241Z",
+    "finished_at": "2026-12-15T14:19:18.180585Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-restore-base",
+     "s2-snapshot-download",
+     "s3-compression-stats",
+     "s4-backup-progress"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-codex2-oracle-b",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__BsLM6SJ",
+    "started_at": "2026-12-15T14:19:23.132210Z",
+    "finished_at": "2026-12-15T14:38:52.527137Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-restore-base",
+     "s2-snapshot-download",
+     "s3-compression-stats",
+     "s4-backup-progress"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-p1-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__5ySYA4v",
+    "started_at": "2026-12-10T23:50:58.322055Z",
+    "finished_at": "2026-12-11T00:05:31.502412Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0
+    ],
+    "steps": [
+     "s1-restore-base"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-p1-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__E39XJg8",
+    "started_at": "2026-12-10T23:27:46.769173Z",
+    "finished_at": "2026-12-10T23:38:52.225396Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0
+    ],
+    "steps": [
+     "s1-restore-base"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-p1-oracle-r2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__BoETuav",
+    "started_at": "2026-12-10T23:42:08.302200Z",
+    "finished_at": "2026-12-10T23:45:40.589435Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0
+    ],
+    "steps": [
+     "s1-restore-base"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-p1-oracle-r3",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__r38YCZk",
+    "started_at": "2026-12-10T23:47:06.278199Z",
+    "finished_at": "2026-12-10T23:50:37.830398Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1
+    ],
+    "steps": [
+     "s1-restore-base"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-p2-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__SyFJeMy",
+    "started_at": "2026-12-11T20:01:52.332344Z",
+    "finished_at": "2026-12-11T20:55:22.816036Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-restore-base",
+     "s2-snapshot-download",
+     "s3-compression-stats"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-p2-oracle",
+  "role": "oracle",
+  "trials": []
+ },
+ {
+  "job": "cuagui-zerobyte-001-p2-oracle-r2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__bbaYwdZ",
+    "started_at": "2026-12-11T19:33:00.179722Z",
+    "finished_at": "2026-12-11T19:42:15.027650Z",
+    "exception": null,
+    "final_reward": null,
+    "rewards": [
+     1,
+     null
+    ],
+    "steps": [
+     "s1-restore-base",
+     "s2-snapshot-download"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-p2-oracle-r3",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__SKbX7aS",
+    "started_at": "2026-12-11T19:45:56.311804Z",
+    "finished_at": "2026-12-11T20:01:26.202125Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-restore-base",
+     "s2-snapshot-download",
+     "s3-compression-stats"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-p3-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__PhDCNbM",
+    "started_at": "2026-12-12T08:53:04.912721Z",
+    "finished_at": "2026-12-12T10:07:42.669752Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-restore-base",
+     "s2-snapshot-download",
+     "s3-compression-stats",
+     "s4-backup-progress"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-p3-oracle-r1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__KbdEpU2",
+    "started_at": "2026-12-12T02:58:40.765418Z",
+    "finished_at": "2026-12-12T03:17:49.527562Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     1,
+     0,
+     1,
+     0
+    ],
+    "steps": [
+     "s1-restore-base",
+     "s2-snapshot-download",
+     "s3-compression-stats",
+     "s4-backup-progress"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-p3-oracle-r1-failed-instruction",
+  "role": "oracle",
+  "trials": []
+ },
+ {
+  "job": "cuagui-zerobyte-001-p3-oracle-r2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__3tQKWYM",
+    "started_at": "2026-12-12T08:12:45.929707Z",
+    "finished_at": "2026-12-12T08:32:52.171915Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-restore-base",
+     "s2-snapshot-download",
+     "s3-compression-stats",
+     "s4-backup-progress"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-zerobyte-001-p3-oracle-r3",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-zerobyte-001__JkaVjgq",
+    "started_at": "2026-12-12T08:32:56.426739Z",
+    "finished_at": "2026-12-12T08:53:00.833437Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-restore-base",
+     "s2-snapshot-download",
+     "s3-compression-stats",
+     "s4-backup-progress"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

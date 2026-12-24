@@ -1,0 +1,351 @@
+{
+ "task_id": "cuagui-homebox-002",
+ "host": "p3",
+ "meta": {
+  "task_id": "cuagui-homebox-002",
+  "host": "p3",
+  "harbor_task_bytes": 26057201,
+  "harbor_task_files": 1046,
+  "domain": "web",
+  "provenance": {
+   "repo": "https://github.com/sysadminsmedia/homebox",
+   "license": "AGPL-3.0",
+   "baseline_commit": "9e32c7cd7b24c1168180320c3ffa9aee4b82ac02",
+   "baseline_date": "2026-03-19",
+   "chain_key": "sysadminsmedia/homebox:1327-1372-1481"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "A label tree for the workshop",
+    "source_type": "upstream_pr_adapted",
+    "upstream_refs": [
+     "e2f0d5f9066dd447ebcb0094b138329af4ef595d",
+     "sysadminsmedia/homebox PR #1327 (hierarchical tags)",
+     "f709d60e6f6a49dac93eea3f97c0e85030acc74a",
+     "sysadminsmedia/homebox PR #1392 (tags page; folded into the S1 reference)",
+     "stage commit e8f21fbd994dfdd6a22fb4f9e178cca854ba152b"
+    ],
+    "n_new_requirements": 8
+   },
+   {
+    "stage": "s2",
+    "title": "Fractions in the pantry",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "db32f5f2b3e9404a1dec2be64e5f6466d5873950",
+     "sysadminsmedia/homebox PR #1372 (fractional quantities)",
+     "c995283de3ab703caf80e71b47cf948c72c34f11",
+     "5c769fa0b60339ef3fab92ad4f36e75f9d8ba10b",
+     "68b55c9565a831356fb1b0a40a55b409bd365721",
+     "stage commit a27b472235be7daf72668946f762b83559ffce12"
+    ],
+    "n_new_requirements": 7
+   },
+   {
+    "stage": "s3",
+    "title": "Manuals and warranties on the web",
+    "source_type": "upstream_pr_adapted",
+    "upstream_refs": [
+     "82f76063e92e1e8f7f55dbd6dce3172dc0ea8382",
+     "sysadminsmedia/homebox PR #1481 (external URL attachments)",
+     "7600738ba3a5176775dec99391f0febb69e989cb",
+     "sysadminsmedia/homebox PR #1414 (entities refactor; reason for the manual port)",
+     "stage commit 38fd58ac663a996317b252b34f610ebb3eec4013"
+    ],
+    "n_new_requirements": 8
+   }
+  ],
+  "workflow_version": "gui-demo-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 1800.0,
+  "steps": [
+   "s1-label-tree",
+   "s2-fractional-quantities",
+   "s3-external-links"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE",
+   "FINAL_DONE.copied-from-base",
+   "FINAL_DONE.probe1-rev.copied-from-base",
+   "FINAL_DONE.probe2.copied-from-base",
+   "FINAL_DONE.probe3.copied-from-base",
+   "FINAL_DONE.probe4.copied-from-base"
+  ],
+  "n_runs": 1,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-homebox-002-codex-1",
+    "trial_dir_name": "cuagui-homebox-002__ztehwhV",
+    "started_at": "2026-12-17T06:23:26.090809Z",
+    "finished_at": "2026-12-17T08:34:54.635168Z",
+    "exception": null,
+    "final_reward": 1,
+    "cost_usd": 81.0407,
+    "n_input_tokens": 97696347,
+    "n_cache_tokens": 93210819,
+    "n_output_tokens": 196806,
+    "package_files": 43,
+    "package_bytes": 59758555
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-homebox-002__ztehwhV",
+   "started_at": "2026-12-17T06:23:26.090809Z",
+   "finished_at": "2026-12-17T08:34:54.635168Z",
+   "task_checksum": "3e540b8d436c52e27da8333d2056ca919d8d53d05c4ff7ee85a37660848c0f46",
+   "exception": null,
+   "final_reward": 1,
+   "steps": [
+    {
+     "name": "s1-label-tree",
+     "reward": 1,
+     "cost_usd": 13.9811,
+     "input_tokens": 17191730,
+     "cache_tokens": 16481044,
+     "output_tokens": 42581,
+     "agent_started_at": "2026-12-17T06:33:52.449266Z",
+     "agent_finished_at": "2026-12-17T07:30:46.922299Z",
+     "verifier_started_at": "2026-12-17T07:31:19.577885Z",
+     "verifier_finished_at": "2026-12-17T07:35:01.242343Z",
+     "exception": null,
+     "checks_total": 30,
+     "checks_passed": 30,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 154,
+      "agent_steps": 134,
+      "tool_calls": 133,
+      "total_steps_reported": 154,
+      "total_prompt_tokens": 17191730,
+      "total_completion_tokens": 42581,
+      "total_cached_tokens": 16481044,
+      "total_cost_usd": 13.981145599999998
+     },
+     "n_tool_calls": 133,
+     "n_gui_calls": 8,
+     "duration_min": 56.9
+    },
+    {
+     "name": "s2-fractional-quantities",
+     "reward": 1,
+     "cost_usd": 29.4442,
+     "input_tokens": 36133027,
+     "cache_tokens": 34516565,
+     "output_tokens": 67647,
+     "agent_started_at": "2026-12-17T07:35:05.099334Z",
+     "agent_finished_at": "2026-12-17T08:05:14.237319Z",
+     "verifier_started_at": "2026-12-17T08:05:40.354183Z",
+     "verifier_finished_at": "2026-12-17T08:09:45.181876Z",
+     "exception": null,
+     "checks_total": 39,
+     "checks_passed": 39,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 315,
+      "agent_steps": 267,
+      "tool_calls": 264,
+      "total_steps_reported": 315,
+      "total_prompt_tokens": 36133027,
+      "total_completion_tokens": 67647,
+      "total_cached_tokens": 34516565,
+      "total_cost_usd": 29.444202000000015
+     },
+     "n_tool_calls": 264,
+     "n_gui_calls": 10,
+     "duration_min": 30.2
+    },
+    {
+     "name": "s3-external-links",
+     "reward": 1,
+     "cost_usd": 37.6154,
+     "input_tokens": 44371590,
+     "cache_tokens": 42213210,
+     "output_tokens": 86578,
+     "agent_started_at": "2026-12-17T08:09:49.168742Z",
+     "agent_finished_at": "2026-12-17T08:27:36.082026Z",
+     "verifier_started_at": "2026-12-17T08:28:39.557396Z",
+     "verifier_finished_at": "2026-12-17T08:34:54.624493Z",
+     "exception": null,
+     "checks_total": 43,
+     "checks_passed": 43,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 410,
+      "agent_steps": 342,
+      "tool_calls": 337,
+      "total_steps_reported": 410,
+      "total_prompt_tokens": 44371590,
+      "total_completion_tokens": 86578,
+      "total_cached_tokens": 42213210,
+      "total_cost_usd": 37.61544400000002
+     },
+     "n_tool_calls": 337,
+     "n_gui_calls": 11,
+     "duration_min": 17.8
+    }
+   ],
+   "cost_usd": 81.0407,
+   "n_input_tokens": 97696347,
+   "n_cache_tokens": 93210819,
+   "n_output_tokens": 196806,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-homebox-002-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-homebox-002/cuagui-homebox-002-codex-1",
+   "trial_dir_name": "cuagui-homebox-002__ztehwhV",
+   "package_files": 43,
+   "package_bytes": 59758555,
+   "package_stages": [
+    "s1-label-tree",
+    "s2-fractional-quantities",
+    "s3-external-links"
+   ],
+   "valid": true,
+   "duration_min": 131.5
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-homebox-002-hb1a-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-002__jas4G4F",
+     "started_at": "2026-12-16T09:09:13.025915Z",
+     "finished_at": "2026-12-16T09:31:55.358996Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      0,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-002-hb2-nop-final",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-002__nkeVSds",
+     "started_at": "2026-12-16T21:13:33.275842Z",
+     "finished_at": "2026-12-16T21:27:59.071928Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-002-hb2-oracle-final",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-002__TMo9MdB",
+     "started_at": "2026-12-16T20:09:04.046743Z",
+     "finished_at": "2026-12-16T20:37:26.727866Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-002-hb2-oracle-final-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-002__Ekdc35P",
+     "started_at": "2026-12-16T20:45:11.127141Z",
+     "finished_at": "2026-12-16T21:12:23.482162Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": []
+}

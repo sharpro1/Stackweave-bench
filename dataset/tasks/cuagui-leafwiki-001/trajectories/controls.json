@@ -1,0 +1,448 @@
+[
+ {
+  "job": "cuagui-leafwiki-001-hf-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__mn3WNyb",
+    "started_at": "2026-12-15T16:46:11.349433Z",
+    "finished_at": "2026-12-15T16:52:59.169579Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing",
+     "s4-branding"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-hf-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__evihYyS",
+    "started_at": "2026-12-15T16:19:47.238474Z",
+    "finished_at": "2026-12-15T16:33:08.920816Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing",
+     "s4-branding"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-hf-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__TAnYMvf",
+    "started_at": "2026-12-15T16:33:13.104835Z",
+    "finished_at": "2026-12-15T16:46:07.282126Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing",
+     "s4-branding"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-p1-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__vWJ9XtM",
+    "started_at": "2026-12-10T21:06:24.782846Z",
+    "finished_at": "2026-12-10T21:08:55.913336Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0
+    ],
+    "steps": [
+     "s1-viewer-role"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-p1-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__9CM99o9",
+    "started_at": "2026-12-10T20:54:33.020774Z",
+    "finished_at": "2026-12-10T20:59:36.966070Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1
+    ],
+    "steps": [
+     "s1-viewer-role"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-p1-oracle-r2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__fzG5Try",
+    "started_at": "2026-12-10T21:01:01.965015Z",
+    "finished_at": "2026-12-10T21:06:12.405863Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1
+    ],
+    "steps": [
+     "s1-viewer-role"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-p2-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__yNaodJ2",
+    "started_at": "2026-12-11T02:43:19.746125Z",
+    "finished_at": "2026-12-11T02:48:16.524594Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-p2-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__3ZLYCgS",
+    "started_at": "2026-12-11T02:34:29.136669Z",
+    "finished_at": "2026-12-11T02:42:47.607880Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-p3-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__2XvgJif",
+    "started_at": "2026-12-11T10:07:09.839580Z",
+    "finished_at": "2026-12-11T10:13:25.161530Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing",
+     "s4-branding"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-p3-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__799YobM",
+    "started_at": "2026-12-11T09:29:07.921511Z",
+    "finished_at": "2026-12-11T09:39:05.291429Z",
+    "exception": "CancelledError",
+    "final_reward": null,
+    "rewards": [
+     1,
+     1,
+     1,
+     null
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing",
+     "s4-branding"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-p3-oracle-r2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__JFW52UP",
+    "started_at": "2026-12-11T09:39:38.843271Z",
+    "finished_at": "2026-12-11T09:52:07.164517Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing",
+     "s4-branding"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-p3-oracle-r3",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__bFTpiwj",
+    "started_at": "2026-12-11T09:54:36.273523Z",
+    "finished_at": "2026-12-11T10:07:05.722074Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing",
+     "s4-branding"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-pr2-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__QYoNaTq",
+    "started_at": "2026-12-16T08:57:39.753664Z",
+    "finished_at": "2026-12-16T09:04:17.305862Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing",
+     "s4-branding"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-pr2-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__NvSmDAZ",
+    "started_at": "2026-12-16T08:31:24.022689Z",
+    "finished_at": "2026-12-16T08:44:36.701480Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing",
+     "s4-branding"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-pr2-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__V9778yz",
+    "started_at": "2026-12-16T08:44:41.061914Z",
+    "finished_at": "2026-12-16T08:57:35.496762Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing",
+     "s4-branding"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-probe-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__bVq5jQe",
+    "started_at": "2026-12-14T08:59:12.967432Z",
+    "finished_at": "2026-12-14T09:05:42.791492Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing",
+     "s4-branding"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-probe-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__hPobdpf",
+    "started_at": "2026-12-14T08:32:54.582599Z",
+    "finished_at": "2026-12-14T08:45:45.573861Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing",
+     "s4-branding"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-leafwiki-001-probe-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-leafwiki-001__z3JQfYU",
+    "started_at": "2026-12-14T08:46:14.416180Z",
+    "finished_at": "2026-12-14T08:58:57.910756Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-viewer-role",
+     "s2-page-metadata",
+     "s3-guest-editing",
+     "s4-branding"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

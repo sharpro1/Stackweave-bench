@@ -1,0 +1,106 @@
+[
+ {
+  "job": "cuagui-ketcher-001-p3-fresh-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-ketcher-001__LNuiVWW",
+    "started_at": "2026-12-16T18:46:01.130736Z",
+    "finished_at": "2026-12-16T19:34:41.490817Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-revert-monomer",
+     "s2-remove-grouping",
+     "s3-rgroup-labels",
+     "s4"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-ketcher-001-p3-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-ketcher-001__B4pFh6w",
+    "started_at": "2026-12-16T12:00:08.420047Z",
+    "finished_at": "2026-12-16T12:18:55.553427Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-revert-monomer",
+     "s2-remove-grouping",
+     "s3-rgroup-labels",
+     "s4"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-ketcher-001-p3-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-ketcher-001__5wrJzBN",
+    "started_at": "2026-12-16T10:20:51.191388Z",
+    "finished_at": "2026-12-16T11:09:25.892403Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-revert-monomer",
+     "s2-remove-grouping",
+     "s3-rgroup-labels",
+     "s4"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-ketcher-001-p3-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-ketcher-001__VqrcLq8",
+    "started_at": "2026-12-16T11:10:34.313655Z",
+    "finished_at": "2026-12-16T11:59:01.013267Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-revert-monomer",
+     "s2-remove-grouping",
+     "s3-rgroup-labels",
+     "s4"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

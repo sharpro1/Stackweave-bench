@@ -1,0 +1,1126 @@
+{
+ "task_id": "cuagui-zerobyte-002",
+ "host": "p3",
+ "meta": {
+  "task_id": "cuagui-zerobyte-002",
+  "host": "p3",
+  "harbor_task_bytes": 8300090,
+  "harbor_task_files": 800,
+  "domain": "devops",
+  "provenance": {
+   "repo": "nicotsx/zerobyte",
+   "license": "AGPL-3.0",
+   "baseline_commit": "ca8248b2a0627db7eb23f22adba677dc8f933fa8",
+   "baseline_date": "2026-02-18",
+   "chain_key": "nicotsx/zerobyte:545+542-550-551-571"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Restore relative to the snapshot's recorded root",
+    "source_type": "upstream_adapted",
+    "upstream_refs": [
+     "#542",
+     "8fcd446926ce"
+    ],
+    "n_new_requirements": 4
+   },
+   {
+    "stage": "s2",
+    "title": "Download a whole snapshot or selected items as a tar archive",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#550",
+     "182d39a887ca"
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s3",
+    "title": "Repository compression statistics card",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#551",
+     "45fd9f9de17b"
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s4",
+    "title": "Server-cached backup progress and multi-select download",
+    "source_type": "upstream_plus_followups",
+    "upstream_refs": [
+     "#571",
+     "cb92d36c958f",
+     "#678"
+    ],
+    "n_new_requirements": 6
+   }
+  ],
+  "workflow_version": "cua-stackweave-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 1800.0,
+  "steps": [
+   "s1-restore-base",
+   "s2-snapshot-download",
+   "s3-compression-stats",
+   "s4-backup-progress"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE",
+   "FINAL_DONE.probe1"
+  ],
+  "n_runs": 2,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-zerobyte-002-codex-1",
+    "trial_dir_name": "cuagui-zerobyte-002__sib7fsZ",
+    "started_at": "2026-12-17T12:39:31.050670Z",
+    "finished_at": "2026-12-17T16:25:33.085488Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 93.7314,
+    "n_input_tokens": 158894050,
+    "n_cache_tokens": 156553026,
+    "n_output_tokens": 309551,
+    "package_files": 56,
+    "package_bytes": 52490579
+   },
+   {
+    "run": "run-2",
+    "job": "cuagui-zerobyte-002-codex-2",
+    "trial_dir_name": "cuagui-zerobyte-002__xDbzX99",
+    "started_at": "2026-12-18T14:11:33.829002Z",
+    "finished_at": "2026-12-18T16:34:11.613342Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 93.6001,
+    "n_input_tokens": 176528437,
+    "n_cache_tokens": 175100116,
+    "n_output_tokens": 303336,
+    "package_files": 56,
+    "package_bytes": 58411388
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-zerobyte-002__sib7fsZ",
+   "started_at": "2026-12-17T12:39:31.050670Z",
+   "finished_at": "2026-12-17T16:25:33.085488Z",
+   "task_checksum": "f8aff74031cc221aa46241c42a9998ce7598f9427bb0597113f63b8c4b26f928",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-restore-base",
+     "reward": 0,
+     "cost_usd": 7.4167,
+     "input_tokens": 12538727,
+     "cache_tokens": 12403367,
+     "output_tokens": 34313,
+     "agent_started_at": "2026-12-17T12:40:41.378064Z",
+     "agent_finished_at": "2026-12-17T13:27:16.593766Z",
+     "verifier_started_at": "2026-12-17T13:27:30.300075Z",
+     "verifier_finished_at": "2026-12-17T13:36:44.640729Z",
+     "exception": null,
+     "checks_total": 19,
+     "checks_passed": 15,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s1.f8",
+       "dimension": "F",
+       "message": "the restore page has no Preview control"
+      },
+      {
+       "id": "s1.f9",
+       "dimension": "F",
+       "message": "the restore page has no Preview control"
+      },
+      {
+       "id": "s1.f10",
+       "dimension": "F",
+       "message": "the restore page has no Preview control"
+      },
+      {
+       "id": "s1.a8",
+       "dimension": "F",
+       "message": "the browser session recorded no restore preview to replay"
+      }
+     ],
+     "trajectory": {
+      "steps": 141,
+      "agent_steps": 121,
+      "tool_calls": 120,
+      "total_steps_reported": 141,
+      "total_prompt_tokens": 12538727,
+      "total_completion_tokens": 34313,
+      "total_cached_tokens": 12403367,
+      "total_cost_usd": 7.4167467999999985
+     },
+     "n_tool_calls": 120,
+     "n_gui_calls": 11,
+     "duration_min": 46.6
+    },
+    {
+     "name": "s2-snapshot-download",
+     "reward": 1,
+     "cost_usd": 19.4807,
+     "input_tokens": 32464024,
+     "cache_tokens": 31906010,
+     "output_tokens": 56354,
+     "agent_started_at": "2026-12-17T13:36:49.030155Z",
+     "agent_finished_at": "2026-12-17T14:29:38.250079Z",
+     "verifier_started_at": "2026-12-17T14:29:42.587003Z",
+     "verifier_finished_at": "2026-12-17T14:33:38.397216Z",
+     "exception": null,
+     "checks_total": 26,
+     "checks_passed": 26,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 247,
+      "agent_steps": 221,
+      "tool_calls": 219,
+      "total_steps_reported": 247,
+      "total_prompt_tokens": 32464024,
+      "total_completion_tokens": 56354,
+      "total_cached_tokens": 31906010,
+      "total_cost_usd": 19.480675999999992
+     },
+     "n_tool_calls": 219,
+     "n_gui_calls": 43,
+     "duration_min": 52.8
+    },
+    {
+     "name": "s3-compression-stats",
+     "reward": 0,
+     "cost_usd": 28.5419,
+     "input_tokens": 48510899,
+     "cache_tokens": 47783795,
+     "output_tokens": 90288,
+     "agent_started_at": "2026-12-17T14:33:42.196805Z",
+     "agent_finished_at": "2026-12-17T15:12:33.030433Z",
+     "verifier_started_at": "2026-12-17T15:12:45.278409Z",
+     "verifier_finished_at": "2026-12-17T15:39:24.218276Z",
+     "exception": null,
+     "checks_total": 31,
+     "checks_passed": 25,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s3.a7",
+       "dimension": "F",
+       "message": "GET the statistics of Office NAS returned HTTP 404: '404 Not Found'"
+      },
+      {
+       "id": "s3.f4",
+       "dimension": "F",
+       "message": "a failing statistics call is shown as an empty repository"
+      },
+      {
+       "id": "s3.f2",
+       "dimension": "F",
+       "message": "the card did not show 'Stored Size' within 120 s; it showed 'Configuration Snapshots Compression Statistics REFRESH No compression statistics available yet. Run a backup to populate repository stats. Repository Settings EDIT RUN DOCTOR UNLO"
+      },
+      {
+       "id": "s3.f3",
+       "dimension": "F",
+       "message": "the card did not show 'Stored Size' within 120 s; it showed 'Configuration Snapshots Compression Statistics REFRESH No compression statistics available yet. Run a backup to populate repository stats. Repository Settings EDIT RUN DOCTOR UNLO"
+      },
+      {
+       "id": "s3.f7",
+       "dimension": "F",
+       "message": "the card did not show 'Stored Size' within 120 s; it showed 'Configuration Snapshots Compression Statistics REFRESH No compression statistics available yet. Run a backup to populate repository stats. Repository Settings EDIT RUN DOCTOR UNLO"
+      },
+      {
+       "id": "s3.f9",
+       "dimension": "F",
+       "message": "the card did not show 'Stored Size' within 120 s; it showed 'Configuration Snapshots Compression Statistics REFRESH No compression statistics available yet. Run a backup to populate repository stats. Repository Settings EDIT RUN DOCTOR UNLO"
+      }
+     ],
+     "trajectory": {
+      "steps": 387,
+      "agent_steps": 345,
+      "tool_calls": 341,
+      "total_steps_reported": 387,
+      "total_prompt_tokens": 48510899,
+      "total_completion_tokens": 90288,
+      "total_cached_tokens": 47783795,
+      "total_cost_usd": 28.54186999999999
+     },
+     "n_tool_calls": 341,
+     "n_gui_calls": 58,
+     "duration_min": 38.8
+    },
+    {
+     "name": "s4-backup-progress",
+     "reward": 0,
+     "cost_usd": 38.2921,
+     "input_tokens": 65380400,
+     "cache_tokens": 64459854,
+     "output_tokens": 128596,
+     "agent_started_at": "2026-12-17T15:39:28.681886Z",
+     "agent_finished_at": "2026-12-17T16:17:08.600526Z",
+     "verifier_started_at": "2026-12-17T16:17:29.767832Z",
+     "verifier_finished_at": "2026-12-17T16:25:33.081307Z",
+     "exception": null,
+     "checks_total": 37,
+     "checks_passed": 31,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s4.f1",
+       "dimension": "F",
+       "message": "progress scheduleId None is not '6Knf4o_M'"
+      },
+      {
+       "id": "s3.f2",
+       "dimension": "F",
+       "message": "the card did not show 'Stored Size' within 120 s; it showed 'Configuration Snapshots Compression Statistics REFRESH No compression statistics available yet. Run a backup to populate repository stats. Repository Settings EDIT RUN DOCTOR UNLO"
+      },
+      {
+       "id": "s3.f4",
+       "dimension": "F",
+       "message": "a failing statistics call is shown as an empty repository"
+      },
+      {
+       "id": "s4.f8",
+       "dimension": "F",
+       "message": "the Download control is disabled with three selected items"
+      },
+      {
+       "id": "s4.f6",
+       "dimension": "F",
+       "message": "the Download control is disabled with three selected items"
+      },
+      {
+       "id": "s4.f9",
+       "dimension": "F",
+       "message": "progress scheduleId None is not 'KOrFa9oT'"
+      }
+     ],
+     "trajectory": {
+      "steps": 566,
+      "agent_steps": 502,
+      "tool_calls": 496,
+      "total_steps_reported": 566,
+      "total_prompt_tokens": 65380400,
+      "total_completion_tokens": 128596,
+      "total_cached_tokens": 64459854,
+      "total_cost_usd": 38.29214959999998
+     },
+     "n_tool_calls": 496,
+     "n_gui_calls": 101,
+     "duration_min": 37.7
+    }
+   ],
+   "cost_usd": 93.7314,
+   "n_input_tokens": 158894050,
+   "n_cache_tokens": 156553026,
+   "n_output_tokens": 309551,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-zerobyte-002-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-zerobyte-002/cuagui-zerobyte-002-codex-1",
+   "trial_dir_name": "cuagui-zerobyte-002__sib7fsZ",
+   "package_files": 56,
+   "package_bytes": 52490579,
+   "package_stages": [
+    "s1-restore-base",
+    "s2-snapshot-download",
+    "s3-compression-stats",
+    "s4-backup-progress"
+   ],
+   "valid": true,
+   "duration_min": 226.0
+  },
+  {
+   "trial_name": "cuagui-zerobyte-002__xDbzX99",
+   "started_at": "2026-12-18T14:11:33.829002Z",
+   "finished_at": "2026-12-18T16:34:11.613342Z",
+   "task_checksum": "09458cba88199afa7e95b9c95cbb34898f1df0420873cf0664a7118c749b8ee4",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-restore-base",
+     "reward": 0,
+     "cost_usd": 8.0781,
+     "input_tokens": 14222638,
+     "cache_tokens": 14073823,
+     "output_tokens": 31451,
+     "agent_started_at": "2026-12-18T14:11:49.094244Z",
+     "agent_finished_at": "2026-12-18T14:39:51.925935Z",
+     "verifier_started_at": "2026-12-18T14:39:58.558035Z",
+     "verifier_finished_at": "2026-12-18T14:44:57.875536Z",
+     "exception": null,
+     "checks_total": 19,
+     "checks_passed": 18,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s1.f10",
+       "dimension": "F",
+       "message": "TimeoutError: Page.wait_for_selector: Timeout 120000ms exceeded.\nCall log:\n  - waiting for locator(\"[role=alertdialog]\") to be visible\n | ile \"/tests/harness.py\", line 78, in check     function(*args)   File \"/tests/checks_ui.py\", line 514,"
+      }
+     ],
+     "trajectory": {
+      "steps": 150,
+      "agent_steps": 137,
+      "tool_calls": 136,
+      "total_steps_reported": 150,
+      "total_prompt_tokens": 14222638,
+      "total_completion_tokens": 31451,
+      "total_cached_tokens": 14073823,
+      "total_cost_usd": 8.0780892
+     },
+     "n_tool_calls": 136,
+     "n_gui_calls": 30,
+     "duration_min": 28.0
+    },
+    {
+     "name": "s2-snapshot-download",
+     "reward": 1,
+     "cost_usd": 18.2357,
+     "input_tokens": 34730535,
+     "cache_tokens": 34461566,
+     "output_tokens": 57482,
+     "agent_started_at": "2026-12-18T14:45:01.634465Z",
+     "agent_finished_at": "2026-12-18T15:11:05.204759Z",
+     "verifier_started_at": "2026-12-18T15:11:09.656282Z",
+     "verifier_finished_at": "2026-12-18T15:14:54.988316Z",
+     "exception": null,
+     "checks_total": 26,
+     "checks_passed": 26,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 291,
+      "agent_steps": 265,
+      "tool_calls": 262,
+      "total_steps_reported": 291,
+      "total_prompt_tokens": 34730535,
+      "total_completion_tokens": 57482,
+      "total_cached_tokens": 34461566,
+      "total_cost_usd": 18.235658399999988
+     },
+     "n_tool_calls": 262,
+     "n_gui_calls": 65,
+     "duration_min": 26.1
+    },
+    {
+     "name": "s3-compression-stats",
+     "reward": 0,
+     "cost_usd": 29.7526,
+     "input_tokens": 56980185,
+     "cache_tokens": 56553169,
+     "output_tokens": 92881,
+     "agent_started_at": "2026-12-18T15:14:58.799362Z",
+     "agent_finished_at": "2026-12-18T15:44:59.699799Z",
+     "verifier_started_at": "2026-12-18T15:45:03.636216Z",
+     "verifier_finished_at": "2026-12-18T15:56:46.720387Z",
+     "exception": null,
+     "checks_total": 31,
+     "checks_passed": 26,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s3.f2",
+       "dimension": "F",
+       "message": "the card did not show 'Stored Size' within 120 s; it showed 'Configuration Snapshots Compression Statistics REFRESH WHEN THE NUMBERS CANNOT BE READ Could not load compression statistics. Repository Settings EDIT RUN DOCTOR UNLOCK DELETE Cur"
+      },
+      {
+       "id": "s3.f3",
+       "dimension": "F",
+       "message": "the card did not show 'Stored Size' within 120 s; it showed 'Configuration Snapshots Compression Statistics REFRESH WHEN THE NUMBERS CANNOT BE READ Could not load compression statistics. Repository Settings EDIT RUN DOCTOR UNLOCK DELETE Cur"
+      },
+      {
+       "id": "s3.f7",
+       "dimension": "F",
+       "message": "the card did not show 'Stored Size' within 120 s; it showed 'Configuration Snapshots Compression Statistics REFRESH WHEN THE NUMBERS CANNOT BE READ Could not load compression statistics. Repository Settings EDIT RUN DOCTOR UNLOCK DELETE Cur"
+      },
+      {
+       "id": "s3.f9",
+       "dimension": "F",
+       "message": "the card did not show 'Stored Size' within 120 s; it showed 'Configuration Snapshots Compression Statistics REFRESH WHEN THE NUMBERS CANNOT BE READ Could not load compression statistics. Repository Settings EDIT RUN DOCTOR UNLOCK DELETE Cur"
+      },
+      {
+       "id": "s3.a7",
+       "dimension": "F",
+       "message": "a failed refresh changed the stored figures or their time: {'GET /api/v1/repositories/fkwTRrhu': {'id': '1aa18937-92cc-473f-b586-54fa056ced1c', 'shortId': 'fkwTRrhu', 'name': 'Office NAS', 'type': 'local', 'compressionMode': 'auto', 'compre"
+      }
+     ],
+     "trajectory": {
+      "steps": 457,
+      "agent_steps": 407,
+      "tool_calls": 403,
+      "total_steps_reported": 457,
+      "total_prompt_tokens": 56980185,
+      "total_completion_tokens": 92881,
+      "total_cached_tokens": 56553169,
+      "total_cost_usd": 29.7526356
+     },
+     "n_tool_calls": 403,
+     "n_gui_calls": 82,
+     "duration_min": 30.0
+    },
+    {
+     "name": "s4-backup-progress",
+     "reward": 0,
+     "cost_usd": 37.5337,
+     "input_tokens": 70595079,
+     "cache_tokens": 70011558,
+     "output_tokens": 121522,
+     "agent_started_at": "2026-12-18T15:56:51.108981Z",
+     "agent_finished_at": "2026-12-18T16:20:36.304772Z",
+     "verifier_started_at": "2026-12-18T16:20:54.269102Z",
+     "verifier_finished_at": "2026-12-18T16:34:11.607853Z",
+     "exception": null,
+     "checks_total": 37,
+     "checks_passed": 34,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s4.f1",
+       "dimension": "F",
+       "message": "the progress object never changed during the run: [(1.0, 35676729.0, 17.0)]"
+      },
+      {
+       "id": "s3.f2",
+       "dimension": "F",
+       "message": "the card did not show 'Stored Size' within 120 s; it showed 'Configuration Snapshots Compression Statistics REFRESH WHEN THE NUMBERS CANNOT BE READ Could not load compression statistics. Repository Settings EDIT RUN DOCTOR UNLOCK DELETE Cur"
+      },
+      {
+       "id": "s3.f3",
+       "dimension": "F",
+       "message": "the card did not show 'No compression statistics available yet. Run a backup to populate repository stats.' within 120 s; it showed 'Configuration Snapshots Compression Statistics REFRESH WHEN THE NUMBERS CANNOT BE READ Could not load compr"
+      }
+     ],
+     "trajectory": {
+      "steps": 589,
+      "agent_steps": 531,
+      "tool_calls": 525,
+      "total_steps_reported": 589,
+      "total_prompt_tokens": 70595079,
+      "total_completion_tokens": 121522,
+      "total_cached_tokens": 70011558,
+      "total_cost_usd": 37.533671199999986
+     },
+     "n_tool_calls": 525,
+     "n_gui_calls": 113,
+     "duration_min": 23.8
+    }
+   ],
+   "cost_usd": 93.6001,
+   "n_input_tokens": 176528437,
+   "n_cache_tokens": 175100116,
+   "n_output_tokens": 303336,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-2",
+   "job": "cuagui-zerobyte-002-codex-2",
+   "job_dir": "/data/cuasw/jobs/cuagui-zerobyte-002/cuagui-zerobyte-002-codex-2",
+   "trial_dir_name": "cuagui-zerobyte-002__xDbzX99",
+   "package_files": 56,
+   "package_bytes": 58411388,
+   "package_stages": [
+    "s1-restore-base",
+    "s2-snapshot-download",
+    "s3-compression-stats",
+    "s4-backup-progress"
+   ],
+   "valid": true,
+   "duration_min": 142.6
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-zerobyte-002-hb2i-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__Jq9Vqmi",
+     "started_at": "2026-12-17T00:42:44.243788Z",
+     "finished_at": "2026-12-17T01:44:17.801342Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2i-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__Jz9fY8v",
+     "started_at": "2026-12-16T23:37:48.316347Z",
+     "finished_at": "2026-12-17T00:08:16.001922Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2i-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__UxGaXR8",
+     "started_at": "2026-12-17T00:08:21.881779Z",
+     "finished_at": "2026-12-17T00:42:38.972066Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__u2u6HP5",
+     "started_at": "2026-12-16T10:50:58.559734Z",
+     "finished_at": "2026-12-16T12:18:46.745556Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__ZCmmKXc",
+     "started_at": "2026-12-16T12:18:58.542493Z",
+     "finished_at": "2026-12-16T12:43:25.824264Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__KVMkRpM",
+     "started_at": "2026-12-16T12:43:30.190082Z",
+     "finished_at": "2026-12-16T13:07:29.646383Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2f-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__cPquqnv",
+     "started_at": "2026-12-16T15:18:13.238662Z",
+     "finished_at": "2026-12-16T16:45:37.414231Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2f-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__m5sQcTQ",
+     "started_at": "2026-12-16T16:45:41.849068Z",
+     "finished_at": "2026-12-16T17:09:40.745411Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2f-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__woREHih",
+     "started_at": "2026-12-16T17:09:45.041273Z",
+     "finished_at": "2026-12-16T17:33:55.817558Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2g-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__bMA92kM",
+     "started_at": "2026-12-16T18:12:18.380229Z",
+     "finished_at": "2026-12-16T18:23:12.860790Z",
+     "exception": "RuntimeError",
+     "final_reward": null,
+     "rewards": [
+      null
+     ],
+     "steps": [
+      "s1-restore-base"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2h-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__gMmZjdR",
+     "started_at": "2026-12-16T18:59:55.683951Z",
+     "finished_at": "2026-12-16T20:35:05.566746Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2h-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__ZQuS5Ue",
+     "started_at": "2026-12-16T20:35:11.600375Z",
+     "finished_at": "2026-12-16T21:04:27.520850Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2h-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__bdimiGH",
+     "started_at": "2026-12-16T21:04:32.736697Z",
+     "finished_at": "2026-12-16T21:36:44.152923Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2j-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__6K9wdFN",
+     "started_at": "2026-12-17T11:31:40.748817Z",
+     "finished_at": "2026-12-17T12:29:38.423299Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2j-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__FDyMghz",
+     "started_at": "2026-12-17T09:47:08.209802Z",
+     "finished_at": "2026-12-17T10:56:43.625897Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-hb2j-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__ydbatKQ",
+     "started_at": "2026-12-17T10:57:16.289537Z",
+     "finished_at": "2026-12-17T11:31:36.386659Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-pr2-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__uZY69xm",
+     "started_at": "2026-12-18T11:20:15.789787Z",
+     "finished_at": "2026-12-18T12:19:11.347701Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-pr2-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__7VNc2R2",
+     "started_at": "2026-12-18T10:24:32.122882Z",
+     "finished_at": "2026-12-18T10:52:32.298707Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-zerobyte-002-pr2-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-zerobyte-002__7NiFgAm",
+     "started_at": "2026-12-18T10:52:39.040470Z",
+     "finished_at": "2026-12-18T11:20:11.299615Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-restore-base",
+      "s2-snapshot-download",
+      "s3-compression-stats",
+      "s4-backup-progress"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": [
+  {
+   "job": "hb",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p3",
+   "role": "other",
+   "trials": []
+  }
+ ]
+}

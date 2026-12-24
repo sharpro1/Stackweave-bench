@@ -1,0 +1,124 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+
+[[artifacts]]
+source = "/home/desktop/workspace"
+# Harbor packs artifacts with `tar -C <source> .`, so patterns are matched against "./<path>".
+# The handover/ directory produced by the collect hooks must travel to the separate verifier; only the
+# dependency tree, git metadata and build/scratch output are left out. Keep the excludes anchored.
+exclude = ["./.git", "./node_modules", "./src/frontend/node_modules", "./src/backend/InvenTree/web/static/web", "./dist", "./.vite", "./devdata"]
+
+[metadata]
+workflow_version = "cua-stackweave-v0.1"
+source = "https://github.com/inventree/InvenTree"
+source_type = "real_issue"
+stages = ["s1-location-type-params", "s2-owner-inheritance", "s3-project-receive", "s4-build-allocation"]
+author_name = "CUA StackWeave"
+difficulty = "hard"
+category = "full-stack-computer-use"
+domain = "inventory"
+tags = ["strong-gui", "multi-step", "full-stack", "upstream-chain", "inventory", "django", "react", "vite", "sqlite", "support-ticket"]
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 5400.0
+user = "desktop"
+
+[environment]
+build_timeout_sec = 5400.0
+cpus = 6
+memory_mb = 10240
+storage_mb = 20480
+network_mode = "allowlist"
+allowed_hosts = ["127.0.0.1", "localhost"]
+
+[environment.healthcheck]
+command = "python3 -c \"import os, urllib.request; assert os.path.exists('/run/cua/prelogin.done'), 'prelogin not finished'; urllib.request.urlopen('http://127.0.0.1:8000/api/system/health/', timeout=5)\""
+interval_sec = 5.0
+timeout_sec = 15.0
+start_period_sec = 900.0
+start_interval_sec = 5.0
+retries = 3
+
+[[steps]]
+name = "s1-location-type-params"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s1-location-type-params"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s2-owner-inheritance"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s2-owner-inheritance"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s3-project-receive"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s3-project-receive"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s4-build-allocation"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s4-build-allocation"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0

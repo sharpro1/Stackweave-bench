@@ -1,0 +1,168 @@
+[
+ {
+  "job": "cuagui-memos-001-deliver-nop",
+  "role": "nop",
+  "trials": []
+ },
+ {
+  "job": "cuagui-memos-001-deliver-nop2",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-memos-001__Uni9dFL",
+    "started_at": "2026-12-17T10:43:49.920781Z",
+    "finished_at": "2026-12-17T11:27:11.008727Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-usage-limits",
+     "s2-file-rule",
+     "s3-note-bytes",
+     "s4-ordered-entries"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-memos-001-deliver-nop3",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-memos-001__yAZLgxt",
+    "started_at": "2026-12-18T04:38:00.996039Z",
+    "finished_at": "2026-12-18T05:04:57.381213Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-usage-limits",
+     "s2-file-rule",
+     "s3-note-bytes",
+     "s4-ordered-entries"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-memos-001-deliver-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-memos-001__anzrcDD",
+    "started_at": "2026-12-17T02:27:54.224445Z",
+    "finished_at": "2026-12-17T03:18:08.873260Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-usage-limits",
+     "s2-file-rule",
+     "s3-note-bytes",
+     "s4-ordered-entries"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-memos-001-deliver-oracle2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-memos-001__j78SpDQ",
+    "started_at": "2026-12-18T03:04:15.985782Z",
+    "finished_at": "2026-12-18T03:30:57.604367Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-usage-limits",
+     "s2-file-rule",
+     "s3-note-bytes",
+     "s4-ordered-entries"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-memos-001-fresh-oracle",
+  "role": "oracle",
+  "trials": []
+ },
+ {
+  "job": "cuagui-memos-001-fresh-oracle2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "memos-final-task__DfJTP7N",
+    "started_at": "2026-12-17T01:35:34.801672Z",
+    "finished_at": "2026-12-17T02:01:00.932772Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-usage-limits",
+     "s2-file-rule",
+     "s3-note-bytes",
+     "s4-ordered-entries"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-memos-001-fresh-oracle3",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "memos-final-task__NsCYDcX",
+    "started_at": "2026-12-18T01:22:19.873040Z",
+    "finished_at": "2026-12-18T01:45:18.919935Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-usage-limits",
+     "s2-file-rule",
+     "s3-note-bytes",
+     "s4-ordered-entries"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

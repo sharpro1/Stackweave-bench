@@ -1,0 +1,14 @@
+--- a/src/harbor/agents/installed/codex.py
++++ b/src/harbor/agents/installed/codex.py
+@@ -1543,6 +1543,11 @@
+             effective_config,
+             remote_config_path,
+         )
++        await self.exec_as_root(
++            environment,
++            command=(f"[ ! -e {shlex.quote(remote_config_path)} ] || "
++                     f"chown --reference={shlex.quote(remote_codex_home)} {shlex.quote(remote_config_path)}"),
++        )
+ 
+         skills_command = self._build_register_skills_command()
+         if skills_command:

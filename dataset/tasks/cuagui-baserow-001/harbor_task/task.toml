@@ -1,0 +1,107 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+
+[[artifacts]]
+source = "/home/desktop/workspace"
+# Patterns are matched against "./<path>". Keep them anchored: handover/ must travel to the separate
+# verifier, and only dependency trees and build output are left out.
+exclude = ["./.git", "./web-frontend/node_modules", "./web-frontend/.nuxt", "./web-frontend/.output",
+           "./web-frontend/.cache", "./backend/**/__pycache__", "./.cache"]
+
+[metadata]
+workflow_version = "cua-stackweave-v0.1"
+source = "https://github.com/baserow/baserow"
+source_type = "real_issue"
+stages = ["s1-carrier-crew-groups", "s2-public-route-sort", "s3-day-book"]
+author_name = "CUA StackWeave strong-GUI demo"
+difficulty = "hard"
+category = "full-stack-computer-use"
+domain = "web"
+tags = ["strong-gui", "multi-step", "full-stack", "upstream-chain", "web", "django", "nuxt", "postgresql", "baserow"]
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 5400.0
+user = "desktop"
+
+[environment]
+build_timeout_sec = 5400.0
+cpus = 6
+memory_mb = 10240
+storage_mb = 20480
+network_mode = "allowlist"
+allowed_hosts = ["127.0.0.1", "localhost"]
+
+[environment.healthcheck]
+# The frontend is not fetched here: run-app warms /login once and writes /var/lib/baserow/ready when that
+# render has finished. Probing /login from this 5 s loop started another cold render before the first one
+# completed. The marker plus a TCP connect to the dev server is enough for "the container is ready".
+command = "python3 -c \"import os, socket, urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/_health/', timeout=5); assert os.path.exists('/var/lib/baserow/ready'); socket.create_connection(('127.0.0.1', 3000), 5)\""
+interval_sec = 5.0
+timeout_sec = 60.0
+start_period_sec = 2700.0
+start_interval_sec = 5.0
+retries = 3
+
+[[steps]]
+name = "s1-carrier-crew-groups"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s1-carrier-crew-groups"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s2-public-route-sort"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s2-public-route-sort"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s3-day-book"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s3-day-book"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0

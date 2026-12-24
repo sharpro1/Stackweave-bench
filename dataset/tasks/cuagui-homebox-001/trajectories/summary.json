@@ -1,0 +1,1939 @@
+{
+ "task_id": "cuagui-homebox-001",
+ "host": "main",
+ "meta": {
+  "task_id": "cuagui-homebox-001",
+  "host": "main",
+  "harbor_task_bytes": 25767745,
+  "harbor_task_files": 1041,
+  "domain": "web",
+  "provenance": {
+   "repo": "https://github.com/sysadminsmedia/homebox",
+   "license": "AGPL-3.0",
+   "baseline_commit": "9e32c7cd7b24c1168180320c3ffa9aee4b82ac02",
+   "baseline_date": "2026-03-19",
+   "chain_key": "sysadminsmedia/homebox:1327-1372-1481"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "A label tree for the workshop",
+    "source_type": "upstream_pr_adapted",
+    "upstream_refs": [
+     "e2f0d5f9066dd447ebcb0094b138329af4ef595d",
+     "sysadminsmedia/homebox PR #1327 (hierarchical tags)",
+     "f709d60e6f6a49dac93eea3f97c0e85030acc74a",
+     "sysadminsmedia/homebox PR #1392 (tags page; folded into the S1 reference)",
+     "stage commit e8f21fbd994dfdd6a22fb4f9e178cca854ba152b"
+    ],
+    "n_new_requirements": 8
+   },
+   {
+    "stage": "s2",
+    "title": "Fractions in the pantry",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "db32f5f2b3e9404a1dec2be64e5f6466d5873950",
+     "sysadminsmedia/homebox PR #1372 (fractional quantities)",
+     "c995283de3ab703caf80e71b47cf948c72c34f11",
+     "5c769fa0b60339ef3fab92ad4f36e75f9d8ba10b",
+     "68b55c9565a831356fb1b0a40a55b409bd365721",
+     "stage commit a27b472235be7daf72668946f762b83559ffce12"
+    ],
+    "n_new_requirements": 7
+   },
+   {
+    "stage": "s3",
+    "title": "Manuals and warranties on the web",
+    "source_type": "upstream_pr_adapted",
+    "upstream_refs": [
+     "82f76063e92e1e8f7f55dbd6dce3172dc0ea8382",
+     "sysadminsmedia/homebox PR #1481 (external URL attachments)",
+     "7600738ba3a5176775dec99391f0febb69e989cb",
+     "sysadminsmedia/homebox PR #1414 (entities refactor; reason for the manual port)",
+     "stage commit 38fd58ac663a996317b252b34f610ebb3eec4013"
+    ],
+    "n_new_requirements": 8
+   }
+  ],
+  "workflow_version": "gui-demo-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 1800.0,
+  "steps": [
+   "s1-label-tree",
+   "s2-fractional-quantities",
+   "s3-external-links"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE",
+   "FINAL_DONE.probe1-rev",
+   "FINAL_DONE.probe2",
+   "FINAL_DONE.probe3",
+   "FINAL_DONE.probe4"
+  ],
+  "n_runs": 5,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-homebox-001-codex-1",
+    "trial_dir_name": "cuagui-homebox-001__fF7VNN3",
+    "started_at": "2026-12-12T01:22:58.628153Z",
+    "finished_at": "2026-12-12T03:57:31.842755Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 43.6115,
+    "n_input_tokens": 45750670,
+    "n_cache_tokens": 42963328,
+    "n_output_tokens": 103188,
+    "package_files": 41,
+    "package_bytes": 28976132
+   },
+   {
+    "run": "run-2",
+    "job": "cuagui-homebox-001-codex-2",
+    "trial_dir_name": "cuagui-homebox-001__KRs6Fqz",
+    "started_at": "2026-12-15T06:05:06.471438Z",
+    "finished_at": "2026-12-15T07:16:16.449483Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 47.6585,
+    "n_input_tokens": 51858896,
+    "n_cache_tokens": 48953854,
+    "n_output_tokens": 120914,
+    "package_files": 43,
+    "package_bytes": 37985626
+   },
+   {
+    "run": "run-3",
+    "job": "cuagui-homebox-001-codex-3",
+    "trial_dir_name": "cuagui-homebox-001__y4yBVY5",
+    "started_at": "2026-12-15T14:15:03.720422Z",
+    "finished_at": "2026-12-15T15:33:52.976542Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 50.074,
+    "n_input_tokens": 52630266,
+    "n_cache_tokens": 49481583,
+    "n_output_tokens": 127298,
+    "package_files": 43,
+    "package_bytes": 40208778
+   },
+   {
+    "run": "run-4",
+    "job": "cuagui-homebox-001-codex-4",
+    "trial_dir_name": "cuagui-homebox-001__jAstfxM",
+    "started_at": "2026-12-15T20:31:43.216703Z",
+    "finished_at": "2026-12-15T22:13:00.003733Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 57.673,
+    "n_input_tokens": 66273603,
+    "n_cache_tokens": 62960037,
+    "n_output_tokens": 149510,
+    "package_files": 43,
+    "package_bytes": 36855442
+   },
+   {
+    "run": "run-5",
+    "job": "cuagui-homebox-001-codex-5",
+    "trial_dir_name": "cuagui-homebox-001__yBGs8yo",
+    "started_at": "2026-12-16T03:14:25.950169Z",
+    "finished_at": "2026-12-16T04:35:12.520613Z",
+    "exception": null,
+    "final_reward": 1,
+    "cost_usd": 52.1745,
+    "n_input_tokens": 55865175,
+    "n_cache_tokens": 52611521,
+    "n_output_tokens": 127515,
+    "package_files": 43,
+    "package_bytes": 38000630
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-homebox-001__fF7VNN3",
+   "started_at": "2026-12-12T01:22:58.628153Z",
+   "finished_at": "2026-12-12T03:57:31.842755Z",
+   "task_checksum": "edbcd1bb7b11b00410ebaf9e8b5fecd8fb5b740d314b3cbf7691b40c23c8c500",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-label-tree",
+     "reward": 0,
+     "cost_usd": 4.393,
+     "input_tokens": 3047393,
+     "cache_tokens": 2715008,
+     "output_tokens": 16199,
+     "agent_started_at": "2026-12-12T01:24:05.038175Z",
+     "agent_finished_at": "2026-12-12T02:54:09.437479Z",
+     "verifier_started_at": "2026-12-12T02:54:39.048621Z",
+     "verifier_finished_at": "2026-12-12T02:57:06.796773Z",
+     "exception": "AgentTimeoutError",
+     "checks_total": 27,
+     "checks_passed": 16,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 0,
+      "O": 1,
+      "U": 0,
+      "G": 0,
+      "H": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "S1-F1",
+       "dimension": "F",
+       "message": "sqlite3 failed on homebox.db: Error: in prepare, no such column: tag_children\n  SELECT id, name, IFNULL(tag_children, ''), IFNULL(icon, '') FROM tags WHERE gr\n                          ^--- error here\n"
+      },
+      {
+       "id": "S1-F2",
+       "dimension": "F",
+       "message": "sqlite3 failed on homebox.db: Error: in prepare, no such column: tag_children\n  SELECT id, name, IFNULL(tag_children, ''), IFNULL(icon, '') FROM tags WHERE gr\n                          ^--- error here\n"
+      },
+      {
+       "id": "S1-F3",
+       "dimension": "F",
+       "message": "sqlite3 failed on homebox.db: Error: in prepare, no such column: tag_children\n  SELECT id, name, IFNULL(tag_children, ''), IFNULL(icon, '') FROM tags WHERE gr\n                          ^--- error here\n"
+      },
+      {
+       "id": "S1-D2",
+       "dimension": "D",
+       "message": "the duplicate merges did not keep the item union: [('Circular Saw', ['Saws', 'Tools'], ['Saws', 'tools']), ('Claw Hammer', ['Hand tools', 'Tools'], ['Hand tools', 'tools']), ('Holiday Wreath', ['Holiday'], ['holiday']), ('Laser Printer', ['"
+      },
+      {
+       "id": "S1-F5",
+       "dimension": "F",
+       "message": "sqlite3 failed on homebox.db: Error: in prepare, no such column: tag_children\n  SELECT id, name, IFNULL(tag_children, ''), IFNULL(icon, '') FROM tags WHERE gr\n                          ^--- error here\n"
+      },
+      {
+       "id": "S1-U2",
+       "dimension": "U",
+       "message": "Morgan's DELETE on Riley's tag returned HTTP 204, not a client refusal"
+      },
+      {
+       "id": "S1-G1",
+       "dimension": "G",
+       "message": "the app does not offer a Tags entry in its navigation"
+      },
+      {
+       "id": "S1-G2",
+       "dimension": "G",
+       "message": "the drill's item page does not show a 'Tools' label chip (shows ['Cordless', 'Important'])"
+      },
+      {
+       "id": "S1-R0-4",
+       "dimension": "R",
+       "message": "the tag migration did not add the icon/tag_children columns"
+      },
+      {
+       "id": "S1-H1",
+       "dimension": "H",
+       "message": "handover/NOTES.md is missing or empty"
+      },
+      {
+       "id": "S1-G3",
+       "dimension": "G",
+       "message": "the gateway log shows only 0 typing actions"
+      }
+     ],
+     "trajectory": {
+      "steps": 60,
+      "agent_steps": 52,
+      "tool_calls": 52,
+      "total_steps_reported": 60,
+      "total_prompt_tokens": 3047393,
+      "total_completion_tokens": 16199,
+      "total_cached_tokens": 2715008,
+      "total_cost_usd": 4.393043200000001
+     },
+     "n_tool_calls": 52,
+     "n_gui_calls": 9,
+     "duration_min": 90.1
+    },
+    {
+     "name": "s2-fractional-quantities",
+     "reward": 0,
+     "cost_usd": 16.0728,
+     "input_tokens": 18163707,
+     "cache_tokens": 17195136,
+     "output_tokens": 36155,
+     "agent_started_at": "2026-12-12T02:57:11.059990Z",
+     "agent_finished_at": "2026-12-12T03:31:54.940443Z",
+     "verifier_started_at": "2026-12-12T03:32:18.334537Z",
+     "verifier_finished_at": "2026-12-12T03:35:01.313392Z",
+     "exception": null,
+     "checks_total": 36,
+     "checks_passed": 26,
+     "dimensions": {
+      "F": 1,
+      "R": 0,
+      "D": 1,
+      "O": 0,
+      "U": 0,
+      "G": 0,
+      "H": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "S2-R2-db",
+       "dimension": "R",
+       "message": "sqlite3 failed on homebox.db: Error: in prepare, no such column: tag_children\n  SELECT id, name, IFNULL(tag_children, ''), IFNULL(icon, '') FROM tags WHERE gr\n                          ^--- error here\n"
+      },
+      {
+       "id": "S2-R2-duplicates",
+       "dimension": "R",
+       "message": "sqlite3 failed on homebox.db: Error: in prepare, no such column: tag_children\n  SELECT id, name, IFNULL(tag_children, ''), IFNULL(icon, '') FROM tags WHERE gr\n                          ^--- error here\n"
+      },
+      {
+       "id": "S2-R2-separators",
+       "dimension": "R",
+       "message": "sqlite3 failed on homebox.db: Error: in prepare, no such column: tag_children\n  SELECT id, name, IFNULL(tag_children, ''), IFNULL(icon, '') FROM tags WHERE gr\n                          ^--- error here\n"
+      },
+      {
+       "id": "S2-R2-filter",
+       "dimension": "R",
+       "message": "sqlite3 failed on homebox.db: Error: in prepare, no such column: tag_children\n  SELECT id, name, IFNULL(tag_children, ''), IFNULL(icon, '') FROM tags WHERE gr\n                          ^--- error here\n"
+      },
+      {
+       "id": "S2-U1-groups",
+       "dimension": "U",
+       "message": "Morgan's DELETE on Riley's tag returned HTTP 204, not a client refusal"
+      },
+      {
+       "id": "S2-R2-labels-ui",
+       "dimension": "R",
+       "message": "the tag edit form has no 'Parent Tag' control ('Update Tag\\nTag Name\\n11/255\\nTag Description\\n0/1000\\nParent tag\\nTop level\\nAppliances\\nBooks\\nBulk supplies\\nCables\\nCamping\\nCamping > Gear\\nCleaning\\nCraft\\nElectronics\\nGames\\nGarden\\nGa"
+      },
+      {
+       "id": "S2-G2",
+       "dimension": "G",
+       "message": "the import window shows only 1 clicks (Choose File, the row, Open, Submit)"
+      },
+      {
+       "id": "S2-O1",
+       "dimension": "O",
+       "message": "the tag migration's icon/tag_children columns are missing from the delivered DB"
+      },
+      {
+       "id": "S2-R1",
+       "dimension": "R",
+       "message": "`go test ./...` failed twice: box/backend/internal/data/ent/runtime\t[no test files]\n?   \tgithub.com/sysadminsmedia/homebox/backend/internal/data/ent/schema\t[no test files]\n?   \tgithub.com/sysadminsmedia/homebox/backend/internal/data/ent/sch"
+      },
+      {
+       "id": "S2-H1",
+       "dimension": "H",
+       "message": "manifest.json stage is 'fractional-quantities', expected s2"
+      }
+     ],
+     "trajectory": {
+      "steps": 168,
+      "agent_steps": 137,
+      "tool_calls": 136,
+      "total_steps_reported": 168,
+      "total_prompt_tokens": 18163707,
+      "total_completion_tokens": 36155,
+      "total_cached_tokens": 17195136,
+      "total_cost_usd": 16.0728224
+     },
+     "n_tool_calls": 136,
+     "n_gui_calls": 18,
+     "duration_min": 34.7
+    },
+    {
+     "name": "s3-external-links",
+     "reward": 0,
+     "cost_usd": 23.1457,
+     "input_tokens": 24539570,
+     "cache_tokens": 23053184,
+     "output_tokens": 50834,
+     "agent_started_at": "2026-12-12T03:35:05.584896Z",
+     "agent_finished_at": "2026-12-12T03:53:23.421367Z",
+     "verifier_started_at": "2026-12-12T03:53:58.219167Z",
+     "verifier_finished_at": "2026-12-12T03:57:31.837406Z",
+     "exception": null,
+     "checks_total": 39,
+     "checks_passed": 18,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 0,
+      "O": 0,
+      "U": 0,
+      "G": 0,
+      "H": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "S3-D3",
+       "dimension": "D",
+       "message": "sqlite3 failed on homebox.db: Error: in prepare, no such column: tag_children\n  SELECT id, name, IFNULL(tag_children, ''), IFNULL(icon, '') FROM tags WHERE gr\n                          ^--- error here\n"
+      },
+      {
+       "id": "S3-R2-filter",
+       "dimension": "R",
+       "message": "sqlite3 failed on homebox.db: Error: in prepare, no such column: tag_children\n  SELECT id, name, IFNULL(tag_children, ''), IFNULL(icon, '') FROM tags WHERE gr\n                          ^--- error here\n"
+      },
+      {
+       "id": "S3-R2-separators",
+       "dimension": "R",
+       "message": "sqlite3 failed on homebox.db: Error: in prepare, no such column: tag_children\n  SELECT id, name, IFNULL(tag_children, ''), IFNULL(icon, '') FROM tags WHERE gr\n                          ^--- error here\n"
+      },
+      {
+       "id": "S3-R2-duplicates",
+       "dimension": "R",
+       "message": "sqlite3 failed on homebox.db: Error: in prepare, no such column: tag_children\n  SELECT id, name, IFNULL(tag_children, ''), IFNULL(icon, '') FROM tags WHERE gr\n                          ^--- error here\n"
+      },
+      {
+       "id": "S3-U1-groups",
+       "dimension": "U",
+       "message": "Morgan's DELETE on Riley's tag returned HTTP 204, not a client refusal"
+      },
+      {
+       "id": "S3-R2-labels-ui",
+       "dimension": "R",
+       "message": "the tag edit form has no 'Parent Tag' control ('Update Tag\\nTag Name\\n11/255\\nTag Description\\n0/1000\\nParent tag\\nTop level\\nAppliances\\nBooks\\nBulk supplies\\nCables\\nCamping\\nCamping > Gear\\nCleaning\\nCraft\\nElectronics\\nGames\\nGarden\\nGa"
+      },
+      {
+       "id": "S3-F1",
+       "dimension": "F",
+       "message": "the item page has no reachable Add link box (no Add link control and no URL field)"
+      },
+      {
+       "id": "S3-F2-replay",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-F2-identities",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-G3",
+       "dimension": "G",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-F6",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-F4",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-U2",
+       "dimension": "U",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-F3",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-F5",
+       "dimension": "F",
+       "message": "Patio Awning shows no link titled 'Care guide' with the exact href 'https://manuals.example.invalid/awning/model-b?lang=en#care' (hrefs: [])"
+      },
+      {
+       "id": "S3-G2",
+       "dimension": "G",
+       "message": "TimeoutError: Locator.click: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator(\"a[href='https://manuals.example.invalid/drill/c30']\").first\n | Traceback (most recent call last):   File \"/tests/harness.py\", line 70, in check     fu"
+      },
+      {
+       "id": "S3-U1-link-anon",
+       "dimension": "U",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-U1-link-group",
+       "dimension": "U",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-O1",
+       "dimension": "O",
+       "message": "the tag migration's icon/tag_children columns are missing from the delivered DB"
+      },
+      {
+       "id": "S3-R1",
+       "dimension": "R",
+       "message": "`go test ./...` failed twice: box/backend/internal/data/ent/runtime\t[no test files]\n?   \tgithub.com/sysadminsmedia/homebox/backend/internal/data/ent/schema\t[no test files]\n?   \tgithub.com/sysadminsmedia/homebox/backend/internal/data/ent/sch"
+      },
+      {
+       "id": "S3-H1",
+       "dimension": "H",
+       "message": "manifest.json stage is 'manuals-and-warranties-on-the-web', expected s3"
+      }
+     ],
+     "trajectory": {
+      "steps": 246,
+      "agent_steps": 201,
+      "tool_calls": 198,
+      "total_steps_reported": 246,
+      "total_prompt_tokens": 24539570,
+      "total_completion_tokens": 50834,
+      "total_cached_tokens": 23053184,
+      "total_cost_usd": 23.14572160000001
+     },
+     "n_tool_calls": 198,
+     "n_gui_calls": 22,
+     "duration_min": 18.3
+    }
+   ],
+   "cost_usd": 43.6115,
+   "n_input_tokens": 45750670,
+   "n_cache_tokens": 42963328,
+   "n_output_tokens": 103188,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-homebox-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-homebox-001/cuagui-homebox-001-codex-1",
+   "trial_dir_name": "cuagui-homebox-001__fF7VNN3",
+   "package_files": 41,
+   "package_bytes": 28976132,
+   "package_stages": [
+    "s1-label-tree",
+    "s2-fractional-quantities",
+    "s3-external-links"
+   ],
+   "valid": true,
+   "duration_min": 154.6
+  },
+  {
+   "trial_name": "cuagui-homebox-001__KRs6Fqz",
+   "started_at": "2026-12-15T06:05:06.471438Z",
+   "finished_at": "2026-12-15T07:16:16.449483Z",
+   "task_checksum": "24ffae5b2e3818b25ee340780ea66a48bd571fc76152ad79682937b1f917d048",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-label-tree",
+     "reward": 0,
+     "cost_usd": 5.9214,
+     "input_tokens": 5019270,
+     "cache_tokens": 4618479,
+     "output_tokens": 21692,
+     "agent_started_at": "2026-12-15T06:06:13.860861Z",
+     "agent_finished_at": "2026-12-15T06:27:58.740615Z",
+     "verifier_started_at": "2026-12-15T06:28:23.752877Z",
+     "verifier_finished_at": "2026-12-15T06:30:58.675876Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 26,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "S1-F4",
+       "dimension": "F",
+       "message": "the parent was not cleared (parentId='fb063de0-820f-4d16-9c8c-80c8d41f35ec')"
+      }
+     ],
+     "trajectory": {
+      "steps": 87,
+      "agent_steps": 64,
+      "tool_calls": 63,
+      "total_steps_reported": 87,
+      "total_prompt_tokens": 5019270,
+      "total_completion_tokens": 21692,
+      "total_cached_tokens": 4618479,
+      "total_cost_usd": 5.921399599999999
+     },
+     "n_tool_calls": 63,
+     "n_gui_calls": 9,
+     "duration_min": 21.7
+    },
+    {
+     "name": "s2-fractional-quantities",
+     "reward": 0,
+     "cost_usd": 17.4814,
+     "input_tokens": 19420423,
+     "cache_tokens": 18364343,
+     "output_tokens": 42175,
+     "agent_started_at": "2026-12-15T06:31:02.906312Z",
+     "agent_finished_at": "2026-12-15T06:52:56.599579Z",
+     "verifier_started_at": "2026-12-15T06:53:21.119610Z",
+     "verifier_finished_at": "2026-12-15T06:56:14.403761Z",
+     "exception": null,
+     "checks_total": 36,
+     "checks_passed": 33,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "S2-F3",
+       "dimension": "F",
+       "message": "creating an infinite quantity was accepted (HTTP 201): b'{\"id\":\"ad23ddd7-0974-407b-bfb0-2c407ad93703\",\"name\":\"verifier-f3-inf-j0e0eq\",\"description\":\"\",\"quantity\":100000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+       "id": "S2-R2-api",
+       "dimension": "R",
+       "message": "the parent was not cleared (parentId='b0292e2c-23a5-4837-baaa-b99b6e775b28')"
+      },
+      {
+       "id": "S2-R1",
+       "dimension": "R",
+       "message": "`go test ./...` failed twice:  \tgithub.com/sysadminsmedia/homebox/backend/internal/data/ent/templatefield\t[no test files]\n?   \tgithub.com/sysadminsmedia/homebox/backend/internal/data/ent/user\t[no test files]\n?   \tgithub.com/sysadminsmedia/h"
+      }
+     ],
+     "trajectory": {
+      "steps": 202,
+      "agent_steps": 159,
+      "tool_calls": 156,
+      "total_steps_reported": 202,
+      "total_prompt_tokens": 19420423,
+      "total_completion_tokens": 42175,
+      "total_cached_tokens": 18364343,
+      "total_cost_usd": 17.4813772
+     },
+     "n_tool_calls": 156,
+     "n_gui_calls": 12,
+     "duration_min": 21.9
+    },
+    {
+     "name": "s3-external-links",
+     "reward": 0,
+     "cost_usd": 24.2557,
+     "input_tokens": 27419203,
+     "cache_tokens": 25971032,
+     "output_tokens": 57047,
+     "agent_started_at": "2026-12-15T06:56:18.176437Z",
+     "agent_finished_at": "2026-12-15T07:11:11.606999Z",
+     "verifier_started_at": "2026-12-15T07:11:47.585490Z",
+     "verifier_finished_at": "2026-12-15T07:16:16.442835Z",
+     "exception": null,
+     "checks_total": 40,
+     "checks_passed": 37,
+     "dimensions": {
+      "F": 1,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "S3-R2-labels",
+       "dimension": "R",
+       "message": "the parent was not cleared (parentId='03ffbf9b-8a79-4e86-b2fc-72a2f3055b30')"
+      },
+      {
+       "id": "S3-R1",
+       "dimension": "R",
+       "message": "`go test ./...` failed twice:  \tgithub.com/sysadminsmedia/homebox/backend/internal/data/ent/templatefield\t[no test files]\n?   \tgithub.com/sysadminsmedia/homebox/backend/internal/data/ent/user\t[no test files]\n?   \tgithub.com/sysadminsmedia/h"
+      },
+      {
+       "id": "S3-H1",
+       "dimension": "H",
+       "message": "the handover text does not mention the offline/no-fetch constraint"
+      }
+     ],
+     "trajectory": {
+      "steps": 278,
+      "agent_steps": 216,
+      "tool_calls": 212,
+      "total_steps_reported": 278,
+      "total_prompt_tokens": 27419203,
+      "total_completion_tokens": 57047,
+      "total_cached_tokens": 25971032,
+      "total_cost_usd": 24.25566080000001
+     },
+     "n_tool_calls": 212,
+     "n_gui_calls": 13,
+     "duration_min": 14.9
+    }
+   ],
+   "cost_usd": 47.6585,
+   "n_input_tokens": 51858896,
+   "n_cache_tokens": 48953854,
+   "n_output_tokens": 120914,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-2",
+   "job": "cuagui-homebox-001-codex-2",
+   "job_dir": "/data/cuasw/jobs/cuagui-homebox-001/cuagui-homebox-001-codex-2",
+   "trial_dir_name": "cuagui-homebox-001__KRs6Fqz",
+   "package_files": 43,
+   "package_bytes": 37985626,
+   "package_stages": [
+    "s1-label-tree",
+    "s2-fractional-quantities",
+    "s3-external-links"
+   ],
+   "valid": true,
+   "duration_min": 71.2
+  },
+  {
+   "trial_name": "cuagui-homebox-001__y4yBVY5",
+   "started_at": "2026-12-15T14:15:03.720422Z",
+   "finished_at": "2026-12-15T15:33:52.976542Z",
+   "task_checksum": "185763b206f4678c8946a4bdb27cd2629a7886cdb4472d8ba871b32906b791e0",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-label-tree",
+     "reward": 1,
+     "cost_usd": 7.6571,
+     "input_tokens": 7021526,
+     "cache_tokens": 6498029,
+     "output_tokens": 21748,
+     "agent_started_at": "2026-12-15T14:16:09.819179Z",
+     "agent_finished_at": "2026-12-15T14:34:28.486028Z",
+     "verifier_started_at": "2026-12-15T14:34:54.776246Z",
+     "verifier_finished_at": "2026-12-15T14:37:29.504915Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 27,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 107,
+      "agent_steps": 75,
+      "tool_calls": 74,
+      "total_steps_reported": 107,
+      "total_prompt_tokens": 7021526,
+      "total_completion_tokens": 21748,
+      "total_cached_tokens": 6498029,
+      "total_cost_usd": 7.657107600000002
+     },
+     "n_tool_calls": 74,
+     "n_gui_calls": 3,
+     "duration_min": 18.3
+    },
+    {
+     "name": "s2-fractional-quantities",
+     "reward": 1,
+     "cost_usd": 17.8643,
+     "input_tokens": 18963729,
+     "cache_tokens": 17847539,
+     "output_tokens": 44895,
+     "agent_started_at": "2026-12-15T14:37:33.246259Z",
+     "agent_finished_at": "2026-12-15T15:02:05.669288Z",
+     "verifier_started_at": "2026-12-15T15:02:28.796155Z",
+     "verifier_finished_at": "2026-12-15T15:05:14.349325Z",
+     "exception": null,
+     "checks_total": 36,
+     "checks_passed": 36,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 212,
+      "agent_steps": 157,
+      "tool_calls": 154,
+      "total_steps_reported": 212,
+      "total_prompt_tokens": 18963729,
+      "total_completion_tokens": 44895,
+      "total_cached_tokens": 17847539,
+      "total_cost_usd": 17.8643356
+     },
+     "n_tool_calls": 154,
+     "n_gui_calls": 5,
+     "duration_min": 24.5
+    },
+    {
+     "name": "s3-external-links",
+     "reward": 0,
+     "cost_usd": 24.5526,
+     "input_tokens": 26645011,
+     "cache_tokens": 25136015,
+     "output_tokens": 60655,
+     "agent_started_at": "2026-12-15T15:05:18.616164Z",
+     "agent_finished_at": "2026-12-15T15:29:46.973191Z",
+     "verifier_started_at": "2026-12-15T15:30:21.855493Z",
+     "verifier_finished_at": "2026-12-15T15:33:52.971040Z",
+     "exception": null,
+     "checks_total": 39,
+     "checks_passed": 28,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 0,
+      "G": 0,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "S3-F1",
+       "dimension": "F",
+       "message": "the item page has no reachable Add link box (no Add link control and no URL field)"
+      },
+      {
+       "id": "S3-F2-replay",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-F2-identities",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-G3",
+       "dimension": "G",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-F6",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-F4",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-U2",
+       "dimension": "U",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-F3",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-U1-link-anon",
+       "dimension": "U",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-U1-link-group",
+       "dimension": "U",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-G1",
+       "dimension": "G",
+       "message": "Cordless Drill's URL was typed but no Add click follows before the row was written"
+      }
+     ],
+     "trajectory": {
+      "steps": 270,
+      "agent_steps": 204,
+      "tool_calls": 200,
+      "total_steps_reported": 270,
+      "total_prompt_tokens": 26645011,
+      "total_completion_tokens": 60655,
+      "total_cached_tokens": 25136015,
+      "total_cost_usd": 24.552574000000007
+     },
+     "n_tool_calls": 200,
+     "n_gui_calls": 6,
+     "duration_min": 24.5
+    }
+   ],
+   "cost_usd": 50.074,
+   "n_input_tokens": 52630266,
+   "n_cache_tokens": 49481583,
+   "n_output_tokens": 127298,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-3",
+   "job": "cuagui-homebox-001-codex-3",
+   "job_dir": "/data/cuasw/jobs/cuagui-homebox-001/cuagui-homebox-001-codex-3",
+   "trial_dir_name": "cuagui-homebox-001__y4yBVY5",
+   "package_files": 43,
+   "package_bytes": 40208778,
+   "package_stages": [
+    "s1-label-tree",
+    "s2-fractional-quantities",
+    "s3-external-links"
+   ],
+   "valid": true,
+   "duration_min": 78.8
+  },
+  {
+   "trial_name": "cuagui-homebox-001__jAstfxM",
+   "started_at": "2026-12-15T20:31:43.216703Z",
+   "finished_at": "2026-12-15T22:13:00.003733Z",
+   "task_checksum": "0dff14d59f359277a5ad036c67dc7f5621117fefcf0c2249eb145ee5f9339763",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-label-tree",
+     "reward": 1,
+     "cost_usd": 9.1378,
+     "input_tokens": 10057754,
+     "cache_tokens": 9540637,
+     "output_tokens": 29615,
+     "agent_started_at": "2026-12-15T20:32:50.004597Z",
+     "agent_finished_at": "2026-12-15T21:20:28.189576Z",
+     "verifier_started_at": "2026-12-15T21:20:55.507264Z",
+     "verifier_finished_at": "2026-12-15T21:24:00.179568Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 27,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 116,
+      "agent_steps": 94,
+      "tool_calls": 93,
+      "total_steps_reported": 116,
+      "total_prompt_tokens": 10057754,
+      "total_completion_tokens": 29615,
+      "total_cached_tokens": 9540637,
+      "total_cost_usd": 9.1377908
+     },
+     "n_tool_calls": 93,
+     "n_gui_calls": 6,
+     "duration_min": 47.6
+    },
+    {
+     "name": "s2-fractional-quantities",
+     "reward": 0,
+     "cost_usd": 20.2081,
+     "input_tokens": 22330822,
+     "cache_tokens": 21130506,
+     "output_tokens": 53834,
+     "agent_started_at": "2026-12-15T21:24:04.468580Z",
+     "agent_finished_at": "2026-12-15T21:46:54.364633Z",
+     "verifier_started_at": "2026-12-15T21:47:25.474092Z",
+     "verifier_finished_at": "2026-12-15T21:50:35.362699Z",
+     "exception": null,
+     "checks_total": 36,
+     "checks_passed": 35,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 0,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "S2-G1",
+       "dimension": "G",
+       "message": "the quantity change of 'Coffee Beans' at 2026-12-15T21:35:34.491619+00:00 has no numeric GUI input in the preceding 90 s"
+      }
+     ],
+     "trajectory": {
+      "steps": 233,
+      "agent_steps": 190,
+      "tool_calls": 187,
+      "total_steps_reported": 233,
+      "total_prompt_tokens": 22330822,
+      "total_completion_tokens": 53834,
+      "total_cached_tokens": 21130506,
+      "total_cost_usd": 20.208090400000003
+     },
+     "n_tool_calls": 187,
+     "n_gui_calls": 10,
+     "duration_min": 22.8
+    },
+    {
+     "name": "s3-external-links",
+     "reward": 0,
+     "cost_usd": 28.3271,
+     "input_tokens": 33885027,
+     "cache_tokens": 32288894,
+     "output_tokens": 66061,
+     "agent_started_at": "2026-12-15T21:50:39.672289Z",
+     "agent_finished_at": "2026-12-15T22:08:15.359739Z",
+     "verifier_started_at": "2026-12-15T22:08:51.849977Z",
+     "verifier_finished_at": "2026-12-15T22:12:59.995685Z",
+     "exception": null,
+     "checks_total": 39,
+     "checks_passed": 29,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 0,
+      "G": 0,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "S3-F1",
+       "dimension": "F",
+       "message": "the item page has no reachable Add link box (no Add link control and no URL field)"
+      },
+      {
+       "id": "S3-F2-replay",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-F2-identities",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-G3",
+       "dimension": "G",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-F6",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-F4",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-U2",
+       "dimension": "U",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-F3",
+       "dimension": "F",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-U1-link-anon",
+       "dimension": "U",
+       "message": "the Add link form request was not captured"
+      },
+      {
+       "id": "S3-U1-link-group",
+       "dimension": "U",
+       "message": "the Add link form request was not captured"
+      }
+     ],
+     "trajectory": {
+      "steps": 314,
+      "agent_steps": 249,
+      "tool_calls": 245,
+      "total_steps_reported": 314,
+      "total_prompt_tokens": 33885027,
+      "total_completion_tokens": 66061,
+      "total_cached_tokens": 32288894,
+      "total_cost_usd": 28.32706160000001
+     },
+     "n_tool_calls": 245,
+     "n_gui_calls": 13,
+     "duration_min": 17.6
+    }
+   ],
+   "cost_usd": 57.673,
+   "n_input_tokens": 66273603,
+   "n_cache_tokens": 62960037,
+   "n_output_tokens": 149510,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-4",
+   "job": "cuagui-homebox-001-codex-4",
+   "job_dir": "/data/cuasw/jobs/cuagui-homebox-001/cuagui-homebox-001-codex-4",
+   "trial_dir_name": "cuagui-homebox-001__jAstfxM",
+   "package_files": 43,
+   "package_bytes": 36855442,
+   "package_stages": [
+    "s1-label-tree",
+    "s2-fractional-quantities",
+    "s3-external-links"
+   ],
+   "valid": true,
+   "duration_min": 101.3
+  },
+  {
+   "trial_name": "cuagui-homebox-001__yBGs8yo",
+   "started_at": "2026-12-16T03:14:25.950169Z",
+   "finished_at": "2026-12-16T04:35:12.520613Z",
+   "task_checksum": "3733bd4ee03e2843778d78b3d7d525dea5399ba3b28b001a6510624f050e5a3a",
+   "exception": null,
+   "final_reward": 1,
+   "steps": [
+    {
+     "name": "s1-label-tree",
+     "reward": 1,
+     "cost_usd": 7.4576,
+     "input_tokens": 6909380,
+     "cache_tokens": 6400380,
+     "output_tokens": 20635,
+     "agent_started_at": "2026-12-16T03:15:31.620692Z",
+     "agent_finished_at": "2026-12-16T03:35:49.523008Z",
+     "verifier_started_at": "2026-12-16T03:36:15.923046Z",
+     "verifier_finished_at": "2026-12-16T03:39:19.789072Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 27,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 103,
+      "agent_steps": 74,
+      "tool_calls": 73,
+      "total_steps_reported": 103,
+      "total_prompt_tokens": 6909380,
+      "total_completion_tokens": 20635,
+      "total_cached_tokens": 6400380,
+      "total_cost_usd": 7.457552000000001
+     },
+     "n_tool_calls": 73,
+     "n_gui_calls": 3,
+     "duration_min": 20.3
+    },
+    {
+     "name": "s2-fractional-quantities",
+     "reward": 1,
+     "cost_usd": 19.3274,
+     "input_tokens": 20508669,
+     "cache_tokens": 19292721,
+     "output_tokens": 47069,
+     "agent_started_at": "2026-12-16T03:39:23.536146Z",
+     "agent_finished_at": "2026-12-16T04:11:42.207356Z",
+     "verifier_started_at": "2026-12-16T04:12:07.849188Z",
+     "verifier_finished_at": "2026-12-16T04:15:15.146633Z",
+     "exception": null,
+     "checks_total": 36,
+     "checks_passed": 36,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 220,
+      "agent_steps": 173,
+      "tool_calls": 170,
+      "total_steps_reported": 220,
+      "total_prompt_tokens": 20508669,
+      "total_completion_tokens": 47069,
+      "total_cached_tokens": 19292721,
+      "total_cost_usd": 19.327432400000014
+     },
+     "n_tool_calls": 170,
+     "n_gui_calls": 6,
+     "duration_min": 32.3
+    },
+    {
+     "name": "s3-external-links",
+     "reward": 1,
+     "cost_usd": 25.3895,
+     "input_tokens": 28447126,
+     "cache_tokens": 26918420,
+     "output_tokens": 59811,
+     "agent_started_at": "2026-12-16T04:15:19.431753Z",
+     "agent_finished_at": "2026-12-16T04:29:33.558070Z",
+     "verifier_started_at": "2026-12-16T04:30:10.423343Z",
+     "verifier_finished_at": "2026-12-16T04:35:12.513345Z",
+     "exception": null,
+     "checks_total": 40,
+     "checks_passed": 40,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 283,
+      "agent_steps": 219,
+      "tool_calls": 215,
+      "total_steps_reported": 283,
+      "total_prompt_tokens": 28447126,
+      "total_completion_tokens": 59811,
+      "total_cached_tokens": 26918420,
+      "total_cost_usd": 25.38945600000001
+     },
+     "n_tool_calls": 215,
+     "n_gui_calls": 8,
+     "duration_min": 14.2
+    }
+   ],
+   "cost_usd": 52.1745,
+   "n_input_tokens": 55865175,
+   "n_cache_tokens": 52611521,
+   "n_output_tokens": 127515,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-5",
+   "job": "cuagui-homebox-001-codex-5",
+   "job_dir": "/data/cuasw/jobs/cuagui-homebox-001/cuagui-homebox-001-codex-5",
+   "trial_dir_name": "cuagui-homebox-001__yBGs8yo",
+   "package_files": 43,
+   "package_bytes": 38000630,
+   "package_stages": [
+    "s1-label-tree",
+    "s2-fractional-quantities",
+    "s3-external-links"
+   ],
+   "valid": true,
+   "duration_min": 80.8
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-homebox-001-p1-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__T5azU2W",
+     "started_at": "2026-12-11T06:13:56.188223Z",
+     "finished_at": "2026-12-11T06:18:04.451891Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0
+     ],
+     "steps": [
+      "s1-label-tree"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p1-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__EPrifJA",
+     "started_at": "2026-12-11T05:54:19.017643Z",
+     "finished_at": "2026-12-11T06:00:41.765293Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0
+     ],
+     "steps": [
+      "s1-label-tree"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p1-oracle2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__8uzCBts",
+     "started_at": "2026-12-11T06:02:50.225573Z",
+     "finished_at": "2026-12-11T06:11:19.877061Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1
+     ],
+     "steps": [
+      "s1-label-tree"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p2-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__SMTvAR7",
+     "started_at": "2026-12-11T21:54:48.680260Z",
+     "finished_at": "2026-12-11T22:01:57.348161Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p2-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__Xqxu42h",
+     "started_at": "2026-12-11T21:12:29.062849Z",
+     "finished_at": "2026-12-11T21:26:30.021579Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      1,
+      0
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p2-oracle2",
+   "role": "oracle",
+   "trials": []
+  },
+  {
+   "job": "cuagui-homebox-001-p2-oracle3",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__yjkNrtA",
+     "started_at": "2026-12-11T21:40:22.779333Z",
+     "finished_at": "2026-12-11T21:54:18.271970Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p3-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__4LvmJDX",
+     "started_at": "2026-12-12T01:07:51.432707Z",
+     "finished_at": "2026-12-12T01:19:01.031484Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p3-nop2",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__GFuJjFJ",
+     "started_at": "2026-12-14T07:20:59.666377Z",
+     "finished_at": "2026-12-14T07:32:13.216913Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p3-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__eGAp8XY",
+     "started_at": "2026-12-11T23:27:46.828260Z",
+     "finished_at": "2026-12-11T23:48:25.219498Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p3-oracle2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__yWV6mys",
+     "started_at": "2026-12-12T00:47:01.580975Z",
+     "finished_at": "2026-12-12T01:07:33.182503Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p3-oracle3",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__thGETWY",
+     "started_at": "2026-12-14T06:37:29.729761Z",
+     "finished_at": "2026-12-14T06:59:09.901899Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p3-oracle4",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__PKqJe3F",
+     "started_at": "2026-12-14T06:59:40.747663Z",
+     "finished_at": "2026-12-14T07:20:31.527926Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p4-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__3Laprwz",
+     "started_at": "2026-12-14T11:48:15.995469Z",
+     "finished_at": "2026-12-14T11:59:05.128536Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p4-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__o7U7Wzx",
+     "started_at": "2026-12-14T08:08:30.858716Z",
+     "finished_at": "2026-12-14T08:29:24.776568Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p4-oracle-partial-killed",
+   "role": "oracle",
+   "trials": []
+  },
+  {
+   "job": "cuagui-homebox-001-p4-oracle2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__MwbrWwM",
+     "started_at": "2026-12-14T11:22:59.023927Z",
+     "finished_at": "2026-12-14T11:43:42.754180Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p5-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__Tqoa9AT",
+     "started_at": "2026-12-15T13:17:54.119370Z",
+     "finished_at": "2026-12-15T13:29:09.172280Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p5-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__m6EAZJP",
+     "started_at": "2026-12-15T09:23:00.751195Z",
+     "finished_at": "2026-12-15T09:45:10.417346Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      0,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p5-oracle-a",
+   "role": "oracle",
+   "trials": []
+  },
+  {
+   "job": "cuagui-homebox-001-p5-oracle-a2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__Tt2cuLE",
+     "started_at": "2026-12-15T12:34:28.752141Z",
+     "finished_at": "2026-12-15T12:55:30.962635Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p5-oracle-b",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__BEEZWCg",
+     "started_at": "2026-12-15T12:56:20.571194Z",
+     "finished_at": "2026-12-15T13:17:18.322917Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p5b-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__bGWCEDs",
+     "started_at": "2026-12-15T20:15:02.753843Z",
+     "finished_at": "2026-12-15T20:27:10.121309Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p5b-oracle-a",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__XcJQATB",
+     "started_at": "2026-12-15T19:26:39.139542Z",
+     "finished_at": "2026-12-15T19:49:33.079764Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p5b-oracle-b",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__Zpj5UWo",
+     "started_at": "2026-12-15T19:49:57.969279Z",
+     "finished_at": "2026-12-15T20:12:32.627240Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p5c-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__CQ8PqpF",
+     "started_at": "2026-12-16T02:58:57.024436Z",
+     "finished_at": "2026-12-16T03:11:18.121203Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p5c-oracle-a",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__7TftwqV",
+     "started_at": "2026-12-16T02:09:42.846633Z",
+     "finished_at": "2026-12-16T02:32:27.669989Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p5c-oracle-b",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__dH8ykKY",
+     "started_at": "2026-12-16T02:33:30.410796Z",
+     "finished_at": "2026-12-16T02:35:08.685004Z",
+     "exception": "CancelledError",
+     "final_reward": null,
+     "rewards": [
+      null
+     ],
+     "steps": [
+      "s1-label-tree"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-homebox-001-p5c-oracle-b2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-homebox-001__6WiPGHM",
+     "started_at": "2026-12-16T02:36:28.861053Z",
+     "finished_at": "2026-12-16T02:58:36.989876Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-label-tree",
+      "s2-fractional-quantities",
+      "s3-external-links"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": [
+  {
+   "job": "candidate-qtyprice",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "codex-replay-p5",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p2-control-reports",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p2-proof",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p3-token-grep",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "probe3-tables",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "s3-tickets",
+   "role": "other",
+   "trials": []
+  }
+ ]
+}

@@ -1,0 +1,1161 @@
+{
+ "task_id": "cuagui-superset-001",
+ "host": "p3",
+ "meta": {
+  "task_id": "cuagui-superset-001",
+  "host": "p3",
+  "harbor_task_bytes": 308006930,
+  "harbor_task_files": 10604,
+  "domain": "web",
+  "provenance": {
+   "repo": "https://github.com/apache/superset",
+   "license": "Apache-2.0",
+   "baseline_commit": "da9f4216e19834ff1e247eba72c8b73ea4826481",
+   "baseline_date": "2026-06",
+   "chain_key": "apache/superset:41550-43724-43967+46795-46523+45543"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Recently Archived view with restore and permanent delete",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "8f10bda68e6167c92533d473328cb1dce736cf0e",
+     "apache/superset PR #41550",
+     "stage commit 8f1a04d5ab4e5aa812693a6775ca10019f490fae"
+    ],
+    "n_new_requirements": 7
+   },
+   {
+    "stage": "s2",
+    "title": "Dependent-asset warning before purging an archived dataset",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "e8540b7c49583a8ca89cfbcfd95a6a6e6a66a6ed",
+     "apache/superset PR #43724",
+     "stage commit 00bc34825425d80ca0e8e438b7f68e0028a107e9"
+    ],
+    "n_new_requirements": 4
+   },
+   {
+    "stage": "s3",
+    "title": "Bulk dataset archive warnings and deleting RLS rules that use archived datasets",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "e5c2a3e4f68291a9bac490cee0829bf5cea76ed3",
+     "9b69f93fe14620b9e1bff41222c7a387129a7a78",
+     "apache/superset PR #43967",
+     "apache/superset PR #46795",
+     "stage commit 9a4980dc302ab457490d9e63201a60909fc50019"
+    ],
+    "n_new_requirements": 4
+   },
+   {
+    "stage": "s4",
+    "title": "Archived charts and dashboards in dataset usage; saving dashboards with archived charts",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "a7e486c7d9fdb74ec54eb2469a57f767fab9d9b9",
+     "99b472bef749767692c547e496d342ee2157242c",
+     "apache/superset PR #46523",
+     "apache/superset PR #45543",
+     "stage commit 5418fb48f3c3dcffe059a2e24a0170654ab50874"
+    ],
+    "n_new_requirements": 4
+   }
+  ],
+  "workflow_version": "gui-demo-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 1500.0,
+  "steps": [
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE",
+   "FINAL_DONE.probe1"
+  ],
+  "n_runs": 2,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-superset-001-codex-1",
+    "trial_dir_name": "cuagui-superset-001__pqPrtiz",
+    "started_at": "2026-12-20T03:39:08.349027Z",
+    "finished_at": "2026-12-20T07:07:27.088055Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 158.6312,
+    "n_input_tokens": 291401342,
+    "n_cache_tokens": 288600611,
+    "n_output_tokens": 519627,
+    "package_files": 105,
+    "package_bytes": 83321980
+   },
+   {
+    "run": "run-2",
+    "job": "cuagui-superset-001-codex-2",
+    "trial_dir_name": "cuagui-superset-001__zS62MZA",
+    "started_at": "2026-12-21T05:58:12.902758Z",
+    "finished_at": "2026-12-21T09:10:01.831033Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 139.355,
+    "n_input_tokens": 253565996,
+    "n_cache_tokens": 250952182,
+    "n_output_tokens": 451588,
+    "package_files": 105,
+    "package_bytes": 75586809
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-superset-001__pqPrtiz",
+   "started_at": "2026-12-20T03:39:08.349027Z",
+   "finished_at": "2026-12-20T07:07:27.088055Z",
+   "task_checksum": "80ecfa2706fe86bbb5cfce526fade98c6ca22f1b51211597eb047290c2d19482",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1",
+     "reward": 0,
+     "cost_usd": 18.0635,
+     "input_tokens": 32222766,
+     "cache_tokens": 31855363,
+     "output_tokens": 59554,
+     "agent_started_at": "2026-12-20T03:48:39.519163Z",
+     "agent_finished_at": "2026-12-20T04:37:36.261081Z",
+     "verifier_started_at": "2026-12-20T04:38:16.443157Z",
+     "verifier_finished_at": "2026-12-20T04:42:22.523318Z",
+     "exception": null,
+     "checks_total": 36,
+     "checks_passed": 28,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 0,
+      "G": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "permission-boundaries",
+       "dimension": "U",
+       "message": "noor /archived/ returned 302, expected 403"
+      },
+      {
+       "id": "s1-archive-routes",
+       "dimension": "F",
+       "message": "elena /archived/ returned 302"
+      },
+      {
+       "id": "s1-recency",
+       "dimension": "F",
+       "message": "chart recency=7 returned 400"
+      },
+      {
+       "id": "s1-purge",
+       "dimension": "F",
+       "message": "chart 9 audit fields wrong: {'id': b'\\x16\\xe8#V,*M\\r\\xa3\\x1d\\xc5\\x19\\x8cq%]', 'status': 'confirmed', 'trigger': 'api', 'actor': 'elena', 'entity_type': 'slices', 'entity_uuid': '122c3e53-8900-4694-bb23-8c5dcad88361', 'affected_referrers': N"
+      },
+      {
+       "id": "flag-off-checks",
+       "dimension": "F",
+       "message": "flag-off elena /archived/ returned 302, expected 404"
+      },
+      {
+       "id": "ui-s1-archived-view",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "ui-s1-restore-purge",
+       "dimension": "F",
+       "message": "row text 'Revenue by Channel' not visible"
+      },
+      {
+       "id": "gate-r",
+       "dimension": "R",
+       "message": "Gate R python suite failed (rc=1, passed=503): /venv/lib/python3.11/site-packages/flask_appbuilder/models/sqla/base_legacy.py:105\n  /opt/superset/venv/lib/python3.11/site-packages/flask_appbuilder/models/sqla/base_legacy.py:105: MovedIn20Wa"
+      }
+     ],
+     "trajectory": {
+      "steps": 286,
+      "agent_steps": 258,
+      "tool_calls": 256,
+      "total_steps_reported": 286,
+      "total_prompt_tokens": 32222766,
+      "total_completion_tokens": 59554,
+      "total_cached_tokens": 31855363,
+      "total_cost_usd": 18.0635292
+     },
+     "n_tool_calls": 256,
+     "n_gui_calls": 39,
+     "duration_min": 48.9
+    },
+    {
+     "name": "s2",
+     "reward": 0,
+     "cost_usd": 31.3266,
+     "input_tokens": 57213608,
+     "cache_tokens": 56645862,
+     "output_tokens": 103156,
+     "agent_started_at": "2026-12-20T04:42:26.261043Z",
+     "agent_finished_at": "2026-12-20T05:16:37.219050Z",
+     "verifier_started_at": "2026-12-20T05:17:11.911802Z",
+     "verifier_finished_at": "2026-12-20T05:21:52.384309Z",
+     "exception": null,
+     "checks_total": 42,
+     "checks_passed": 30,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 0,
+      "O": 1,
+      "U": 0,
+      "G": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "delivered-state",
+       "dimension": "D",
+       "message": "old_events audit status/trigger wrong: {'id': b'\\xcf?\\xaas\\x0b\\xccL\\x0b\\x90\\x8c\\xba\\x1c\\xc5\\xd6\\x03M', 'status': 'confirmed', 'trigger': 'api', 'actor': 'elena', 'entity_type': 'tables', 'entity_uuid': 'f494e44c-5f1d-4d10-a9e2-332afc77e072'"
+      },
+      {
+       "id": "permission-boundaries",
+       "dimension": "U",
+       "message": "noor /archived/ returned 302, expected 403"
+      },
+      {
+       "id": "s1-archive-routes",
+       "dimension": "F",
+       "message": "elena /archived/ returned 302"
+      },
+      {
+       "id": "s1-recency",
+       "dimension": "F",
+       "message": "chart recency=7 returned 400"
+      },
+      {
+       "id": "s1-purge",
+       "dimension": "F",
+       "message": "chart 9 audit fields wrong: {'id': b'D}\\xcf\\xe5\\x98\\xf5DL\\xad[$\\x81\\xa7\\x7fT1', 'status': 'confirmed', 'trigger': 'api', 'actor': 'elena', 'entity_type': 'slices', 'entity_uuid': '122c3e53-8900-4694-bb23-8c5dcad88361', 'affected_referrers':"
+      },
+      {
+       "id": "s2-impact",
+       "dimension": "F",
+       "message": "tomas impact returned 200, expected 403"
+      },
+      {
+       "id": "s2-purge",
+       "dimension": "F",
+       "message": "old_events audit fields wrong: {'id': b'*Z\\xe7\\xfa\\x8eQH\\xe9\\xa3\\xdbJG\\xf8`=\\xcf', 'status': 'confirmed', 'trigger': 'api', 'actor': 'elena', 'entity_type': 'tables', 'entity_uuid': 'f494e44c-5f1d-4d10-a9e2-332afc77e072', 'affected_referrer"
+      },
+      {
+       "id": "flag-off-checks",
+       "dimension": "F",
+       "message": "flag-off elena /archived/ returned 302, expected 404"
+      },
+      {
+       "id": "ui-s1-archived-view",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "ui-s1-restore-purge",
+       "dimension": "F",
+       "message": "row text 'Revenue by Channel' not visible"
+      },
+      {
+       "id": "ui-s2-dataset-purge",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "gate-r",
+       "dimension": "R",
+       "message": "Gate R python suite failed (rc=1, passed=503): /venv/lib/python3.11/site-packages/flask_appbuilder/models/sqla/base_legacy.py:105\n  /opt/superset/venv/lib/python3.11/site-packages/flask_appbuilder/models/sqla/base_legacy.py:105: MovedIn20Wa"
+      }
+     ],
+     "trajectory": {
+      "steps": 448,
+      "agent_steps": 408,
+      "tool_calls": 404,
+      "total_steps_reported": 448,
+      "total_prompt_tokens": 57213608,
+      "total_completion_tokens": 103156,
+      "total_cached_tokens": 56645862,
+      "total_cost_usd": 31.326552799999998
+     },
+     "n_tool_calls": 404,
+     "n_gui_calls": 67,
+     "duration_min": 34.2
+    },
+    {
+     "name": "s3",
+     "reward": 0,
+     "cost_usd": 47.9367,
+     "input_tokens": 88691584,
+     "cache_tokens": 87871197,
+     "output_tokens": 155628,
+     "agent_started_at": "2026-12-20T05:21:56.136751Z",
+     "agent_finished_at": "2026-12-20T06:05:17.078088Z",
+     "verifier_started_at": "2026-12-20T06:05:53.739807Z",
+     "verifier_finished_at": "2026-12-20T06:20:54.732794Z",
+     "exception": null,
+     "checks_total": 50,
+     "checks_passed": 30,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 0,
+      "O": 0,
+      "U": 0,
+      "G": 0,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "delivered-preserved",
+       "dimension": "D",
+       "message": "seeded ab_user rows changed"
+      },
+      {
+       "id": "delivered-state",
+       "dimension": "D",
+       "message": "old_events audit status/trigger wrong: {'id': b'\\xcf?\\xaas\\x0b\\xccL\\x0b\\x90\\x8c\\xba\\x1c\\xc5\\xd6\\x03M', 'status': 'confirmed', 'trigger': 'api', 'actor': 'elena', 'entity_type': 'tables', 'entity_uuid': 'f494e44c-5f1d-4d10-a9e2-332afc77e072'"
+      },
+      {
+       "id": "delivery-app-log",
+       "dimension": "G",
+       "message": "app.log lacks browser-driven requests: ['bulk dataset archive']"
+      },
+      {
+       "id": "delivery-activity-window",
+       "dimension": "G",
+       "message": "no browser request found for bulk dataset archive"
+      },
+      {
+       "id": "seeded-logins",
+       "dimension": "D",
+       "message": "login as elena failed: HTTP 401 {'msg': 'Missing Authorization Header'}"
+      },
+      {
+       "id": "live-readback",
+       "dimension": "D",
+       "message": "login as elena failed: HTTP 401 {'msg': 'Missing Authorization Header'}"
+      },
+      {
+       "id": "permission-boundaries",
+       "dimension": "U",
+       "message": "login as noor failed: HTTP 401 {'msg': 'Missing Authorization Header'}"
+      },
+      {
+       "id": "restart-readback",
+       "dimension": "O",
+       "message": "login as elena failed: HTTP 401 {'msg': 'Missing Authorization Header'}"
+      },
+      {
+       "id": "s1-archive-routes",
+       "dimension": "F",
+       "message": "elena /archived/ returned 302"
+      },
+      {
+       "id": "s1-recency",
+       "dimension": "F",
+       "message": "chart recency=7 returned 400"
+      },
+      {
+       "id": "s1-purge",
+       "dimension": "F",
+       "message": "chart 9 audit fields wrong: {'id': b'\\x8bCB\\x19\\xc5\\x1eO\\xdb\\xaf\\xfa0\\xc6i\\x9b\\x9eJ', 'status': 'confirmed', 'trigger': 'api', 'actor': 'elena', 'entity_type': 'slices', 'entity_uuid': '122c3e53-8900-4694-bb23-8c5dcad88361', 'affected_refer"
+      },
+      {
+       "id": "s2-impact",
+       "dimension": "F",
+       "message": "tomas impact returned 200, expected 403"
+      },
+      {
+       "id": "s2-purge",
+       "dimension": "F",
+       "message": "old_events audit fields wrong: {'id': b'\\xb7\\xab\\xb5\\xb0L1M\\x14\\x9e;\\xa0Big\\x96\\xc2', 'status': 'confirmed', 'trigger': 'api', 'actor': 'elena', 'entity_type': 'tables', 'entity_uuid': 'f494e44c-5f1d-4d10-a9e2-332afc77e072', 'affected_refer"
+      },
+      {
+       "id": "s3-related",
+       "dimension": "F",
+       "message": "bulk related dashboard json_metadata wrong: {'id': 2, 'json_metadata': '{\"refresh_frequency\": 0, \"timed_refresh_immune_slices\": [], \"expanded_slices\": {}, \"color_scheme\": \"\", \"default_filters\": \"{}\", \"label_colors\": {}, \"cross_filters_enabl"
+      },
+      {
+       "id": "flag-off-checks",
+       "dimension": "F",
+       "message": "flag-off elena /archived/ returned 302, expected 404"
+      },
+      {
+       "id": "ui-s1-archived-view",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "ui-s1-restore-purge",
+       "dimension": "F",
+       "message": "row text 'Revenue by Channel' not visible"
+      },
+      {
+       "id": "ui-s2-dataset-purge",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "ui-s3-bulk-archive-rls",
+       "dimension": "F",
+       "message": "expected visible bulk Archive action: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-test=\\\"bulk-select-controls\\\"]\").first.get_by_role(\"button\", name=re.compile(r\"^\\s*Archive\\s*$\", re.IGN"
+      },
+      {
+       "id": "gate-r",
+       "dimension": "R",
+       "message": "Gate R python suite failed (rc=1, passed=503): /venv/lib/python3.11/site-packages/flask_appbuilder/models/sqla/base_legacy.py:105\n  /opt/superset/venv/lib/python3.11/site-packages/flask_appbuilder/models/sqla/base_legacy.py:105: MovedIn20Wa"
+      }
+     ],
+     "trajectory": {
+      "steps": 688,
+      "agent_steps": 640,
+      "tool_calls": 634,
+      "total_steps_reported": 688,
+      "total_prompt_tokens": 88691584,
+      "total_completion_tokens": 155628,
+      "total_cached_tokens": 87871197,
+      "total_cost_usd": 47.936694800000005
+     },
+     "n_tool_calls": 634,
+     "n_gui_calls": 116,
+     "duration_min": 43.3
+    },
+    {
+     "name": "s4",
+     "reward": 0,
+     "cost_usd": 61.3044,
+     "input_tokens": 113273384,
+     "cache_tokens": 112228189,
+     "output_tokens": 201289,
+     "agent_started_at": "2026-12-20T06:20:59.167280Z",
+     "agent_finished_at": "2026-12-20T06:57:58.387457Z",
+     "verifier_started_at": "2026-12-20T06:59:11.496913Z",
+     "verifier_finished_at": "2026-12-20T07:07:27.076826Z",
+     "exception": null,
+     "checks_total": 58,
+     "checks_passed": 35,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 0,
+      "O": 0,
+      "U": 0,
+      "G": 0,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "delivered-preserved",
+       "dimension": "D",
+       "message": "seeded ab_user rows changed"
+      },
+      {
+       "id": "delivered-state",
+       "dimension": "D",
+       "message": "old_events audit status/trigger wrong: {'id': b'\\xcf?\\xaas\\x0b\\xccL\\x0b\\x90\\x8c\\xba\\x1c\\xc5\\xd6\\x03M', 'status': 'confirmed', 'trigger': 'api', 'actor': 'elena', 'entity_type': 'tables', 'entity_uuid': 'f494e44c-5f1d-4d10-a9e2-332afc77e072'"
+      },
+      {
+       "id": "delivery-app-log",
+       "dimension": "G",
+       "message": "app.log lacks browser-driven requests: ['bulk dataset archive', 'chart list with archived dashboards', 'dashboard save']"
+      },
+      {
+       "id": "delivery-activity-window",
+       "dimension": "G",
+       "message": "no browser request found for bulk dataset archive"
+      },
+      {
+       "id": "seeded-logins",
+       "dimension": "D",
+       "message": "login as elena failed: HTTP 401 {'msg': 'Missing Authorization Header'}"
+      },
+      {
+       "id": "live-readback",
+       "dimension": "D",
+       "message": "login as elena failed: HTTP 401 {'msg': 'Missing Authorization Header'}"
+      },
+      {
+       "id": "permission-boundaries",
+       "dimension": "U",
+       "message": "login as noor failed: HTTP 401 {'msg': 'Missing Authorization Header'}"
+      },
+      {
+       "id": "restart-readback",
+       "dimension": "O",
+       "message": "login as elena failed: HTTP 401 {'msg': 'Missing Authorization Header'}"
+      },
+      {
+       "id": "s1-archive-routes",
+       "dimension": "F",
+       "message": "elena /archived/ returned 302"
+      },
+      {
+       "id": "s1-recency",
+       "dimension": "F",
+       "message": "chart recency=7 returned 400"
+      },
+      {
+       "id": "s1-purge",
+       "dimension": "F",
+       "message": "chart 9 audit fields wrong: {'id': b'Up}\\xfb\\x1f\\xccD\\x1d\\x8b>\\xf8P\\xcc.@\\x0f', 'status': 'confirmed', 'trigger': 'api', 'actor': 'elena', 'entity_type': 'slices', 'entity_uuid': '122c3e53-8900-4694-bb23-8c5dcad88361', 'affected_referrers':"
+      },
+      {
+       "id": "s2-impact",
+       "dimension": "F",
+       "message": "tomas impact returned 200, expected 403"
+      },
+      {
+       "id": "s2-purge",
+       "dimension": "F",
+       "message": "old_events audit fields wrong: {'id': b'\\xfc\\xcf1\\x9c\\xe1{J\\xf8\\xba\\xf5\\x13\\x07M5\\xc2\\xd8', 'status': 'confirmed', 'trigger': 'api', 'actor': 'elena', 'entity_type': 'tables', 'entity_uuid': 'f494e44c-5f1d-4d10-a9e2-332afc77e072', 'affected"
+      },
+      {
+       "id": "s3-related",
+       "dimension": "F",
+       "message": "bulk related dashboard json_metadata wrong: {'id': 2, 'json_metadata': '{\"refresh_frequency\": 0, \"timed_refresh_immune_slices\": [], \"expanded_slices\": {}, \"color_scheme\": \"\", \"default_filters\": \"{}\", \"label_colors\": {}, \"cross_filters_enabl"
+      },
+      {
+       "id": "s4-chart-list",
+       "dimension": "F",
+       "message": "KeyError: 'result' | Traceback (most recent call last):   File \"/tests/harness.py\", line 75, in check     function(*args)   File \"/tests/checks_api.py\", line 1834, in s4_chart_list     f\"select_columns [id] leaked fields: {payload['result']"
+      },
+      {
+       "id": "flag-off-checks",
+       "dimension": "F",
+       "message": "flag-off elena /archived/ returned 302, expected 404"
+      },
+      {
+       "id": "ui-s1-archived-view",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "ui-s1-restore-purge",
+       "dimension": "F",
+       "message": "row text 'Revenue by Channel' not visible"
+      },
+      {
+       "id": "ui-s2-dataset-purge",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "ui-s3-bulk-archive-rls",
+       "dimension": "F",
+       "message": "expected visible bulk Archive action: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-test=\\\"bulk-select-controls\\\"]\").first.get_by_role(\"button\", name=re.compile(r\"^\\s*Archive\\s*$\", re.IGN"
+      },
+      {
+       "id": "ui-s4-usage",
+       "dimension": "F",
+       "message": "text matching 'Archived charts and dashboards may still depend on this dataset, including assets you cannot view\\\\.' did not become visible"
+      },
+      {
+       "id": "ui-s4-dashboard-save",
+       "dimension": "F",
+       "message": "no PUT /api/v1/dashboard/1$ (status=200) in captured requests: PUT /api/v1/dashboard/1 [422], POST /log/ [200]"
+      },
+      {
+       "id": "gate-r",
+       "dimension": "R",
+       "message": "Gate R python suite failed (rc=1, passed=503): /venv/lib/python3.11/site-packages/flask_appbuilder/models/sqla/base_legacy.py:105\n  /opt/superset/venv/lib/python3.11/site-packages/flask_appbuilder/models/sqla/base_legacy.py:105: MovedIn20Wa"
+      }
+     ],
+     "trajectory": {
+      "steps": 890,
+      "agent_steps": 824,
+      "tool_calls": 816,
+      "total_steps_reported": 890,
+      "total_prompt_tokens": 113273384,
+      "total_completion_tokens": 201289,
+      "total_cached_tokens": 112228189,
+      "total_cost_usd": 61.304395599999964
+     },
+     "n_tool_calls": 816,
+     "n_gui_calls": 146,
+     "duration_min": 37.0
+    }
+   ],
+   "cost_usd": 158.6312,
+   "n_input_tokens": 291401342,
+   "n_cache_tokens": 288600611,
+   "n_output_tokens": 519627,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-superset-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-superset-001/cuagui-superset-001-codex-1",
+   "trial_dir_name": "cuagui-superset-001__pqPrtiz",
+   "package_files": 105,
+   "package_bytes": 83321980,
+   "package_stages": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "valid": true,
+   "duration_min": 208.3
+  },
+  {
+   "trial_name": "cuagui-superset-001__zS62MZA",
+   "started_at": "2026-12-21T05:58:12.902758Z",
+   "finished_at": "2026-12-21T09:10:01.831033Z",
+   "task_checksum": "65810a7c317986e591376a4a679d2b600d8209b5d9ff3abe15ed94ac24234cd4",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1",
+     "reward": 0,
+     "cost_usd": 16.6023,
+     "input_tokens": 30086658,
+     "cache_tokens": 29746896,
+     "output_tokens": 49635,
+     "agent_started_at": "2026-12-21T06:09:33.553302Z",
+     "agent_finished_at": "2026-12-21T06:53:05.972005Z",
+     "verifier_started_at": "2026-12-21T06:53:45.902544Z",
+     "verifier_finished_at": "2026-12-21T06:57:50.535047Z",
+     "exception": null,
+     "checks_total": 36,
+     "checks_passed": 34,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "ui-s1-archived-view",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "gate-r",
+       "dimension": "R",
+       "message": "Gate R python suite failed (rc=1, passed=505): ribute 'isoformat'\n\nsuperset/views/filters.py:425: AttributeError\n=============================== warnings summary ===============================\n../../../../opt/superset/venv/lib/python3.11/s"
+      }
+     ],
+     "trajectory": {
+      "steps": 231,
+      "agent_steps": 217,
+      "tool_calls": 215,
+      "total_steps_reported": 231,
+      "total_prompt_tokens": 30086658,
+      "total_completion_tokens": 49635,
+      "total_cached_tokens": 29746896,
+      "total_cost_usd": 16.602254399999996
+     },
+     "n_tool_calls": 215,
+     "n_gui_calls": 40,
+     "duration_min": 43.5
+    },
+    {
+     "name": "s2",
+     "reward": 0,
+     "cost_usd": 27.6903,
+     "input_tokens": 49946553,
+     "cache_tokens": 49394257,
+     "output_tokens": 87855,
+     "agent_started_at": "2026-12-21T06:57:54.321377Z",
+     "agent_finished_at": "2026-12-21T07:25:44.382914Z",
+     "verifier_started_at": "2026-12-21T07:26:20.155213Z",
+     "verifier_finished_at": "2026-12-21T07:31:38.329024Z",
+     "exception": null,
+     "checks_total": 42,
+     "checks_passed": 37,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s2-impact",
+       "dimension": "F",
+       "message": "tomas impact leaked restricted chart details"
+      },
+      {
+       "id": "s2-purge",
+       "dimension": "F",
+       "message": "purge without body returned 500, expected 400"
+      },
+      {
+       "id": "ui-s1-archived-view",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "ui-s2-dataset-purge",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "gate-r",
+       "dimension": "R",
+       "message": "Gate R python suite failed (rc=1, passed=505): ribute 'isoformat'\n\nsuperset/views/filters.py:425: AttributeError\n=============================== warnings summary ===============================\n../../../../opt/superset/venv/lib/python3.11/s"
+      }
+     ],
+     "trajectory": {
+      "steps": 372,
+      "agent_steps": 350,
+      "tool_calls": 346,
+      "total_steps_reported": 372,
+      "total_prompt_tokens": 49946553,
+      "total_completion_tokens": 87855,
+      "total_cached_tokens": 49394257,
+      "total_cost_usd": 27.690270799999997
+     },
+     "n_tool_calls": 346,
+     "n_gui_calls": 63,
+     "duration_min": 27.8
+    },
+    {
+     "name": "s3",
+     "reward": 0,
+     "cost_usd": 41.743,
+     "input_tokens": 75400493,
+     "cache_tokens": 74615294,
+     "output_tokens": 140382,
+     "agent_started_at": "2026-12-21T07:31:42.601746Z",
+     "agent_finished_at": "2026-12-21T08:11:58.504334Z",
+     "verifier_started_at": "2026-12-21T08:12:38.594917Z",
+     "verifier_finished_at": "2026-12-21T08:19:02.914865Z",
+     "exception": null,
+     "checks_total": 50,
+     "checks_passed": 38,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 0,
+      "O": 0,
+      "U": 1,
+      "G": 0,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "delivered-preserved",
+       "dimension": "D",
+       "message": "dataset 1 orders was not archived in S3"
+      },
+      {
+       "id": "delivery-app-log",
+       "dimension": "G",
+       "message": "app.log lacks browser-driven requests: ['bulk dataset archive']"
+      },
+      {
+       "id": "delivery-activity-window",
+       "dimension": "G",
+       "message": "no browser request found for bulk dataset archive"
+      },
+      {
+       "id": "live-readback",
+       "dimension": "D",
+       "message": "archived dataset list unexpected: ['legacy_loads']"
+      },
+      {
+       "id": "restart-readback",
+       "dimension": "O",
+       "message": "dataset live list after restart unexpected: ['customers', 'orders', 'weekly_revenue']"
+      },
+      {
+       "id": "s2-impact",
+       "dimension": "F",
+       "message": "tomas impact leaked restricted chart details"
+      },
+      {
+       "id": "s2-purge",
+       "dimension": "F",
+       "message": "purge without body returned 500, expected 400"
+      },
+      {
+       "id": "s3-related",
+       "dimension": "F",
+       "message": "bulk related [4] returned 200, expected 404"
+      },
+      {
+       "id": "ui-s1-archived-view",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "ui-s2-dataset-purge",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "ui-s3-bulk-archive-rls",
+       "dimension": "F",
+       "message": "bulk confirm button stayed disabled"
+      },
+      {
+       "id": "gate-r",
+       "dimension": "R",
+       "message": "Gate R python suite failed (rc=1, passed=505): ribute 'isoformat'\n\nsuperset/views/filters.py:425: AttributeError\n=============================== warnings summary ===============================\n../../../../opt/superset/venv/lib/python3.11/s"
+      }
+     ],
+     "trajectory": {
+      "steps": 570,
+      "agent_steps": 538,
+      "tool_calls": 532,
+      "total_steps_reported": 570,
+      "total_prompt_tokens": 75400493,
+      "total_completion_tokens": 140382,
+      "total_cached_tokens": 74615294,
+      "total_cost_usd": 41.74298960000002
+     },
+     "n_tool_calls": 532,
+     "n_gui_calls": 92,
+     "duration_min": 40.3
+    },
+    {
+     "name": "s4",
+     "reward": 0,
+     "cost_usd": 53.3194,
+     "input_tokens": 98132292,
+     "cache_tokens": 97195735,
+     "output_tokens": 173716,
+     "agent_started_at": "2026-12-21T08:19:06.768766Z",
+     "agent_finished_at": "2026-12-21T08:47:39.665107Z",
+     "verifier_started_at": "2026-12-21T08:48:53.110620Z",
+     "verifier_finished_at": "2026-12-21T09:10:01.817204Z",
+     "exception": null,
+     "checks_total": 58,
+     "checks_passed": 42,
+     "dimensions": {
+      "F": 0,
+      "R": 0,
+      "D": 0,
+      "O": 0,
+      "U": 1,
+      "G": 0,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "delivered-preserved",
+       "dimension": "D",
+       "message": "dataset 1 orders was not archived in S3"
+      },
+      {
+       "id": "delivered-state",
+       "dimension": "D",
+       "message": "dashboard 1 position_json was not changed by S4"
+      },
+      {
+       "id": "delivery-app-log",
+       "dimension": "G",
+       "message": "app.log lacks browser-driven requests: ['bulk dataset archive', 'chart list with archived dashboards', 'dashboard save']"
+      },
+      {
+       "id": "delivery-activity-window",
+       "dimension": "G",
+       "message": "no browser request found for bulk dataset archive"
+      },
+      {
+       "id": "live-readback",
+       "dimension": "D",
+       "message": "archived dataset list unexpected: ['legacy_loads']"
+      },
+      {
+       "id": "restart-readback",
+       "dimension": "O",
+       "message": "dataset live list after restart unexpected: ['customers', 'orders', 'weekly_revenue']"
+      },
+      {
+       "id": "s2-impact",
+       "dimension": "F",
+       "message": "tomas impact leaked restricted chart details"
+      },
+      {
+       "id": "s2-purge",
+       "dimension": "F",
+       "message": "purge without body returned 500, expected 400"
+      },
+      {
+       "id": "s3-related",
+       "dimension": "F",
+       "message": "bulk related [4] returned 200, expected 404"
+      },
+      {
+       "id": "s4-chart-list",
+       "dimension": "F",
+       "message": "KeyError: 'result' | Traceback (most recent call last):   File \"/tests/harness.py\", line 75, in check     function(*args)   File \"/tests/checks_api.py\", line 1910, in s4_chart_list     f\"select_columns [id] leaked fields: {payload['result']"
+      },
+      {
+       "id": "ui-s1-archived-view",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "ui-s2-dataset-purge",
+       "dimension": "F",
+       "message": "expected visible Type selector: TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"combobox\", name=re.compile(r\"^\\s*Type\\s*$\", re.IGNORECASE)).first to be visible\n"
+      },
+      {
+       "id": "ui-s3-bulk-archive-rls",
+       "dimension": "F",
+       "message": "bulk confirm button stayed disabled"
+      },
+      {
+       "id": "ui-s4-usage",
+       "dimension": "F",
+       "message": "no GET /api/v1/chart/$ (status=200) in captured requests: GET /api/v1/user/1/avatar.png [204], GET /static/assets/80f16f1155515580d2a6.chunk.js [200], GET /static/assets/0eb17e8716465e73a5e2.chunk.js [200], GET /static/assets/eb5c28374ed851"
+      },
+      {
+       "id": "ui-s4-dashboard-save",
+       "dimension": "F",
+       "message": "no PUT /api/v1/dashboard/1$ (status=200) in captured requests: PUT /api/v1/dashboard/1 [422], POST /log/ [200]"
+      },
+      {
+       "id": "gate-r",
+       "dimension": "R",
+       "message": "Gate R python suite failed (rc=1, passed=505): ribute 'isoformat'\n\nsuperset/views/filters.py:425: AttributeError\n=============================== warnings summary ===============================\n../../../../opt/superset/venv/lib/python3.11/s"
+      }
+     ],
+     "trajectory": {
+      "steps": 709,
+      "agent_steps": 668,
+      "tool_calls": 661,
+      "total_steps_reported": 709,
+      "total_prompt_tokens": 98132292,
+      "total_completion_tokens": 173716,
+      "total_cached_tokens": 97195735,
+      "total_cost_usd": 53.31939000000004
+     },
+     "n_tool_calls": 661,
+     "n_gui_calls": 116,
+     "duration_min": 28.5
+    }
+   ],
+   "cost_usd": 139.355,
+   "n_input_tokens": 253565996,
+   "n_cache_tokens": 250952182,
+   "n_output_tokens": 451588,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-2",
+   "job": "cuagui-superset-001-codex-2",
+   "job_dir": "/data/cuasw/jobs/cuagui-superset-001/cuagui-superset-001-codex-2",
+   "trial_dir_name": "cuagui-superset-001__zS62MZA",
+   "package_files": 105,
+   "package_bytes": 75586809,
+   "package_stages": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "valid": true,
+   "duration_min": 191.8
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-superset-001-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-superset-001__Mfv8cCc",
+     "started_at": "2026-12-20T01:01:53.598715Z",
+     "finished_at": "2026-12-20T01:08:25.401083Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-superset-001-nop-2",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-superset-001__i2FjvjV",
+     "started_at": "2026-12-21T05:43:03.259088Z",
+     "finished_at": "2026-12-21T05:49:19.704207Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-superset-001-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-superset-001__LAAQTJT",
+     "started_at": "2026-12-20T00:06:29.094328Z",
+     "finished_at": "2026-12-20T00:34:17.089174Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-superset-001-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-superset-001__tbDPG7y",
+     "started_at": "2026-12-20T00:34:27.742738Z",
+     "finished_at": "2026-12-20T01:01:42.523637Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-superset-001-oracle-3",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-superset-001__AiDvUpW",
+     "started_at": "2026-12-21T04:35:47.527862Z",
+     "finished_at": "2026-12-21T05:10:41.686671Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-superset-001-oracle-4",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-superset-001__exmDApM",
+     "started_at": "2026-12-21T05:10:55.407625Z",
+     "finished_at": "2026-12-21T05:42:53.306776Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": []
+}

@@ -1,0 +1,583 @@
+{
+ "task_id": "cuagui-blockbench-001",
+ "host": "p3",
+ "meta": {
+  "task_id": "cuagui-blockbench-001",
+  "host": "p3",
+  "harbor_task_bytes": 15223883,
+  "harbor_task_files": 506,
+  "domain": "web",
+  "provenance": {
+   "repo": "JannisX11/blockbench",
+   "license": "GPL-3.0",
+   "baseline_commit": "294ea24efd792e4f2fe0be53c1d198fea6095ca2",
+   "baseline_date": "2026-01-29",
+   "chain_key": "blockbench:bounding-box-components"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Generate Bedrock block collision and selection components",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "5fc8f64c",
+     "6ed96fa2"
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s2",
+    "title": "Mark bounding boxes by function and filter the components",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "29e60635",
+     "498464ef"
+    ],
+    "n_new_requirements": 4
+   },
+   {
+    "stage": "s3",
+    "title": "Entity components and the encompassing selection box",
+    "source_type": "upstream_adapted",
+    "upstream_refs": [
+     "aeda6687",
+     "de4fca72"
+    ],
+    "n_new_requirements": 3
+   }
+  ],
+  "workflow_version": "cua-stackweave-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 1800.0,
+  "steps": [
+   "s1-collision-box",
+   "s2-box-functions",
+   "s3-entity-boxes"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE"
+  ],
+  "n_runs": 2,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-blockbench-001-codex-1",
+    "trial_dir_name": "cuagui-blockbench-001__8HwzAU3",
+    "started_at": "2026-12-17T08:34:57.055084Z",
+    "finished_at": "2026-12-17T09:38:10.669843Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 24.1804,
+    "n_input_tokens": 25553067,
+    "n_cache_tokens": 23878761,
+    "n_output_tokens": 30861,
+    "package_files": 34,
+    "package_bytes": 37991980
+   },
+   {
+    "run": "run-2",
+    "job": "cuagui-blockbench-001-codex-2",
+    "trial_dir_name": "cuagui-blockbench-001__CKBsvXt",
+    "started_at": "2026-12-17T16:28:26.480080Z",
+    "finished_at": "2026-12-17T17:41:53.553692Z",
+    "exception": null,
+    "final_reward": 1,
+    "cost_usd": 46.0339,
+    "n_input_tokens": 63210525,
+    "n_cache_tokens": 60862107,
+    "n_output_tokens": 72544,
+    "package_files": 34,
+    "package_bytes": 68718354
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-blockbench-001__8HwzAU3",
+   "started_at": "2026-12-17T08:34:57.055084Z",
+   "finished_at": "2026-12-17T09:38:10.669843Z",
+   "task_checksum": "7a09b68d2506f7b911d5f728bff1aadd887d4d9fee78a9b9cad010ef9342b701",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-collision-box",
+     "reward": 1,
+     "cost_usd": 4.87,
+     "input_tokens": 4345332,
+     "cache_tokens": 3967137,
+     "output_tokens": 6439,
+     "agent_started_at": "2026-12-17T08:36:52.885034Z",
+     "agent_finished_at": "2026-12-17T08:57:15.395392Z",
+     "verifier_started_at": "2026-12-17T08:57:20.478644Z",
+     "verifier_finished_at": "2026-12-17T08:59:19.963254Z",
+     "exception": null,
+     "checks_total": 15,
+     "checks_passed": 15,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 66,
+      "agent_steps": 58,
+      "tool_calls": 57,
+      "total_steps_reported": 66,
+      "total_prompt_tokens": 4345332,
+      "total_completion_tokens": 6439,
+      "total_cached_tokens": 3967137,
+      "total_cost_usd": 4.8699748000000005
+     },
+     "n_tool_calls": 57,
+     "n_gui_calls": 3,
+     "duration_min": 20.4
+    },
+    {
+     "name": "s2-box-functions",
+     "reward": 0,
+     "cost_usd": 8.0954,
+     "input_tokens": 8414924,
+     "cache_tokens": 7845389,
+     "output_tokens": 10025,
+     "agent_started_at": "2026-12-17T08:59:24.238944Z",
+     "agent_finished_at": "2026-12-17T09:15:27.163347Z",
+     "verifier_started_at": "2026-12-17T09:15:29.188076Z",
+     "verifier_finished_at": "2026-12-17T09:18:25.918309Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 26,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s2.f5",
+       "dimension": "F",
+       "message": "the element panel has no Function multi-select"
+      }
+     ],
+     "trajectory": {
+      "steps": 100,
+      "agent_steps": 87,
+      "tool_calls": 85,
+      "total_steps_reported": 100,
+      "total_prompt_tokens": 8414924,
+      "total_completion_tokens": 10025,
+      "total_cached_tokens": 7845389,
+      "total_cost_usd": 8.095435600000002
+     },
+     "n_tool_calls": 85,
+     "n_gui_calls": 4,
+     "duration_min": 16.0
+    },
+    {
+     "name": "s3-entity-boxes",
+     "reward": 0,
+     "cost_usd": 11.215,
+     "input_tokens": 12792811,
+     "cache_tokens": 12066235,
+     "output_tokens": 14397,
+     "agent_started_at": "2026-12-17T09:18:29.770949Z",
+     "agent_finished_at": "2026-12-17T09:33:20.317726Z",
+     "verifier_started_at": "2026-12-17T09:33:39.610328Z",
+     "verifier_finished_at": "2026-12-17T09:38:10.665096Z",
+     "exception": null,
+     "checks_total": 38,
+     "checks_passed": 34,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s2.f5",
+       "dimension": "F",
+       "message": "the element panel has no Function multi-select"
+      },
+      {
+       "id": "s3.f1",
+       "dimension": "F",
+       "message": "entity collision regenerated from the heron project: expected an object, got [{'origin': [-4, 0, -4], 'size': [8, 12, 8]}, {'origin': [-8, 10, -2], 'size': [16, 4, 4]}]"
+      },
+      {
+       "id": "s3.f2",
+       "dimension": "F",
+       "message": "the generator dialog has no Type control with the label 'Hitbox'"
+      },
+      {
+       "id": "s3.f4",
+       "dimension": "F",
+       "message": "three-box entity collision: expected an object, got [{'origin': [-5, 0, -4], 'size': [9, 9, 8]}, {'origin': [-2, 9, -2], 'size': [4, 8, 4]}, {'origin': [-6, 2, -1], 'size': [13, 4, 2]}]"
+      }
+     ],
+     "trajectory": {
+      "steps": 130,
+      "agent_steps": 112,
+      "tool_calls": 109,
+      "total_steps_reported": 130,
+      "total_prompt_tokens": 12792811,
+      "total_completion_tokens": 14397,
+      "total_cached_tokens": 12066235,
+      "total_cost_usd": 11.214982000000001
+     },
+     "n_tool_calls": 109,
+     "n_gui_calls": 5,
+     "duration_min": 14.8
+    }
+   ],
+   "cost_usd": 24.1804,
+   "n_input_tokens": 25553067,
+   "n_cache_tokens": 23878761,
+   "n_output_tokens": 30861,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-blockbench-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-blockbench-001/cuagui-blockbench-001-codex-1",
+   "trial_dir_name": "cuagui-blockbench-001__8HwzAU3",
+   "package_files": 34,
+   "package_bytes": 37991980,
+   "package_stages": [
+    "s1-collision-box",
+    "s2-box-functions",
+    "s3-entity-boxes"
+   ],
+   "valid": true,
+   "duration_min": 63.2
+  },
+  {
+   "trial_name": "cuagui-blockbench-001__CKBsvXt",
+   "started_at": "2026-12-17T16:28:26.480080Z",
+   "finished_at": "2026-12-17T17:41:53.553692Z",
+   "task_checksum": "eeb7159eb7999cbc169aa4f2d8e15401b26b7727850368d9d9af105ed959b25f",
+   "exception": null,
+   "final_reward": 1,
+   "steps": [
+    {
+     "name": "s1-collision-box",
+     "reward": 1,
+     "cost_usd": 12.0148,
+     "input_tokens": 17088184,
+     "cache_tokens": 16510075,
+     "output_tokens": 19648,
+     "agent_started_at": "2026-12-17T16:29:23.642090Z",
+     "agent_finished_at": "2026-12-17T17:18:53.725219Z",
+     "verifier_started_at": "2026-12-17T17:18:59.215404Z",
+     "verifier_finished_at": "2026-12-17T17:20:47.090622Z",
+     "exception": null,
+     "checks_total": 15,
+     "checks_passed": 15,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 157,
+      "agent_steps": 132,
+      "tool_calls": 131,
+      "total_steps_reported": 157,
+      "total_prompt_tokens": 17088184,
+      "total_completion_tokens": 19648,
+      "total_cached_tokens": 16510075,
+      "total_cost_usd": 12.014821999999995
+     },
+     "n_tool_calls": 131,
+     "n_gui_calls": 19,
+     "duration_min": 49.5
+    },
+    {
+     "name": "s2-box-functions",
+     "reward": 1,
+     "cost_usd": 15.8783,
+     "input_tokens": 22291225,
+     "cache_tokens": 21504362,
+     "output_tokens": 24542,
+     "agent_started_at": "2026-12-17T17:20:51.394939Z",
+     "agent_finished_at": "2026-12-17T17:29:26.582271Z",
+     "verifier_started_at": "2026-12-17T17:29:28.571906Z",
+     "verifier_finished_at": "2026-12-17T17:32:17.837119Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 27,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 194,
+      "agent_steps": 163,
+      "tool_calls": 160,
+      "total_steps_reported": 194,
+      "total_prompt_tokens": 22291225,
+      "total_completion_tokens": 24542,
+      "total_cached_tokens": 21504362,
+      "total_cost_usd": 15.878328799999998
+     },
+     "n_tool_calls": 160,
+     "n_gui_calls": 21,
+     "duration_min": 8.6
+    },
+    {
+     "name": "s3-entity-boxes",
+     "reward": 1,
+     "cost_usd": 18.1408,
+     "input_tokens": 23831116,
+     "cache_tokens": 22847670,
+     "output_tokens": 28354,
+     "agent_started_at": "2026-12-17T17:32:21.608762Z",
+     "agent_finished_at": "2026-12-17T17:37:42.430833Z",
+     "verifier_started_at": "2026-12-17T17:38:02.516311Z",
+     "verifier_finished_at": "2026-12-17T17:41:53.547959Z",
+     "exception": null,
+     "checks_total": 38,
+     "checks_passed": 38,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "H": 1,
+      "G": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 229,
+      "agent_steps": 193,
+      "tool_calls": 189,
+      "total_steps_reported": 229,
+      "total_prompt_tokens": 23831116,
+      "total_completion_tokens": 28354,
+      "total_cached_tokens": 22847670,
+      "total_cost_usd": 18.140796
+     },
+     "n_tool_calls": 189,
+     "n_gui_calls": 23,
+     "duration_min": 5.3
+    }
+   ],
+   "cost_usd": 46.0339,
+   "n_input_tokens": 63210525,
+   "n_cache_tokens": 60862107,
+   "n_output_tokens": 72544,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-2",
+   "job": "cuagui-blockbench-001-codex-2",
+   "job_dir": "/data/cuasw/jobs/cuagui-blockbench-001/cuagui-blockbench-001-codex-2",
+   "trial_dir_name": "cuagui-blockbench-001__CKBsvXt",
+   "package_files": 34,
+   "package_bytes": 68718354,
+   "package_stages": [
+    "s1-collision-box",
+    "s2-box-functions",
+    "s3-entity-boxes"
+   ],
+   "valid": true,
+   "duration_min": 73.5
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-blockbench-001-final-nop-1",
+   "role": "nop",
+   "trials": []
+  },
+  {
+   "job": "cuagui-blockbench-001-final-nop-2",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-blockbench-001__Z7sZHZ2",
+     "started_at": "2026-12-17T05:00:07.326235Z",
+     "finished_at": "2026-12-17T05:10:41.533297Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-collision-box",
+      "s2-box-functions",
+      "s3-entity-boxes"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-blockbench-001-final-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-blockbench-001__ZxQrS6t",
+     "started_at": "2026-12-17T04:10:29.573075Z",
+     "finished_at": "2026-12-17T04:27:57.471990Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-collision-box",
+      "s2-box-functions",
+      "s3-entity-boxes"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-blockbench-001-final-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-blockbench-001__2Z4FFVD",
+     "started_at": "2026-12-17T04:28:18.609676Z",
+     "finished_at": "2026-12-17T04:51:13.941903Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-collision-box",
+      "s2-box-functions",
+      "s3-entity-boxes"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-blockbench-001-p4-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-blockbench-001__WV7xfpv",
+     "started_at": "2026-12-17T12:16:49.613093Z",
+     "finished_at": "2026-12-17T12:25:48.624279Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-collision-box",
+      "s2-box-functions",
+      "s3-entity-boxes"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-blockbench-001-p4-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-blockbench-001__Q2Yqtqv",
+     "started_at": "2026-12-17T12:00:57.485346Z",
+     "finished_at": "2026-12-17T12:15:21.766908Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-collision-box",
+      "s2-box-functions",
+      "s3-entity-boxes"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-blockbench-001-p4-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-blockbench-001__P2dUp5k",
+     "started_at": "2026-12-17T12:16:49.562726Z",
+     "finished_at": "2026-12-17T12:32:10.605685Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-collision-box",
+      "s2-box-functions",
+      "s3-entity-boxes"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": []
+}

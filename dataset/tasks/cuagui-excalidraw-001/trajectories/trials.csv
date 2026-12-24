@@ -1,0 +1,2 @@
+task,run,job,trial_name,agent,model,reasoning_effort,started_at,finished_at,duration_min,stages,stage_rewards,final_reward,valid,exception,cost_usd,input_tokens,cache_tokens,output_tokens,traj_steps,tool_calls,gui_calls,stage_costs,stage_checks_passed,stage_exceptions
+cuagui-excalidraw-001,run-1,cuagui-excalidraw-001-codex-1,cuagui-excalidraw-001__TjvKWZn,codex,openai/gpt-6.2-astra,xhigh,2026-12-16T16:16:58.150649Z,2026-12-16T17:42:23.863396Z,85.4,s1|s2|s3|s4,1|0|0|0,0,1,,64.14,70881896,66849460,128577,769,583,27,5.14|12.82|19.07|27.11,31/31|36/37|42/43|47/48,|||

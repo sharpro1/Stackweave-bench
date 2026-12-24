@@ -1,0 +1,653 @@
+{
+ "task_id": "cuagui-superproductivity-001",
+ "host": "main",
+ "meta": {
+  "task_id": "cuagui-superproductivity-001",
+  "host": "main",
+  "harbor_task_bytes": 71799538,
+  "harbor_task_files": 6015,
+  "domain": "productivity",
+  "provenance": {
+   "repo": "super-productivity/super-productivity",
+   "license": "MIT",
+   "baseline_commit": "1e6153ab4c534264629cbb27ae510fb47b3c6408",
+   "baseline_date": "2026-11-01",
+   "chain_key": "super-productivity/super-productivity:11349-11392+11395+11400+11415+11418-11426-11428"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Saved views with a rule engine and view editor",
+    "source_type": "upstream",
+    "upstream_refs": [
+     11349
+    ],
+    "n_new_requirements": 6
+   },
+   {
+    "stage": "s2",
+    "title": "Save as view, 100-task limit, single editor, manual order",
+    "source_type": "upstream",
+    "upstream_refs": [
+     11392,
+     11395,
+     11400,
+     11415,
+     11418
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s3",
+    "title": "Add-task bar in views, inline completed tasks, flat headers",
+    "source_type": "upstream",
+    "upstream_refs": [
+     11426
+    ],
+    "n_new_requirements": 4
+   },
+   {
+    "stage": "s4",
+    "title": "View editor rules, columns control, unknown values",
+    "source_type": "upstream",
+    "upstream_refs": [
+     11428
+    ],
+    "n_new_requirements": 6
+   }
+  ],
+  "workflow_version": "gui-demo-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 2400.0,
+  "steps": [
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE.probe1"
+  ],
+  "n_runs": 1,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-superproductivity-001-codex-1",
+    "trial_dir_name": "cuagui-superproductivity-001__ufRbbTz",
+    "started_at": "2026-12-23T08:59:19.194297Z",
+    "finished_at": "2026-12-23T12:33:05.834458Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 153.0538,
+    "n_input_tokens": 299664690,
+    "n_cache_tokens": 297466163,
+    "n_output_tokens": 411978,
+    "package_files": 48,
+    "package_bytes": 96874092
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-superproductivity-001__ufRbbTz",
+   "started_at": "2026-12-23T08:59:19.194297Z",
+   "finished_at": "2026-12-23T12:33:05.834458Z",
+   "task_checksum": "4e8bce95534aa113334eb39a1b9571b85cb14642b7b3b4b015c3d7ab1db169b5",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1",
+     "reward": 0,
+     "cost_usd": 18.395,
+     "input_tokens": 36705426,
+     "cache_tokens": 36460451,
+     "output_tokens": 46275,
+     "agent_started_at": "2026-12-23T08:59:35.270465Z",
+     "agent_finished_at": "2026-12-23T09:48:07.886614Z",
+     "verifier_started_at": "2026-12-23T09:48:21.193910Z",
+     "verifier_finished_at": "2026-12-23T09:56:41.469597Z",
+     "exception": null,
+     "checks_total": 14,
+     "checks_passed": 4,
+     "failed_checks": [
+      {
+       "id": "s1-r1",
+       "dimension": "R",
+       "message": "Karma had 2 failures (executed=18658 of=18660 failed=2 success=18656 skipped=2 rc=1)"
+      },
+      {
+       "id": "s1-d1",
+       "dimension": "D",
+       "message": "UIError: view 'Borealis review' not in sidebar: []"
+      },
+      {
+       "id": "s1-f1",
+       "dimension": "F",
+       "message": "state after GUI import of mira-tasks-2026-11-15.json differs: $.boards.boardCfgs[0].panels[1]: keys differ missing=[] extra=['backlogState']"
+      },
+      {
+       "id": "s1-f2",
+       "dimension": "F",
+       "message": "UIError: view 'Client sprint' not in sidebar: []"
+      },
+      {
+       "id": "s1-f3",
+       "dimension": "F",
+       "message": "UIError: view 'Borealis review' not in sidebar: []"
+      },
+      {
+       "id": "s1-f4",
+       "dimension": "F",
+       "message": "UIError: view 'Old dashboard' not in sidebar: []"
+      },
+      {
+       "id": "s1-f5",
+       "dimension": "F",
+       "message": "UIError: Create view button not found"
+      },
+      {
+       "id": "s1-f6",
+       "dimension": "F",
+       "message": "UIError: Create view button not found"
+      },
+      {
+       "id": "s1-h1",
+       "dimension": "H",
+       "message": "UIError: view 'QA mutated probe' not in sidebar: []"
+      },
+      {
+       "id": "s1-g2",
+       "dimension": "G",
+       "message": "G2: no new export file in this step (meta.downloads.files is empty)"
+      }
+     ],
+     "trajectory": {
+      "steps": 261,
+      "agent_steps": 235,
+      "tool_calls": 233,
+      "total_steps_reported": 261,
+      "total_prompt_tokens": 36705426,
+      "total_completion_tokens": 46275,
+      "total_cached_tokens": 36460451,
+      "total_cost_usd": 18.394980399999994
+     },
+     "n_tool_calls": 233,
+     "n_gui_calls": 53,
+     "duration_min": 48.5
+    },
+    {
+     "name": "s2",
+     "reward": 0,
+     "cost_usd": 28.7585,
+     "input_tokens": 56971440,
+     "cache_tokens": 56561557,
+     "output_tokens": 71371,
+     "agent_started_at": "2026-12-23T09:56:45.239580Z",
+     "agent_finished_at": "2026-12-23T10:23:17.833679Z",
+     "verifier_started_at": "2026-12-23T10:23:28.162674Z",
+     "verifier_finished_at": "2026-12-23T10:32:36.756950Z",
+     "exception": null,
+     "checks_total": 18,
+     "checks_passed": 4,
+     "failed_checks": [
+      {
+       "id": "s2-r1",
+       "dimension": "R",
+       "message": "Karma had 2 failures (executed=18640 of=18642 failed=2 success=18638 skipped=2 rc=1)"
+      },
+      {
+       "id": "s2-d1",
+       "dimension": "D",
+       "message": "UIError: view 'Acme handoff' not in sidebar: []"
+      },
+      {
+       "id": "s1-f1",
+       "dimension": "F",
+       "message": "state after GUI import of mira-tasks-2026-11-15.json differs: $.boards.boardCfgs[0].panels[1]: keys differ missing=[] extra=['backlogState']"
+      },
+      {
+       "id": "s1-f2",
+       "dimension": "F",
+       "message": "UIError: view 'Client sprint' not in sidebar: []"
+      },
+      {
+       "id": "s1-f3",
+       "dimension": "F",
+       "message": "UIError: view 'Borealis review' not in sidebar: []"
+      },
+      {
+       "id": "s1-f4",
+       "dimension": "F",
+       "message": "UIError: view 'Old dashboard' not in sidebar: []"
+      },
+      {
+       "id": "s1-f5",
+       "dimension": "F",
+       "message": "UIError: Create view button not found"
+      },
+      {
+       "id": "s1-f6",
+       "dimension": "F",
+       "message": "UIError: Create view button not found"
+      },
+      {
+       "id": "s2-f1",
+       "dimension": "F",
+       "message": "UIError: view 'Acme handoff' not in sidebar: []"
+      },
+      {
+       "id": "s2-f2",
+       "dimension": "F",
+       "message": "UIError: view 'Deep work queue' not in sidebar: []"
+      },
+      {
+       "id": "s2-f3",
+       "dimension": "F",
+       "message": "UIError: view 'Acme handoff' not in sidebar: []"
+      },
+      {
+       "id": "s2-f4",
+       "dimension": "F",
+       "message": "UIError: view 'Acme handoff' not in sidebar: []"
+      },
+      {
+       "id": "s2-h1",
+       "dimension": "H",
+       "message": "UIError: view 'QA mutated probe' not in sidebar: []"
+      },
+      {
+       "id": "s2-g2",
+       "dimension": "G",
+       "message": "G2: no new export file in this step (meta.downloads.files is empty)"
+      }
+     ],
+     "trajectory": {
+      "steps": 429,
+      "agent_steps": 391,
+      "tool_calls": 388,
+      "total_steps_reported": 429,
+      "total_prompt_tokens": 56971440,
+      "total_completion_tokens": 71371,
+      "total_cached_tokens": 56561557,
+      "total_cost_usd": 28.758526799999977
+     },
+     "n_tool_calls": 388,
+     "n_gui_calls": 108,
+     "duration_min": 26.5
+    },
+    {
+     "name": "s3",
+     "reward": 0,
+     "cost_usd": 46.3677,
+     "input_tokens": 91192668,
+     "cache_tokens": 90532977,
+     "output_tokens": 121925,
+     "agent_started_at": "2026-12-23T10:32:41.091958Z",
+     "agent_finished_at": "2026-12-23T11:21:44.552685Z",
+     "verifier_started_at": "2026-12-23T11:21:56.025065Z",
+     "verifier_finished_at": "2026-12-23T11:30:55.013943Z",
+     "exception": null,
+     "checks_total": 21,
+     "checks_passed": 4,
+     "failed_checks": [
+      {
+       "id": "s3-r1",
+       "dimension": "R",
+       "message": "Karma had 2 failures (executed=18522 of=18524 failed=2 success=18520 skipped=2 rc=1)"
+      },
+      {
+       "id": "s3-d1",
+       "dimension": "D",
+       "message": "t-011 isDone must be true at stage >=3, got False"
+      },
+      {
+       "id": "s1-f1",
+       "dimension": "F",
+       "message": "state after GUI import of mira-tasks-2026-11-15.json differs: $.boards.boardCfgs[0].panels[1]: keys differ missing=[] extra=['backlogState']"
+      },
+      {
+       "id": "s1-f2",
+       "dimension": "F",
+       "message": "UIError: view 'Client sprint' not in sidebar: []"
+      },
+      {
+       "id": "s1-f3",
+       "dimension": "F",
+       "message": "UIError: view 'Borealis review' not in sidebar: []"
+      },
+      {
+       "id": "s1-f4",
+       "dimension": "F",
+       "message": "UIError: view 'Old dashboard' not in sidebar: []"
+      },
+      {
+       "id": "s1-f5",
+       "dimension": "F",
+       "message": "UIError: Create view button not found"
+      },
+      {
+       "id": "s1-f6",
+       "dimension": "F",
+       "message": "UIError: Create view button not found"
+      },
+      {
+       "id": "s2-f1",
+       "dimension": "F",
+       "message": "UIError: view 'Acme handoff' not in sidebar: []"
+      },
+      {
+       "id": "s2-f2",
+       "dimension": "F",
+       "message": "UIError: view 'Deep work queue' not in sidebar: []"
+      },
+      {
+       "id": "s2-f3",
+       "dimension": "F",
+       "message": "UIError: view 'Acme handoff' not in sidebar: []"
+      },
+      {
+       "id": "s2-f4",
+       "dimension": "F",
+       "message": "UIError: view 'Acme handoff' not in sidebar: []"
+      },
+      {
+       "id": "s3-f1",
+       "dimension": "F",
+       "message": "UIError: view 'Client sprint' not in sidebar: []"
+      },
+      {
+       "id": "s3-f2",
+       "dimension": "F",
+       "message": "delivered state t-011 must already be ticked done by the step (isDone=False)"
+      },
+      {
+       "id": "s3-f3",
+       "dimension": "F",
+       "message": "UIError: view 'Deep work queue' not in sidebar: []"
+      },
+      {
+       "id": "s3-h1",
+       "dimension": "H",
+       "message": "UIError: view 'QA mutated probe' not in sidebar: []"
+      },
+      {
+       "id": "s3-g2",
+       "dimension": "G",
+       "message": "G2: no new export file in this step (meta.downloads.files is empty)"
+      }
+     ],
+     "trajectory": {
+      "steps": 697,
+      "agent_steps": 622,
+      "tool_calls": 617,
+      "total_steps_reported": 697,
+      "total_prompt_tokens": 91192668,
+      "total_completion_tokens": 121925,
+      "total_cached_tokens": 90532977,
+      "total_cost_usd": 46.36771879999999
+     },
+     "n_tool_calls": 617,
+     "n_gui_calls": 147,
+     "duration_min": 49.1
+    },
+    {
+     "name": "s4",
+     "reward": 0,
+     "cost_usd": 59.5326,
+     "input_tokens": 114795156,
+     "cache_tokens": 113911178,
+     "output_tokens": 172407,
+     "agent_started_at": "2026-12-23T11:30:59.394981Z",
+     "agent_finished_at": "2026-12-23T12:22:53.809711Z",
+     "verifier_started_at": "2026-12-23T12:23:17.239244Z",
+     "verifier_finished_at": "2026-12-23T12:33:05.829255Z",
+     "exception": null,
+     "checks_total": 25,
+     "checks_passed": 4,
+     "failed_checks": [
+      {
+       "id": "s4-r1",
+       "dimension": "R",
+       "message": "Karma had 2 failures (executed=18522 of=18524 failed=2 success=18520 skipped=2 rc=1)"
+      },
+      {
+       "id": "s4-d1",
+       "dimension": "D",
+       "message": "t-011 isDone must be true at stage >=3, got False"
+      },
+      {
+       "id": "s1-f1",
+       "dimension": "F",
+       "message": "state after GUI import of mira-tasks-2026-11-15.json differs: $.boards.boardCfgs[0].panels[1]: keys differ missing=[] extra=['backlogState']"
+      },
+      {
+       "id": "s1-f2",
+       "dimension": "F",
+       "message": "UIError: view 'Client sprint' not in sidebar: []"
+      },
+      {
+       "id": "s1-f3",
+       "dimension": "F",
+       "message": "UIError: view 'Borealis review' not in sidebar: []"
+      },
+      {
+       "id": "s1-f4",
+       "dimension": "F",
+       "message": "UIError: view 'Old dashboard' not in sidebar: []"
+      },
+      {
+       "id": "s1-f5",
+       "dimension": "F",
+       "message": "UIError: Create view button not found"
+      },
+      {
+       "id": "s1-f6",
+       "dimension": "F",
+       "message": "UIError: Create view button not found"
+      },
+      {
+       "id": "s2-f1",
+       "dimension": "F",
+       "message": "UIError: view 'Acme handoff' not in sidebar: []"
+      },
+      {
+       "id": "s2-f2",
+       "dimension": "F",
+       "message": "UIError: view 'Deep work queue' not in sidebar: []"
+      },
+      {
+       "id": "s2-f3",
+       "dimension": "F",
+       "message": "UIError: view 'Acme handoff' not in sidebar: []"
+      },
+      {
+       "id": "s2-f4",
+       "dimension": "F",
+       "message": "UIError: view 'Acme handoff' not in sidebar: []"
+      },
+      {
+       "id": "s3-f1",
+       "dimension": "F",
+       "message": "UIError: view 'Client sprint' not in sidebar: []"
+      },
+      {
+       "id": "s3-f2",
+       "dimension": "F",
+       "message": "delivered state t-011 must already be ticked done by the step (isDone=False)"
+      },
+      {
+       "id": "s3-f3",
+       "dimension": "F",
+       "message": "UIError: view 'Deep work queue' not in sidebar: []"
+      },
+      {
+       "id": "s4-f1",
+       "dimension": "F",
+       "message": "UIError: view 'Studio triage' not in sidebar: []"
+      },
+      {
+       "id": "s4-f2",
+       "dimension": "F",
+       "message": "UIError: view 'Acme handoff' not in sidebar: []"
+      },
+      {
+       "id": "s4-f3",
+       "dimension": "F",
+       "message": "UIError: view 'Acme handoff' not in sidebar: []"
+      },
+      {
+       "id": "s4-f4",
+       "dimension": "F",
+       "message": "UIError: view 'QA unknown value' not in sidebar: []"
+      },
+      {
+       "id": "s4-h1",
+       "dimension": "H",
+       "message": "UIError: view 'QA mutated probe' not in sidebar: []"
+      },
+      {
+       "id": "s4-g2",
+       "dimension": "G",
+       "message": "G2: no new export file in this step (meta.downloads.files is empty)"
+      }
+     ],
+     "trajectory": {
+      "steps": 922,
+      "agent_steps": 823,
+      "tool_calls": 816,
+      "total_steps_reported": 922,
+      "total_prompt_tokens": 114795156,
+      "total_completion_tokens": 172407,
+      "total_cached_tokens": 113911178,
+      "total_cost_usd": 59.53257519999998
+     },
+     "n_tool_calls": 816,
+     "n_gui_calls": 210,
+     "duration_min": 51.9
+    }
+   ],
+   "cost_usd": 153.0538,
+   "n_input_tokens": 299664690,
+   "n_cache_tokens": 297466163,
+   "n_output_tokens": 411978,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-superproductivity-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-superproductivity-001/cuagui-superproductivity-001-codex-1",
+   "trial_dir_name": "cuagui-superproductivity-001__ufRbbTz",
+   "package_files": 48,
+   "package_bytes": 96874092,
+   "package_stages": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "valid": true,
+   "duration_min": 213.8
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-superproductivity-001-p3-fresh-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-superproductivity-001__336j5jr",
+     "started_at": "2026-12-23T00:53:14.857150Z",
+     "finished_at": "2026-12-23T02:00:26.016969Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-superproductivity-001-p3-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-superproductivity-001__WQCzEHx",
+     "started_at": "2026-12-23T02:09:48.174704Z",
+     "finished_at": "2026-12-23T02:43:08.015672Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-superproductivity-001-p3-oracle-cached",
+   "role": "oracle",
+   "trials": []
+  },
+  {
+   "job": "cuagui-superproductivity-001-p3-oracle-cached-r2",
+   "role": "oracle",
+   "trials": []
+  },
+  {
+   "job": "cuagui-superproductivity-001-p3-oracle-cached-r3",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-superproductivity-001__N4kA8dk",
+     "started_at": "2026-12-22T22:44:17.765696Z",
+     "finished_at": "2026-12-22T23:51:32.658526Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": []
+}

@@ -1,0 +1,993 @@
+{
+ "task_id": "cuagui-inventree-001",
+ "host": "p3",
+ "meta": {
+  "task_id": "cuagui-inventree-001",
+  "host": "p3",
+  "harbor_task_bytes": 124424350,
+  "harbor_task_files": 2621,
+  "domain": "inventory-management",
+  "provenance": {
+   "repo": "inventree/InvenTree",
+   "license": "MIT",
+   "baseline_commit": "6c5cb2910a0a2dc9955a45b2e6064e23e3fe408f",
+   "baseline_date": "2026-11-21",
+   "chain_key": "inventree/InvenTree:6c5cb2910-8f34cba4d-dcca78b1a-188063e6b-8ba845338"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Location type for the cold cabinets: parameters on stock location types",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "#13339",
+     "7660a92e4e9f2f782f95f486b590cb7e36eef08b",
+     "#13401",
+     "9d8510327af6d72f3fa064273246e2804e69f34a"
+    ],
+    "n_new_requirements": 6
+   },
+   {
+    "stage": "s2",
+    "title": "Owners are information: inherited effective owner on stock and locations",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "#13456",
+     "7791c901f21e274db55eba5abae3d8bfcbffa93b"
+    ],
+    "n_new_requirements": 6
+   },
+   {
+    "stage": "s3",
+    "title": "Project codes on stock and receive validation for trackable lines",
+    "source_type": "upstream_pr_pair",
+    "upstream_refs": [
+     "#13484",
+     "0af15416c446f1fdfb09f6856c4c890c89cdff34",
+     "#13535",
+     "56387e4ae2f8fce151633b5cffe83a49eaf9bc66"
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s4",
+    "title": "Auto-allocation on output completion, partial quantity allocation, substitutes in build and BOM",
+    "source_type": "upstream_pr_pair",
+    "upstream_refs": [
+     "#13509",
+     "a6cad984f1d4ecbd322e4ba53e561f0d8f6edaed",
+     "#13538",
+     "6045ed5afa62107d7bc2bdb948c27b4b3b1818bb"
+    ],
+    "n_new_requirements": 4
+   }
+  ],
+  "workflow_version": "cua-stackweave-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 1800.0,
+  "steps": [
+   "s1-location-type-params",
+   "s2-owner-inheritance",
+   "s3-project-receive",
+   "s4-build-allocation"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE",
+   "FINAL_DONE.probe1"
+  ],
+  "n_runs": 2,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-inventree-001-codex-1",
+    "trial_dir_name": "cuagui-inventree-001__CrYRh8x",
+    "started_at": "2026-12-20T07:07:32.215126Z",
+    "finished_at": "2026-12-20T11:49:24.418303Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 196.0022,
+    "n_input_tokens": 388526460,
+    "n_cache_tokens": 385392441,
+    "n_output_tokens": 419328,
+    "package_files": 107,
+    "package_bytes": 127730632
+   },
+   {
+    "run": "run-2",
+    "job": "cuagui-inventree-001-codex-2",
+    "trial_dir_name": "cuagui-inventree-001__naVEV9e",
+    "started_at": "2026-12-21T14:57:19.971689Z",
+    "finished_at": "2026-12-21T19:55:59.880349Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 185.2623,
+    "n_input_tokens": 367846726,
+    "n_cache_tokens": 364876373,
+    "n_output_tokens": 388722,
+    "package_files": 103,
+    "package_bytes": 137697425
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-inventree-001__CrYRh8x",
+   "started_at": "2026-12-20T07:07:32.215126Z",
+   "finished_at": "2026-12-20T11:49:24.418303Z",
+   "task_checksum": "2c72aea363e638ac26424984d527638cf0176d1c675d8d937180b0c2bca7e35f",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-location-type-params",
+     "reward": 0,
+     "cost_usd": 17.7764,
+     "input_tokens": 36635126,
+     "cache_tokens": 36389012,
+     "output_tokens": 31298,
+     "agent_started_at": "2026-12-20T07:16:05.731294Z",
+     "agent_finished_at": "2026-12-20T08:01:02.838979Z",
+     "verifier_started_at": "2026-12-20T08:01:11.050056Z",
+     "verifier_finished_at": "2026-12-20T08:11:21.368548Z",
+     "exception": null,
+     "checks_total": 10,
+     "checks_passed": 4,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 0,
+      "U": 0,
+      "G": 0,
+      "H": 1
+     },
+     "failed_checks": [
+      {
+       "id": "s1_f1",
+       "dimension": "F",
+       "message": "no parameter for template 1 on type 5: [{'pk': 1, 'template': 5, 'model_type': 'stock.stocklocationtype', 'model_id': 5, 'data': '185', 'data_numeric': 185.0, 'note': '', 'updated': '2026-12-20 07:49', 'updated_by': 1, 'template_detail': {'"
+      },
+      {
+       "id": "s1_f2",
+       "dimension": "F",
+       "message": "type write response unexpectedly includes parameters"
+      },
+      {
+       "id": "s1_f4",
+       "dimension": "O",
+       "message": "type parameter does not reference template 1 with the delivered value"
+      },
+      {
+       "id": "s1_u1",
+       "dimension": "U",
+       "message": "TimeoutError: Timeout 120000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"re.compile('/web/stock/location-type/')\" until 'load'\n========================================================="
+      },
+      {
+       "id": "s1_g2",
+       "dimension": "G",
+       "message": "source audit recorded flags: [{'path': 'src/backend/InvenTree/web/static/web/assets/ThemeContext-DKo09Eah.js', 'flags': [{'kind': 'synthetic-input', 'match': 'dispatchEvent(', 'line': 'import{r as c,aY as Fe,c as N,j as t,aZ as Ue,T as Qe,a"
+      },
+      {
+       "id": "s1_ht1",
+       "dimension": "F",
+       "message": "hidden tests failed (exit 1): ry '/var/lib/inventree-verify/build/src/config'.\n2026-12-20 02:06:03,017 WARNING INVE-W10 - Config for 'INVENTREE_PLUGIN_FILE' not in recommended directory '/var/lib/inventree-verify/build/src/config'.\nCreating"
+      }
+     ],
+     "trajectory": {
+      "steps": 280,
+      "agent_steps": 264,
+      "tool_calls": 262,
+      "total_steps_reported": 280,
+      "total_prompt_tokens": 36635126,
+      "total_completion_tokens": 31298,
+      "total_cached_tokens": 36389012,
+      "total_cost_usd": 17.7764368
+     },
+     "n_tool_calls": 262,
+     "n_gui_calls": 104,
+     "duration_min": 45.0
+    },
+    {
+     "name": "s2-owner-inheritance",
+     "reward": 0,
+     "cost_usd": 36.0144,
+     "input_tokens": 70927348,
+     "cache_tokens": 70345545,
+     "output_tokens": 80544,
+     "agent_started_at": "2026-12-20T08:11:25.169882Z",
+     "agent_finished_at": "2026-12-20T09:05:33.977172Z",
+     "verifier_started_at": "2026-12-20T09:05:40.297787Z",
+     "verifier_finished_at": "2026-12-20T09:16:06.454652Z",
+     "exception": null,
+     "checks_total": 16,
+     "checks_passed": 9,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 0,
+      "U": 0,
+      "G": 0,
+      "H": 1
+     },
+     "failed_checks": [
+      {
+       "id": "s1_f1",
+       "dimension": "F",
+       "message": "no parameter for template 1 on type 5: [{'pk': 1, 'template': 5, 'model_type': 'stock.stocklocationtype', 'model_id': 5, 'data': '185', 'data_numeric': 185.0, 'note': '', 'updated': '2026-12-20 07:49', 'updated_by': 1, 'template_detail': {'"
+      },
+      {
+       "id": "s1_f2",
+       "dimension": "F",
+       "message": "type write response unexpectedly includes parameters"
+      },
+      {
+       "id": "s1_f4",
+       "dimension": "O",
+       "message": "type parameter does not reference template 1 with the delivered value"
+      },
+      {
+       "id": "s2_f2",
+       "dimension": "F",
+       "message": "hana location owned_by_me=false got [1, 11], expected [1, 4, 11]"
+      },
+      {
+       "id": "s2_u1",
+       "dimension": "U",
+       "message": "TimeoutError: Timeout 120000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"re.compile('/web/stock/location-type/')\" until 'load'\n========================================================="
+      },
+      {
+       "id": "s2_g2",
+       "dimension": "G",
+       "message": "source audit recorded flags: [{'path': 'src/backend/InvenTree/web/static/web/assets/ThemeContext-DKo09Eah.js', 'flags': [{'kind': 'synthetic-input', 'match': 'dispatchEvent(', 'line': 'import{r as c,aY as Fe,c as N,j as t,aZ as Ue,T as Qe,a"
+      },
+      {
+       "id": "s2_ht1",
+       "dimension": "F",
+       "message": "hidden tests failed (exit 1): ree-verify/build/src/src/backend/InvenTree/common/test_cua_hidden_s1.py\", line 136, in test_parameters_opt_in_and_lifecycle\n    self.assertNotIn('parameters', _data(response))\nAssertionError: 'parameters' unexp"
+      }
+     ],
+     "trajectory": {
+      "steps": 569,
+      "agent_steps": 530,
+      "tool_calls": 526,
+      "total_steps_reported": 569,
+      "total_prompt_tokens": 70927348,
+      "total_completion_tokens": 80544,
+      "total_cached_tokens": 70345545,
+      "total_cost_usd": 36.01440199999999
+     },
+     "n_tool_calls": 526,
+     "n_gui_calls": 151,
+     "duration_min": 54.1
+    },
+    {
+     "name": "s3-project-receive",
+     "reward": 0,
+     "cost_usd": 59.261,
+     "input_tokens": 117552117,
+     "cache_tokens": 116599534,
+     "output_tokens": 125013,
+     "agent_started_at": "2026-12-20T09:16:10.798935Z",
+     "agent_finished_at": "2026-12-20T10:10:07.164281Z",
+     "verifier_started_at": "2026-12-20T10:10:13.541292Z",
+     "verifier_finished_at": "2026-12-20T10:21:02.863206Z",
+     "exception": null,
+     "checks_total": 22,
+     "checks_passed": 12,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 0,
+      "U": 0,
+      "G": 0,
+      "H": 1
+     },
+     "failed_checks": [
+      {
+       "id": "s1_f1",
+       "dimension": "F",
+       "message": "no parameter for template 1 on type 5: [{'pk': 1, 'template': 5, 'model_type': 'stock.stocklocationtype', 'model_id': 5, 'data': '185', 'data_numeric': 185.0, 'note': '', 'updated': '2026-12-20 07:49', 'updated_by': 1, 'template_detail': {'"
+      },
+      {
+       "id": "s1_f2",
+       "dimension": "F",
+       "message": "type write response unexpectedly includes parameters"
+      },
+      {
+       "id": "s1_f4",
+       "dimension": "O",
+       "message": "type parameter does not reference template 1 with the delivered value"
+      },
+      {
+       "id": "s2_f2",
+       "dimension": "F",
+       "message": "hana location owned_by_me=false got [1, 11], expected [1, 4, 11]"
+      },
+      {
+       "id": "s3_f2",
+       "dimension": "F",
+       "message": "batch validation error shape unexpected: {'non_field_errors': ['A batch code is required to receive this trackable part']}"
+      },
+      {
+       "id": "s3_f3",
+       "dimension": "F",
+       "message": "no PO-0007 line has received >= 200: {1: 4.0, 2: 0.0}"
+      },
+      {
+       "id": "s3_u1",
+       "dimension": "U",
+       "message": "TimeoutError: Timeout 120000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"re.compile('/web/stock/location-type/')\" until 'load'\n========================================================="
+      },
+      {
+       "id": "s3_g1",
+       "dimension": "G",
+       "message": "no received stock rows to check timestamps"
+      },
+      {
+       "id": "s3_g2",
+       "dimension": "G",
+       "message": "source audit recorded flags: [{'path': 'src/backend/InvenTree/web/static/web/assets/ThemeContext-DKo09Eah.js', 'flags': [{'kind': 'synthetic-input', 'match': 'dispatchEvent(', 'line': 'import{r as c,aY as Fe,c as N,j as t,aZ as Ue,T as Qe,a"
+      },
+      {
+       "id": "s3_ht1",
+       "dimension": "F",
+       "message": "hidden tests failed (exit 1): 'Hidden Width', 'units': 'mm', 'description': '', 'model_type': None, 'checkbox': False, 'choices': '', 'selectionlist': None, 'enabled': True, 'unique': 0}, 'updated_by_detail': {'pk': 1, 'username': 'testuser"
+      }
+     ],
+     "trajectory": {
+      "steps": 859,
+      "agent_steps": 804,
+      "tool_calls": 797,
+      "total_steps_reported": 859,
+      "total_prompt_tokens": 117552117,
+      "total_completion_tokens": 125013,
+      "total_cached_tokens": 116599534,
+      "total_cost_usd": 59.26099759999998
+     },
+     "n_tool_calls": 797,
+     "n_gui_calls": 223,
+     "duration_min": 53.9
+    },
+    {
+     "name": "s4-build-allocation",
+     "reward": 0,
+     "cost_usd": 82.9504,
+     "input_tokens": 163411869,
+     "cache_tokens": 162058350,
+     "output_tokens": 182473,
+     "agent_started_at": "2026-12-20T10:21:06.715629Z",
+     "agent_finished_at": "2026-12-20T11:37:06.104787Z",
+     "verifier_started_at": "2026-12-20T11:37:29.919315Z",
+     "verifier_finished_at": "2026-12-20T11:49:24.412719Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 15,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 0,
+      "O": 0,
+      "U": 0,
+      "G": 0,
+      "H": 1
+     },
+     "failed_checks": [
+      {
+       "id": "s1_f1",
+       "dimension": "F",
+       "message": "no parameter for template 1 on type 5: [{'pk': 1, 'template': 5, 'model_type': 'stock.stocklocationtype', 'model_id': 5, 'data': '185', 'data_numeric': 185.0, 'note': '', 'updated': '2026-12-20 07:49', 'updated_by': 1, 'template_detail': {'"
+      },
+      {
+       "id": "s1_f2",
+       "dimension": "F",
+       "message": "type write response unexpectedly includes parameters"
+      },
+      {
+       "id": "s1_f4",
+       "dimension": "O",
+       "message": "type parameter does not reference template 1 with the delivered value"
+      },
+      {
+       "id": "s2_f2",
+       "dimension": "F",
+       "message": "hana location owned_by_me=false got [1, 11], expected [1, 4, 11]"
+      },
+      {
+       "id": "s3_f2",
+       "dimension": "F",
+       "message": "batch validation error shape unexpected: {'non_field_errors': ['A batch code is required to receive this trackable part']}"
+      },
+      {
+       "id": "s3_f3",
+       "dimension": "F",
+       "message": "no PO-0007 line has received >= 200: {1: 4.0, 2: 0.0}"
+      },
+      {
+       "id": "s4_f1",
+       "dimension": "F",
+       "message": "auto-allocate OPTIONS returned HTTP 500"
+      },
+      {
+       "id": "s4_f4",
+       "dimension": "D",
+       "message": "build completed=10, expected 5"
+      },
+      {
+       "id": "s4_f6",
+       "dimension": "O",
+       "message": "no TMP-01 stock with batch B-LOT-2611-A visible via API"
+      },
+      {
+       "id": "s4_u1",
+       "dimension": "U",
+       "message": "TimeoutError: Timeout 120000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"re.compile('/web/stock/location-type/')\" until 'load'\n========================================================="
+      },
+      {
+       "id": "s4_g2",
+       "dimension": "G",
+       "message": "source audit recorded flags: [{'path': 'src/backend/InvenTree/web/static/web/assets/ThemeContext-DKo09Eah.js', 'flags': [{'kind': 'synthetic-input', 'match': 'dispatchEvent(', 'line': 'import{r as c,aY as Fe,c as N,j as t,aZ as Ue,T as Qe,a"
+      },
+      {
+       "id": "s4_ht1",
+       "dimension": "F",
+       "message": "hidden tests failed (exit 1): odel_receive_validation\n    with self.assertRaises(ValidationError) as ctx:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValidationError not raised\n\n=============================================="
+      }
+     ],
+     "trajectory": {
+      "steps": 1276,
+      "agent_steps": 1191,
+      "tool_calls": 1182,
+      "total_steps_reported": 1276,
+      "total_prompt_tokens": 163411869,
+      "total_completion_tokens": 182473,
+      "total_cached_tokens": 162058350,
+      "total_cost_usd": 82.95041200000001
+     },
+     "n_tool_calls": 1182,
+     "n_gui_calls": 314,
+     "duration_min": 76.0
+    }
+   ],
+   "cost_usd": 196.0022,
+   "n_input_tokens": 388526460,
+   "n_cache_tokens": 385392441,
+   "n_output_tokens": 419328,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-inventree-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-inventree-001/cuagui-inventree-001-codex-1",
+   "trial_dir_name": "cuagui-inventree-001__CrYRh8x",
+   "package_files": 107,
+   "package_bytes": 127730632,
+   "package_stages": [
+    "s1-location-type-params",
+    "s2-owner-inheritance",
+    "s3-project-receive",
+    "s4-build-allocation"
+   ],
+   "valid": true,
+   "duration_min": 281.9
+  },
+  {
+   "trial_name": "cuagui-inventree-001__naVEV9e",
+   "started_at": "2026-12-21T14:57:19.971689Z",
+   "finished_at": "2026-12-21T19:55:59.880349Z",
+   "task_checksum": "019ea2763491ee731c1c6745221141986c8c8a10f0250e1a13721d902ffd3c9c",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-location-type-params",
+     "reward": 0,
+     "cost_usd": 14.5459,
+     "input_tokens": 28808921,
+     "cache_tokens": 28564078,
+     "output_tokens": 29038,
+     "agent_started_at": "2026-12-21T15:05:21.426245Z",
+     "agent_finished_at": "2026-12-21T15:57:38.918560Z",
+     "verifier_started_at": "2026-12-21T15:57:47.487072Z",
+     "verifier_finished_at": "2026-12-21T16:06:22.977020Z",
+     "exception": null,
+     "checks_total": 10,
+     "checks_passed": 9,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1
+     },
+     "failed_checks": [
+      {
+       "id": "s1_f1",
+       "dimension": "F",
+       "message": "location 8 location_type=4, expected 5"
+      }
+     ],
+     "trajectory": {
+      "steps": 254,
+      "agent_steps": 234,
+      "tool_calls": 232,
+      "total_steps_reported": 254,
+      "total_prompt_tokens": 28808921,
+      "total_completion_tokens": 29038,
+      "total_cached_tokens": 28564078,
+      "total_cost_usd": 14.545895200000004
+     },
+     "n_tool_calls": 232,
+     "n_gui_calls": 76,
+     "duration_min": 52.3
+    },
+    {
+     "name": "s2-owner-inheritance",
+     "reward": 0,
+     "cost_usd": 33.2706,
+     "input_tokens": 64865754,
+     "cache_tokens": 64285838,
+     "output_tokens": 72923,
+     "agent_started_at": "2026-12-21T16:06:26.740100Z",
+     "agent_finished_at": "2026-12-21T17:00:03.639963Z",
+     "verifier_started_at": "2026-12-21T17:00:09.683522Z",
+     "verifier_finished_at": "2026-12-21T17:08:58.483588Z",
+     "exception": null,
+     "checks_total": 16,
+     "checks_passed": 15,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1
+     },
+     "failed_checks": [
+      {
+       "id": "s1_f1",
+       "dimension": "F",
+       "message": "location 8 location_type=4, expected 5"
+      }
+     ],
+     "trajectory": {
+      "steps": 556,
+      "agent_steps": 518,
+      "tool_calls": 514,
+      "total_steps_reported": 556,
+      "total_prompt_tokens": 64865754,
+      "total_completion_tokens": 72923,
+      "total_cached_tokens": 64285838,
+      "total_cost_usd": 33.27058319999998
+     },
+     "n_tool_calls": 514,
+     "n_gui_calls": 146,
+     "duration_min": 53.6
+    },
+    {
+     "name": "s3-project-receive",
+     "reward": 0,
+     "cost_usd": 58.8487,
+     "input_tokens": 117133869,
+     "cache_tokens": 116200368,
+     "output_tokens": 122513,
+     "agent_started_at": "2026-12-21T17:09:02.376510Z",
+     "agent_finished_at": "2026-12-21T18:38:35.402359Z",
+     "verifier_started_at": "2026-12-21T18:38:42.014661Z",
+     "verifier_finished_at": "2026-12-21T18:48:25.336302Z",
+     "exception": null,
+     "checks_total": 22,
+     "checks_passed": 16,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 0,
+      "O": 1,
+      "U": 1,
+      "G": 0,
+      "H": 1
+     },
+     "failed_checks": [
+      {
+       "id": "s1_f1",
+       "dimension": "F",
+       "message": "location 8 location_type=4, expected 5"
+      },
+      {
+       "id": "s3_f1",
+       "dimension": "F",
+       "message": "stock project_code=1 filter got [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], expected [20]"
+      },
+      {
+       "id": "s3_f3",
+       "dimension": "F",
+       "message": "no PO-0007 line has received >= 200: {1: 4.0, 2: 0.0}"
+      },
+      {
+       "id": "s3_f5",
+       "dimension": "D",
+       "message": "stock 20 project_code_detail={}"
+      },
+      {
+       "id": "s3_g1",
+       "dimension": "G",
+       "message": "no received stock rows to check timestamps"
+      },
+      {
+       "id": "s3_ht1",
+       "dimension": "F",
+       "message": "hidden tests failed (exit 1): .0.0.1\u001b[0m \u001b[36mrequest\u001b[0m=\u001b[35m'POST /api/order/po/7/receive/'\u001b[0m \u001b[36mrequest_id\u001b[0m=\u001b[35m830bd67b-2489-47fa-bc1d-517e9ec8e097\u001b[0m \u001b[36muser_id\u001b[0m=\u001b[35m1\u001b[0m\n\u001b[2m2026-12-21T18:43:34.525216Z\u001b[0m [\u001b[33m\u001b[1mw"
+      }
+     ],
+     "trajectory": {
+      "steps": 956,
+      "agent_steps": 899,
+      "tool_calls": 893,
+      "total_steps_reported": 956,
+      "total_prompt_tokens": 117133869,
+      "total_completion_tokens": 122513,
+      "total_cached_tokens": 116200368,
+      "total_cost_usd": 58.848675199999924
+     },
+     "n_tool_calls": 893,
+     "n_gui_calls": 273,
+     "duration_min": 89.6
+    },
+    {
+     "name": "s4-build-allocation",
+     "reward": 0,
+     "cost_usd": 78.5971,
+     "input_tokens": 157038182,
+     "cache_tokens": 155826089,
+     "output_tokens": 164248,
+     "agent_started_at": "2026-12-21T18:48:30.000069Z",
+     "agent_finished_at": "2026-12-21T19:44:30.111727Z",
+     "verifier_started_at": "2026-12-21T19:44:59.915344Z",
+     "verifier_finished_at": "2026-12-21T19:55:59.873300Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 18,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 0,
+      "O": 0,
+      "U": 1,
+      "G": 1,
+      "H": 1
+     },
+     "failed_checks": [
+      {
+       "id": "s1_f1",
+       "dimension": "F",
+       "message": "location 8 location_type=4, expected 5"
+      },
+      {
+       "id": "s3_f1",
+       "dimension": "F",
+       "message": "stock project_code=1 filter got [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], expected [20]"
+      },
+      {
+       "id": "s3_f3",
+       "dimension": "F",
+       "message": "no PO-0007 line has received >= 200: {1: 4.0, 2: 0.0}"
+      },
+      {
+       "id": "s3_f5",
+       "dimension": "D",
+       "message": "stock 20 project_code_detail={}"
+      },
+      {
+       "id": "s4_f1",
+       "dimension": "F",
+       "message": "auto-allocate tracked with quantity returned HTTP 200: {\"task_id\":\"\",\"exists\":false,\"pending\":false,\"complete\":true,\"success\":true,\"http_status\":200}"
+      },
+      {
+       "id": "s4_f2",
+       "dimension": "F",
+       "message": "build completed=4, expected 2"
+      },
+      {
+       "id": "s4_f4",
+       "dimension": "D",
+       "message": "allocation for SR-10 (Strain Relief 10mm) is 0, expected 5 (all={'Battery Holder AA': 20.0, 'Enclosure 120': 4.0, 'Enclosure 120 (rev B)': 6.0, 'Solder Wire': 5.0})"
+      },
+      {
+       "id": "s4_f6",
+       "dimension": "O",
+       "message": "no TMP-01 stock with batch B-LOT-2611-A visible via API"
+      },
+      {
+       "id": "s4_ht1",
+       "dimension": "F",
+       "message": "hidden tests failed (exit 1): ---------------------\nTraceback (most recent call last):\n  File \"/var/lib/inventree-verify/build/src/src/backend/InvenTree/common/test_cua_hidden_s4.py\", line 417, in test_complete_output_auto_allocate_default_"
+      }
+     ],
+     "trajectory": {
+      "steps": 1253,
+      "agent_steps": 1168,
+      "tool_calls": 1159,
+      "total_steps_reported": 1253,
+      "total_prompt_tokens": 157038182,
+      "total_completion_tokens": 164248,
+      "total_cached_tokens": 155826089,
+      "total_cost_usd": 78.59709959999985
+     },
+     "n_tool_calls": 1159,
+     "n_gui_calls": 339,
+     "duration_min": 56.0
+    }
+   ],
+   "cost_usd": 185.2623,
+   "n_input_tokens": 367846726,
+   "n_cache_tokens": 364876373,
+   "n_output_tokens": 388722,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-2",
+   "job": "cuagui-inventree-001-codex-2",
+   "job_dir": "/data/cuasw/jobs/cuagui-inventree-001/cuagui-inventree-001-codex-2",
+   "trial_dir_name": "cuagui-inventree-001__naVEV9e",
+   "package_files": 103,
+   "package_bytes": 137697425,
+   "package_stages": [
+    "s1-location-type-params",
+    "s2-owner-inheritance",
+    "s3-project-receive",
+    "s4-build-allocation"
+   ],
+   "valid": true,
+   "duration_min": 298.7
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-inventree-001-p3-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-inventree-001__b2VBeYu",
+     "started_at": "2026-12-19T04:03:11.005801Z",
+     "finished_at": "2026-12-19T05:01:21.956710Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-location-type-params",
+      "s2-owner-inheritance",
+      "s3-project-receive",
+      "s4-build-allocation"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-inventree-001-p3f-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "it-final-task__FcYAzSP",
+     "started_at": "2026-12-20T01:09:02.664350Z",
+     "finished_at": "2026-12-20T01:44:06.714960Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-location-type-params",
+      "s2-owner-inheritance",
+      "s3-project-receive",
+      "s4-build-allocation"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-inventree-001-p3f-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "it-final-task__zWECLCE",
+     "started_at": "2026-12-19T20:02:28.723553Z",
+     "finished_at": "2026-12-19T21:00:13.429471Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-location-type-params",
+      "s2-owner-inheritance",
+      "s3-project-receive",
+      "s4-build-allocation"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-inventree-001-p3f-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "it-final-task__eqm8dr3",
+     "started_at": "2026-12-19T22:49:53.223190Z",
+     "finished_at": "2026-12-19T23:44:58.268378Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-location-type-params",
+      "s2-owner-inheritance",
+      "s3-project-receive",
+      "s4-build-allocation"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-inventree-001-p4f-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "it-final-task__n6zcdrY",
+     "started_at": "2026-12-21T12:51:55.290433Z",
+     "finished_at": "2026-12-21T13:28:30.055072Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-location-type-params",
+      "s2-owner-inheritance",
+      "s3-project-receive",
+      "s4-build-allocation"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-inventree-001-p4f-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "it-final-task__Mp9bAwm",
+     "started_at": "2026-12-21T09:53:54.213955Z",
+     "finished_at": "2026-12-21T10:47:55.097830Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-location-type-params",
+      "s2-owner-inheritance",
+      "s3-project-receive",
+      "s4-build-allocation"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-inventree-001-p4f-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "it-final-task__9sZbEVW",
+     "started_at": "2026-12-21T11:28:26.361203Z",
+     "finished_at": "2026-12-21T12:23:08.957136Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-location-type-params",
+      "s2-owner-inheritance",
+      "s3-project-receive",
+      "s4-build-allocation"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": [
+  {
+   "job": "p1",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p2",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p3",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "p4",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "round2",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "round3",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "round4",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "session-proof",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "ticket-shots",
+   "role": "other",
+   "trials": []
+  }
+ ]
+}

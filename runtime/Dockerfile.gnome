@@ -1,0 +1,11 @@
+ARG BASE_IMAGE=cua-desktop-poc:browser-cjk
+FROM ${BASE_IMAGE}
+USER root
+RUN apt-get -o Acquire::Retries=3 update && \
+    DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
+    gnome-shell gnome-session gnome-terminal nautilus dbus-x11 && \
+    rm -rf /var/lib/apt/lists/*
+COPY gnome-entrypoint.sh gnome-session.sh server.py /app/
+USER desktop
+ENV DISPLAY=:100 CUA_PORT=8001 XDG_SESSION_TYPE=x11 XDG_CURRENT_DESKTOP=GNOME LIBGL_ALWAYS_SOFTWARE=1
+ENTRYPOINT ["/bin/sh", "/app/gnome-entrypoint.sh"]

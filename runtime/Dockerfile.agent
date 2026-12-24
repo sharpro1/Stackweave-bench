@@ -1,0 +1,10 @@
+ARG BASE_IMAGE=cua-desktop-poc:coding-utf8
+FROM ${BASE_IMAGE}
+USER root
+RUN python3 -c "from pathlib import Path; Path('/etc/apt/sources.list.d/vscode.sources').unlink(missing_ok=True)" \
+ && apt-get update && apt-get install -y --no-install-recommends ffmpeg \
+ && apt-get clean
+RUN install -d -o desktop -g desktop /logs/agent/cua
+COPY agent_server.py coding-entrypoint.sh codex-trial-entrypoint.sh /app/
+COPY recorder.py /app/recorder.py
+USER desktop

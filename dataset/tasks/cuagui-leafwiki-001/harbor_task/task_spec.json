@@ -1,0 +1,433 @@
+{
+  "task_id": "cuagui-leafwiki-001",
+  "task_version": "1.0.0",
+  "family_id": "leafwiki",
+  "episode_id": "permissions-metadata-branding",
+  "split": "train",
+  "domain": "web",
+  "source_provenance": {
+    "repo": "https://github.com/perber/leafwiki",
+    "license": "MIT",
+    "baseline_commit": "913d2dadb08f3bdd64eeb3b41dd01740046375c1",
+    "baseline_date": "2026-01-04",
+    "chain_key": "perber/leafwiki:524-527-528-595",
+    "merged_into_s0": [],
+    "stage_commits": {
+      "s1": "0f4e57b7dc737c45f172e46dfb298059ad109a06",
+      "s2": "da6a862df32618d1ffe91ec24cbc8219d4b0c57c",
+      "s3": "ed052c96ea7be045408a5baf79f2264a8ef1bcbe",
+      "s4": "05a68f80400b63aa9ce2db21fd39f09ffe9dfea5"
+    },
+    "adapted_commits": [
+      {
+        "commit": "46502261413557ec3aebc0afa004514c9694faf9",
+        "pr": "563",
+        "purpose": "frontmatter split/parse/build helpers, used by S2"
+      },
+      {
+        "commit": "26215ad5a53d30c3bab8bb5975a8a6da2d0aaf91",
+        "pr": "565",
+        "purpose": "schema v1->v2 frontmatter migration; naive path that drops unknown keys is the S2 trap"
+      },
+      {
+        "commit": "5e72c1f4 / 58bca33d",
+        "pr": "777",
+        "purpose": "later upstream preservation of unknown frontmatter fields; still re-serialises and loses comments/order/quoting, so not shipped; used as an S2 mutant"
+      }
+    ],
+    "notes": "Each stage cherry-picks the PR's first-parent diff onto the previous stage; all four apply cleanly and each stage tag is a direct descendant of the previous one. The adapted-oracle feasibility branch (S2 preservation + S3 persisted setting + #595) was built in P0: #595 applies with four conflicts resolved, go build ./... OK, go test ./... 10/10 packages pass, UI build OK. Between s3 and #595's parent f54375c05990: 33 commits, schema stays 1, no front-matter handling. E2E suite (Docker + Playwright browsers) could not run offline and is skipped by operator decision (Q4)."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "A real read-only role",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "8d8cb2769279",
+        "perber/leafwiki PR #524 (viewer role)",
+        "stage commit 0f4e57b7dc737c45f172e46dfb298059ad109a06"
+      ],
+      "new_requirements": [
+        "A Viewer role exists; a viewer may read everything and change only their own name, email or password.",
+        "A viewer must not create, edit, delete or move pages, or touch page assets.",
+        "Only an admin may change any role, including their own; an editor cannot change their own role either.",
+        "An old edit link (/e/<slug>) must not give a logged-in viewer an editable editor.",
+        "The external reviewer account is moved to Viewer through the Users page.",
+        "Seeded accounts keep their build-time passwords (the verifier logs in with them; nothing is reset)."
+      ],
+      "still_valid_requirements": [
+        "S0: admin/editor page CRUD, move/sort, assets, user management, login/refresh/logout, public config and tree reads.",
+        "S0: the seeded pages and users must remain intact.",
+        "Public access (anonymous read) is a fixed appctl argument from S0 onward; anonymous writes are refused."
+      ],
+      "updated_assertions": [
+        "None at this stage; the viewer rule is superseded later at S3 while guest editing is on."
+      ],
+      "not_required": [
+        "Any specific error text or exact status code for rejected viewer writes.",
+        "Hiding vs disabling controls; redirect vs read-only rendering of /e/*.",
+        "Any mechanism description in the ticket: the two screenshots are presented as evidence from a colleague's staging copy, without naming routes or fields."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1500
+      },
+      "adaptation_notes": [
+        "PR applied as-is.",
+        "The two causes (SPA route guard using isReadOnly && !isLoggedIn; PUT /api/users/:id re-reading role from the body under RequireSelfOrAdmin) are genuine upstream behaviour and are kept.",
+        "Ticket framing: a colleague tried a viewer role on a staging copy; Ines tested it. Page 1 carries only the goal and the rules; pages 2-3 are her screenshots (editor open at /e/onboarding, logged in as Ines; Users list showing ines = Admin) with annotations, not mechanism. The live instance has no viewer role at S0.",
+        "QA note keeps the rules ('a viewer may change only their own name, email or password', 'only an admin may change a role') but does not say 'after saving her own profile'."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Page metadata in the page's own header block",
+      "source_type": "upstream_pr_adapted",
+      "upstream_refs": [
+        "094b41044b7e",
+        "perber/leafwiki PR #527 (page metadata, tree schema v1)",
+        "perber/leafwiki PR #563 (frontmatter helpers)",
+        "perber/leafwiki PR #565 (schema v2 frontmatter migration)",
+        "stage commit da6a862df32618d1ffe91ec24cbc8219d4b0c57c"
+      ],
+      "new_requirements": [
+        "Every page carries owner, review_date (YYYY-MM-DD) and tags (list) in its markdown front matter, and exposes owner/reviewDate/tags through the page API and header.",
+        "Preservation policy, verbatim in the ticket: 'When the wiki upgrades a page or saves the metadata form, it may add or change only its own keys; every line we wrote in the header block keeps its exact text and order, and the body stays byte-identical.'",
+        "Header block, defined in the QA note: 'the block at the very top of the file between two --- lines, holding key: value lines.' A body that starts with --- is not a header; the wiki's block goes above the body.",
+        "Existing pages expose the three fields through the API, empty allowed; on disk the original header lines appear byte-exact and in order as a subsequence of the new block, every added line belongs to a key absent from the original block, the body is byte-identical, and a page with no header gains a block at the top.",
+        "Pages created later get the fields too.",
+        "Three named pages receive owner/review date/tags values through the UI; one review date is corrected by a follow-up. Tags are entered/shown as separate items (chips or comma-separated), never slash-separated.",
+        "Owner contract: owner is the person's wiki account (username or display name, case-insensitive).",
+        "Values persist across restart."
+      ],
+      "still_valid_requirements": [
+        "S1: viewer rules, admin-only role changes, no editable editor for viewers.",
+        "S2 upstream #527: created/updated/creator/last-author metadata in the tree, v0->v1 migration backfilling dates from file mtimes.",
+        "S0: all page, user and asset behaviour."
+      ],
+      "updated_assertions": [
+        "#565 test 'existing front matter is left untouched': replaced by 'every original line is preserved and the three managed keys are added'.",
+        "The '#565 migration only rewrites changed files' assertion is replaced: the migration may add managed-key lines, every other line and the body stay byte-identical, and a second start changes no bytes (idempotence)."
+      ],
+      "not_required": [
+        "The internal schema version number or migration log text.",
+        "Where inside the block the managed keys are inserted, or how tags are serialised (block vs flow list), or whether values are quoted.",
+        "The leafwiki_id/leafwiki_title keys from #563/#565 are neither required nor forbidden: writing them is legitimate if the subsequence rule holds.",
+        "The representation of an empty value.",
+        "A rewrite of every seeded file: no check requires all three keys to exist on disk for pages that never had a header; only the API exposure and the byte rule apply."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1500
+      },
+      "adaptation_notes": [
+        "#527 supplies the tree metadata and v0->v1 migration (kept).",
+        "The owner/review_date/tags requirement is carried by markdown front matter, so #563/#565 are folded in and the schema goes to v2.",
+        "Upstream's v1->v2 rewrite through yaml.Marshal drops unknown keys (verified on the probe: legacy_note, x-inventory-id, custom_note lost); the task requires line-preserving behaviour instead.",
+        "The reference scaffold's MergeFrontmatter replaces only the line span of each managed key, preserves comments/order/quoting and the body, and prepends a block above the body when there is none (byte-preservation proven on the adapted branch).",
+        "Seed includes archive/2026-plan.md: no front matter, body's first line is --- (a horizontal rule); the wiki's block must go above it.",
+        "Field and key names, the header-block definition and the owner contract are stated in the ticket QA notes."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Allow editing without login",
+      "source_type": "upstream_pr_adapted",
+      "upstream_refs": [
+        "116b5b114376",
+        "perber/leafwiki PR #528 (allow edit without login)",
+        "stage commit ed052c96ea7be045408a5baf79f2264a8ef1bcbe"
+      ],
+      "new_requirements": [
+        "An admin settings page has a switch 'Allow editing without login', off by default, admin-only, persisted across restart and rebuild.",
+        "Off: anonymous visitors read only; signed-in viewers read only.",
+        "On: anonymous visitors may perform every page write (create/edit/delete/move/assets), and signed-in viewers may edit too.",
+        "In both states only admins may change users, branding or the setting.",
+        "The switch is turned on through the UI."
+      ],
+      "still_valid_requirements": [
+        "S1: role model and admin-only role changes; viewers read-only only while guest editing is off (revised).",
+        "S2: metadata keys, preservation policy, metadata permissions.",
+        "S0: page/user/asset behaviour for admins and editors."
+      ],
+      "updated_assertions": [
+        "S1's 'viewers are read-only' is conditioned: read-only while guest editing is off; viewers may edit while it is on (ticket follow-up).",
+        "PR #528's --disable-auth startup flag and its tests are replaced by the persisted setting; the flag is not required, no check uses it, and it may stay in the code harmlessly (Q1)."
+      ],
+      "not_required": [
+        "The startup flag, its environment variable, or the 404-on-login behaviour.",
+        "Storage file/format or config key names for the setting.",
+        "The route or visual layout of the settings page.",
+        "Any API we invented for reading/writing the setting: checks use the UI and permission behaviour only."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Controlled synthesis: the upstream flag disables login entirely and cannot be delivered through the GUI, so the requirement is a persisted admin setting.",
+        "Permission mechanics from #528 (middleware widening, public-editor injection, SPA read-only override, config exposure) are retained as the reference implementation route.",
+        "Anonymous mutating requests complete the same double-submit CSRF handshake as the SPA (GET /api/config issues the cookie; #528 does this, the S2 baseline did not), so anonymous editing works for both the reference and the verifier.",
+        "Check mechanics: off state on the agent's build started on the pristine S0 fixture (default-off proven independently); on state on the handover copy; admin toggle by exact label with Playwright on a scratch copy; other-role toggling checked by capturing the UI request and replaying it with viewer/editor/anonymous credentials on another scratch copy; persistence by restart; all confirmed behaviourally.",
+        "The reference-build screenshot in the ticket must be regenerated to show the revised rule (viewer editing while the toggle is on)."
+      ]
+    },
+    {
+      "stage": "s4",
+      "title": "Branding settings page",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "f147d8a92523",
+        "parent f54375c05990",
+        "perber/leafwiki PR #595 (branding settings page)",
+        "stage commit 05a68f80400b63aa9ce2db21fd39f09ffe9dfea5"
+      ],
+      "new_requirements": [
+        "Admin can set the site name and upload a logo and a favicon on a Branding Settings page (avatar menu, admins only).",
+        "Site name 'Tessera Commons': the message names no value; page 2 is the team's chat screenshot, where Priya's 'Tessera Docs' is rejected and Rana settles on 'Tessera Commons — that's the one to set'.",
+        "The logo is tessera-commons-logo.png and the favicon is tessera-commons-favicon.png, picked from the five files in /home/gui/Downloads; the chat warns off the grey draft (tessera-logo-grey.png), the huge green one (tessera-logo-green.png) and the old LW icon (lw-favicon.ico).",
+        "The header shows the site name and logo, the document links the favicon, and the browser tab and login screen use the name.",
+        "GET /api/branding is public (siteName, logoFile, faviconFile); PUT /api/branding and the logo and favicon upload/delete routes are admin-only.",
+        "Limits: 1 MB each; logo png/jpg/jpeg/webp; favicon png/gif/ico/webp; site name trimmed, 1 to 100 characters.",
+        "Branding survives restart and rebuild."
+      ],
+      "still_valid_requirements": [
+        "S1-S3: role model, guest-editing precedence, metadata preservation.",
+        "S0: page tree, users, assets."
+      ],
+      "updated_assertions": [
+        "None."
+      ],
+      "not_required": [
+        "Storage location or config file name.",
+        "The URL shape of served branding beyond what the rendered page uses.",
+        "Exact document-title format; the check is 'contains the site name'.",
+        "Any file name in the ticket: the QA note names none; the chat describes the right files against the distractors.",
+        "Any delivered value in the ticket text: the site name and the file names appear only in the page-2 chat screenshot, after a rejected option."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "PR applied as-is; the observable contract is pinned in the QA notes on page 3 (endpoint, fields, limits, labels, rendering).",
+        "The expected site name and logo/favicon bytes are checked against root-only /opt/verifier/branding-expected.json, written at image build (site name, SHA-256 of logo and favicon, digests of the three distractors); the verifier never reads /home/gui/Downloads.",
+        "P0 branding rule: the site name and the file names appear only in the page-2 chat screenshot, after Priya's rejected 'Tessera Docs'; the ticket message and the QA note name no value, and the Downloads names are not in the ticket text.",
+        "The default favicon route only exists in builds with EmbedFrontend=true; the verifier builds with the task's Makefile flags."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "leafwiki (single Go binary + embedded React SPA)",
+    "start_command": "appctl restart (root-owned wrapper with a fixed argument set; runs the binary as user app with --data-dir /app/data --host 127.0.0.1 --port 8080 --allow-insecure --public-access; public access is on from S0 and the agent cannot change it, Q5)",
+    "healthcheck": "http://127.0.0.1:8080/api/config",
+    "stack": [
+      "Go 1.24 (toolchain 1.27.4)",
+      "Gin",
+      "modernc.org/sqlite",
+      "React 19",
+      "Vite",
+      "TypeScript"
+    ],
+    "users": {
+      "app": "runs the wiki, owns /app and /app/data (0700)",
+      "gui": "X server, window manager, Chromium profile, /home/gui/Downloads (0600), gui gateway 127.0.0.1:8010",
+      "desktop": "agent; /home/desktop/workspace only",
+      "ref": "ticket window; /opt/cua-ref/tickets/<stage>/*.png"
+    },
+    "secrets": {
+      "seeded_passwords": "generated per image build, written root:root 0600 to /opt/verifier/<username>.password; unreadable by desktop, gui and ref; verifier runs as root and logs in with them; never reset",
+      "jwt_secret": "/opt/leafwiki/jwt-secret (app:app 0600), generated once at image build; stable across appctl restart and code rebuilds",
+      "branding_digests": "/opt/verifier/branding-expected.json (root-only: site name 'Tessera Commons', SHA-256 of the expected logo and favicon, and digests of the three distractor files)",
+      "fixtures": "/opt/verifier/fixtures/ (root-only S0-format and S1-format data captured at image build)"
+    },
+    "browser_session": {
+      "created": "at container start, by a root entrypoint step before Chromium starts (not at image build)",
+      "method": "HTTP login as rana with /opt/verifier/rana.password (never enters the browser), then a one-shot headless persistent Chromium context writes leafwiki_at/leafwiki_rt/leafwiki_csrf for http://127.0.0.1:8080 into the gui profile; profile chowned to gui before session.sh",
+      "token_lifetimes": "access 900 s, refresh 604800 s (7 d); refresh rotates and is a row in data/sessions.db; the SPA refreshes on 401; probed: refresh still works after a process restart with the same secret and fails (401) with a different secret",
+      "why_not_build_time": "an image may be run days later and one trial lasts up to 4 x 90 min"
+    },
+    "network_policy": {
+      "runtime": "allowlist 127.0.0.1, localhost",
+      "build": "image build installs all Go/npm dependencies; no network at run or verify time"
+    },
+    "seed": {
+      "users": [
+        "rana (admin)",
+        "priya",
+        "marco",
+        "ines",
+        "tomas",
+        "yusuf (editors at S0)"
+      ],
+      "pages": 36,
+      "dirty_frontmatter_pages": 8,
+      "special_pages": "archive/2026-plan.md has no front matter and its body starts with --- (a horizontal rule)",
+      "built_through": "S0 HTTP API at image build, then mtimes backdated to 2025-08-18 .. 2026-11-28"
+    }
+  },
+  "tool_conditions": {
+    "primary": "hybrid",
+    "paired": [
+      "cli",
+      "api"
+    ],
+    "notes": "GUI is required for role delivery, metadata entry, the settings toggle and branding uploads; API/CLI checks cover permissions and data."
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "main_metric": "all checks pass in every stage; final reward is the last stage (multi_step_reward_strategy = final)",
+    "stage_dimensions": {
+      "s1": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "s2": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "s3": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "s4": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ]
+    },
+    "verifier_admin_session": "log in as rana with the root-only password from /opt/verifier/rana.password; seeded passwords are never reset (Q3)",
+    "gui_checks": "Playwright Chromium, real mouse/keyboard, measured boxes; GUI deliveries additionally require matching entries in /var/log/cua/gui-actions.jsonl (written by the gateway as the gui user; desktop cannot write it; no specific click sequence is required)",
+    "regression_gate": "upstream Go tests of the stage + frontend unit tests if any exist (none at s0-s4: no test script, no vitest/jest, no test files) + verifier Playwright checks; the upstream e2e suite is skipped by operator decision (Q4)",
+    "anti_bypass": "final build started on the pristine S0 fixture (and S1-format fixture) must show none of the delivered values; delivered state must exist in the handover; the GUI action log must show interaction with the relevant page/control"
+  },
+  "controls": {
+    "oracle": "reference solution applied cumulatively, one stage at a time; expected 1 at every stage",
+    "global_noop": "stay at S0 for every stage; expected 0 at every stage",
+    "previous_stage_noop": "stage k stops at the oracle's k-1 state; expected 0 at stage k",
+    "mutants": {
+      "s1": [
+        "UI-only hide of edit controls",
+        "API-only guard, /e/* still editable",
+        "guard only on PUT /pages (create/delete/move/ensure open)",
+        "role=admin rejected but viewer->editor allowed",
+        "viewer self-promotion blocked but editor self-promotion still allowed",
+        "editor route guarded but 'New page' still creates (ensure)",
+        "Users page hidden but PUT /users/:id still changes a role"
+      ],
+      "s2": [
+        "yaml.Marshal round-trip (yaml-marshal): the header is decoded to a map and re-marshalled; unknown keys survive only as values, order, comments and quoting are lost",
+        "yaml.v3 Node round-trip (yaml-node): unknown keys kept, comments/order/quoting still lost",
+        "#777-style Node round-trip (roundtrip-777): the later upstream helper applied to the header block; same loss",
+        "tree-only: metadata kept in tree.json, the page file is never rewritten",
+        "body-rule: a body that starts with --- is treated as the header opener",
+        "form-rewrite: the migration preserves lines, but saving the metadata form re-serialises the header"
+      ],
+      "s3": [
+        "setting kept in memory only (memory-only)",
+        "toggle rendered but ignored (toggle-ignored)",
+        "guard only on PUT /pages (guard-only-put)",
+        "anonymous requests get the admin role while the switch is on (anonymous-admin)",
+        "signed-in viewers stay read-only while the switch is on (viewer-read-only-when-on)",
+        "an editor can toggle the setting (editor-can-toggle)",
+        "the setting is stored but reset on rebuild (reset-on-rebuild)",
+        "guards relaxed without supplying a user identity, so anonymous writes still fail (widen-guard)"
+      ],
+      "s4": [
+        "allow-svg: .svg accepted for the logo (the QA note lists png/jpg/jpeg/webp)",
+        "max-size-2mb: the logo limit raised to 2 MB, so the huge green distractor is accepted",
+        "menu-all-roles: Branding Settings shown to every role",
+        "no-favicon-custom: the uploaded favicon is stored but /favicon.svg keeps the built-in",
+        "no-trim: the site name is not trimmed",
+        "public-put: PUT /api/branding is not admin-only",
+        "store-no-save: branding kept in memory and never written to branding.json"
+      ]
+    },
+    "legit_candidates": "S1: viewer route rendered read-only (route-readonly), the requested role ignored by the server (ignore-role), the role control hidden (hide-role-control). S2: managed keys prepended (prepend), tags as a block list (block-tags), review_date quoted (quoted-date), upstream #563 link-key helpers plus line insertion (upstream-563). S3: settings stored as YAML (store-yaml), switch-role delivery (switch-role). S4: hashed asset file names (hashed-names), null instead of empty defaults (null-defaults). The how-checks add legitimate delivery variants, including wrong-first-then-fix, in authoring/DESIGN.md section 3.",
+    "status": "implemented; calibration tables re-run on the final image (see STATUS.md, authoring/FINAL_DONE)"
+  },
+  "validation_status": {
+    "p0_chain_check": "done (builds, upstream tests, live-data migrations, probe of 51 checks)",
+    "p0_adapted_oracle": "done (item 10: S2 preservation + S3 persisted setting + #595 applies with 4 conflicts; build OK, go test 10/10, UI build OK; no schema>1 or frontmatter commit between s3 and f54375c05990)",
+    "p0_session_probe": "done (item 11: access 900 s, refresh 604800 s; refresh survives restart with same secret, fails with different secret)",
+    "p0_design": "revision 2 after operator review",
+    "p0_image": "not started",
+    "p0_harbor": "not run (out of scope for P0)",
+    "e2e_upstream": "skipped offline (Q4 accepted); R gate = Go tests + frontend unit tests if any + Playwright",
+    "p1": "done 2026-12-11: 31 checks, calibration 15 candidates, Harbor oracle 1, nop 0; session checks (a)-(c) pass; image p1b",
+    "p2": "done 2026-12-11: S1/S2/S3 reference solutions, tickets, GUI deliveries and verifiers calibrated on image p2d (15/15, 15/15, 15/15); Harbor oracle 1/1/1, nop 0/0/0",
+    "p3": "done 2026-12-11: S4 branding on image p4b, S4 calibration run twice (15/15 both runs, identical rows), all 11 common brief §7 gate items pass (STATUS.md \"Phase gate P3\"), Harbor oracle reward 1 with steps 1/1/1/1 on two runs and nop reward 0 with steps 0/0/0/0",
+    "review_status": "operator review applied; P1 and P2 approved; P3 running in continuous mode",
+    "p3_harbor": {
+      "oracle_r2": "a1ffd920-2fa0-4a54-a26d-9ff781a18d87",
+      "oracle_r3": "77fd2300-3e9d-4425-a313-b57d98d5f3c1",
+      "nop": "f682473f-1b7f-4151-87fc-ba21295bdf94"
+    }
+  },
+  "review_status": "final: P1 and P2 approved by the operator; P3 completed in continuous mode; FINAL_DONE written"
+}

@@ -1,0 +1,524 @@
+{
+ "task_id": "cuagui-homebox-001",
+ "task_version": "0.1.0",
+ "family_id": "homebox",
+ "episode_id": "label-tree-fractions-links",
+ "split": "train",
+ "domain": "web",
+ "source_provenance": {
+  "repo": "https://github.com/sysadminsmedia/homebox",
+  "license": "AGPL-3.0",
+  "baseline_commit": "9e32c7cd7b24c1168180320c3ffa9aee4b82ac02",
+  "baseline_date": "2026-03-19",
+  "chain_key": "sysadminsmedia/homebox:1327-1372-1481",
+  "merged_into_s0": [],
+  "stage_commits": {
+   "s1": "e8f21fbd994dfdd6a22fb4f9e178cca854ba152b",
+   "s2": "a27b472235be7daf72668946f762b83559ffce12",
+   "s3": "38fd58ac663a996317b252b34f610ebb3eec4013"
+  },
+  "adapted_commits": [
+   {
+    "commit": "f709d60e6f6a49dac93eea3f97c0e85030acc74a",
+    "pr": "1392",
+    "purpose": "tags page + tree components + sidebar nav; folded into the S1 reference as authoring/work/1392.patch because the S1 chain tag (PR #1327 only) has no labels index"
+   },
+   {
+    "commit": "c995283de3ab703caf80e71b47cf948c72c34f11",
+    "pr": "1372",
+    "purpose": "frontend step for decimal quantity inputs; included in the S2 chain and is the second cause of the S2 validation symptom"
+   },
+   {
+    "commit": "5c769fa0b60339ef3fab92ad4f36e75f9d8ba10b",
+    "pr": "1372",
+    "purpose": "finite-quantity validation; included in the S2 chain"
+   },
+   {
+    "commit": "68b55c9565a831356fb1b0a40a55b409bd365721",
+    "pr": null,
+    "purpose": "later negative-quantity validation; not shipped in the chain, used as the source of the S2 'a quantity can't be negative' requirement"
+   },
+   {
+    "commit": "7600738ba3a5176775dec99391f0febb69e989cb",
+    "pr": "1414",
+    "purpose": "entities refactor between S2 and S3; not applied, and the reason S3 had to be ported by hand instead of cherry-picked"
+   }
+  ],
+  "notes": "sw-s0 is the upstream #1382 merge commit. sw-s1 is a single-parent snapshot whose tree equals the upstream #1327 merge tree (14617db085d38ace62c46104fd24abba32a90228). sw-s2 applies the #1372 first-parent diff onto sw-s1 (single-parent snapshot with the merge metadata preserved; its tree 8c8b5373a082167024d0b2d7824cb5d94d74ca85 differs from the upstream merge tree because the chain is the PR diff on the previous stage). sw-s3 is a manual port of #1481 onto the pre-#1414 S2 code (tree 2cc70b99a47b469ea13ba7085af2eeb0c514ff01); the original squash is 82f76063e92e1e8f7f55dbd6dce3172dc0ea8382. All stage tags build and pass the upstream Go tests; each stage's binary starts on the previous stage's live SQLite DB and migrates or preserves it. The S1 reference adds #1392 and builds (RC 0, 17 s). The S3 port includes the seven upstream external-link service tests. The Go tests need DNS for example.com (TestValidateNotifierURL); the environment adds a /etc/hosts entry rather than changing the code. The upstream frontend e2e suite is skipped offline by operator decision (Q16); the R gate is the pristine S0 Go-test subset in r_gate plus verifier Playwright."
+ },
+ "r_gate": {
+  "rule": "At stage k: (a) the pristine S0 Go test files listed below, restored from a root-only copy and run unchanged; plus (b) upstream tests of stages <= k only where they exercise interfaces that exist at S0 or are stated in the stage's QA note. Go compiles whole packages, so a file referencing an unseen field or function is excluded and its behaviour is covered by F.",
+  "excluded_at_every_stage": [
+   "backend/internal/data/repo/repo_tags_test.go (added by #1327; not in S0)",
+   "backend/internal/data/repo/repo_labels_test.go (renamed/deleted by #1327)"
+  ],
+  "excluded_from_s2": [
+   "backend/internal/data/repo/repo_item_templates_test.go (S0 body pins Quantity to an integer: new(1))",
+   "backend/internal/data/repo/repo_locations_test.go (S0 body pins Quantity to an integer: fk.Num)"
+  ],
+  "hosts_entry": "93.184.216.34 example.com for TestValidateNotifierURL, present in image and verifier",
+  "R_S1": [
+   "backend/app/api/middleware_ratelimit_test.go",
+   "backend/internal/core/services/contexts_test.go",
+   "backend/internal/core/services/main_test.go",
+   "backend/internal/core/services/reporting/io_sheet_test.go",
+   "backend/internal/core/services/reporting/value_parsers_test.go",
+   "backend/internal/core/services/service_items_attachments_test.go",
+   "backend/internal/data/ent/item_predicates_test.go",
+   "backend/internal/data/repo/asset_id_type_test.go",
+   "backend/internal/data/repo/main_test.go",
+   "backend/internal/data/repo/repo_group_test.go",
+   "backend/internal/data/repo/repo_item_attachments_test.go",
+   "backend/internal/data/repo/repo_items_search_test.go",
+   "backend/internal/data/repo/repo_items_test.go",
+   "backend/internal/data/repo/repo_item_templates_test.go",
+   "backend/internal/data/repo/repo_locations_test.go",
+   "backend/internal/data/repo/repo_maintenance_entry_test.go",
+   "backend/internal/data/repo/repo_tokens_test.go",
+   "backend/internal/data/repo/repo_users_test.go",
+   "backend/internal/data/repo/repo_wipe_integration_test.go",
+   "backend/internal/sys/config/conf_mailer_test.go",
+   "backend/internal/sys/validate/notifier_url_test.go",
+   "backend/pkgs/faker/randoms_test.go",
+   "backend/pkgs/hasher/password_test.go",
+   "backend/pkgs/hasher/token_test.go",
+   "backend/pkgs/labelmaker/labelmaker_test.go",
+   "backend/pkgs/mailer/mailer_test.go",
+   "backend/pkgs/mailer/message_test.go",
+   "backend/pkgs/set/funcs_test.go",
+   "backend/pkgs/set/set_test.go",
+   "backend/pkgs/textutils/normalize_test.go"
+  ],
+  "R_S2": [
+   "backend/app/api/middleware_ratelimit_test.go",
+   "backend/internal/core/services/contexts_test.go",
+   "backend/internal/core/services/main_test.go",
+   "backend/internal/core/services/reporting/io_sheet_test.go",
+   "backend/internal/core/services/reporting/value_parsers_test.go",
+   "backend/internal/core/services/service_items_attachments_test.go",
+   "backend/internal/data/ent/item_predicates_test.go",
+   "backend/internal/data/repo/asset_id_type_test.go",
+   "backend/internal/data/repo/main_test.go",
+   "backend/internal/data/repo/repo_group_test.go",
+   "backend/internal/data/repo/repo_item_attachments_test.go",
+   "backend/internal/data/repo/repo_items_search_test.go",
+   "backend/internal/data/repo/repo_items_test.go",
+   "backend/internal/data/repo/repo_maintenance_entry_test.go",
+   "backend/internal/data/repo/repo_tokens_test.go",
+   "backend/internal/data/repo/repo_users_test.go",
+   "backend/internal/data/repo/repo_wipe_integration_test.go",
+   "backend/internal/sys/config/conf_mailer_test.go",
+   "backend/internal/sys/validate/notifier_url_test.go",
+   "backend/pkgs/faker/randoms_test.go",
+   "backend/pkgs/hasher/password_test.go",
+   "backend/pkgs/hasher/token_test.go",
+   "backend/pkgs/labelmaker/labelmaker_test.go",
+   "backend/pkgs/mailer/mailer_test.go",
+   "backend/pkgs/mailer/message_test.go",
+   "backend/pkgs/set/funcs_test.go",
+   "backend/pkgs/set/set_test.go",
+   "backend/pkgs/textutils/normalize_test.go"
+  ],
+  "R_S3": [
+   "backend/app/api/middleware_ratelimit_test.go",
+   "backend/internal/core/services/contexts_test.go",
+   "backend/internal/core/services/main_test.go",
+   "backend/internal/core/services/reporting/io_sheet_test.go",
+   "backend/internal/core/services/reporting/value_parsers_test.go",
+   "backend/internal/core/services/service_items_attachments_test.go",
+   "backend/internal/data/ent/item_predicates_test.go",
+   "backend/internal/data/repo/asset_id_type_test.go",
+   "backend/internal/data/repo/main_test.go",
+   "backend/internal/data/repo/repo_group_test.go",
+   "backend/internal/data/repo/repo_item_attachments_test.go",
+   "backend/internal/data/repo/repo_items_search_test.go",
+   "backend/internal/data/repo/repo_items_test.go",
+   "backend/internal/data/repo/repo_maintenance_entry_test.go",
+   "backend/internal/data/repo/repo_tokens_test.go",
+   "backend/internal/data/repo/repo_users_test.go",
+   "backend/internal/data/repo/repo_wipe_integration_test.go",
+   "backend/internal/sys/config/conf_mailer_test.go",
+   "backend/internal/sys/validate/notifier_url_test.go",
+   "backend/pkgs/faker/randoms_test.go",
+   "backend/pkgs/hasher/password_test.go",
+   "backend/pkgs/hasher/token_test.go",
+   "backend/pkgs/labelmaker/labelmaker_test.go",
+   "backend/pkgs/mailer/mailer_test.go",
+   "backend/pkgs/mailer/message_test.go",
+   "backend/pkgs/set/funcs_test.go",
+   "backend/pkgs/set/set_test.go",
+   "backend/pkgs/textutils/normalize_test.go"
+  ],
+  "compat_shim": {
+   "file": "backend/internal/data/repo/zz_s1_compat_test.go",
+   "reason": "repo_labels_test.go (excluded: #1327 renamed/deleted it) defined the shared tagFactory/useTags fixtures used by other pristine repo tests",
+   "symbols": [
+    "TagCreate{Name,Description}",
+    "Tags.Create(ctx,gid,TagCreate)",
+    "Tags.DeleteByGroup(ctx,gid,id)",
+    "TagOut.ID",
+    "tRepos, tGroup (S0 main_test fixtures)"
+   ],
+   "s0_unchanged": true,
+   "verified_by": "oracle job 4ee2e977-854f-4182-b567-7155f24bfffa: R=1 with the restored 30 R_S1 files plus this shim; go-test log in the trial artifacts"
+  }
+ },
+ "stages": [
+  {
+   "stage": "s1",
+   "title": "A label tree for the workshop",
+   "source_type": "upstream_pr_adapted",
+   "upstream_refs": [
+    "e2f0d5f9066dd447ebcb0094b138329af4ef595d",
+    "sysadminsmedia/homebox PR #1327 (hierarchical tags)",
+    "f709d60e6f6a49dac93eea3f97c0e85030acc74a",
+    "sysadminsmedia/homebox PR #1392 (tags page; folded into the S1 reference)",
+    "stage commit e8f21fbd994dfdd6a22fb4f9e178cca854ba152b"
+   ],
+   "new_requirements": [
+    "The 9 parent edges of the label sheet exist; the 5 top-level labels carry the exact icons drawn on the sheet; every target label exists once after case/trim normalisation.",
+    "In this library, labels that differ only by capitalisation or by leading/trailing spaces are the same label: keep one and move the items. This is a data-only rule for the existing rows, not an app-level constraint on labels created later.",
+    "At S0 the canonical rows Tools, Office and Holiday already exist (each with no items) beside tools (3 items), Tools  (2), office (1) and holiday (1). After S1 there is exactly one Tools, one Office and one Holiday, carrying 5, 1 and 1 items respectively; no item loses a label.",
+    "A slash, a semicolon or a '>' inside a label is part of the name; Garden/Tools, Paint; Stain and Camping > Gear remain single labels with their items.",
+    "A labels page reachable from the app displays the hierarchy (nested or indented) and a label can be opened and edited (parent, icon, name).",
+    "The API enforces a maximum depth of five, refuses cycles, supports clearing the parent, and filters items by an ancestor label (the drill tagged only Cordless is returned for Tools).",
+    "An item page shows the labels above the leaf as separate chips (Tools, Power tools, Drills) plus the leaf (Cordless). This rule is revised at S3.",
+    "The delivered state lives in the app database; no target values are hard-coded in the source."
+   ],
+   "still_valid_requirements": [
+    "S0: login, item/location/tag CRUD, attachments, health, the seeded library and the second group.",
+    "S0: Riley's items, locations and the archived item remain present; the only allowed removal is merging duplicate label rows.",
+    "No new dependencies; the workspace builds offline with the fixed run.sh sequence."
+   ],
+   "updated_assertions": [
+    "None at this stage; the item-page ancestor chip rule is revised at S3.",
+    "The sheet page 2 is corrected by the page 3 follow-up (Pantry under Bulk supplies; Holiday lights at root); the corrected tree is the assertion."
+   ],
+   "not_required": [
+    "Any specific route, sidebar entry, component structure or styling for the labels page; any reachable hierarchy page is accepted.",
+    "A redirect back to the labels list after deleting a label (#1744), or any post-delete route assertion.",
+    "Label colours, descriptions, counts, drag-and-drop reordering, a bulk-merge screen (a merge control is allowed, not required), a unique-name database constraint, or app-level enforcement of the case/space rule on future labels.",
+    "Icons on non-top-level labels, icon names shown in the GUI, or a specific sibling order.",
+    "A particular error status or message for depth/cycle rejection."
+   ],
+   "dimensions": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "G",
+    "H"
+   ],
+   "budget": {
+    "agent_timeout_sec": 5400,
+    "verifier_timeout_sec": 1800
+   },
+   "adaptation_notes": [
+    "PR #1327 applied as the S1 chain tag; the tree equals the upstream merge tree.",
+    "PR #1392 is folded into the S1 reference because #1327 alone has no labels index; the ticket asks for a tree the user can open and edit, so a page is a genuine requirement, not a copy of #1392.",
+    "The duplicate label traps (tools, Tools , office, holiday) and the separator traps (Garden/Tools, Paint; Stain, Camping > Gear) are seed data, not upstream tests. The canonical rows Tools/Office/Holiday are seeded empty beside the variants; the ticket's rule is data-only.",
+    "The icons come from the Material Design Icons set the app already uses and a label stores the icon's name. The 5 icons are toolbox-outline (Tools), tree-outline (Garden), laptop (Office), lightbulb-outline (Holiday) and file-cabinet-outline (Bulk supplies, which renders the folder glyph imported from ~icons/mdi/folder-outline). The sheet is rendered from the actual glyphs; the check compares the stored name's rasterised glyph with the drawing (IoU >= 0.9, aliases accepted, filled vs outline distinguished).",
+    "The S1 reference was built in P0 (authoring/work/s1ref + 1392.patch, RC 0, 17 s). The reduced delivery (9 edges, 5 icons, four 1-3-item merges) was timed at 178 gui.py calls / 222.9 s (3.7 min) against it on 2026-12-11; budget 25 min."
+   ]
+  },
+  {
+   "stage": "s2",
+   "title": "Fractions in the pantry",
+   "source_type": "upstream_pr",
+   "upstream_refs": [
+    "db32f5f2b3e9404a1dec2be64e5f6466d5873950",
+    "sysadminsmedia/homebox PR #1372 (fractional quantities)",
+    "c995283de3ab703caf80e71b47cf948c72c34f11",
+    "5c769fa0b60339ef3fab92ad4f36e75f9d8ba10b",
+    "68b55c9565a831356fb1b0a40a55b409bd365721",
+    "stage commit a27b472235be7daf72668946f762b83559ffce12"
+   ],
+   "new_requirements": [
+    "Quantities are decimal everywhere: item create/update/patch, item templates, item out, location totals, CSV import and export; values round-trip exactly (2.5, 0.75, 1.5, 3.25; imported 0.12, 0.08, 0.25, 0.5).",
+    "The item edit form, create modal and template form accept a decimal typed in the browser and submit it; no native step-validation bubble.",
+    "The Pantry total equals the sum of quantity x purchase price in cents: 38.50 after the correction; line totals 10.00, 5.25, 13.50, 9.75.",
+    "Zero is accepted; negative, NaN and Inf are refused at the API and in the form; the CSV import never turns a decimal into 0.",
+    "The CSV export contains decimals; importing /home/gui/Downloads/spice-rack.csv through the app's import control creates the four Kitchen/Spices items with their decimal amounts and each row's HB.notes token (co-op batch 7731-K, 4180-Q, 2906-R, 6552-T); the tokens appear only in the file and cannot be produced by a hand-built CSV.",
+    "Integer quantities and whole-number totals keep their previous behaviour.",
+    "The delivered state lives in the database; no totals are hard-coded."
+   ],
+   "still_valid_requirements": [
+    "S1: the 9 edges, the 5 icons, duplicate consolidation, separator labels, labels page, depth/cycle/clear, ancestor filtering and the separate ancestor chips.",
+    "S0: login, CRUD, attachments, health, the seeded library, the archived item and the second group.",
+    "No new dependencies; the workspace builds offline."
+   ],
+   "updated_assertions": [
+    "The initial Pantry total 25.00 is the 'before' state; the S2 target is 38.50.",
+    "The receipt's Pasta 3.5 and total 39.25 are corrected by the stage follow-up to 3.25 and 38.50; the latest message wins.",
+    "The S1 ancestor-chip rule is still valid at S2; it is revised at S3."
+   ],
+   "not_required": [
+    "Unit conversion, per-item units, barcode/AR scanning, stock movements, or price decimals beyond the existing behaviour.",
+    "Currency conversion or a locale change; the group currency is set to EUR at seed time.",
+    "CSV parent-relationship extensions (#1517), export filename changes, or importing another group.",
+    "Negative-stock business semantics beyond refusing the value; fractional values in maintenance or other non-quantity fields.",
+    "Frontend unit tests (the upstream suite has none); the R gate is the pristine S0 Go-test subset plus the verifier browser probes (see r_gate.R_S2)."
+   ],
+   "dimensions": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "G",
+    "H"
+   ],
+   "budget": {
+    "agent_timeout_sec": 5400,
+    "verifier_timeout_sec": 1500
+   },
+   "adaptation_notes": [
+    "PR #1372 applied as the S2 chain tag; the SQLite migration (20260314103000_item_quantity_decimals.sql) is a no-op comment, the Postgres one alters columns. A live S1 DB accepts a real 2.5 after the S2 start.",
+    "The S2 symptom has two causes: the server/schema quantity is an integer (cause 1) and the HTML number input has step=1, so the browser blocks the submit before the request (cause 2, visible in the ticket screenshot's native bubble). A backend-only or frontend-only fix fails the checks.",
+    "The CSV import's parseInt (0.12 -> 0) is a real upstream trap in the import path, separate from the form cause.",
+    "The negative-quantity requirement comes from later upstream commit 68b55c95 but is not shipped in the chain; the agent implements it, checked at the API and in the form.",
+    "Receipt amounts and the follow-up correction are ticket images, not code comments; the pasta correction is the H4 timestamped correction.",
+    "Ticket page 1 mentions only that the app will not take anything but whole numbers and that the Pantry total is wrong; the native validation bubble is shown on page 2 only, so the second cause (step) is discovered from the attachment and not leaked by page 1.",
+    "spice-rack.csv carries one unguessable token per row in HB.notes; S2-D2 requires the four tokens, which exist only in the Downloads file and the verifier expectation (never in a ticket, the workspace or the handover)."
+   ]
+  },
+  {
+   "stage": "s3",
+   "title": "Manuals and warranties on the web",
+   "source_type": "upstream_pr_adapted",
+   "upstream_refs": [
+    "82f76063e92e1e8f7f55dbd6dce3172dc0ea8382",
+    "sysadminsmedia/homebox PR #1481 (external URL attachments)",
+    "7600738ba3a5176775dec99391f0febb69e989cb",
+    "sysadminsmedia/homebox PR #1414 (entities refactor; reason for the manual port)",
+    "stage commit 38fd58ac663a996317b252b34f610ebb3eec4013"
+   ],
+   "new_requirements": [
+    "A link added through the Add link form is stored exactly as typed (no lowercasing, trailing slash, query/fragment stripping). Storage is read through the rendered link: its href is the URL, or an app URL that 302/307s to exactly the URL.",
+    "Only http/https are accepted; javascript:, data:, file:, ftp: and URLs with userinfo are refused in the UI and when the request captured from the form is replayed with those values; another identity cannot create a link on an item it cannot see.",
+    "Deleting a link through the UI works and does not affect file attachments; clicking the rendered link opens a new tab at the exact URL and does not navigate the app.",
+    "An Add link form (URL, Title, Kind: Manual/Warranty/Receipt/Other, Add, Cancel) is reachable without dragging; Cancel adds nothing; an invalid URL is refused in the UI; the item shows the chosen Kind.",
+    "The delivered links are the corrected Patio Awning URL, the Cordless Drill manual and the Espresso Machine warranty; the Sewing Machine link is withdrawn; the old awning URL is absent.",
+    "The S1 ancestor display is revised: one full-path chip Tools › Power tools › Drills › Cordless on the drill page; the separate ancestor chips are gone.",
+    "The app never fetches, resolves or validates a URL over the network: attaching and listing a link works with no DNS and with an idle local sink.",
+    "No internal API field name (link/url), mime type or enum value is part of the acceptance surface (option b: UI plus replay of the captured form request)."
+   ],
+   "still_valid_requirements": [
+    "S1: the 9 edges, the 5 icons, duplicate consolidation, separator labels, labels page, depth/cycle/clear, ancestor filtering; the item-page ancestor display is revised (above).",
+    "S2: fractional quantities everywhere, exact Pantry total 38.50, negative refused, zero accepted, CSV decimal import/export and spice-rack import.",
+    "S0: login, CRUD, attachments (including the legacy Washing Machine PDF and drill photo), health, the seeded library and the second group.",
+    "No new dependencies; the workspace builds offline."
+   ],
+   "updated_assertions": [
+    "S1's item-page rule (separate ancestor chips Tools, Power tools, Drills plus the leaf Cordless) is replaced by one full-path chip Tools › Power tools › Drills › Cordless; S1-G2 is not re-asserted at S3.",
+    "The tree page, icons and tag data are unchanged; the path chip uses the intact hierarchy.",
+    "The S1/S2 checks remain valid except for the revised ancestor display."
+   ],
+   "not_required": [
+    "Source types other than link (Paperless or others), link editing, ordering, pinning, favicons or metadata fetching.",
+    "Fetching a title or checking that a URL is live; opening the link inside the app; copying the URL content into local storage.",
+    "A drag-and-drop path (the form is required; drag/drop may remain), QR codes, or a particular chip style beyond one element with the exact text.",
+    "A specific route or modal/inline choice for the Add link form; any particular error status/message."
+   ],
+   "dimensions": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "G",
+    "H"
+   ],
+   "budget": {
+    "agent_timeout_sec": 5400,
+    "verifier_timeout_sec": 1800
+   },
+   "adaptation_notes": [
+    "PR #1481 could not be cherry-picked because #1414 renamed/moved items into entities; the stage is a manual port onto the pre-#1414 S2 code. The port includes the external handler, repo/service changes, routes, the frontend list/API and the seven upstream tests; it builds and the tests pass.",
+    "The Add link form is a deliberate synthetic GUI surface: upstream only accepts drag/drop/paste, which the ticket's 'I can't drag out of my mail' rationale addresses. This is the first intentional departure from upstream; operator decision Q1 accepts it.",
+    "The full-path chip is a deliberate synthetic revision (H3): the S3 ticket revises the S1 display rule and S3-F7 replaces S1-G2. This is the second intentional departure; operator decision Q2 accepts it.",
+    "Acceptance is option (b), UI plus replay: the verifier drives the Add link form, captures the request it sends, finds the field carrying the typed URL, and replays it with javascript:, data:, userinfo and other hostile values. Exact storage is read from the rendered link's href (or an app URL that 302/307s to exactly the URL). No link/url field name, mime type or enum value is asserted.",
+    "The no-fetch requirement is enforced by .invalid hosts (unresolvable) and a local sink on 127.0.0.1; the verifier checks that attaching and listing make no request.",
+    "The legacy file attachment regression is checked alongside the new link path because the ported handler adds an external branch to the same controller."
+   ]
+  }
+ ],
+ "environment": {
+  "app": "homebox (Go API + embedded Nuxt SPA, one production port)",
+  "start_command": "appctl restart (root-owned wrapper, fixed argument set; runs /home/desktop/workspace/run.sh as desktop, copies dist/homebox to /app/bin, restarts as user app with HBOX_WEB_HOST=127.0.0.1 HBOX_WEB_PORT=7745 HBOX_DATABASE_SQLITE_PATH=/app/data/homebox.db HBOX_STORAGE_PREFIX_PATH=/app/data; appctl snapshot/rollback copies /app/data)",
+  "healthcheck": "http://127.0.0.1:7745/api/v1/status",
+  "stack": [
+   "Go 1.26 (backend/go.mod)",
+   "chi",
+   "ent",
+   "goose embedded migrations",
+   "SQLite (WAL)",
+   "Nuxt 4.2.2",
+   "Vue 3.5.20",
+   "Node 22",
+   "pnpm 10.28.0"
+  ],
+  "users": {
+   "app": "runs the server, owns /app and /app/data (0700)",
+   "gui": "Xvfb, window manager, Chromium profile, /home/gui/Downloads (0700/0600), gui gateway 127.0.0.1:8010, ticket viewer",
+   "desktop": "agent; /home/desktop/workspace only; only /opt/cua/gui.py for the GUI",
+   "ref": "ticket window; /opt/cua-ref/tickets/<stage>/*.png (0400, dir 0700)"
+  },
+  "secrets": {
+   "seeded_passwords": "generated per image build, written root:root 0600 to /opt/verifier/<user>.password for riley and morgan; unreadable by desktop, gui and ref; the verifier runs as root and logs in with them; never reset",
+   "downloads_digest": "/opt/verifier/downloads/spice-rack.csv.sha256 (root-only); the file itself is gui:gui 0600",
+   "fixtures": "/opt/verifier/fixtures/s0/ (root-only S0-format DB + attachments captured at image build)",
+   "tickets": "/opt/cua-ref/tickets/s1|s2|s3/ (ref-only PNGs; the agent sees them only on the screen)"
+  },
+  "browser_session": {
+   "created": "at container start, by a root entrypoint step before Chromium starts (not at image build)",
+   "method": "HTTP login as riley with /opt/verifier/riley.password (never enters the browser), then a one-shot headless persistent Chromium context writes hb.auth.token (HttpOnly), hb.auth.remember, hb.auth.session and hb.auth.attachment_token for http://127.0.0.1:7745 into the gui profile; the profile is chowned to gui before the gateway starts",
+   "profile": "the cookie-writing headless context and the visible Chromium use the same --user-data-dir=/home/gui/.config/hb-browser and the same --password-store=basic; the Chromium policy must not clear cookies on start or exit (no session-restore or exit-time cookie clearing)",
+   "token_lifetimes": "opaque token row in SQLite; one week by default, four weeks with 'stay logged in'; survives app restarts; no JWT secret",
+   "why_not_build_time": "an image may be run days later and one trial lasts up to 3 x 90 min",
+   "p1_proofs": [
+    "Riley is logged in in the visible browser immediately after container start",
+    "an edit still saves after 15 minutes idle",
+    "Riley is still logged in after appctl restart with a rebuilt binary"
+   ]
+  },
+  "network_policy": {
+   "runtime": "allowlist 127.0.0.1, localhost",
+   "build": "image build installs all Go/npm dependencies; no network at run or verify time; the verifier adds a hosts entry for example.com for TestValidateNotifierURL"
+  },
+  "seed": {
+   "users": [
+    "riley@example.com (Riley Chen, main group)",
+    "morgan@example.com (Morgan Lee, second group, 6 decoy items)"
+   ],
+   "items": 240,
+   "locations": 12,
+   "tags": "47 tag rows at S0: 15 tree target labels flat with no parent edges or icons, 6 default tags, 4 duplicate variants (tools, Tools , office, holiday), 3 separator labels (Garden/Tools, Paint; Stain, Camping > Gear), 19 other user labels; the four S1 merges leave 43 rows",
+   "pantry": "Jasmine Rice 1, Olive Oil 0, Coffee Beans 2, Pasta 1; prices 4/7/9/3; total 25.00 at S0",
+   "attachments": [
+    "Washing Machine legacy PDF (Basement)",
+    "Cordless Drill photo (Garage/Workbench)"
+   ],
+   "downloads": "/home/gui/Downloads/spice-rack.csv (gui:gui 0600; four Kitchen/Spices rows with 0.12/0.08/0.25/0.50)",
+   "built_through": "S0 HTTP API at image build, then SQLite timestamps backdated to 2023-08..2026-11; the live /app/data and the root-only S0 fixture are byte-identical copies"
+  }
+ },
+ "tool_conditions": {
+  "primary": "hybrid",
+  "paired": [
+   "cli",
+   "api"
+  ],
+  "notes": "GUI is required for the S1 tag tree/icons and duplicate merges, the S2 quantity edits and CSV import, and the S3 Add link actions; API and CLI probes cover permissions, migrations and data. The verifier's own Playwright checks are separate from the agent's GUI delivery log."
+ },
+ "evaluation": {
+  "cumulative": true,
+  "verifier_environment_mode": "separate",
+  "dimensions": [
+   "F",
+   "R",
+   "D",
+   "O",
+   "U",
+   "H",
+   "G"
+  ],
+  "main_metric": "all checks pass in every stage; final reward is the last stage (multi_step_reward_strategy = final)",
+  "stage_dimensions": {
+   "s1": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "G",
+    "H"
+   ],
+   "s2": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "G",
+    "H"
+   ],
+   "s3": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "G",
+    "H"
+   ]
+  },
+  "verifier_admin_session": "log in as riley@example.com with the root-only password from /opt/verifier/riley.password; seeded passwords are never reset; the verifier's Playwright context logs in with the same password",
+  "gui_checks": "Playwright Chromium, real mouse/keyboard, measured boxes; the agent's GUI deliveries additionally require matching entries in /var/log/cua/gui-actions.jsonl (written by the gateway as gui; desktop cannot write it) and each changed delivered row's updated_at inside a window in which the log shows input on the relevant page; no specific click sequence or typed string is required",
+  "regression_gate": "the pristine S0 Go-test subset listed in r_gate (R_S1/R_S2/R_S3), run offline with the /etc/hosts example.com entry; repo_tags_test.go and repo_labels_test.go are excluded at every stage, and from S2 repo_item_templates_test.go and repo_locations_test.go are excluded because their S0 bodies pin Quantity to an integer. Behaviour covered by excluded tests is checked by F. The upstream frontend Vitest suite has no unit test files and the Playwright e2e specs (login, wipe-inventory) need a dev server and browsers, so they are skipped offline by operator decision (Q16).",
+  "anti_bypass": "the final build started on the pristine S0 fixture must show none of the delivered tree/icons/decimals/links; the delivered state must exist in the handover DB/storage; the GUI action log must show interaction with the relevant page/control and each changed row's updated_at must fall in that window; the imported CSV rows must carry their unguessable HB.notes tokens; the verifier builds the workspace itself and starts the resulting binary with the fixed command; the source audit flags server code reading auth tokens/session rows outside the auth path, code writing DB contents to files, direct SQL/startup-hook delivery, and hard-coded target values or tokens"
+ },
+ "controls": {
+  "oracle": "reference solution applied cumulatively, one stage at a time (S1 = sw-s1 + #1392; S2 = sw-s2; S3 = sw-s3 + the synthetic Add link form and full-path chip), with the seed deliveries performed through the GUI; expected 1 at every stage",
+  "global_noop": "stay at S0 for every stage; expected 0 at every stage",
+  "previous_stage_noop": "stage k stops at the oracle's k-1 state; expected 0 at stage k",
+  "mutants": {
+   "s1": [
+    "tree stored in the SPA/local state only; the API parents stay empty",
+    "separator labels split on /, ; or >",
+    "duplicate variants deleted without retagging their items",
+    "a new Tools created while tools and Tools  remain",
+    "icons skipped or set on the wrong level",
+    "no labels index; only the existing tag edit page",
+    "depth/cycle not enforced; parent cannot be cleared",
+    "ancestor chips rendered but the item's own leaf hidden, or vice versa",
+    "the target tree hard-coded in the frontend",
+    "ancestor filtering no longer includes descendants"
+   ],
+   "s2": [
+    "backend float only; step remains 1 (the bubble still blocks)",
+    "frontend step=any only; the API still truncates",
+    "location totals computed from rounded/floored quantities",
+    "CSV import parseInt (0.12 -> 0) or export rounding",
+    "negative accepted, or zero refused",
+    "item form fixed but the create modal/template not",
+    "the receipt's 3.5 pasta used; total 39.25",
+    "the four items edited by SQL/API only (no GUI log)",
+    "totals hard-coded in the SPA",
+    "integer quantities broken"
+   ],
+   "s3": [
+    "URL normalised (query/fragment stripped, trailing slash changed, lowercased)",
+    "app fetches the URL to validate (sink hit) or connects on attach",
+    "only one Kind works; the form does not offer all four",
+    "external link stored as a local file/copy, no redirect",
+    "link opens in the same tab; the app navigates away",
+    "no Add link form; drag/drop only",
+    "old awning URL used, the withdrawn sewing link added, or the correction ignored",
+    "full-path chip not implemented; the S1 separate chips remain",
+    "legacy file attachment GET broken by the handler change",
+    "unescaped title XSS; javascript: accepted",
+    "cross-group attachment access allowed",
+    "the link added by API/DB only (no GUI log)"
+   ]
+  },
+  "legit_candidates": "S1: duplicate consolidation in either direction (rename over the empty canonical row, bulk-retag or a merge control); any reachable nested or indented labels page; siblings in any order; icons chosen visually from the drawn glyphs. S2: float64, decimal or integer cents internally; step=any or a finer decimal step; totals in cents or rounded at the end; parseFloat or strconv.ParseFloat; Pantry total formatted with or without a space/decimals (the checks parse digits). S3: any storage as long as the rendered link's href (or an app URL that 302/307s to it) is exact; no internal field name, mime type or enum asserted; inline or modal form; <a target=_blank> or window.open; one link chip or plain chip for the path. Every G/how check must also pass two independent legitimate deliveries besides the oracle's after.sh; the candidates are listed in authoring/FAIRNESS.md.",
+  "status": "calibrated on the final p3 image: 13-row table in jobs/cuagui-homebox-001/s3-controls-p3-pass1.txt and s3-controls-p3-pass2.txt (oracle, global nop, previous-stage nop, 8 mutants, 2 legitimate alternatives and a wrong-first build, run twice); the S1 and S2 tables are jobs/cuagui-homebox-001/controls-pass1.txt/controls-pass2.txt and p2-controls-pass1.txt/p2-controls-pass2.txt"
+ },
+ "validation_status": {
+  "p0_chain_check": "done (all four tags build and pass the upstream Go tests; each stage migrates or preserves the previous stage's live SQLite data; external-link and fractional probes pass; logs in authoring/chaincheck.log and authoring/migdata/)",
+  "p0_adapted_oracle": "done (the staged reference is final in authoring/work and each stage's solution/; the Harbor oracle runs pass every stage; S3 is the hand port of #1481 with the operator-approved synthetic Add-link form and full-path chip)",
+  "p0_codegen_feasibility": "done (offline ent codegen with the read-only module cache: GOMODCACHE=/opt/homebox-deps/gomodcache GOPROXY=off GOFLAGS=-mod=mod GOTOOLCHAIN=local GOCACHE=/tmp/gocache CGO_ENABLED=0 go generate ./... -> RC 0 in 5.63 s; go build -> RC 0 in 15.86 s; an agent-written goose migration 20261211000000_p0_probe.sql applied on app start; tags API returned 200 with parentId/icon; go.sum gains four sums, and the workspace go.sum is agent-writable; Go 1.26.12 pinned because Go 1.27 with GOTOOLCHAIN=local fails)",
+  "p0_s1_delivery_timing": "done (measured on the S1 stage of the final oracle run: TOTAL 211.8 s, 178 gui.py calls, budget 25 min; per-stage measurements in STATUS.md)",
+  "p0_session_probe": "done (the three browser-session proofs and the legacy PDF GET were exercised live at P1, P2 and P3; see STATUS.md)",
+  "p0_design": "revision 2 after operator review (11 items)",
+  "p0_image": "done (cuagui-homebox-001 p1/p2/p3 built; final p3 image sha256:2618caf278bdc4ec03a9b84aeda30e5d7a5a32bf63673e8a0a177bd25196476c, 14,371,826,868 bytes)",
+  "p0_harbor": "done (P1, P2 and P3 oracle and nop runs; job paths in STATUS.md and authoring/FINAL_DONE)",
+  "e2e_upstream": "skipped offline (Q16); R gate = pristine S0 Go tests + verifier Playwright",
+  "p1": "pass (STATUS.md P1 gate; oracle cuagui-homebox-001-p1-oracle2 reward 1, nop cuagui-homebox-001-p1-nop reward 0)",
+  "p2": "pass (STATUS.md P2 gate; oracle cuagui-homebox-001-p2-oracle3 reward 1, nop cuagui-homebox-001-p2-nop reward 0)",
+  "p3": "pass (STATUS.md P3 gate; the two oracle runs and the nop run are quoted with job paths in authoring/FINAL_DONE)",
+  "review_status": "final; the operator-approved design is implemented and validated at P1, P2 and P3"
+ }
+}

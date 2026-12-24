@@ -1,0 +1,105 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+
+[[artifacts]]
+source = "/home/desktop/workspace"
+# Harbor packs artifacts with `tar -C <source> .`, so patterns match against "./<path>". Keep them
+# anchored to the workspace root: a bare "data" would also drop handover/... and "node_modules" would
+# drop handover paths. Only dependency trees and build output are left out; handover/ travels to the
+# separate verifier.
+exclude = ["./.git", "./node_modules", "./backend/node_modules", "./frontend/node_modules", "./backend/dist", "./frontend/dist", "*.tsbuildinfo", "./devdata", "./data"]
+
+[metadata]
+workflow_version = "gui-demo-v0.1"
+source = "https://github.com/cropflre/nowen-note"
+source_type = "real_issue"
+stages = ["s1-task-labels-and-views", "s2-task-time-planning", "s3-rich-task-detail"]
+author_name = "CUA StackWeave strong-GUI demo"
+difficulty = "hard"
+category = "full-stack-computer-use"
+domain = "web"
+tags = ["strong-gui", "multi-step", "full-stack", "upstream-chain", "web", "typescript", "react", "sqlite", "notes", "tasks", "nowen-note"]
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 5400.0
+user = "desktop"
+
+[environment]
+build_timeout_sec = 5400.0
+cpus = 6
+memory_mb = 10240
+storage_mb = 20480
+network_mode = "allowlist"
+allowed_hosts = ["127.0.0.1", "localhost"]
+
+[environment.healthcheck]
+command = "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/v1/info', timeout=5); urllib.request.urlopen('http://127.0.0.1:3001/api/health', timeout=5)\""
+interval_sec = 5.0
+timeout_sec = 15.0
+start_period_sec = 900.0
+start_interval_sec = 5.0
+retries = 3
+
+[[steps]]
+name = "s1-task-labels-and-views"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s1-task-labels-and-views"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s2-task-time-planning"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s2-task-time-planning"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s3-rich-task-detail"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s3-rich-task-detail"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0

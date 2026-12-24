@@ -1,0 +1,118 @@
+[
+ {
+  "job": "wh-hb1-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui3d-warehouse-002__oXb9Sjc",
+    "started_at": "2026-12-10T17:08:17.889411Z",
+    "finished_at": "2026-12-10T17:12:11.220613Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0
+    ],
+    "steps": [
+     "s1-top-view-upside-down",
+     "s2-robot-hover-card"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "wh-hb1-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui3d-warehouse-002__tT6oret",
+    "started_at": "2026-12-10T17:08:17.928827Z",
+    "finished_at": "2026-12-10T17:11:49.717747Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1
+    ],
+    "steps": [
+     "s1-top-view-upside-down",
+     "s2-robot-hover-card"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "wh-hb2-nop-1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui3d-warehouse-002__8gqEqtk",
+    "started_at": "2026-12-10T22:04:14.745540Z",
+    "finished_at": "2026-12-10T22:10:42.093290Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-top-view-upside-down",
+     "s2-robot-hover-card",
+     "s3-drag-assign-morning-plan"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "wh-hb2-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui3d-warehouse-002__dRetpry",
+    "started_at": "2026-12-10T21:50:26.000569Z",
+    "finished_at": "2026-12-10T21:57:13.320183Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-top-view-upside-down",
+     "s2-robot-hover-card",
+     "s3-drag-assign-morning-plan"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "wh-hb2-oracle-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui3d-warehouse-002__Mzi3Qby",
+    "started_at": "2026-12-10T21:57:29.769020Z",
+    "finished_at": "2026-12-10T22:04:01.792164Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-top-view-upside-down",
+     "s2-robot-hover-card",
+     "s3-drag-assign-morning-plan"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

@@ -1,0 +1,417 @@
+{
+ "task_id": "cuagui-wealthfolio-001",
+ "host": "main",
+ "meta": {
+  "task_id": "cuagui-wealthfolio-001",
+  "host": "main",
+  "harbor_task_bytes": 159447018,
+  "harbor_task_files": 8704,
+  "domain": "web",
+  "provenance": {
+   "repo": "https://github.com/wealthfolio/wealthfolio",
+   "license": "AGPL-3.0",
+   "baseline_commit": "0bbc1a33782a0a6d3416fea017ddaebc47b7d2e4",
+   "baseline_date": "2026-08-20",
+   "chain_key": "wealthfolio/wealthfolio:1429-1627-1635"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Rules that can tell a big purchase from a small one",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "wealthfolio/wealthfolio PR #1429 (merge ac95f786f83c37009dc8d623bca7244bd76c4a24, 2026-08-20)",
+     "stage commit 82bcd79e2f7a2b27ba9a6aad3ed5acab19d897f9"
+    ],
+    "n_new_requirements": 6
+   },
+   {
+    "stage": "s2",
+    "title": "A spending list I can actually read",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "wealthfolio/wealthfolio PR #1627 (merge db4023874e28c75274932d6a9e157d8c8db2334b, 2026-09-03)",
+     "stage commit 12c6263ef63035780d997c80f61623e4085484e5"
+    ],
+    "n_new_requirements": 7
+   },
+   {
+    "stage": "s3",
+    "title": "Leaving categories out of my totals",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "wealthfolio/wealthfolio PR #1635 (merge b5e714394fc5a52c528462fce301986f589ff2d8, 2026-09-16)",
+     "stage commit 27b4f0712f4eaf7c0bac5f5323b9d39ff2814d69"
+    ],
+    "n_new_requirements": 7
+   }
+  ],
+  "workflow_version": "gui-demo-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 5400.0,
+  "steps": [
+   "s1-rule-amount-conditions",
+   "s2-compact-spending-activity-list",
+   "s3-exclude-spending-categories"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE.probe1"
+  ],
+  "n_runs": 1,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-wealthfolio-001-codex-1",
+    "trial_dir_name": "cuagui-wealthfolio-001__5SPztEz",
+    "started_at": "2026-12-22T21:47:04.874508Z",
+    "finished_at": "2026-12-23T01:08:23.042598Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 118.1304,
+    "n_input_tokens": 240418934,
+    "n_cache_tokens": 238878845,
+    "n_output_tokens": 256453,
+    "package_files": 71,
+    "package_bytes": 64668353
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-wealthfolio-001__5SPztEz",
+   "started_at": "2026-12-22T21:47:04.874508Z",
+   "finished_at": "2026-12-23T01:08:23.042598Z",
+   "task_checksum": "024978c5c7189b1ecf6fb0d1d5906035a9c535bb87a513dfdb132bff0ede59f4",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-rule-amount-conditions",
+     "reward": 0,
+     "cost_usd": 17.8858,
+     "input_tokens": 37352698,
+     "cache_tokens": 37137642,
+     "output_tokens": 32757,
+     "agent_started_at": "2026-12-22T21:49:18.685509Z",
+     "agent_finished_at": "2026-12-22T22:34:15.743936Z",
+     "verifier_started_at": "2026-12-22T22:39:51.097266Z",
+     "verifier_finished_at": "2026-12-22T22:47:02.097590Z",
+     "exception": null,
+     "checks_total": 11,
+     "checks_passed": 10,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "U": 0,
+      "G": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s1.u1",
+       "dimension": "U",
+       "message": "TimeoutError: Locator.wait_for: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"dialog\").get_by_role(\"spinbutton\", name=\"From\") to be visible\n | Traceback (most recent call last):   File \"/tests/harness.py\", line 155, in ch"
+      }
+     ],
+     "trajectory": {
+      "steps": 297,
+      "agent_steps": 259,
+      "tool_calls": 258,
+      "total_steps_reported": 297,
+      "total_prompt_tokens": 37352698,
+      "total_completion_tokens": 32757,
+      "total_cached_tokens": 37137642,
+      "total_cost_usd": 17.885784799999996
+     },
+     "n_tool_calls": 258,
+     "n_gui_calls": 69,
+     "duration_min": 45.0
+    },
+    {
+     "name": "s2-compact-spending-activity-list",
+     "reward": 0,
+     "cost_usd": 40.0193,
+     "input_tokens": 82300733,
+     "cache_tokens": 81799546,
+     "output_tokens": 82250,
+     "agent_started_at": "2026-12-22T22:47:06.438331Z",
+     "agent_finished_at": "2026-12-22T23:40:22.430489Z",
+     "verifier_started_at": "2026-12-22T23:47:02.801366Z",
+     "verifier_finished_at": "2026-12-22T23:58:51.471238Z",
+     "exception": null,
+     "checks_total": 12,
+     "checks_passed": 4,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 0,
+      "O": 0,
+      "U": 0,
+      "H": 1,
+      "G": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s2.f1",
+       "dimension": "F",
+       "message": "seed row 73f146cd-a1a9-4ab6-9010-dbf3d702bdd0 type=TRANSFER_OUT has wrong net sign netAmount=0.0"
+      },
+      {
+       "id": "s2.f2",
+       "dimension": "F",
+       "message": "UI count never showed /189 transactions (expect=None); body head: 'Wealthfolio\\nSearch...\\nDashboard\\nInsights\\nHoldings\\nActivities\\nGoals\\nAssistant\\nSettings\\nConnect\\nLogout\\nInvestments\\nSpending\\nAdd Activities\\nStatus\\nDate\\nAccount\\"
+      },
+      {
+       "id": "s2.f4",
+       "dimension": "F",
+       "message": "UI count never showed /181 transactions (expect=None); body head: 'Wealthfolio\\nSearch...\\nDashboard\\nInsights\\nHoldings\\nActivities\\nGoals\\nAssistant\\nSettings\\nConnect\\nLogout\\nInvestments\\nSpending\\nAdd Activities\\nStatus\\nDate\\nAccount\\"
+      },
+      {
+       "id": "s2.f5",
+       "dimension": "F",
+       "message": "UI count never showed /184 transactions (expect=None); body head: 'Wealthfolio\\nSearch...\\nDashboard\\nInsights\\nHoldings\\nActivities\\nGoals\\nAssistant\\nSettings\\nConnect\\nLogout\\nInvestments\\nSpending\\nAdd Activities\\nStatus\\nDate\\nAccount\\"
+      },
+      {
+       "id": "s2.u1",
+       "dimension": "U",
+       "message": "UI count never showed /191 transactions (expect=None); body head: 'Wealthfolio\\nSearch...\\nDashboard\\nInsights\\nHoldings\\nActivities\\nGoals\\nAssistant\\nSettings\\nConnect\\nLogout\\nInvestments\\nSpending\\nAdd Activities\\nStatus\\nDate\\nAccount\\"
+      },
+      {
+       "id": "s2.u2",
+       "dimension": "U",
+       "message": "UI count never showed /184 transactions (expect=None); body head: 'Wealthfolio\\nSearch...\\nDashboard\\nInsights\\nHoldings\\nActivities\\nGoals\\nAssistant\\nSettings\\nConnect\\nLogout\\nInvestments\\nSpending\\nAdd Activities\\nStatus\\nDate\\nAccount\\"
+      },
+      {
+       "id": "s2.d1",
+       "dimension": "D",
+       "message": "UI count never showed /182 transactions (expect=None); body head: 'Wealthfolio\\nSearch...\\nDashboard\\nInsights\\nHoldings\\nActivities\\nGoals\\nAssistant\\nSettings\\nConnect\\nLogout\\nInvestments\\nSpending\\nAdd Activities\\nStatus\\nDate\\nAccount\\"
+      },
+      {
+       "id": "s2.o1",
+       "dimension": "O",
+       "message": "UI count never showed /183 transactions (expect=None); body head: 'Wealthfolio\\nSearch...\\nDashboard\\nInsights\\nHoldings\\nActivities\\nGoals\\nAssistant\\nSettings\\nConnect\\nLogout\\nInvestments\\nSpending\\nAdd Activities\\nStatus\\nDate\\nAccount\\"
+      }
+     ],
+     "trajectory": {
+      "steps": 630,
+      "agent_steps": 558,
+      "tool_calls": 554,
+      "total_steps_reported": 630,
+      "total_prompt_tokens": 82300733,
+      "total_completion_tokens": 82250,
+      "total_cached_tokens": 81799546,
+      "total_cost_usd": 40.01931439999998
+     },
+     "n_tool_calls": 554,
+     "n_gui_calls": 121,
+     "duration_min": 53.3
+    },
+    {
+     "name": "s3-exclude-spending-categories",
+     "reward": 0,
+     "cost_usd": 60.2253,
+     "input_tokens": 120765503,
+     "cache_tokens": 119941657,
+     "output_tokens": 141446,
+     "agent_started_at": "2026-12-22T23:58:55.873480Z",
+     "agent_finished_at": "2026-12-23T00:53:18.520638Z",
+     "verifier_started_at": "2026-12-23T01:00:19.802667Z",
+     "verifier_finished_at": "2026-12-23T01:08:23.032909Z",
+     "exception": null,
+     "checks_total": 11,
+     "checks_passed": 4,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "U": 0,
+      "G": 0,
+      "H": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s3.f1",
+       "dimension": "F",
+       "message": "timed out waiting for settings after UI exclusion save; last error: None"
+      },
+      {
+       "id": "s3.f2",
+       "dimension": "F",
+       "message": "F2 child-only report current count is 134, expected 133"
+      },
+      {
+       "id": "s3.f4",
+       "dimension": "F",
+       "message": "F4 parent cascade report current count is 133, expected 131"
+      },
+      {
+       "id": "s3.u1",
+       "dimension": "U",
+       "message": "timed out waiting for U1 saved Client Meals exclusion; last error: None"
+      },
+      {
+       "id": "s3.u2",
+       "dimension": "U",
+       "message": "timed out waiting for U2 Client Meals exclusion saved; last error: None"
+      },
+      {
+       "id": "s3.g1",
+       "dimension": "G",
+       "message": "G1 handover database has no persisted category-exclusion setting"
+      },
+      {
+       "id": "s3.h1",
+       "dimension": "H",
+       "message": "G1 handover database has no persisted category-exclusion setting"
+      }
+     ],
+     "trajectory": {
+      "steps": 945,
+      "agent_steps": 836,
+      "tool_calls": 830,
+      "total_steps_reported": 945,
+      "total_prompt_tokens": 120765503,
+      "total_completion_tokens": 141446,
+      "total_cached_tokens": 119941657,
+      "total_cost_usd": 60.2252708
+     },
+     "n_tool_calls": 830,
+     "n_gui_calls": 141,
+     "duration_min": 54.4
+    }
+   ],
+   "cost_usd": 118.1304,
+   "n_input_tokens": 240418934,
+   "n_cache_tokens": 238878845,
+   "n_output_tokens": 256453,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-wealthfolio-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-wealthfolio-001/cuagui-wealthfolio-001-codex-1",
+   "trial_dir_name": "cuagui-wealthfolio-001__5SPztEz",
+   "package_files": 71,
+   "package_bytes": 64668353,
+   "package_stages": [
+    "s1-rule-amount-conditions",
+    "s2-compact-spending-activity-list",
+    "s3-exclude-spending-categories"
+   ],
+   "valid": true,
+   "duration_min": 201.3
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-wealthfolio-001-fresh-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "task-cuagui-wealthfolio-001-fres__pJQP3Zt",
+     "started_at": "2026-12-22T21:01:41.408442Z",
+     "finished_at": "2026-12-22T21:39:49.585392Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-rule-amount-conditions",
+      "s2-compact-spending-activity-list",
+      "s3-exclude-spending-categories"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-wealthfolio-001-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "task-cuagui-wealthfolio-001-nop__SKyD9Cp",
+     "started_at": "2026-12-22T20:22:40.064508Z",
+     "finished_at": "2026-12-22T20:49:30.893451Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-rule-amount-conditions",
+      "s2-compact-spending-activity-list",
+      "s3-exclude-spending-categories"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-wealthfolio-001-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "task-cuagui-wealthfolio-001-orac__6zTzCB4",
+     "started_at": "2026-12-22T14:14:56.290154Z",
+     "finished_at": "2026-12-22T14:51:33.822542Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-rule-amount-conditions",
+      "s2-compact-spending-activity-list",
+      "s3-exclude-spending-categories"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-wealthfolio-001-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "task-cuagui-wealthfolio-001-orac__vQbfJ46",
+     "started_at": "2026-12-22T19:43:49.197586Z",
+     "finished_at": "2026-12-22T20:22:30.029249Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-rule-amount-conditions",
+      "s2-compact-spending-activity-list",
+      "s3-exclude-spending-categories"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": []
+}

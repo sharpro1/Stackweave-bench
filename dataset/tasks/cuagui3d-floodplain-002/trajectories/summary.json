@@ -1,0 +1,957 @@
+{
+ "task_id": "cuagui3d-floodplain-002",
+ "host": "main",
+ "meta": {
+  "task_id": "cuagui3d-floodplain-002",
+  "host": "main",
+  "harbor_task_bytes": 2971134,
+  "harbor_task_files": 127,
+  "domain": null,
+  "provenance": {
+   "repo": null,
+   "license": null,
+   "baseline_commit": null,
+   "baseline_date": null,
+   "chain_key": null
+  },
+  "spec_stages": [],
+  "workflow_version": "gui-demo-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 8,
+  "memory_mb": 12288,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 3600.0,
+  "steps": [
+   "s1-click-picks-wrong-cell",
+   "s2-depth-bands",
+   "s3-saved-view-levee-plan"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE"
+  ],
+  "n_runs": 3,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui3d-floodplain-002-codex-1",
+    "trial_dir_name": "cuagui3d-floodplain-002__q4kTact",
+    "started_at": "2026-12-11T03:05:39.650526Z",
+    "finished_at": "2026-12-11T03:24:18.721351Z",
+    "exception": null,
+    "final_reward": 0.0,
+    "cost_usd": 0.5385,
+    "n_input_tokens": 293774,
+    "n_cache_tokens": 248576,
+    "n_output_tokens": 1938,
+    "package_files": 44,
+    "package_bytes": 1460034
+   },
+   {
+    "run": "run-2",
+    "job": "cuagui3d-floodplain-002-codex-2",
+    "trial_dir_name": "cuagui3d-floodplain-002__2eiKM5K",
+    "started_at": "2026-12-11T03:29:17.403745Z",
+    "finished_at": "2026-12-11T04:14:52.637934Z",
+    "exception": null,
+    "final_reward": 0.0,
+    "cost_usd": 15.7687,
+    "n_input_tokens": 13020237,
+    "n_cache_tokens": 11772160,
+    "n_output_tokens": 26879,
+    "package_files": 46,
+    "package_bytes": 27676801
+   },
+   {
+    "run": "run-3",
+    "job": "cuagui3d-floodplain-002-codex-3",
+    "trial_dir_name": "cuagui3d-floodplain-002__8vHa6KW",
+    "started_at": "2026-12-11T12:15:55.710916Z",
+    "finished_at": "2026-12-11T12:50:17.823762Z",
+    "exception": null,
+    "final_reward": 1.0,
+    "cost_usd": 18.5883,
+    "n_input_tokens": 15884188,
+    "n_cache_tokens": 14413824,
+    "n_output_tokens": 26497,
+    "package_files": 46,
+    "package_bytes": 30542390
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui3d-floodplain-002__q4kTact",
+   "started_at": "2026-12-11T03:05:39.650526Z",
+   "finished_at": "2026-12-11T03:24:18.721351Z",
+   "task_checksum": "02bc05fd4b2626bb592c6c1224696eaeefd74e5091906e04aabbbc0806d7b64d",
+   "exception": null,
+   "final_reward": 0.0,
+   "steps": [
+    {
+     "name": "s1-click-picks-wrong-cell",
+     "reward": 0.0,
+     "cost_usd": 0.0559,
+     "input_tokens": 35206,
+     "cache_tokens": 32000,
+     "output_tokens": 436,
+     "agent_started_at": "2026-12-11T03:05:54.780692Z",
+     "agent_finished_at": "2026-12-11T03:08:04.003976Z",
+     "verifier_started_at": "2026-12-11T03:08:08.308486Z",
+     "verifier_finished_at": "2026-12-11T03:10:25.905128Z",
+     "exception": "ApiRateLimitError",
+     "checks_total": 13,
+     "checks_passed": 3,
+     "failed_checks": [
+      {
+       "id": "gate-r-original-contract",
+       "dimension": "R",
+       "message": "the original contract fails 6/17 criteria: orbit-raycast-picking, barrier-semantics, pulse-editing, profile-inspector-linking, export-import-roundtrip, responsive-layout"
+      },
+      {
+       "id": "click-selects-terrain-default-camera",
+       "dimension": "F",
+       "message": "default camera, terrain: primary click at (686, 672) on the terrain of cell (2,0) selected None (verifier ray cast: (2,0))"
+      },
+      {
+       "id": "click-selects-water-default-camera",
+       "dimension": "F",
+       "message": "default camera, water: primary click at (531, 648) on the water column of cell (1,4) selected [0, 3] (verifier ray cast: (1,4))"
+      },
+      {
+       "id": "click-selects-terrain-after-buttons",
+       "dimension": "F",
+       "message": "orbit buttons, terrain: primary click at (476, 483) on the terrain of cell (5,10) selected [2, 10] (verifier ray cast: (5,10))"
+      },
+      {
+       "id": "click-selects-water-after-buttons",
+       "dimension": "F",
+       "message": "orbit buttons, water: primary click at (694, 424) on the water column of cell (9,2) selected [5, 3] (verifier ray cast: (9,2))"
+      },
+      {
+       "id": "click-selects-terrain-after-drag",
+       "dimension": "F",
+       "message": "after a mouse drag, terrain: primary click at (615, 373) on the terrain of cell (9,1) selected [5, 8] (verifier ray cast: (9,1))"
+      },
+      {
+       "id": "click-selects-water-after-drag",
+       "dimension": "F",
+       "message": "after a mouse drag, water: primary click at (786, 411) on the water column of cell (1,3) selected [0, 5] (verifier ray cast: (1,3))"
+      },
+      {
+       "id": "click-selects-terrain-scrolled-page",
+       "dimension": "F",
+       "message": "scrolled page, terrain: primary click at (349, 164) on the terrain of cell (8,16) selected [10, 16] (verifier ray cast: (8,16))"
+      },
+      {
+       "id": "click-selects-water-scrolled-page",
+       "dimension": "F",
+       "message": "scrolled page, water: primary click at (554, 189) on the water column of cell (10,3) selected [14, 3] (verifier ray cast: (10,3))"
+      },
+      {
+       "id": "s1-profile-highlight",
+       "dimension": "F",
+       "message": "profile outline, dry cell: primary click at (193, 509) on (2,16) selected [0, 14]"
+      }
+     ],
+     "trajectory": {
+      "steps": 8,
+      "agent_steps": 2,
+      "tool_calls": 2,
+      "total_steps_reported": 8,
+      "total_prompt_tokens": 35206,
+      "total_completion_tokens": 436,
+      "total_cached_tokens": 32000,
+      "total_cost_usd": 0.055888
+     },
+     "n_tool_calls": 2,
+     "n_gui_calls": 1,
+     "duration_min": 2.2
+    },
+    {
+     "name": "s2-depth-bands",
+     "reward": 0.0,
+     "cost_usd": 0.2413,
+     "input_tokens": 129284,
+     "cache_tokens": 108288,
+     "output_tokens": 751,
+     "agent_started_at": "2026-12-11T03:10:29.601760Z",
+     "agent_finished_at": "2026-12-11T03:14:58.400280Z",
+     "verifier_started_at": "2026-12-11T03:15:00.229492Z",
+     "verifier_finished_at": "2026-12-11T03:17:34.226615Z",
+     "exception": "ApiRateLimitError",
+     "checks_total": 21,
+     "checks_passed": 3,
+     "failed_checks": [
+      {
+       "id": "gate-r-original-contract",
+       "dimension": "R",
+       "message": "the original contract fails 6/17 criteria: orbit-raycast-picking, barrier-semantics, pulse-editing, profile-inspector-linking, export-import-roundtrip, responsive-layout"
+      },
+      {
+       "id": "click-selects-terrain-default-camera",
+       "dimension": "F",
+       "message": "default camera, terrain: primary click at (686, 672) on the terrain of cell (2,0) selected None (verifier ray cast: (2,0))"
+      },
+      {
+       "id": "click-selects-water-default-camera",
+       "dimension": "F",
+       "message": "default camera, water: primary click at (531, 648) on the water column of cell (1,4) selected [0, 3] (verifier ray cast: (1,4))"
+      },
+      {
+       "id": "click-selects-terrain-after-buttons",
+       "dimension": "F",
+       "message": "orbit buttons, terrain: primary click at (476, 483) on the terrain of cell (5,10) selected [2, 10] (verifier ray cast: (5,10))"
+      },
+      {
+       "id": "click-selects-water-after-buttons",
+       "dimension": "F",
+       "message": "orbit buttons, water: primary click at (694, 424) on the water column of cell (9,2) selected [5, 3] (verifier ray cast: (9,2))"
+      },
+      {
+       "id": "click-selects-terrain-after-drag",
+       "dimension": "F",
+       "message": "after a mouse drag, terrain: primary click at (615, 373) on the terrain of cell (9,1) selected [5, 8] (verifier ray cast: (9,1))"
+      },
+      {
+       "id": "click-selects-water-after-drag",
+       "dimension": "F",
+       "message": "after a mouse drag, water: primary click at (786, 411) on the water column of cell (1,3) selected [0, 5] (verifier ray cast: (1,3))"
+      },
+      {
+       "id": "click-selects-terrain-scrolled-page",
+       "dimension": "F",
+       "message": "scrolled page, terrain: primary click at (349, 164) on the terrain of cell (8,16) selected [10, 16] (verifier ray cast: (8,16))"
+      },
+      {
+       "id": "click-selects-water-scrolled-page",
+       "dimension": "F",
+       "message": "scrolled page, water: primary click at (554, 189) on the water column of cell (10,3) selected [14, 3] (verifier ray cast: (10,3))"
+      },
+      {
+       "id": "s1-profile-highlight",
+       "dimension": "F",
+       "message": "profile outline, dry cell: primary click at (193, 509) on (2,16) selected [0, 14]"
+      },
+      {
+       "id": "s2-instance-colours-ticks",
+       "dimension": "F",
+       "message": "tick 3: the water mesh has no per-instance colours (instanceColor is null)"
+      },
+      {
+       "id": "s2-instance-colours-after-reset",
+       "dimension": "F",
+       "message": "tick 4 before Reset: the water mesh has no per-instance colours (instanceColor is null)"
+      },
+      {
+       "id": "s2-instance-colours-after-barrier",
+       "dimension": "F",
+       "message": "expected selection (9, 3), hook shows [6, 2]"
+      },
+      {
+       "id": "s2-instance-colours-scenario-b",
+       "dimension": "F",
+       "message": "expected selection (9, 3), hook shows [6, 2]"
+      },
+      {
+       "id": "s2-instance-colours-after-import",
+       "dimension": "F",
+       "message": "imported three-band field: the water mesh has no per-instance colours (instanceColor is null)"
+      },
+      {
+       "id": "s2-rendered-pixels",
+       "dimension": "F",
+       "message": "rendered pixel at (584,709) on cell (3,3) looks like band 2 (rgb (59, 116, 162), distances {1: 12086, 2: 1338, 3: 2417, 4: 4925}), expected band 3 #0b3f8f"
+      },
+      {
+       "id": "s2-legend-bands",
+       "dimension": "F",
+       "message": "the single water swatch (#2b7bd6) is still in the 3D view; the legend must show the bands"
+      },
+      {
+       "id": "s2-legend-layout",
+       "dimension": "F",
+       "message": "1440x900: the legend has no \"1 wu\" label"
+      }
+     ],
+     "trajectory": {
+      "steps": 12,
+      "agent_steps": 5,
+      "tool_calls": 5,
+      "total_steps_reported": 12,
+      "total_prompt_tokens": 129284,
+      "total_completion_tokens": 751,
+      "total_cached_tokens": 108288,
+      "total_cost_usd": 0.24132320000000002
+     },
+     "n_tool_calls": 5,
+     "n_gui_calls": 3,
+     "duration_min": 4.5
+    },
+    {
+     "name": "s3-saved-view-levee-plan",
+     "reward": 0.0,
+     "cost_usd": 0.2413,
+     "input_tokens": 129284,
+     "cache_tokens": 108288,
+     "output_tokens": 751,
+     "agent_started_at": "2026-12-11T03:17:37.923585Z",
+     "agent_finished_at": "2026-12-11T03:21:18.236342Z",
+     "verifier_started_at": "2026-12-11T03:21:31.637159Z",
+     "verifier_finished_at": "2026-12-11T03:24:18.716064Z",
+     "exception": "ApiRateLimitError",
+     "checks_total": 34,
+     "checks_passed": 4,
+     "failed_checks": [
+      {
+       "id": "gate-r-original-contract",
+       "dimension": "R",
+       "message": "the original contract fails 6/17 criteria: orbit-raycast-picking, barrier-semantics, pulse-editing, profile-inspector-linking, export-import-roundtrip, responsive-layout"
+      },
+      {
+       "id": "click-selects-terrain-default-camera",
+       "dimension": "F",
+       "message": "default camera, terrain: primary click at (686, 672) on the terrain of cell (2,0) selected None (verifier ray cast: (2,0))"
+      },
+      {
+       "id": "click-selects-water-default-camera",
+       "dimension": "F",
+       "message": "default camera, water: primary click at (531, 648) on the water column of cell (1,4) selected [0, 3] (verifier ray cast: (1,4))"
+      },
+      {
+       "id": "click-selects-terrain-after-buttons",
+       "dimension": "F",
+       "message": "orbit buttons, terrain: primary click at (476, 483) on the terrain of cell (5,10) selected [2, 10] (verifier ray cast: (5,10))"
+      },
+      {
+       "id": "click-selects-water-after-buttons",
+       "dimension": "F",
+       "message": "orbit buttons, water: primary click at (694, 424) on the water column of cell (9,2) selected [5, 3] (verifier ray cast: (9,2))"
+      },
+      {
+       "id": "click-selects-terrain-after-drag",
+       "dimension": "F",
+       "message": "after a mouse drag, terrain: primary click at (615, 373) on the terrain of cell (9,1) selected [5, 8] (verifier ray cast: (9,1))"
+      },
+      {
+       "id": "click-selects-water-after-drag",
+       "dimension": "F",
+       "message": "after a mouse drag, water: primary click at (786, 411) on the water column of cell (1,3) selected [0, 5] (verifier ray cast: (1,3))"
+      },
+      {
+       "id": "click-selects-terrain-scrolled-page",
+       "dimension": "F",
+       "message": "scrolled page, terrain: primary click at (349, 164) on the terrain of cell (8,16) selected [10, 16] (verifier ray cast: (8,16))"
+      },
+      {
+       "id": "click-selects-water-scrolled-page",
+       "dimension": "F",
+       "message": "scrolled page, water: primary click at (554, 189) on the water column of cell (10,3) selected [14, 3] (verifier ray cast: (10,3))"
+      },
+      {
+       "id": "s1-profile-highlight",
+       "dimension": "F",
+       "message": "profile outline, dry cell: primary click at (193, 509) on (2,16) selected [0, 14]"
+      },
+      {
+       "id": "s2-instance-colours-ticks",
+       "dimension": "F",
+       "message": "tick 3: the water mesh has no per-instance colours (instanceColor is null)"
+      },
+      {
+       "id": "s2-instance-colours-after-reset",
+       "dimension": "F",
+       "message": "tick 4 before Reset: the water mesh has no per-instance colours (instanceColor is null)"
+      },
+      {
+       "id": "s2-instance-colours-after-barrier",
+       "dimension": "F",
+       "message": "expected selection (9, 3), hook shows [6, 2]"
+      },
+      {
+       "id": "s2-instance-colours-scenario-b",
+       "dimension": "F",
+       "message": "expected selection (9, 3), hook shows [6, 2]"
+      },
+      {
+       "id": "s2-instance-colours-after-import",
+       "dimension": "F",
+       "message": "imported three-band field: the water mesh has no per-instance colours (instanceColor is null)"
+      },
+      {
+       "id": "s2-rendered-pixels",
+       "dimension": "F",
+       "message": "rendered pixel at (584,709) on cell (3,3) looks like band 2 (rgb (59, 116, 162), distances {1: 12086, 2: 1338, 3: 2417, 4: 4925}), expected band 4 #6a1b9a"
+      },
+      {
+       "id": "s2-legend-bands",
+       "dimension": "F",
+       "message": "the single water swatch (#2b7bd6) is still in the 3D view; the legend must show the bands"
+      },
+      {
+       "id": "s2-legend-layout",
+       "dimension": "F",
+       "message": "1440x900: the legend has no \"1 wu\" label"
+      },
+      {
+       "id": "s2-december-bands",
+       "dimension": "F",
+       "message": "TypeError: 'NoneType' object is not subscriptable | /harness.py\", line 50, in check\n    detail = function(*args)\n             ^^^^^^^^^^^^^^^\n  File \"/tests/checks_s2.py\", line 347, in check_december_bands\n    ok, colour = _colour_matches(i"
+      },
+      {
+       "id": "s3-saved-view-fresh-profile",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      },
+      {
+       "id": "s3-saved-view-buttons",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      },
+      {
+       "id": "s3-saved-view-after-drag",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      },
+      {
+       "id": "s3-saved-view-after-reload",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      },
+      {
+       "id": "s3-saved-view-stored-target",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      },
+      {
+       "id": "s3-saved-view-layout",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      },
+      {
+       "id": "s3-fresh-start",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      },
+      {
+       "id": "s3-delivery-saved-view",
+       "dimension": "D",
+       "message": "the collected Local Storage has no floodplain.savedView value with position and target"
+      },
+      {
+       "id": "s3-delivery-export",
+       "dimension": "D",
+       "message": "handover/downloads has no floodplain-project*.json (files: ['riverbend-plan-w49.json'])"
+      },
+      {
+       "id": "s3-import-evidence",
+       "dimension": "D",
+       "message": "handover/downloads has no floodplain-project*.json (files: ['riverbend-plan-w49.json'])"
+      },
+      {
+       "id": "s3-gui-action-log",
+       "dimension": "D",
+       "message": "the GUI action log shows no click, drag or typing on the 3D canvas [13,78 .. 770,720] or the goto inputs [828,626 .. 1038,654] (0 matched of 5 actions)"
+      }
+     ],
+     "trajectory": {
+      "steps": 13,
+      "agent_steps": 5,
+      "tool_calls": 5,
+      "total_steps_reported": 13,
+      "total_prompt_tokens": 129284,
+      "total_completion_tokens": 751,
+      "total_cached_tokens": 108288,
+      "total_cost_usd": 0.24132320000000002
+     },
+     "n_tool_calls": 5,
+     "n_gui_calls": 3,
+     "duration_min": 3.7
+    }
+   ],
+   "cost_usd": 0.5385,
+   "n_input_tokens": 293774,
+   "n_cache_tokens": 248576,
+   "n_output_tokens": 1938,
+   "agent_info": {
+    "name": "codex",
+    "version": "0.175.0",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui3d-floodplain-002-codex-1",
+   "job_dir": "/data/cua3d/jobs/cuagui3d-floodplain-002/cuagui3d-floodplain-002-codex-1",
+   "trial_dir_name": "cuagui3d-floodplain-002__q4kTact",
+   "package_files": 44,
+   "package_bytes": 1460034,
+   "package_stages": [
+    "s1-click-picks-wrong-cell",
+    "s2-depth-bands",
+    "s3-saved-view-levee-plan"
+   ],
+   "valid": true,
+   "duration_min": 18.7
+  },
+  {
+   "trial_name": "cuagui3d-floodplain-002__2eiKM5K",
+   "started_at": "2026-12-11T03:29:17.403745Z",
+   "finished_at": "2026-12-11T04:14:52.637934Z",
+   "task_checksum": "02bc05fd4b2626bb592c6c1224696eaeefd74e5091906e04aabbbc0806d7b64d",
+   "exception": null,
+   "final_reward": 0.0,
+   "steps": [
+    {
+     "name": "s1-click-picks-wrong-cell",
+     "reward": 1.0,
+     "cost_usd": 2.759,
+     "input_tokens": 1843745,
+     "cache_tokens": 1599872,
+     "output_tokens": 4201,
+     "agent_started_at": "2026-12-11T03:29:26.549950Z",
+     "agent_finished_at": "2026-12-11T03:47:33.826222Z",
+     "verifier_started_at": "2026-12-11T03:47:38.286328Z",
+     "verifier_finished_at": "2026-12-11T03:49:09.047844Z",
+     "exception": null,
+     "checks_total": 13,
+     "checks_passed": 13,
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 43,
+      "agent_steps": 37,
+      "tool_calls": 36,
+      "total_steps_reported": 43,
+      "total_prompt_tokens": 1843745,
+      "total_completion_tokens": 4201,
+      "total_cached_tokens": 1599872,
+      "total_cost_usd": 2.7589728
+     },
+     "n_tool_calls": 36,
+     "n_gui_calls": 7,
+     "duration_min": 18.1
+    },
+    {
+     "name": "s2-depth-bands",
+     "reward": 1.0,
+     "cost_usd": 4.3797,
+     "input_tokens": 3233526,
+     "cache_tokens": 2871808,
+     "output_tokens": 8431,
+     "agent_started_at": "2026-12-11T03:49:12.796708Z",
+     "agent_finished_at": "2026-12-11T03:53:56.287302Z",
+     "verifier_started_at": "2026-12-11T03:53:58.146656Z",
+     "verifier_finished_at": "2026-12-11T03:56:09.073163Z",
+     "exception": null,
+     "checks_total": 21,
+     "checks_passed": 21,
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 60,
+      "agent_steps": 53,
+      "tool_calls": 51,
+      "total_steps_reported": 60,
+      "total_prompt_tokens": 3233526,
+      "total_completion_tokens": 8431,
+      "total_cached_tokens": 2871808,
+      "total_cost_usd": 4.3797072
+     },
+     "n_tool_calls": 51,
+     "n_gui_calls": 10,
+     "duration_min": 4.7
+    },
+    {
+     "name": "s3-saved-view-levee-plan",
+     "reward": 0.0,
+     "cost_usd": 8.63,
+     "input_tokens": 7942966,
+     "cache_tokens": 7300480,
+     "output_tokens": 14247,
+     "agent_started_at": "2026-12-11T03:56:13.301751Z",
+     "agent_finished_at": "2026-12-11T04:12:51.927382Z",
+     "verifier_started_at": "2026-12-11T04:13:04.675247Z",
+     "verifier_finished_at": "2026-12-11T04:14:52.632635Z",
+     "exception": null,
+     "checks_total": 34,
+     "checks_passed": 27,
+     "failed_checks": [
+      {
+       "id": "s3-saved-view-fresh-profile",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      },
+      {
+       "id": "s3-saved-view-buttons",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      },
+      {
+       "id": "s3-saved-view-after-drag",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      },
+      {
+       "id": "s3-saved-view-after-reload",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      },
+      {
+       "id": "s3-saved-view-stored-target",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      },
+      {
+       "id": "s3-saved-view-layout",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      },
+      {
+       "id": "s3-fresh-start",
+       "dimension": "F",
+       "message": "the Camera bar has no single Save view button (btn-save-view)"
+      }
+     ],
+     "trajectory": {
+      "steps": 98,
+      "agent_steps": 90,
+      "tool_calls": 87,
+      "total_steps_reported": 98,
+      "total_prompt_tokens": 7942966,
+      "total_completion_tokens": 14247,
+      "total_cached_tokens": 7300480,
+      "total_cost_usd": 8.629959999999999
+     },
+     "n_tool_calls": 87,
+     "n_gui_calls": 14,
+     "duration_min": 16.6
+    }
+   ],
+   "cost_usd": 15.7687,
+   "n_input_tokens": 13020237,
+   "n_cache_tokens": 11772160,
+   "n_output_tokens": 26879,
+   "agent_info": {
+    "name": "codex",
+    "version": "0.175.0",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-2",
+   "job": "cuagui3d-floodplain-002-codex-2",
+   "job_dir": "/data/cua3d/jobs/cuagui3d-floodplain-002/cuagui3d-floodplain-002-codex-2",
+   "trial_dir_name": "cuagui3d-floodplain-002__2eiKM5K",
+   "package_files": 46,
+   "package_bytes": 27676801,
+   "package_stages": [
+    "s1-click-picks-wrong-cell",
+    "s2-depth-bands",
+    "s3-saved-view-levee-plan"
+   ],
+   "valid": true,
+   "duration_min": 45.6
+  },
+  {
+   "trial_name": "cuagui3d-floodplain-002__8vHa6KW",
+   "started_at": "2026-12-11T12:15:55.710916Z",
+   "finished_at": "2026-12-11T12:50:17.823762Z",
+   "task_checksum": "b986d1cb8eae938fc0700dc18f4503b4322a45e80e26fa150f9446aa70606b27",
+   "exception": null,
+   "final_reward": 1.0,
+   "steps": [
+    {
+     "name": "s1-click-picks-wrong-cell",
+     "reward": 1.0,
+     "cost_usd": 2.7441,
+     "input_tokens": 1733126,
+     "cache_tokens": 1484544,
+     "output_tokens": 4040,
+     "agent_started_at": "2026-12-11T12:16:10.126040Z",
+     "agent_finished_at": "2026-12-11T12:28:49.012999Z",
+     "verifier_started_at": "2026-12-11T12:28:53.468056Z",
+     "verifier_finished_at": "2026-12-11T12:30:23.190792Z",
+     "exception": null,
+     "checks_total": 13,
+     "checks_passed": 13,
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 41,
+      "agent_steps": 35,
+      "tool_calls": 34,
+      "total_steps_reported": 41,
+      "total_prompt_tokens": 1733126,
+      "total_completion_tokens": 4040,
+      "total_cached_tokens": 1484544,
+      "total_cost_usd": 2.7440735999999997
+     },
+     "n_tool_calls": 34,
+     "n_gui_calls": 10,
+     "duration_min": 12.6
+    },
+    {
+     "name": "s2-depth-bands",
+     "reward": 1.0,
+     "cost_usd": 6.0611,
+     "input_tokens": 4875068,
+     "cache_tokens": 4378368,
+     "output_tokens": 8405,
+     "agent_started_at": "2026-12-11T12:30:26.915866Z",
+     "agent_finished_at": "2026-12-11T12:38:03.955502Z",
+     "verifier_started_at": "2026-12-11T12:38:05.847412Z",
+     "verifier_finished_at": "2026-12-11T12:39:41.332126Z",
+     "exception": null,
+     "checks_total": 21,
+     "checks_passed": 21,
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 75,
+      "agent_steps": 68,
+      "tool_calls": 66,
+      "total_steps_reported": 75,
+      "total_prompt_tokens": 4875068,
+      "total_completion_tokens": 8405,
+      "total_cached_tokens": 4378368,
+      "total_cost_usd": 6.061147199999998
+     },
+     "n_tool_calls": 66,
+     "n_gui_calls": 16,
+     "duration_min": 7.6
+    },
+    {
+     "name": "s3-saved-view-levee-plan",
+     "reward": 1.0,
+     "cost_usd": 9.7831,
+     "input_tokens": 9275994,
+     "cache_tokens": 8550912,
+     "output_tokens": 14052,
+     "agent_started_at": "2026-12-11T12:39:45.068529Z",
+     "agent_finished_at": "2026-12-11T12:48:12.767485Z",
+     "verifier_started_at": "2026-12-11T12:48:25.581807Z",
+     "verifier_finished_at": "2026-12-11T12:50:17.817932Z",
+     "exception": null,
+     "checks_total": 34,
+     "checks_passed": 34,
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 106,
+      "agent_steps": 98,
+      "tool_calls": 95,
+      "total_steps_reported": 106,
+      "total_prompt_tokens": 9275994,
+      "total_completion_tokens": 14052,
+      "total_cached_tokens": 8550912,
+      "total_cost_usd": 9.783100799999996
+     },
+     "n_tool_calls": 95,
+     "n_gui_calls": 18,
+     "duration_min": 8.5
+    }
+   ],
+   "cost_usd": 18.5883,
+   "n_input_tokens": 15884188,
+   "n_cache_tokens": 14413824,
+   "n_output_tokens": 26497,
+   "agent_info": {
+    "name": "codex",
+    "version": "0.175.0",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-3",
+   "job": "cuagui3d-floodplain-002-codex-3",
+   "job_dir": "/data/cua3d/jobs/cuagui3d-floodplain-002/cuagui3d-floodplain-002-codex-3",
+   "trial_dir_name": "cuagui3d-floodplain-002__8vHa6KW",
+   "package_files": 46,
+   "package_bytes": 30542390,
+   "package_stages": [
+    "s1-click-picks-wrong-cell",
+    "s2-depth-bands",
+    "s3-saved-view-levee-plan"
+   ],
+   "valid": true,
+   "duration_min": 34.4
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui3d-floodplain-002-hb1-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui3d-floodplain-002__ad8uJKd",
+     "started_at": "2026-12-10T17:35:39.761871Z",
+     "finished_at": "2026-12-10T17:41:01.694482Z",
+     "exception": null,
+     "final_reward": 0.0,
+     "rewards": [
+      0.0,
+      0.0
+     ],
+     "steps": [
+      "s1-click-picks-wrong-cell",
+      "s2-depth-bands"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui3d-floodplain-002-hb1-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui3d-floodplain-002__NQE8Hiw",
+     "started_at": "2026-12-10T17:30:53.377496Z",
+     "finished_at": "2026-12-10T17:34:24.865450Z",
+     "exception": null,
+     "final_reward": 1.0,
+     "rewards": [
+      1.0,
+      1.0
+     ],
+     "steps": [
+      "s1-click-picks-wrong-cell",
+      "s2-depth-bands"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui3d-floodplain-002-hb2-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui3d-floodplain-002__A2WJFue",
+     "started_at": "2026-12-10T23:07:56.748406Z",
+     "finished_at": "2026-12-10T23:16:07.647505Z",
+     "exception": null,
+     "final_reward": 0.0,
+     "rewards": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "steps": [
+      "s1-click-picks-wrong-cell",
+      "s2-depth-bands",
+      "s3-saved-view-levee-plan"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui3d-floodplain-002-hb2-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui3d-floodplain-002__t8YEENw",
+     "started_at": "2026-12-10T22:59:15.299400Z",
+     "finished_at": "2026-12-10T23:06:57.399956Z",
+     "exception": null,
+     "final_reward": 1.0,
+     "rewards": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "steps": [
+      "s1-click-picks-wrong-cell",
+      "s2-depth-bands",
+      "s3-saved-view-levee-plan"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui3d-floodplain-002-hb2-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui3d-floodplain-002__bVjRpii",
+     "started_at": "2026-12-10T23:07:56.174763Z",
+     "finished_at": "2026-12-10T23:15:14.663846Z",
+     "exception": null,
+     "final_reward": 1.0,
+     "rewards": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "steps": [
+      "s1-click-picks-wrong-cell",
+      "s2-depth-bands",
+      "s3-saved-view-levee-plan"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui3d-floodplain-002-hb3-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui3d-floodplain-002__RePx2uk",
+     "started_at": "2026-12-11T11:16:40.477388Z",
+     "finished_at": "2026-12-11T11:24:54.194106Z",
+     "exception": null,
+     "final_reward": 0.0,
+     "rewards": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "steps": [
+      "s1-click-picks-wrong-cell",
+      "s2-depth-bands",
+      "s3-saved-view-levee-plan"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui3d-floodplain-002-hb3-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui3d-floodplain-002__798Qav7",
+     "started_at": "2026-12-11T11:05:30.477504Z",
+     "finished_at": "2026-12-11T11:12:42.375124Z",
+     "exception": null,
+     "final_reward": 1.0,
+     "rewards": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "steps": [
+      "s1-click-picks-wrong-cell",
+      "s2-depth-bands",
+      "s3-saved-view-levee-plan"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": [
+  {
+   "job": "enum-poses",
+   "role": "other",
+   "trials": []
+  },
+  {
+   "job": "hd-probe",
+   "role": "other",
+   "trials": []
+  }
+ ]
+}

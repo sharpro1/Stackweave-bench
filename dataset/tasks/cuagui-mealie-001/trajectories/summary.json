@@ -1,0 +1,817 @@
+{
+ "task_id": "cuagui-mealie-001",
+ "host": "p3",
+ "meta": {
+  "task_id": "cuagui-mealie-001",
+  "host": "p3",
+  "harbor_task_bytes": 42499725,
+  "harbor_task_files": 1904,
+  "domain": "web",
+  "provenance": {
+   "repo": "https://github.com/mealie-recipes/mealie",
+   "license": "AGPL-3.0-only",
+   "baseline_commit": "00c2b6b41651c4845bee15e1c05b71bee3c560f1",
+   "baseline_date": "2026-10-16",
+   "chain_key": "mealie-recipes/mealie:8461-8836-8749"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Share our meal plan as a calendar",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "mealie-recipes/mealie#8461",
+     "e5503566deb4f199802c558206a4bafee432890b"
+    ],
+    "n_new_requirements": 6
+   },
+   {
+    "stage": "s2",
+    "title": "Plan whole weeks (and get the recipes ready)",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "mealie-recipes/mealie#8836",
+     "5cb3b43300d88b532d102e49a6492aedba09c7b8"
+    ],
+    "n_new_requirements": 7
+   },
+   {
+    "stage": "s3",
+    "title": "Keep the order I drag meals into",
+    "source_type": "upstream_pr",
+    "upstream_refs": [
+     "mealie-recipes/mealie#8749",
+     "7e32975abbfd144e970d26b317c159dda0b37920"
+    ],
+    "n_new_requirements": 5
+   }
+  ],
+  "workflow_version": "gui-demo-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 1800.0,
+  "steps": [
+   "s1-calendar-feed",
+   "s2-week-entries",
+   "s3-order-persisted"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE",
+   "FINAL_DONE.probe1"
+  ],
+  "n_runs": 2,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-mealie-001-codex-1",
+    "trial_dir_name": "cuagui-mealie-001__BxhCDQA",
+    "started_at": "2026-12-20T01:09:05.513958Z",
+    "finished_at": "2026-12-20T03:38:56.734323Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 93.9765,
+    "n_input_tokens": 178971657,
+    "n_cache_tokens": 177553353,
+    "n_output_tokens": 290219,
+    "package_files": 43,
+    "package_bytes": 60629335
+   },
+   {
+    "run": "run-2",
+    "job": "cuagui-mealie-001-codex-2",
+    "trial_dir_name": "cuagui-mealie-001__mygN2Su",
+    "started_at": "2026-12-20T23:35:26.505376Z",
+    "finished_at": "2026-12-21T01:54:22.565615Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 77.4529,
+    "n_input_tokens": 146850689,
+    "n_cache_tokens": 145589111,
+    "n_output_tokens": 228115,
+    "package_files": 43,
+    "package_bytes": 52924490
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-mealie-001__BxhCDQA",
+   "started_at": "2026-12-20T01:09:05.513958Z",
+   "finished_at": "2026-12-20T03:38:56.734323Z",
+   "task_checksum": "5f297d2d554fe5f49a0d76f6ba67ed05426cfbac6f89293b2a7f70ae0be02583",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-calendar-feed",
+     "reward": 0,
+     "cost_usd": 12.5514,
+     "input_tokens": 23160332,
+     "cache_tokens": 22948010,
+     "output_tokens": 41841,
+     "agent_started_at": "2026-12-20T01:14:30.717900Z",
+     "agent_finished_at": "2026-12-20T01:49:04.483233Z",
+     "verifier_started_at": "2026-12-20T01:49:30.924056Z",
+     "verifier_finished_at": "2026-12-20T01:52:53.122247Z",
+     "exception": null,
+     "checks_total": 25,
+     "checks_passed": 20,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 0,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "delivered-feed-live",
+       "dimension": "D",
+       "message": "a new meal-plan entry does not appear in the feed on the next fetch"
+      },
+      {
+       "id": "feed-baseline",
+       "dimension": "F",
+       "message": "the feed's events differ from the plan: missing [(('Breakfast: Masala Scrambled Eggs', datetime.date(2028, 6, 5)), 1), (('Lunch: Chickpea Salad', datetime.date(2028, 6, 5)), 1), (('Side: Jeera Rice', datetime.date(2028, 6, 5)), 1)], unexpec"
+      },
+      {
+       "id": "feed-options",
+       "dimension": "F",
+       "message": "types filter let through 'Lunch \u00b7 Chickpea Salad'"
+      },
+      {
+       "id": "feed-rfc-content",
+       "dimension": "F",
+       "message": "the feed has no event for the dirty stew recipe"
+      },
+      {
+       "id": "ui-calendar-dialog",
+       "dimension": "F",
+       "message": "the dialog's URL feed includes 'Lunch \u00b7 Chickpea Salad'"
+      }
+     ],
+     "trajectory": {
+      "steps": 185,
+      "agent_steps": 166,
+      "tool_calls": 165,
+      "total_steps_reported": 185,
+      "total_prompt_tokens": 23160332,
+      "total_completion_tokens": 41841,
+      "total_cached_tokens": 22948010,
+      "total_cost_usd": 12.551420000000004
+     },
+     "n_tool_calls": 165,
+     "n_gui_calls": 39,
+     "duration_min": 34.6
+    },
+    {
+     "name": "s2-week-entries",
+     "reward": 0,
+     "cost_usd": 34.9979,
+     "input_tokens": 67198061,
+     "cache_tokens": 66669225,
+     "output_tokens": 102489,
+     "agent_started_at": "2026-12-20T01:52:57.363171Z",
+     "agent_finished_at": "2026-12-20T02:52:48.006359Z",
+     "verifier_started_at": "2026-12-20T02:53:12.571156Z",
+     "verifier_finished_at": "2026-12-20T02:56:59.188453Z",
+     "exception": null,
+     "checks_total": 35,
+     "checks_passed": 27,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 0,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "delivered-feed-live",
+       "dimension": "D",
+       "message": "a new meal-plan entry does not appear in the feed on the next fetch"
+      },
+      {
+       "id": "tables-preserved",
+       "dimension": "D",
+       "message": "live has 115 meal-plan entries, expected pristine 112 + 2 delivered week entries"
+      },
+      {
+       "id": "feed-baseline",
+       "dimension": "F",
+       "message": "the feed's events differ from the plan: missing [(('Breakfast: Masala Scrambled Eggs', datetime.date(2028, 6, 5), datetime.date(2028, 6, 6)), 1), (('Lunch: Chickpea Salad', datetime.date(2028, 6, 5), datetime.date(2028, 6, 6)), 1), (('Side:"
+      },
+      {
+       "id": "feed-options",
+       "dimension": "F",
+       "message": "types filter let through 'Lunch \u00b7 Chickpea Salad'"
+      },
+      {
+       "id": "feed-rfc-content",
+       "dimension": "F",
+       "message": "the feed has no event for the dirty stew recipe"
+      },
+      {
+       "id": "week-feed-entries",
+       "dimension": "F",
+       "message": "the live filtered feed has 0 Dal events, expected 1"
+      },
+      {
+       "id": "ui-calendar-dialog",
+       "dimension": "F",
+       "message": "the dialog's URL feed includes 'Lunch \u00b7 Chickpea Salad'"
+      },
+      {
+       "id": "ui-week-planner",
+       "dimension": "F",
+       "message": "the week block's entry dialog does not start with the whole-week switch on"
+      }
+     ],
+     "trajectory": {
+      "steps": 500,
+      "agent_steps": 466,
+      "tool_calls": 462,
+      "total_steps_reported": 500,
+      "total_prompt_tokens": 67198061,
+      "total_completion_tokens": 102489,
+      "total_cached_tokens": 66669225,
+      "total_cost_usd": 34.99793799999999
+     },
+     "n_tool_calls": 462,
+     "n_gui_calls": 136,
+     "duration_min": 59.8
+    },
+    {
+     "name": "s3-order-persisted",
+     "reward": 0,
+     "cost_usd": 46.4272,
+     "input_tokens": 88613264,
+     "cache_tokens": 87936118,
+     "output_tokens": 145889,
+     "agent_started_at": "2026-12-20T02:57:02.986802Z",
+     "agent_finished_at": "2026-12-20T03:32:41.376420Z",
+     "verifier_started_at": "2026-12-20T03:33:21.531646Z",
+     "verifier_finished_at": "2026-12-20T03:38:56.728124Z",
+     "exception": null,
+     "checks_total": 42,
+     "checks_passed": 32,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 0,
+      "O": 1,
+      "U": 1,
+      "G": 0,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "delivered-feed-live",
+       "dimension": "D",
+       "message": "a new meal-plan entry does not appear in the feed on the next fetch"
+      },
+      {
+       "id": "tables-preserved",
+       "dimension": "D",
+       "message": "live has 115 meal-plan entries, expected pristine 112 + 2 week entries"
+      },
+      {
+       "id": "delivery-gui-actions",
+       "dimension": "G",
+       "message": "the GUI action log is missing typed S2 values: ['ramans-recipe-export.zip', 'smoky eggplant', 'black garlic paste']"
+      },
+      {
+       "id": "feed-baseline",
+       "dimension": "F",
+       "message": "the feed's events differ from the plan: missing [(('Breakfast: Masala Scrambled Eggs', datetime.date(2028, 6, 5), datetime.date(2028, 6, 6)), 1), (('Lunch: Chickpea Salad', datetime.date(2028, 6, 5), datetime.date(2028, 6, 6)), 1), (('Side:"
+      },
+      {
+       "id": "feed-options",
+       "dimension": "F",
+       "message": "types filter let through 'Lunch \u00b7 Chickpea Salad'"
+      },
+      {
+       "id": "feed-rfc-content",
+       "dimension": "F",
+       "message": "the feed has no event for the dirty stew recipe"
+      },
+      {
+       "id": "week-feed-entries",
+       "dimension": "F",
+       "message": "the live filtered feed has 0 Dal events, expected 1"
+      },
+      {
+       "id": "ui-calendar-dialog",
+       "dimension": "F",
+       "message": "the dialog's URL feed includes 'Lunch \u00b7 Chickpea Salad'"
+      },
+      {
+       "id": "ui-week-planner",
+       "dimension": "F",
+       "message": "the week block's entry dialog does not start with the whole-week switch on"
+      },
+      {
+       "id": "reorder-contract",
+       "dimension": "F",
+       "message": "stale reorder (wrong bucket) returned HTTP 204, expected 409: "
+      }
+     ],
+     "trajectory": {
+      "steps": 642,
+      "agent_steps": 603,
+      "tool_calls": 598,
+      "total_steps_reported": 642,
+      "total_prompt_tokens": 88613264,
+      "total_completion_tokens": 145889,
+      "total_cached_tokens": 87936118,
+      "total_cost_usd": 46.42717519999999
+     },
+     "n_tool_calls": 598,
+     "n_gui_calls": 180,
+     "duration_min": 35.6
+    }
+   ],
+   "cost_usd": 93.9765,
+   "n_input_tokens": 178971657,
+   "n_cache_tokens": 177553353,
+   "n_output_tokens": 290219,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-mealie-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-mealie-001/cuagui-mealie-001-codex-1",
+   "trial_dir_name": "cuagui-mealie-001__BxhCDQA",
+   "package_files": 43,
+   "package_bytes": 60629335,
+   "package_stages": [
+    "s1-calendar-feed",
+    "s2-week-entries",
+    "s3-order-persisted"
+   ],
+   "valid": true,
+   "duration_min": 149.9
+  },
+  {
+   "trial_name": "cuagui-mealie-001__mygN2Su",
+   "started_at": "2026-12-20T23:35:26.505376Z",
+   "finished_at": "2026-12-21T01:54:22.565615Z",
+   "task_checksum": "32c3c45c810f8a53c4e806d9f4d1b38eee299c12a32231b93bf49692b3d292da",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-calendar-feed",
+     "reward": 0,
+     "cost_usd": 11.1027,
+     "input_tokens": 20429877,
+     "cache_tokens": 20236114,
+     "output_tokens": 36454,
+     "agent_started_at": "2026-12-20T23:40:53.562240Z",
+     "agent_finished_at": "2026-12-21T00:18:27.438624Z",
+     "verifier_started_at": "2026-12-21T00:18:58.108404Z",
+     "verifier_finished_at": "2026-12-21T00:22:56.628917Z",
+     "exception": null,
+     "checks_total": 25,
+     "checks_passed": 18,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 0,
+      "O": 1,
+      "U": 1,
+      "G": 0,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "delivered-feed-live",
+       "dimension": "D",
+       "message": "a new meal-plan entry does not appear in the feed on the next fetch"
+      },
+      {
+       "id": "feed-baseline",
+       "dimension": "F",
+       "message": "the feed's events differ from the plan: missing [(('Breakfast: Masala Scrambled Eggs', datetime.date(2028, 6, 5)), 1), (('Lunch: Chickpea Salad', datetime.date(2028, 6, 5)), 1), (('Side: Jeera Rice', datetime.date(2028, 6, 5)), 1)], unexpec"
+      },
+      {
+       "id": "feed-options",
+       "dimension": "F",
+       "message": "types filter let through 'Lunch \u00b7 Chickpea Salad'"
+      },
+      {
+       "id": "feed-token-lifecycle",
+       "dimension": "F",
+       "message": "DELETE /api/households/mealplans/ical failed: HTTP 204 None"
+      },
+      {
+       "id": "feed-rfc-content",
+       "dimension": "F",
+       "message": "the feed has no event for the dirty stew recipe"
+      },
+      {
+       "id": "ui-calendar-dialog",
+       "dimension": "F",
+       "message": "the dialog's URL feed includes 'Lunch \u00b7 Chickpea Salad'"
+      },
+      {
+       "id": "delivery-gui-actions",
+       "dimension": "G",
+       "message": "the GUI log does not show 18:30 typed into the dialog"
+      }
+     ],
+     "trajectory": {
+      "steps": 186,
+      "agent_steps": 155,
+      "tool_calls": 154,
+      "total_steps_reported": 186,
+      "total_prompt_tokens": 20429877,
+      "total_completion_tokens": 36454,
+      "total_cached_tokens": 20236114,
+      "total_cost_usd": 11.102709600000003
+     },
+     "n_tool_calls": 154,
+     "n_gui_calls": 33,
+     "duration_min": 37.6
+    },
+    {
+     "name": "s2-week-entries",
+     "reward": 0,
+     "cost_usd": 28.8961,
+     "input_tokens": 56060599,
+     "cache_tokens": 55613051,
+     "output_tokens": 76762,
+     "agent_started_at": "2026-12-21T00:23:00.887569Z",
+     "agent_finished_at": "2026-12-21T01:10:52.167164Z",
+     "verifier_started_at": "2026-12-21T01:11:18.271471Z",
+     "verifier_finished_at": "2026-12-21T01:16:02.305361Z",
+     "exception": null,
+     "checks_total": 35,
+     "checks_passed": 27,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 0,
+      "O": 1,
+      "U": 1,
+      "G": 0,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "delivered-feed-live",
+       "dimension": "D",
+       "message": "a new meal-plan entry does not appear in the feed on the next fetch"
+      },
+      {
+       "id": "delivery-gui-actions",
+       "dimension": "G",
+       "message": "the GUI log does not show 18:30 typed into the dialog"
+      },
+      {
+       "id": "feed-baseline",
+       "dimension": "F",
+       "message": "the feed's events differ from the plan: missing [(('Breakfast: Masala Scrambled Eggs', datetime.date(2028, 6, 5), datetime.date(2028, 6, 6)), 1), (('Lunch: Chickpea Salad', datetime.date(2028, 6, 5), datetime.date(2028, 6, 6)), 1), (('Side:"
+      },
+      {
+       "id": "feed-options",
+       "dimension": "F",
+       "message": "types filter let through 'Lunch \u00b7 Chickpea Salad'"
+      },
+      {
+       "id": "feed-token-lifecycle",
+       "dimension": "F",
+       "message": "DELETE /api/households/mealplans/ical failed: HTTP 204 None"
+      },
+      {
+       "id": "feed-rfc-content",
+       "dimension": "F",
+       "message": "the feed has no event for the dirty stew recipe"
+      },
+      {
+       "id": "week-feed-entries",
+       "dimension": "F",
+       "message": "the live filtered feed has 0 Dal events, expected 1"
+      },
+      {
+       "id": "ui-calendar-dialog",
+       "dimension": "F",
+       "message": "the dialog's URL feed includes 'Lunch \u00b7 Chickpea Salad'"
+      }
+     ],
+     "trajectory": {
+      "steps": 446,
+      "agent_steps": 397,
+      "tool_calls": 394,
+      "total_steps_reported": 446,
+      "total_prompt_tokens": 56060599,
+      "total_completion_tokens": 76762,
+      "total_cached_tokens": 55613051,
+      "total_cost_usd": 28.896084400000028
+     },
+     "n_tool_calls": 394,
+     "n_gui_calls": 113,
+     "duration_min": 47.9
+    },
+    {
+     "name": "s3-order-persisted",
+     "reward": 0,
+     "cost_usd": 37.4541,
+     "input_tokens": 70360213,
+     "cache_tokens": 69739946,
+     "output_tokens": 114899,
+     "agent_started_at": "2026-12-21T01:16:06.156886Z",
+     "agent_finished_at": "2026-12-21T01:48:02.452119Z",
+     "verifier_started_at": "2026-12-21T01:48:53.939489Z",
+     "verifier_finished_at": "2026-12-21T01:54:22.559302Z",
+     "exception": null,
+     "checks_total": 42,
+     "checks_passed": 33,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 0,
+      "O": 1,
+      "U": 1,
+      "G": 0,
+      "H": 1,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "delivered-feed-live",
+       "dimension": "D",
+       "message": "a new meal-plan entry does not appear in the feed on the next fetch"
+      },
+      {
+       "id": "delivery-gui-actions",
+       "dimension": "G",
+       "message": "the GUI log does not show 18:30 typed into the dialog"
+      },
+      {
+       "id": "feed-baseline",
+       "dimension": "F",
+       "message": "the feed's events differ from the plan: missing [(('Lunch: Chickpea Salad', datetime.date(2028, 6, 5), datetime.date(2028, 6, 6)), 1), ((\"Dinner: Nani's Lemon Dal\", datetime.date(2028, 6, 5), datetime.date(2028, 6, 12)), 1), ((\"Lunch: Lefto"
+      },
+      {
+       "id": "feed-options",
+       "dimension": "F",
+       "message": "types filter let through 'Lunch \u00b7 Chickpea Salad'"
+      },
+      {
+       "id": "feed-token-lifecycle",
+       "dimension": "F",
+       "message": "DELETE /api/households/mealplans/ical failed: HTTP 204 None"
+      },
+      {
+       "id": "feed-rfc-content",
+       "dimension": "F",
+       "message": "the feed has no event for the dirty stew recipe"
+      },
+      {
+       "id": "week-feed-entries",
+       "dimension": "F",
+       "message": "the live filtered feed has 0 Dal events, expected 1"
+      },
+      {
+       "id": "ui-calendar-dialog",
+       "dimension": "F",
+       "message": "the dialog's URL feed includes 'Lunch \u00b7 Chickpea Salad'"
+      },
+      {
+       "id": "reorder-contract",
+       "dimension": "F",
+       "message": "orderDirection=desc reverses the default date,position order: order is [134, 135, 136], expected [136, 135, 134]"
+      }
+     ],
+     "trajectory": {
+      "steps": 582,
+      "agent_steps": 525,
+      "tool_calls": 520,
+      "total_steps_reported": 582,
+      "total_prompt_tokens": 70360213,
+      "total_completion_tokens": 114899,
+      "total_cached_tokens": 69739946,
+      "total_cost_usd": 37.45407440000007
+     },
+     "n_tool_calls": 520,
+     "n_gui_calls": 142,
+     "duration_min": 31.9
+    }
+   ],
+   "cost_usd": 77.4529,
+   "n_input_tokens": 146850689,
+   "n_cache_tokens": 145589111,
+   "n_output_tokens": 228115,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-2",
+   "job": "cuagui-mealie-001-codex-2",
+   "job_dir": "/data/cuasw/jobs/cuagui-mealie-001/cuagui-mealie-001-codex-2",
+   "trial_dir_name": "cuagui-mealie-001__mygN2Su",
+   "package_files": 43,
+   "package_bytes": 52924490,
+   "package_stages": [
+    "s1-calendar-feed",
+    "s2-week-entries",
+    "s3-order-persisted"
+   ],
+   "valid": true,
+   "duration_min": 138.9
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-mealie-001-deliver-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-mealie-001__KicGsMz",
+     "started_at": "2026-12-19T21:00:19.094047Z",
+     "finished_at": "2026-12-19T21:09:43.021489Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-calendar-feed",
+      "s2-week-entries",
+      "s3-order-persisted"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-mealie-001-deliver-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-mealie-001__j4royhr",
+     "started_at": "2026-12-19T16:39:16.775207Z",
+     "finished_at": "2026-12-19T17:06:42.912568Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-calendar-feed",
+      "s2-week-entries",
+      "s3-order-persisted"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-mealie-001-freshbuild-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "mealie-final-task__XsQYeXu",
+     "started_at": "2026-12-19T23:45:03.611809Z",
+     "finished_at": "2026-12-20T00:06:18.176243Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-calendar-feed",
+      "s2-week-entries",
+      "s3-order-persisted"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-mealie-001-pr1-freshbuild-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "mealie-final-task__j94Tct8",
+     "started_at": "2026-12-20T23:10:55.971211Z",
+     "finished_at": "2026-12-20T23:32:56.218873Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-calendar-feed",
+      "s2-week-entries",
+      "s3-order-persisted"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-mealie-001-pr1-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-mealie-001__KvygGtG",
+     "started_at": "2026-12-20T20:39:24.554358Z",
+     "finished_at": "2026-12-20T20:45:20.338239Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-calendar-feed",
+      "s2-week-entries",
+      "s3-order-persisted"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-mealie-001-pr1-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-mealie-001__VHzae4H",
+     "started_at": "2026-12-20T15:58:47.788344Z",
+     "finished_at": "2026-12-20T16:25:17.106058Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-calendar-feed",
+      "s2-week-entries",
+      "s3-order-persisted"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-mealie-001-pr1-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-mealie-001__hLwSTai",
+     "started_at": "2026-12-20T18:17:11.433532Z",
+     "finished_at": "2026-12-20T18:40:15.833538Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-calendar-feed",
+      "s2-week-entries",
+      "s3-order-persisted"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": []
+}

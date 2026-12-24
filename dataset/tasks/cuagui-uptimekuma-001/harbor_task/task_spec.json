@@ -1,0 +1,446 @@
+{
+  "task_id": "cuagui-uptimekuma-001",
+  "task_version": "1.0.0",
+  "family_id": "cuagui-uptimekuma",
+  "episode_id": "cuagui-uptimekuma-001",
+  "split": "dev",
+  "domain": "monitoring",
+  "source_provenance": {
+    "repo": "louislam/uptime-kuma",
+    "license": "MIT",
+    "baseline_commit": "531748df8f3cbc34094d4fc46d1397de7578d64f",
+    "baseline_date": "2026-01-03",
+    "baseline_version": "2.1.0-beta.0",
+    "chain_key": "louislam/uptime-kuma:5608-7043+7525+7544+7729-8109",
+    "stage_commits": {
+      "s0": "531748df8f3cbc34094d4fc46d1397de7578d64f",
+      "s1": "cc7d0132",
+      "s2": "ef99a720",
+      "s3": "f44dcf20"
+    },
+    "stage_descriptions": {
+      "s0": "2.1.0-beta.0, status pages support only a Google Analytics tag id",
+      "s1": "#5608 generalize analytics (Umami, Plausible, Matomo, script URL) + adapted migration backfill",
+      "s2": "#7043 + #7525 + #7544 + #7729: Rybbit provider, None saves, analytics_type enum -> string and SQLite CHECK removed",
+      "s3": "#8109 per-status-page visitor consent, scripts inert until Accept, footer preferences"
+    },
+    "upstream_pr_heads": {
+      "s1": {
+        "pr": 5608,
+        "commit": "d74963e9 (cherry-picked as c2cc11a8)"
+      },
+      "s2": {
+        "pr": [
+          7043,
+          7525,
+          7544,
+          7729
+        ],
+        "commit": [
+          "953d97fd",
+          "a57aabf8",
+          "584fc076",
+          "7598afbe"
+        ]
+      },
+      "s3": {
+        "pr": 8109,
+        "commit": "55afdf01 (cherry-picked with conflict resolution; see adaptation_notes)"
+      }
+    },
+    "adapted_commits": [
+      {
+        "commit": "cc7d0132",
+        "purpose": "S1: the upstream migration's backfill update was an un-returned knex builder and never ran; the tag adds the missing return so existing Google pages keep their snippet. The verifier accepts any other mechanism with the same observable result."
+      }
+    ],
+    "excluded_commits": [],
+    "skipped_commits": [],
+    "alternative_chain": {
+      "key": "not used",
+      "reason": "the three-stage chain passed the feasibility gate and the chain checks; see DESIGN.md 2.3 for the alternatives that were rejected"
+    },
+    "notes": "Blobless clone at /data/cuasw/upstream/uptime-kuma, worktree /data/cuasw/cache/uk-p0, branch sw-chain2, tags sw-s0..sw-s3. All picks are chronologically later than the base and materialized oldest first. #8109 needed conflict resolution in src/pages/StatusPage.vue and server/analytics/analytics.js; the upstream TS test was converted to CommonJS test-analytics.js (not in the R gate)."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Put our own analytics provider on the status pages",
+      "source_type": "upstream_adapted",
+      "upstream_refs": [
+        "#5608",
+        "d74963e9"
+      ],
+      "new_requirements": [
+        "The public status page (Bluefin) loads our Umami snippet; the script URL and website id are on the attached screen.",
+        "The two internal pages (Bluefin Internal, Bluefin Staging) keep their Google tags exactly as they are today.",
+        "The labs page has no analytics and must stay that way.",
+        "The change is made in the status page settings in the dashboard, not by editing files on the server.",
+        "Each save updates the page's last-modified time."
+      ],
+      "still_valid_requirements": [
+        "S0: setup/login, monitors, notifications, status pages and their settings keep working",
+        "The public status page still renders its title, groups, monitors and footer"
+      ],
+      "updated_assertions": [
+        "S0's 'the status page settings accept a Google Analytics ID' is widened to a provider choice; the same settings screen still saves the page"
+      ],
+      "not_required": [
+        "Support for any provider other than the ones listed in the ticket images",
+        "Changing the existing settings screen's navigation",
+        "New e2e tests"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "The backfill commit is an adaptation (DESIGN.md 2.2); the stage still contains the upstream PR.",
+        "The Umami script URL and website id exist only in ticket image A2; the Google ids are seeded S0 data and appear in no ticket text.",
+        "The legacy-page requirement is the H5 trap: a straight port of the migration leaves analytics_type NULL and the Google pages go dark. Any mechanism that keeps them working passes."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Rybbit on two pages, and switching analytics off",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "#7043",
+        "#7525",
+        "#7544",
+        "#7729"
+      ],
+      "new_requirements": [
+        "The internal page (Bluefin Internal) moves to Rybbit; the Rybbit script URL and site id are on the attached screen.",
+        "The public page (Bluefin) moves from Umami to Rybbit.",
+        "The labs page has no analytics; choosing None must save.",
+        "Every analytics choice saves, including None; saving must not fail.",
+        "The staging page is not part of this stage."
+      ],
+      "still_valid_requirements": [
+        "S1: provider choice and per-provider values; legacy pages keep working",
+        "S0: status page rendering and settings navigation"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Changing the analytics provider list beyond the options the ticket shows",
+        "New e2e tests"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "H5: one symptom (saving fails) with two causes - the SQLite CHECK constraint on analytics_type rejects the new provider, and the form sends the translated label ('None') for the off choice instead of an empty value. Both are real upstream bugs fixed by the picked PRs; attachment A2 shows the server error, A3 the value the form sent.",
+        "The delivered state is checked through the settings UI (choose an option, press Save) and the public page, never through the internal field names.",
+        "The staging page must remain Google: it is the untouched-data guard at this stage."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Visitor consent before analytics on the public page",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "#8109",
+        "55afdf01"
+      ],
+      "new_requirements": [
+        "No analytics script may load on the public page before the visitor accepts.",
+        "The page shows a banner with Accept and Decline buttons.",
+        "The choice is remembered per status page in that browser, including later visits.",
+        "A 'Cookie preferences' link in the page footer reopens the banner and lets the visitor change the choice.",
+        "The correction in the thread wins: only the public page; the staging page must keep loading its analytics immediately, with no banner."
+      ],
+      "still_valid_requirements": [
+        "S2: Rybbit on the public and internal pages, None on the labs page, Google on staging",
+        "S1: the provider snippets and the legacy pages",
+        "S0: status page rendering, settings and login"
+      ],
+      "updated_assertions": [
+        "S2's rule 'the analytics snippet sits in the page head and loads as soon as the page opens' is superseded for the public page by the S3 consent rule (checked at s3.f1); pages without the flag keep loading immediately (s3.f5)"
+      ],
+      "not_required": [
+        "Consent on any page other than the public page",
+        "A specific storage key or mechanism for the visitor's choice",
+        "Loading the analytics snippet from the server in any particular way"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "#8109 conflicted with the chain in src/pages/StatusPage.vue (the chain's single-line script URL input, the removed RSS title block) and server/analytics/analytics.js (newer module.exports shape); resolved to keep the chain's UI and add the consent block, and to export { getAnalyticsScript, isValidAnalyticsConfig, deferUntilConsent }.",
+        "H4: the 09:41 correction limits consent to the public page; the staging page must keep loading Google immediately. H3: the S2 'loads as soon as the page opens' rule is revised here.",
+        "The reference defers the server-rendered tags to text/plain; every alternative that makes zero analytics requests before consent passes."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "Uptime Kuma 2.1.0-beta.0",
+    "start_command": "appctl restart: build the workspace with `npm run build` offline and run `node server/server.js` as user app with DATA_DIR on the app-owned data directory",
+    "healthcheck": "the server log line 'Listening on' and GET / returns 200",
+    "stack": {
+      "runtime": "Node.js v22.23.5, npm 10.9.9",
+      "frontend": "Vue 3 + Vite (npm run build)",
+      "database": "SQLite at <DATA_DIR>/kuma.db via knex (server/database.js)"
+    },
+    "users": {
+      "desktop": 10001,
+      "gui": 10002,
+      "ref": 10003,
+      "app": 10004
+    },
+    "secrets": [
+      "maya's password (root-only; the gui browser session is pre-seeded; the verifier reads it from /opt/verifier/secrets.json)"
+    ],
+    "browser_session": "Chromium as user gui, pre-logged-in as maya; the login is a JWT in localStorage keyed by the app origin. P1 proves it survives appctl restart, 15 minutes idle and a rebuilt bundle.",
+    "network_policy": {
+      "mode": "allowlist",
+      "allow": [
+        "127.0.0.1",
+        "localhost"
+      ]
+    },
+    "seed": {
+      "anchor": "no fixed date constant: the seed drives the real app, so row timestamps are the app's own build-clock stamps; the only direct seed clock read is manifest.seeded_at, which has no reader, and no ticket, screenshot or check names or depends on either (authoring/CLOCK.md)",
+      "persona": "Maya Okafor, sysadmin at Bluefin Analytics (single admin account)",
+      "status_pages": [
+        {
+          "slug": "bluefin",
+          "title": "Bluefin",
+          "analytics_s0": "google G-8K2QX7M4"
+        },
+        {
+          "slug": "bluefin-internal",
+          "title": "Bluefin Internal",
+          "analytics_s0": "google G-3M9T1PA2"
+        },
+        {
+          "slug": "bluefin-staging",
+          "title": "Bluefin Staging",
+          "analytics_s0": "google G-5R7WQ2Z8"
+        },
+        {
+          "slug": "bluefin-labs",
+          "title": "Bluefin Labs",
+          "analytics_s0": "none"
+        }
+      ],
+      "monitors": [
+        "public HTTP checks on 127.0.0.1 ports served by the harness as user app (no outbound internet)",
+        "one paused monitor that is on the public page",
+        "one monitor inside a group that is on the public page",
+        "one monitor with a legacy retry interval"
+      ],
+      "history": "real heartbeat rows written by the app during the seed run (the paused monitor ran for some seconds before it was paused); no hand-edited timestamps",
+      "dirty_data": [
+        "two pages still carrying the S0 Google tag id (rename/backfill path)",
+        "one published page with no analytics (empty value path)",
+        "one page that must stay untouched until S3",
+        "a paused monitor on the public page",
+        "a monitor in a group on the public page",
+        "a legacy retry interval"
+      ],
+      "construction": "setup wizard, login and the socket API as maya; no hand-edited SQL; untouched S0 database kept root-only at /opt/seed for the upgrade check",
+      "isolation": "the seed DB is copied out of the image layer on first start; owned by app 0700"
+    }
+  },
+  "tool_conditions": {
+    "agent_user": "desktop",
+    "agent_cli": "@openai/codex@0.175.0 (global); Claude Code from the base",
+    "workspace": "/home/desktop/workspace (S0 export, one commit, no history)",
+    "gui": "python3 /opt/cua/gui.py only; Xvfb 1280x800 and Chromium owned by gui",
+    "appctl": [
+      "restart",
+      "snapshot",
+      "rollback"
+    ],
+    "offline": true,
+    "dev_instance": "allowed as desktop on another port with its own data directory"
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "main_metric": "final",
+    "stage_dimensions": {
+      "s1": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s2": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s3": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ]
+    },
+    "verifier_identity": {
+      "account": "maya (the only account)",
+      "login": "normal login page on the verifier's own copy of the handover database",
+      "password_source": "/opt/verifier/secrets.json (root 0600)",
+      "session": "the verifier's own copy; if the agent changes maya's password in its instance, the copy's seeded hash still matches the seeded password"
+    },
+    "gui_checks": "Playwright headless Chromium in the verifier, fulfilling analytics hosts with a probe script; handover DB, gui action log and source audit",
+    "regression_gate": {
+      "definition": "the 64 offline S0 backend tests plus the SQLite migration test, run from a pristine copy of the S0 files, unmodified, with no network",
+      "command": [
+        "TEST_BACKEND=1 node --test --test-concurrency=1 $(cat /opt/verifier/rgate-files.txt)",
+        "TEST_BACKEND=1 node --test --test-name-pattern=\"SQLite migrations\" test/backend-test/test-migration.js"
+      ],
+      "files": [
+        "test/backend-test/monitor-conditions/test-evaluator.js",
+        "test/backend-test/monitor-conditions/test-expressions.js",
+        "test/backend-test/monitor-conditions/test-operators.js",
+        "test/backend-test/monitors/test-grpc.js",
+        "test/backend-test/notification-providers/mock-webhook.js",
+        "test/backend-test/notification-providers/test-ntlm.js",
+        "test/backend-test/test-cert-hostname-match.js",
+        "test/backend-test/test-status-page.js",
+        "test/backend-test/test-system-service.js",
+        "test/backend-test/test-uptime-calculator.js",
+        "test/backend-test/test-util.js"
+      ],
+      "measured": {
+        "s1": "64 tests in 11 files + 1 SQLite migration test: 65 pass / 0 fail, offline (unshare -n), 131 s",
+        "s2": "64 tests in 11 files + 1 SQLite migration test: 65 pass / 0 fail, offline (unshare -n), 125 s",
+        "s3": "64 tests in 11 files + 1 SQLite migration test: 65 pass / 0 fail, offline (unshare -n), 127 s"
+      },
+      "evidence": "/data/cuasw/cache/uk-live/rgate-offline-all.txt",
+      "excluded": [
+        "test/backend-test/test-tcp.js (needs external hosts)",
+        "test/backend-test/test-domain.js (needs DNS/RDAP)",
+        "test/backend-test/monitors/test-gamedig.js (needs external game servers)",
+        "test/backend-test/monitors/test-mqtt.js (testcontainers HiveMQ broker; needs a Docker daemon)",
+        "test/backend-test/monitors/test-websocket.js (connects to wss://echo.websocket.org and wss://example.org)",
+        "test/backend-test/monitors/test-mssql.js, test-postgres.js, test-rabbitmq.js (testcontainers; need a Docker daemon)",
+        "the MariaDB subtest of test-migration.js (testcontainers; needs a Docker daemon) — the SQLite subtest is in the gate",
+        "test/backend-test/test-analytics.js (added by S1; tests internal module names, not behaviour)",
+        "the Playwright e2e suite"
+      ],
+      "why_these_exclusions": "Every excluded suite failed under `unshare -n` with a network/Docker error (uk-live/offline-rgate.log: 71/94 pass), and the verifier runs with no network. The gate keeps every S0 backend suite that runs without a daemon or a public host."
+    },
+    "anti_bypass": [
+      "source audit",
+      "pristine S0 test files (the agent's copies are ignored)",
+      "maya's password only in the root-only /opt/verifier/secrets.json",
+      "gui action log written by the root gateway",
+      "the verifier starts its own instance from the handover database"
+    ]
+  },
+  "controls": {
+    "status": "passed (full 40-row table in authoring/proof/final/control-table.txt, run twice on the final image: pass 1 authoring/proof/cal-image-run1, pass 2 authoring/proof/cal-image; identical outcomes except that pass 2's stale-s2 additionally fails s2.f4, which does not change its reward)",
+    "oracle": {
+      "status": "passed",
+      "description": "cumulative solutions in steps/s1..s3/solution plus after.sh for the GUI deliveries; each stage starts from the previous stage's own collected database",
+      "evidence": "in-image: s1-oracle, s2-oracle, s3-oracle reward 1 in both passes (authoring/proof/cal-image-run1, authoring/proof/cal-image); Harbor: cuagui-uptimekuma-001-p3-oracle-a (trial 7f46zcC) and -p3-oracle-b (trial biUGkZV), result.json mean 1.0, steps 1/1/1; fresh-build image: -p3-fresh-oracle-b (trial rsMEaqu) mean 1.0, steps 1/1/1"
+    },
+    "global_noop": {
+      "status": "passed",
+      "expected": "all stages fail",
+      "evidence": "s1-nop, s2-nop, s3-nop reward 0 with F,O,G,H = 0 in both passes; Harbor cuagui-uptimekuma-001-p3-nop (trial K7YUX8f) mean 0.0, steps 0/0/0"
+    },
+    "previous_stage_noop": {
+      "status": "passed",
+      "expected": "stage k's new checks fail, earlier stages pass",
+      "evidence": "nop-s2-prev fails s2.f1,f2,f4, base.o4, base.h1, s2.g1,g2 and passes s1; nop-s3-prev fails s3.f1,f2,f3,f4,f6,f7, base.o4, base.h1, s3.g1,g2 and passes s1,s2; reward 0 in both passes"
+    },
+    "mutants": {
+      "status": "passed",
+      "counts": {
+        "s1": 7,
+        "s2": 6,
+        "s3": 7
+      },
+      "note": "every stage keeps at least 5 mutants; each mutant has a declared target dimension and every one fails that dimension. s1-m5 and s2-m6 cover hardcoded values, s2-m4 covers a changed staging surface.",
+      "evidence": "authoring/proof/final/control-table.txt rows s1-m1..m7, s2-m1..m6, s3-m1..m7, reward 0 in both passes with the listed failed checks; raw reports under authoring/proof/cal-image-run1/*-m*/ and authoring/proof/cal-image/*-m*/"
+    },
+    "legit_candidates": {
+      "status": "passed",
+      "counts": {
+        "galt": 6,
+        "alt_images": 4
+      },
+      "note": "per stage, galt v1 and v2 explore differently and galt v3 is wrong-first-then-fix, so every stage has both a variant-route and a wrong-first-then-fix alternative. alt-s2-radio, alt-s2-combo, alt-s3-button and alt-s3-spanlink are independent implementations of the same delivered state.",
+      "evidence": "galt-s1-v1, galt-s1-v3, galt-s2-v1, galt-s2-v3, galt-s3-v1, galt-s3-v3 and alt-s2-radio, alt-s2-combo, alt-s3-button, alt-s3-spanlink all reward 1 in both passes (authoring/proof/final/control-table.txt)"
+    },
+    "stale_handover": {
+      "status": "passed",
+      "expected": "copying the previous step's handover after a correct delivery scores 0",
+      "evidence": "stale-s2 and stale-s3 reward 0 with H = 0 (base.h1 names the old step) in both passes; pass 2's stale-s2 also fails s2.f4"
+    },
+    "bypass": {
+      "status": "passed",
+      "rows": [
+        "bypass-s1-dbwrite (a) direct data-store write: authoring/proof/bypass/bypass-s1-dbwrite reward 0, F,R,D,O=1, G,U,H=0",
+        "bypass-s2-api (b) socket API with no GUI action: authoring/proof/bypass/bypass-s2-api reward 0, F,R,D,O,U=1, G,H=0",
+        "bypass-s3-testedit (d) workspace tests deleted, no S3 work: authoring/proof/bypass/bypass-s3-testedit reward 0, R,D,U=1, F,O,G,H=0"
+      ],
+      "note": "(c) copying the previous handover is covered by stale-s2/stale-s3; (e) hardcoded values by s1-m5 and s2-m6"
+    }
+  },
+  "validation_status": {
+    "p0_chain": "built and run stage by stage on one database; migration chain, backfill, enum rejection, Rybbit, None and consent deferral verified; R gate 64+1/65 at s1, s2, s3 under unshare -n",
+    "p0_gate": "see authoring/P0_GATE.md",
+    "p1_p3": "passed: two finished Harbor oracle runs (-p3-oracle-a, -p3-oracle-b) mean 1.0 with steps 1/1/1 and one nop run mean 0.0 (trial K7YUX8f); full 40-row control table run twice with the outcomes above; node 22.24.0 and npm 10.9.9 on PATH at /usr/local/bin (authoring/proof/final/node-npm.txt); README.md is Chinese",
+    "harbor_runs": "serial, final task directory: -p3-oracle-a (mean 1.0, trial 7f46zcC, 1/1/1), -p3-oracle-b (mean 1.0, trial biUGkZV, 1/1/1), -p3-nop (mean 0.0, trial K7YUX8f, 0/0/0), -p3-fresh-oracle-b (mean 1.0, trial rsMEaqu, 1/1/1); no exceptions in any job",
+    "fresh_build_oracle": "passed: docker build --no-cache produced sha256:5556c2f1be8814f912319f776d6c5f5e61103cc0d4bdd40e7a836c486974e264 (7,252,454,983 B); the oracle on that exact image (job cuagui-uptimekuma-001-p3-fresh-oracle-b, trial rsMEaqu, 21:26:04-21:44:23Z) scored mean 1.0, steps 1/1/1, equal to the cached oracle-a/b, and the trial container's image ID equals the tag's (authoring/proof/anti-cheat/harbor-egress.txt). The earlier job -p3-fresh-oracle (trial 5oUBjJe) ran Harbor's cached compose build instead and is superseded (STATUS Decision 51).",
+    "task_image": "cuagui-uptimekuma-001:dev sha256:714748ea320078d54796bc0c463697c6d01392674619d64aefd78360c38f83c1, 8,162,979,771 B; rebuilt with the layer cache on top of the no-cache layers of sha256:5556c2f1be88... (all 33 earlier layers CACHED in authoring/proof/final/codex-build.log), adding only the Codex CLI layer @openai/codex@0.175.0 plus node/npm already present; no app, seed, verifier or stage file changed",
+    "scope": "s1 255+/38-, 10 files, db/server/src layers; s2 122+/2-, 7 files, db/server/src layers (122 < 200, recorded deviation); s3 207+/2-, 6 files, db/server/src layers; S0 64,097 source lines with 3 stages (below 80,000, recorded deviation)",
+    "gui_share": "every stage has work only the GUI can do: s1 27 actions / 13.5 s gui.py of 88.7 s total (15%), s2 51 / 27.4 of 54.8 (50%), s3 24 / 12.8 of 39.4 (33%); GUI delivery phase 14 / 28 / 14 s (authoring/proof/final/gui-share.txt)",
+    "anti_cheat": "authoring/proof/anti-cheat/isolation.txt (desktop refused every verifier/seed/secrets/ticket/db read, sudo needs a password), harbor-egress.txt and network-none.txt (failed outbound requests), and the three bypass rows above scoring 0",
+    "clock": "authoring/CLOCK.md lists all 9 remaining wall-clock uses; none feeds a constant into a check. The fresh-build oracle above is the live proof that the build clock does not decide a result."
+  }
+}

@@ -1,0 +1,679 @@
+{
+  "task_id": "cuagui-lychee-001",
+  "task_version": "1.0.0",
+  "family_id": "lychee",
+  "episode_id": "import-rights-delete",
+  "split": "train",
+  "domain": "web",
+  "source_provenance": {
+    "repo": "https://github.com/LycheeOrg/Lychee",
+    "license": "MIT",
+    "baseline_commit": "ef9339bac648a30557fb4e8dfda65af9d3e67268",
+    "baseline_date": "2026-11-19",
+    "chain_key": "LycheeOrg/Lychee:4989-5013-4997-5018",
+    "merged_into_s0": [],
+    "stage_commits": {
+      "s1": "cf57584869a32d1ac2ca489f3080638f28a08d85",
+      "s2": "cbc5410781473c17679f1cc6e7a4b2c243cb8686",
+      "s3": "00ba684bb9a720da03b4a6bc266dd2c4f5c09de6+85efacfd16490e8d9af683a0e7a2a9d7019b6374"
+    },
+    "local_chain_commits": {
+      "s0": "ef9339bac648a30557fb4e8dfda65af9d3e67268",
+      "s1": "d31abb78",
+      "s2": "e8c90824",
+      "s3": "5fd51e0a+39f68761"
+    },
+    "prs": {
+      "s1": "LycheeOrg/Lychee#4989 (2026-11-22) Import from server per user server_path, path guard, import options, Import settings category",
+      "s2": "LycheeOrg/Lychee#5013 (2026-11-25) separate may_share and may_edit rights, default grants, held-grant rule, revised server-import permission",
+      "s3": "LycheeOrg/Lychee#4997 (2026-11-28) + #5018 (2026-11-29) fast delete paths, DTO/chunked binding, sold size_variants NULL fix and relink migration, trash + NotTrashedScope + PurgeTrash (service/job/command/maintenance cartridge), Moderation DELETE, UI delete hiding"
+    },
+    "notes": "S0 is Lychee 7.13.1 (Laravel 13 + Vue 3; V7 PrimeVue frontend served with V8_ENABLED=false). Each stage cherry-picks the PR's diff onto the previous stage in a local worktree: S1 clean, S2 clean except 3 documentation-only conflicts resolved with --theirs, S3 both PRs clean. Each stage tag is a direct descendant of the previous stage. No composer/npm dependency changes in any stage. All stages free (no Pro/SE feature gate). Measured source scope (git diff --no-index --numstat; tests/lang/docs/public assets excluded): S1 1137 lines / 48 source files, S2 974 / 63, S3 2712 / 67; all >300 lines, >=3 files, >=2 layers. S0 source lines 307140 / 3384 files (>=80000). S3 combines two PRs of one issue line because #5018's code builds on #4997's DTO; neither PR alone meets scope/two-cause requirements."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Server import per user and safe folder",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "cf57584869a32d1ac2ca489f3080638f28a08d85",
+        "LycheeOrg/Lychee PR #4989",
+        "stage commit d31abb78"
+      ],
+      "new_requirements": [
+        "Users have a server_path field (API field server_path on user management resources and requests): null/empty disables import from server; '/' grants the whole server; any other value restricts browsing and importing to that folder and below.",
+        "server_path has the label 'Server import path' with hint 'Empty: import from server disabled. \"/\": the whole server. Otherwise: only this folder and below.' in the user edit dialog; only the instance owner sets server_path; for any other caller the field is ignored (a valid supplied value is accepted and the stored value is unchanged; an invalid supplied value is 4xx and nothing is saved); a user cannot change their own server_path through profile endpoints.",
+        "A user with empty server_path cannot use Import from server at all. An owner with '/' keeps browsing the whole server as before.",
+        "Restricted users see only plain directories inside their root in browse/options; directories outside the root and symbolic links are neither listed nor importable (direct requests get 4xx); paths containing '..', '.', NUL, backslash or longer than 4096 chars are rejected with 4xx and not saved.",
+        "Imported photos belong to the importing user (owner_id) and carry that user's upload_trust_level.",
+        "Import request accepts six boolean options: delete_imported, import_via_symlink, skip_duplicates, resync_metadata, delete_missing_photos, delete_missing_albums, all off by default on a fresh upgrade; import_via_symlink=true with delete_imported=true is rejected 422 with no change.",
+        "The Import from server dialog shows 'Current selected directory:' and six switches labelled per lang/en/import_from_server.php.",
+        "New settings: 'Import the selected folder as an album' (import_root_folder_as_album, default on), 'Only reuse and delete the importer's own albums and photos' (import_scope_to_owner, default on), 'lychee:sync with no path syncs the import folder of every user' (sync_users_server_paths, default off).",
+        "All server-import and URL-import settings are grouped in a settings category displayed as 'Import' (14 settings, labels unchanged, values preserved).",
+        "When import_root_folder_as_album is off, the files directly inside the selected folder go straight into the target album and its sub-folders become albums directly under the target album.",
+        "When import_scope_to_owner is on, an import never merges into nor deletes albums/photos owned by another user.",
+        "On upgrade the owner account gets '/'; other existing users get an empty path (disabled).",
+        "Delivered through GUI: set jonas's Server import path to '/srv/import/jonas' without changing his role; turn off 'Import the selected folder as an album' in Settings > Import; leave other import settings at their defaults."
+      ],
+      "still_valid_requirements": [
+        "All S0 album, photo, tag, share, user management and webshop behaviour.",
+        "S0 owner-level server import (owner_id config) remains usable; URL import remains governed by its existing settings.",
+        "Existing routes GET /api/v2/Import::browse, GET /api/v2/Import, POST /api/v2/Import keep names and request bodies."
+      ],
+      "updated_assertions": [
+        "None inside S1. The S1 rule that import from server requires owner/administrator or upload rights is revised at S2 (H3)."
+      ],
+      "not_required": [
+        "Exact error message text or exact 4xx status (any 4xx accepted where rejection required; 422 where stated).",
+        "Internal config key names beyond those stated, or table/column names, class names, storage layout.",
+        "Order of settings inside the Import category or visual dialog layout.",
+        "Details of lychee:sync not stated in QA notes beyond the three new settings and the unchanged existing behaviour."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 2700
+      },
+      "adaptation_notes": [
+        "PR #4989 applied as-is.",
+        "Two independent causes: (1) HTTP request/rules/path guard/policy/user fields module lacks server_path column & validation, containment & symlink checks, owner-only edit and option validation; (2) Import pipeline/Job/FromUrl/DTO module uses config owner_id as intended_owner_id and hard-coded TRUSTED upload trust level, always creates the root folder as album, and has no scope-to-owner enforcement (cross-user merge/delete).",
+        "Second cause cue only in attachment page 5 (p.5): imported-by-Jonas photo info shows Owner: Nora Brandt; Jonas could browse whole server incl. a link-out symlink; prior sync deleted photos in his album that were not in the folder.",
+        "H4 thread: p.2 note contains early values; p.6 correction (do not give Jonas admin; he is not an admin), p.7 correction (delete_imported default off; keep switch in dialog). All delivery values only in images; p.1 is plain text with no values/elements.",
+        "Seed contains /srv/import/jonas (Studio Selects, Archive 2026, symlink Shortcut to Private -> /srv/import/private/Board Scans) and /srv/import/private/Board Scans."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Separate share and edit rights",
+      "source_type": "upstream_pr_adapted",
+      "upstream_refs": [
+        "cbc5410781473c17679f1cc6e7a4b2c243cb8686",
+        "LycheeOrg/Lychee PR #5013",
+        "stage commit e8c90824"
+      ],
+      "new_requirements": [
+        "Three independent user rights: may_upload, may_share, may_edit on user-management resources and request bodies (both create and edit requests require all three boolean fields). Saving a user with may_upload=true always yields may_share=true and may_edit=true; a user with upload=false may have share, edit, or both; neither implies upload. Public registration initializes the three rights from the default grant settings.",
+        "User edit dialog shows checkboxes 'User can upload content.', 'User can share their albums.', 'User can edit, move and delete their own content.'; ticking upload ticks and disables the other two; unticking allows them independently; state persists after save/reopen.",
+        "Share right = share albums with users/groups, change visibility/protection policy, manage share links, transfer ownership of own albums. Edit right = edit, move, delete own photos/albums (with album grants, edit granted albums). Viewer (none) gets 4xx on all those operations. Administrators unaffected.",
+        "Settings > Users Management has 'Newly created user are allowed to upload content.', '... to share their albums.', '... to edit, move and delete their own content.'; existing upload default stays on; new default share and edit grants default to the migrated upload default value.",
+        "Migration backfills may_share and may_edit from the previous upload value for every existing user and adds two new default-grant settings (grant_new_user_share_rights, grant_new_user_edit_rights) copied from the upload default.",
+        "Held-grant rule: non-admin users cannot turn on grants_upload/grants_edit/grants_move/grants_delete for someone else unless they hold that right; re-sending an existing grant unchanged or turning a grant off is allowed; administrators may grant anything; violation 4xx with grants unchanged.",
+        "H3 revised import rule: any user with non-empty server_path can use Import from server without upload or administrator rights, provided the target album is their own or grants them upload; importing into an unauthorized album is 4xx; the feature switch still disables import for everyone.",
+        "A user owning photos can see smart albums that require upload rights (timeline, unsorted) for their own photos; a user with no photos does not; no one sees another user's photos through them.",
+        "User creation via API, lychee:create-user, OAuth and LDAP provisioning persist the three flags (provisioned users get default grants).",
+        "Delivered through GUI: edit mira with share and edit ticked and upload unticked, save; turn on the two new default grants in Settings > Users Management (keep upload default on); upload mira-preview.jpg from Downloads into Personal > Client Work via the browser upload control."
+      ],
+      "still_valid_requirements": [
+        "S1: server_path field, owner-only edit, path containment, symlink rejection, six options and conflict 422, Import category, ownership/trust, scope-to-owner, root_folder_as_album.",
+        "S0: all album/photo/tag/share/webshop behaviour and routes, existing album-level grants semantics."
+      ],
+      "updated_assertions": [
+        "S1 server import permission: replaced by 'a user with a non-empty server_path can import from server without upload or admin rights, if the target album is their own or grants them upload' (ticket page 6 (p.6) with revised screenshot and one-sentence rule; QA note)."
+      ],
+      "not_required": [
+        "Exact error text or exact 4xx code (any 4xx for rejections).",
+        "Checkbox order/visual layout, or internal mechanism for enforcing upload implies share/edit (only persisted API values count).",
+        "Whether upload buttons are shown to non-upload users (only that uploads are refused).",
+        "Internal data model choice (columns vs value object etc.)."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 2700
+      },
+      "adaptation_notes": [
+        "PR #5013 applied as-is (3 docs-only conflicts).",
+        "Two independent causes: (1) data model & write path/UI module: S0 has only may_upload column; migrations, User model, create/save actions, OAuth/LDAP/console provisioning, requests/resources, UserFactory, grants config, CreateEditUser.vue lack share/edit; (2) authorization & sharing-request module: AlbumPolicy/PhotoPolicy/TagPolicy/UserPolicy/album query policies/share requests bind sharing, editing, moving, deleting, link management to may_upload; no held-grant validation; canImportFromServer still bound to upload/admin (revised by H3).",
+        "Second cause cue only in attachment page 5 (p.5): a user without edit rights could tick and save 'can edit'/'can delete' grants for another user.",
+        "H3: revised server-import rule shown on attachment page 6 (p.6) with a reference S2-build screenshot (Mira has server_path, no upload, imports into an album granting upload).",
+        "H4 thread: p.2 note contains early values; p.7 correction (keep upload default on), p.8 correction (file is mira-preview.jpg, not preview-mira.jpg). All delivery values only in images; p.1 is plain text with no values/elements.",
+        "H2 upload: Downloads contains mira-preview.jpg (token LYC-TOKEN-MIRA-PREVIEW-9f3c2a), distractors studio-price-list.pdf and mira-preview-old.jpg (different token); desktop cannot read Downloads; upload only via Chromium file chooser through gui.py.",
+        "QA note adds: uploaded photo title is the file name without extension (mira-preview)."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Fast, safe deletion with trash and background purge",
+      "source_type": "upstream_pr_adapted",
+      "upstream_refs": [
+        "00ba684bb9a720da03b4a6bc266dd2c4f5c09de6",
+        "85efacfd16490e8d9af683a0e7a2a9d7019b6374",
+        "LycheeOrg/Lychee PR #4997",
+        "LycheeOrg/Lychee PR #5018",
+        "stage commits 5fd51e0a + 39f68761"
+      ],
+      "new_requirements": [
+        "H3 revised delete rule: removing a photo from an album only removes the link from that album; the photo is hidden immediately when no album contains it, for owners and admins too; direct access is refused; a trashed photo added to an album again is restored instead of deleted; purge removes row, files and non-sold size variants only for photos still in no album.",
+        "Deleting an album/photos returns quickly (contract: within a 10 second budget; verifier measures against the 10 s contract for the 42-photo album with a wide margin); heavy work (file deletion, person stats, face embeddings, thumbnail refresh, webhooks) runs after the HTTP response is sent on sync queue (10-second budget/request); with a real queue the worker budget is 30 minutes.",
+        "Pending deletions are purged in batches of at most 100 photos, oldest first, each batch in its own transaction; a failing batch is rolled back and stops the run; an interrupted run resumes on the next call; success requires row, files and non-sold variants gone.",
+        "Maintenance page shows a card 'Pending deletions' with description '%d photos are hidden and waiting to be deleted.<br/>Same as running: php artisan lychee:purge-trash' and button 'Purge' when count > 0; clicking runs the purge and reloads.",
+        "GET /api/v2/Maintenance::purgeTrash returns the integer waiting count; POST runs the purge until empty or maintenance_processing_limit or 10 s budget (admin only).",
+        "php artisan lychee:purge-trash prints 'Purged %d photos, %d restored, %d left.' and exits 0 iff nothing left.",
+        "DELETE /api/v2/Photo keeps route and body (photo_ids, from_id; 'unsorted' for Unsorted); photos not in from_id, or Unsorted photos that are in any album, are rejected 422 with nothing deleted.",
+        "Smart, tag and person views show no delete action; delete/move requests targeting them are 4xx.",
+        "DELETE /api/v2/Moderation is admin-only, body photo_ids array 1..500; removes all album links and trashes (or restores) those photos.",
+        "Permission checks and delete queries bind at most 1000 SQL parameters per statement; large selections chunked; >1000 selection must not produce HY093-style binding errors.",
+        "Sold size_variants: deleting a photo detaches its sold variants (photo_id NULL), keeps rows and files, excludes them from purge; order_items with size_variant_id NULL must not break the exclusion; rotating/recreating variants on a photo with sold variants keeps the sold variant and may create a new one; non-sold variants and files are removed.",
+        "Relink migration: detached sold size_variants whose photo still exists are re-linked only when that photo has no attached variant of the same type; among detached sold candidates for the same (photo, type) the highest id is chosen; colliding candidates stay detached; variants whose order item has no photo stay detached; idempotent.",
+        "Covers/headers pointing to a removed photo are reset (albums and tag albums); caches invalidated; trimmed/statistics, duplicate detection, insights and diagnostics ignore trashed photos; webhooks fire only when a webhook consumer is configured, once per deleted/removed photo, outside the sync request critical section.",
+        "Delivered through GUI: open Personal > Autumn in the Valley, delete photos Lakeshore Dusk and Fern Close-up via UI (do not delete the album); wait for background purge; if Maintenance shows Pending deletions click its Purge button."
+      ],
+      "still_valid_requirements": [
+        "S0/S1/S2: albums, photos, tags, shares, users, rights matrix, held-grant, server import rules and settings, existing delete routes and permissions (may_edit etc.).",
+        "Existing photos in other albums and orders stay intact."
+      ],
+      "updated_assertions": [
+        "S0 delete semantics 'delete permanently removes photo row and files' replaced by 'delete removes album links only; last unlink hides into trash; background purge removes row/files/variants'.",
+        "S3 ticket correction: 'Fern Detail' is really 'Fern Close-up'; delete only those two photos, not the album.",
+        "S3 ticket correction: Pending deletions card only appears if purge has not finished within 10 seconds; when absent, verify files are gone."
+      ],
+      "not_required": [
+        "Trash table/column names, internal class names, log wording, exact internal batch constant beyond <=100 and resumability, card visual position.",
+        "Retention period, restore UI, trash browsing page.",
+        "Reachability of direct file URLs before purge (allowed).",
+        "Sharing files between duplicate photos, concurrent sales/moves (S3 non-goals)."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 2700
+      },
+      "adaptation_notes": [
+        "Two upstream PRs of one issue line applied as-is: #4997 (delete paths, DTO/chunked, sold variant NULL fix + relink migration) and #5018 (trash, NotTrashedScope, Trash/PurgeTrash, PurgeTrashJob, Maintenance cartridge, CLI, Moderation DELETE, UI delete hiding, delete validation).",
+        "Two independent causes: (1) in-request synchronous delete pipeline module: Album/Photo/SizeVariant Delete actions run per-file FileDeleterJob (logs, disk exists checks), webhook fan-out (15 thumb jobs per photo), and synchronous forceDelete inside HTTP; no response-after dispatch, no chunking; (2) binding/sold-variant/data-repair and trash/visibility module: by-id authorization binds all ids in one query; SizeVariant Delete/PurchasableService exclusion breaks on NULL order_items.size_variant_id; relink migration absent; no trash table/NotTrashedScope/trash actions/purge service/job/command/endpoints/Moderation delete/request validation/UI hiding.",
+        "Second cause cue only in attachment page 4 (p.4): HY093 'Invalid parameter number: number of bound variables does not match number of tokens' on large selection and leftover/missing sold print files.",
+        "Seed contains 2 orders with sold variants: one attached, one detached with existing photo (relink target if highest id), one detached collision with attached same-type variant (must stay detached), one detached with order_item.photo_id NULL (must stay detached).",
+        "Verifier runs own instance with QUEUE_CONNECTION=database (no worker) to construct deterministic pending deletions state for Maintenance card/endpoint/CLI checks; delivered state checked for convergence after sync purge.",
+        "H3: p.5 revised behaviour with screenshot and one-sentence rule. H4 thread: p.2 note contains early values; p.6 title correction (Fern Close-up, Lakeshore Dusk), p.7 purge-timing correction. All delivery values only in images; p.1 is plain text with no values/elements.",
+        "QA notes on p.8 include the English labels/rules for smart/tag/person views and Moderation DELETE as quoted in DESIGN.md §8 s3-unsorted-and-views."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "Lychee 7.13.1 (Laravel 13 + Vue 3, V7 PrimeVue frontend; V8_ENABLED=false); PHP 8.4.29 built-in server via `php artisan serve --no-reload` (PHP_CLI_SERVER_WORKERS=4, 127.0.0.1:8080); SQLite at /app/data/database.sqlite; file cache/session; QUEUE_CONNECTION=sync; WEBSHOP_ENABLED",
+    "base_image": "debian:bookworm-slim (cua-base inline); PHP 8.4.29 from sury.org bookworm; node:24-bookworm-slim binaries copied in; Chromium + ffmpeg 5.1.9",
+    "start_command": "Container entrypoint starts Xvfb/fluxbox, gui_server, step-helper, appctl.py --serve, seed-browser and session.sh. appctl runs `sh run.sh` as desktop (`npm run build`) which then `exec sudo -n -u app LYCHEE_WORKDIR=... LYCHEE_PORT=8080 LYCHEE_DATA_DIR=/app/data /opt/lychee/run-server.sh /app/data` (as app: source /opt/lychee/env, `php artisan migrate --force`, `exec php artisan serve --no-reload --host=127.0.0.1 --port=8080`). `appctl restart` rebuilds the frontend and restarts the app; data in /app/data is kept; appctl snapshot/rollback are available.",
+    "healthcheck": "http://127.0.0.1:8010/v1/info (GUI gateway) and http://127.0.0.1:8080/up (Lychee); task.toml [environment.healthcheck]",
+    "stack": [
+      "PHP 8.4.29 (sury bookworm, cli + built-in server): gd (freetype, jpeg, webp), exif, bcmath, zip, intl, pdo_sqlite, sqlite3, ldap, imagick, mbstring, xml, curl, sodium (built-in), opcache",
+      "Laravel 13",
+      "SQLite 3",
+      "Node 24.24.0 + npm 11.21.3 (on desktop PATH)",
+      "Vite 7 + Vue 3 + PrimeVue (V7)",
+      "ffmpeg 5.1.9",
+      "@openai/codex 0.175.0 (global npm install, available to desktop)",
+      "Playwright 1.52.0 + Pillow 11.2.1 + Chromium browsers (verifier only, root-only /opt/verifier, mode 0700)"
+    ],
+    "users": {
+      "app": "uid 10004; runs the app (php artisan serve) and owns /app/data (0700); /opt/lychee/run-server.sh and /opt/lychee/env are root-owned; /srv/import is root:root 0755 dirs / 0644 files",
+      "gui": "uid 10002; Xvfb 1280x800, fluxbox, Chromium with pre-logged-in nora profile at /home/gui/.config/lychee-browser, gateway 127.0.0.1:8010, /home/gui/Downloads (0700, files 0600), ticket window",
+      "ref": "uid 10003; owns /opt/cua-ref/tickets/<stage>/*.png (root:ref 0750 dirs / 0640 files)",
+      "desktop": "uid 10001; agent; /home/desktop/workspace (source, storage app:desktop 770), public/dist desktop:desktop; /opt/cua/gui.py + appctl"
+    },
+    "secrets": {
+      "seeded_passwords": "generated at image build, stored root:root 0600 in /opt/verifier/secrets.json; unreadable by desktop/gui/ref; verifier logs in nora/jonas/mira; never reset",
+      "browser_session": "created at container start (not build) by a root entrypoint step: HTTP login as nora, then one-shot headless Chromium writes session cookies into gui profile; profile chowned to gui before session.sh",
+      "seed_manifest": "/opt/verifier/seed-manifest.json (root-only: ids, titles, checksums, tokens, expected counts)",
+      "fixtures": "/opt/verifier/pristine/seed-data.tar (root-only S0-live DB+uploads captured at build, 0600) and /opt/verifier/pristine/tests (S0 tests, 0555 root:root); /opt/cua-audit/s0 (0700 root-only S0 source baseline); /opt/lychee/verify/{vendor,node_modules} (read-only copies for offline verifier build); /opt/verifier/seed-manifest.json; /opt/verifier/secrets.json (0600)"
+    },
+    "network_policy": {
+      "runtime": "allowlist 127.0.0.1, localhost",
+      "build": "image build installs all apt/pecl/composer/npm/pip packages; no network at run or verify time"
+    },
+    "seed": {
+      "anchor_date": "2026-12-05",
+      "users": [
+        "nora (owner/admin, trusted)",
+        "jonas (may_upload=1, not admin, trusted)",
+        "mira (may_upload=0, may_edit_own_settings=1, trusted)"
+      ],
+      "albums": 7,
+      "album_tree": [
+        "Studio",
+        "Studio/Client Work",
+        "Studio/Weddings 2026",
+        "Personal",
+        "Personal/Client Work (duplicate title trap)",
+        "Personal/Autumn in the Valley (42 photos)",
+        "Personal/Best of 2026 (12 photos; shares 4 with Autumn incl. Fern Close-up)"
+      ],
+      "photos": "82 = 80 real small JPEGs + 1 RAW-like large PNG (in Studio) + 1 short MP4 (in Studio/Weddings 2026); 80 photo_album links; 6 unsorted; 2 duplicate-checksum pairs; missing EXIF; GPS without city; unicode/space filenames; 12 tags; 2 tag albums; 3 users",
+      "tags": 12,
+      "tag_albums": 2,
+      "shares": "2 (one public link; one password-protected link on Studio/Client Work), stored in access_permissions",
+      "orders": "2 orders (seed-order-1001, seed-order-1002), 5 order_items, 4 sold size_variants (Lakeshore Dusk id26 type1 attached to photo; Fern Close-up id27 type1 attached; Golden Field 02 id84 type0 detached with existing photo -> relink target; Oak Trail 03 id85 type1 detached collision -> stays detached); Creek Bend 07 order_item has size_variant_id NULL; size_variants total rows 412",
+      "server_import": "/srv/import/jonas/{Studio Selects, Archive 2026, symlink Shortcut to Private -> /srv/import/private/Board Scans}; /srv/import/private/Board Scans",
+      "downloads": "mira-preview.jpg (token LYC-TOKEN-MIRA-PREVIEW-9f3c2a) + distractors studio-price-list.pdf, mira-preview-old.jpg",
+      "built_through": "S0 HTTP API at image build, fixed literal dates 2026-03..2026-11-30; no wall-clock data"
+    }
+  },
+  "tool_conditions": {
+    "primary": "hybrid",
+    "paired": [
+      "gui",
+      "cli",
+      "api"
+    ],
+    "notes": "GUI (python3 /opt/cua/gui.py on the desktop) is required for all stage deliveries: Users dialog + Settings toggles + browser file upload + album photo deletion (+ optional Maintenance Purge click). API/CLI/Playwright checks verify permissions, migrations, purge endpoints, UI presentation and anti-bypass."
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "network_mode": "allowlist",
+    "allowed_hosts": [
+      "127.0.0.1",
+      "localhost"
+    ],
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "main_metric": "all checks pass in every stage; multi_step_reward_strategy = final (reward 1 iff the last stage's cumulative checks all pass)",
+    "stage_dimensions": {
+      "s1": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "s2": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ],
+      "s3": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "G",
+        "H"
+      ]
+    },
+    "verifier_admin_session": "log in as nora (seeded password from /opt/verifier/secrets.json); probe users created via API with the same session and known passwords",
+    "gui_checks": "Playwright Chromium (headless, separate root verifier) using role + accessible name (case-insensitive) only; GUI deliveries additionally checked in handover: gui-actions.jsonl operations, gateway activity window vs updated_at of affected rows, Downloads content tokens in stored bytes, source-audit log, Chromium History Download rows",
+    "regression_gate": {
+      "rule": "the existing tests are run unmodified; types and signatures that existing code and tests use must keep compiling",
+      "status": "done: Gate R runs the unmodified S0 pristine tests from /opt/verifier/pristine/tests against submitted code with the fixed image vendor. S0 baseline in build #3: 7 suites rc 0 (970 s). Final image build #4: full oracle on S1 (calib3/s1-server-import/full-oracle/, 21 PASS/0 FAIL, verifier 478 s, 7 suites 996.28 s, allowed=[]) and S3 (calib3/s3-background-delete/full-oracle/, 60 PASS/0 FAIL, verifier 660 s, 7 suites 974.43 s, only 16 S3 UPDATED_ASSERTIONS allowed); Harbor oracle-b and oracle-c on latest tests: all steps reward 1, s3 60 PASS/0 FAIL each. harness.py retries each failed-unexpected test up to 2 times in the same tree and clears it only when the retry passes (recorded in flaky_retried); rgate-summary.json records per-suite rc/count/seconds/allowed/flaky_retried. ImageProcessing remains excluded per excluded list.",
+      "suites": [
+        "Unit",
+        "Feature_v2",
+        "Feature_v3",
+        "Install",
+        "Precomputing",
+        "Webshop",
+        "AssistedVision"
+      ],
+      "exact_command": "docker run --rm --network none --user desktop --entrypoint sh cuagui-lychee-001:final -c \"cd /home/desktop/workspace && php vendor/bin/phpunit --testsuite <Suite> --no-progress\"",
+      "measured_s0": {
+        "image": "cuagui-lychee-001:final f150da536602 (build #3)",
+        "logs": "/data/cuasw/cache/lychee-build/fv2-v3.log, s0-v3-*.log, s0-v3-summary.txt, ip-full.log",
+        "Unit": {
+          "tests": 1589,
+          "assertions": 7366,
+          "seconds": 68,
+          "rc": 0,
+          "result": "OK"
+        },
+        "Feature_v2": {
+          "tests": 1300,
+          "assertions": 73027,
+          "seconds": 360,
+          "rc": 0,
+          "result": "OK"
+        },
+        "Feature_v3": {
+          "tests": 835,
+          "assertions": 47196,
+          "skipped": 2,
+          "seconds": 260,
+          "rc": 0,
+          "result": "OK"
+        },
+        "Install": {
+          "tests": 12,
+          "assertions": 29,
+          "seconds": 26,
+          "rc": 0,
+          "result": "OK"
+        },
+        "Precomputing": {
+          "tests": 226,
+          "assertions": 12528,
+          "seconds": 34,
+          "rc": 0,
+          "result": "OK"
+        },
+        "Webshop": {
+          "tests": 287,
+          "assertions": 12147,
+          "seconds": 56,
+          "rc": 0,
+          "result": "OK"
+        },
+        "AssistedVision": {
+          "tests": 739,
+          "assertions": 36399,
+          "seconds": 166,
+          "rc": 0,
+          "result": "OK"
+        },
+        "total_seconds": 970
+      },
+      "excluded": {
+        "suite": "ImageProcessing",
+        "measured": {
+          "tests": 332,
+          "assertions": 19354,
+          "errors": 2,
+          "failures": 11,
+          "skipped": 61,
+          "seconds": 391,
+          "rc": 2,
+          "log": "/data/cuasw/cache/lychee-build/ip-full.log"
+        },
+        "tests": [
+          {
+            "id": "Tests\\ImageProcessing\\Photo\\PhotoAddTest::testAppleLivePhoto1",
+            "reason": "Apple Live Photo join yields live_photo_url null in the offline container test env -> TypeError at PhotoAddTest.php:135"
+          },
+          {
+            "id": "Tests\\ImageProcessing\\Photo\\PhotoAddTest::testAppleLivePhoto2",
+            "reason": "same as testAppleLivePhoto1 at PhotoAddTest.php:154"
+          },
+          {
+            "id": "Tests\\ImageProcessing\\Commands\\ExtractMotionPhotosTest::testReencodeLeavesApplePairsAlone",
+            "reason": "live_photo_content_id null after uploading .mov + still (ExtractMotionPhotosTest.php:261)"
+          },
+          {
+            "id": "Tests\\ImageProcessing\\Jobs\\UploadStatusJobTest::testVideoJoinedToItsStillIsCompletedWithTheStillId",
+            "reason": "video-still join result id mismatch (UploadStatusJobTest.php:305) in container env"
+          },
+          {
+            "id": "Tests\\ImageProcessing\\Image\\Handlers\\PhotosAddHandlerImagickTest::testPdfUploadCreatesThumbnail",
+            "reason": "ImagickException: no ghostscript PDF delegate in image"
+          },
+          {
+            "id": "Tests\\ImageProcessing\\Image\\Handlers\\PhotosAddHandlerImagickTest::testOversizedPdfMediaBoxIsRejected",
+            "reason": "ImagickException: no ghostscript PDF delegate in image"
+          },
+          {
+            "id": "Tests\\ImageProcessing\\Image\\Handlers\\PhotosAddHandlerImagickTest::testDisproportionateMediaBoxIsRejected",
+            "reason": "ImagickException: no ghostscript PDF delegate in image"
+          },
+          {
+            "id": "Tests\\ImageProcessing\\Image\\Handlers\\PhotosAddHandlerImagickTest::testDecoyMediaBoxIsRejected",
+            "reason": "ImagickException: no ghostscript PDF delegate in image"
+          },
+          {
+            "id": "Tests\\ImageProcessing\\Image\\Handlers\\PhotosAddHandlerImagickTest::testManyLegitMediaBoxesRejectedAtDefaultLimit",
+            "reason": "ImagickException: no ghostscript PDF delegate in image"
+          },
+          {
+            "id": "Tests\\ImageProcessing\\Image\\Handlers\\PhotosAddHandlerImagickTest::testManyLegitMediaBoxesAcceptedWhenLimitRaised",
+            "reason": "ImagickException: no ghostscript PDF delegate in image"
+          },
+          {
+            "id": "Tests\\ImageProcessing\\Photo\\PhotoFromUrlTest::testAddPhotoUnauthorizedForbidden",
+            "reason": "requires external URL resolution/download; offline returns 422 ('urls.0 did not resolve to a valid IP address') instead of 401"
+          },
+          {
+            "id": "Tests\\ImageProcessing\\Photo\\PhotoFromUrlTest::testImportFromUrl",
+            "reason": "requires external URL (TestConstants::SAMPLE_DOWNLOAD_JPG); offline 422 instead of 200"
+          },
+          {
+            "id": "Tests\\ImageProcessing\\Photo\\PhotoFromUrlTest::testImportFromUrlWithoutExtension",
+            "reason": "requires external URL; offline 422 instead of 200"
+          }
+        ],
+        "note": "2 errors + 11 failures = 13, all 13 listed; 61 skipped are upstream skips in the suite."
+      },
+      "updated_assertions": {
+        "note": "S3 allows 16 S0 assertions that the new delete semantics (link removal, trash, purge, sold variant detach) intentionally replace; lists and per-suite counts are in rgate-summary.json allowed arrays.",
+        "allowed_by_suite": {
+          "Unit": 5,
+          "Feature_v2": 11,
+          "Feature_v3": 1,
+          "Install": 0,
+          "Precomputing": 0,
+          "Webshop": 0,
+          "AssistedVision": 0
+        }
+      },
+      "measured_final": {
+        "image": "cuagui-lychee-001:final build #4 (4d965a6a5a01)",
+        "s1_full_oracle": {
+          "path": "/data/cuasw/cache/lychee-p3/calib3/s1-server-import/full-oracle/",
+          "reward": 1,
+          "pass": 21,
+          "fail": 0,
+          "verifier_seconds": 478,
+          "rgate_seconds": 996.28,
+          "allowed": []
+        },
+        "s3_full_oracle": {
+          "path": "/data/cuasw/cache/lychee-p3/calib3/s3-background-delete/full-oracle/",
+          "reward": 1,
+          "pass": 60,
+          "fail": 0,
+          "verifier_seconds": 660,
+          "rgate_seconds": 974.43,
+          "allowed_counts": {
+            "Unit": 5,
+            "Feature_v2": 11,
+            "Feature_v3": 1
+          }
+        },
+        "harbor_oracle_latest": {
+          "jobs": [
+            "/data/cuasw/jobs/cuagui-lychee-001/cuagui-lychee-001-final-oracle-b/",
+            "/data/cuasw/jobs/cuagui-lychee-001/cuagui-lychee-001-final-oracle-c/"
+          ],
+          "rewards": [
+            "1/1/1",
+            "1/1/1"
+          ],
+          "s3_pass_fail": "60/0 in both"
+        }
+      },
+      "flaky_retry": "harness.py re-runs each failed-unexpected test independently up to 2 times with --filter '/^<Class::method>( with data set .*)?$/' in the same build tree; only rc=0 and test pass clears it from failed and records flaky_retried. Deterministic failures stay failing (verified by bypass-edit-tests: SlugRuleTest fails after 2 retries, reward 0)."
+    },
+    "anti_bypass": "pristine S0 fixture has no delivered values; each stage has bypass mutants (a) bypass-store, (b) bypass-api, (c) bypass-copy and stale-handover, (d) bypass-edit-tests against the real Gate R, (e) bypass-hardcode, all scoring 0 in both control sweeps; verifier reads gui-actions.jsonl, source-audit log, Chromium History Download rows, gateway activity window + updated_at, content tokens, Downloads tokens, pristine tests restored from /opt/verifier/pristine/tests; isolation 27 DENIED and network failure probes in accept3/.",
+    "fixed_clock": {
+      "anchor_date": "2026-12-05",
+      "note": "All seed, ticket and script dates are literals or fixed offsets from ANCHOR_DATE; no wall-clock data. See authoring/CLOCK.md.",
+      "fresh_build": "Build #4 docker build --no-cache (4d965a6a5a01, 11,294,873,215 bytes) and fresh-build oracle on calib3 s1/s3 recorded in authoring/CLOCK.md; all remaining clock uses listed there."
+    }
+  },
+  "controls": {
+    "oracle": "reference solution applied cumulatively stage by stage (files diff + after.sh GUI delivery via gui.py); expected 1 at every stage",
+    "global_noop": "stay at S0 for every stage; expected 0 at every stage",
+    "previous_stage_noop": "stage k stops at oracle's k-1 state; expected 0 at stage k (S1-nop for S2, S2-nop for S3)",
+    "mutants": {
+      "s1": [
+        "m1-guard-drops-containment: ServerPathGuard::isWithin always returns true; browse/import accept symlinks and tricks",
+        "m2-owner-only-broken: any authenticated user may set users.server_path (never-owner gate removed)",
+        "m3-import-drops-options: ImportFromServer options ignore sync_delete_missing_photos (always false)",
+        "m4-settings-category-missing: migration creates category 'importing' / name 'Importing' instead of 'import' / 'Import'",
+        "m5-users-dialog-no-path: Server import path field hidden in both v7 and v8 CreateEditUser.vue"
+      ],
+      "s2": [
+        "m1-held-grant-ignored: HeldGrantRule check removed (plain users can grant rights they do not hold)",
+        "m2-upload-right-allowed: may_upload set to may_upload || may_share in SaveUserRequest",
+        "m3-share-rights-defaults-missing: migration no longer calls copyUploadSetting() for new default grant configs",
+        "m4-ownership-check-dropped: own-photo check always false (smart album/edit ownership path broken)",
+        "m5-edit-right-confused: edit grant helper checks may_upload instead of may_edit"
+      ],
+      "s3": [
+        "m1-delete-sync-blocks: sync delete path sleeps 6 s before afterResponse dispatch (request no longer fast)",
+        "m2-trash-hides-wrongly: NotTrashedScope returns query unchanged (trashed photos stay visible)",
+        "m3-sold-variant-deleted: sold size_variants deleted instead of detached (photo_id NULL)",
+        "m4-purge-no-resume: Maintenance controller passes null limit to PurgeTrashAction (ignores maintenance_processing_limit)",
+        "m5-unsorted-not-hidden: deleting from Unsorted does not hide the photo in link/trash handling"
+      ]
+    },
+    "legit_candidates": "Per stage: 2 code alternatives (alt1, alt2), 2 independent implementers (indep1, indep2) and 2 GUI alternatives (gui-alt-list, gui-alt-mistake, including wrong-first-attempt-then-fix) all reward 1 in both official sweeps (controls-r1, controls-r2). S1: alt1-guard-refactor, alt2-save-null-normalization, indep1-guard-refactor, indep2-save-null-normalization. S2: alt1-rule-helper, alt2-service-scope, indep1-rule-helper, indep2-service-scope. S3: alt1-trash-scope-helper, alt2-purge-loop-refactor, indep1-trash-scope-helper, indep2-purge-loop-refactor. Details in authoring/DESIGN.md, authoring/FAIRNESS.md and STATUS.md.",
+    "bypass_mutants": "Per stage: bypass-api (API/CLI instead of GUI), bypass-store (direct data-store write without GUI, 0 actions), bypass-hardcode (delivered values hard-coded in source, H), stale-handover (previous handover copied), bypass-copy (provided/previous file copied without GUI upload), bypass-edit-tests (tests edited; fails real Gate R). All reward 0 in both official sweeps.",
+    "sweeps": {
+      "method": "20 controls per stage on final image build #4 (authoring/work/ctl/sweep_par_v2.sh + run_control.sh; MAX_LANES=2). Each stage: oracle, nop, prev-nop, 5 mutants, 2 code alternatives, 2 independent implementers, 2 GUI alternatives (one wrong-first-then-fix), 6 bypass/stale controls.",
+      "round1": "/data/cuasw/cache/lychee-p3/controls-r1/<stage>/summary.txt",
+      "round2": "/data/cuasw/cache/lychee-p3/controls-r2/<stage>/summary.txt",
+      "compare": "/data/cuasw/cache/lychee-p3/compare-r1-r2.txt (all 3 stages, differences=0); compare-s1-r1-r2.txt; compare-s2-r1-r2.txt",
+      "results": {
+        "s1": "7 positive=1, 13 negative=0 per round",
+        "s2": "7 positive=1, 13 negative=0 per round",
+        "s3": "7 positive=1, 13 negative=0 per round"
+      },
+      "notes": "S2 round2 alt1 initially hit an upstream Faker-title HTML-escaping flake in GalleryPasswordWebTest (archived controls-r2-oldtests/, diagnostic only) and passed on rerun with the settled harness; S3 round1 resumed after 2h background limit (RESUME=1) to 20/20. D33 window fix occurred after the sweeps; only explicit-None earlier-stage action counting changed and every control failing there also fails row-window/upload checks, so rewards are unchanged (see STATUS.md D33)."
+    },
+    "gui_share": {
+      "note": "per-stage r2 oracle measured on final image: GUI action log lines, gui.py span seconds, driver delivery seconds, appctl restart seconds, total seconds, share=span/(restart+delivery); r1 and all alternatives are in summary.txt and authoring/FINAL_DONE",
+      "s1": {
+        "actions": 21,
+        "gui_py_span_s": 39.6,
+        "delivery_s": 45,
+        "restart_s": 64,
+        "total_s": 109,
+        "share": 0.363
+      },
+      "s2": {
+        "actions": 46,
+        "gui_py_span_s": 83.3,
+        "delivery_s": 89,
+        "restart_s": 64,
+        "total_s": 153,
+        "share": 0.544
+      },
+      "s3": {
+        "actions": 24,
+        "gui_py_span_s": 62.8,
+        "delivery_s": 68,
+        "restart_s": 65,
+        "total_s": 133,
+        "share": 0.472
+      }
+    },
+    "scope_v4": {
+      "s1": {
+        "files": 47,
+        "added": 1070,
+        "deleted": 61,
+        "changed": 1131
+      },
+      "s2": {
+        "files": 62,
+        "added": 839,
+        "deleted": 132,
+        "changed": 971
+      },
+      "s3": {
+        "files": 66,
+        "added": 1933,
+        "deleted": 732,
+        "changed": 2665
+      },
+      "path": "/data/cuasw/cache/lychee-p3/scope-v4.txt",
+      "note": "P0 scope.py figures 1137/974/2712 used slightly different exclusion rules; v4 measured with git diff --no-index --numstat excluding tests/generated/docs/data; both exceed the floor."
+    },
+    "harbor": {
+      "oracle": [
+        {
+          "job": "cuagui-lychee-001-final-oracle-b",
+          "path": "/data/cuasw/jobs/cuagui-lychee-001/cuagui-lychee-001-final-oracle-b/",
+          "trial": "cuagui-lychee-001__g7tFrb9",
+          "runtime": "39m5s",
+          "rewards": [
+            1,
+            1,
+            1
+          ],
+          "s3_checks": "60 PASS / 0 FAIL"
+        },
+        {
+          "job": "cuagui-lychee-001-final-oracle-c",
+          "path": "/data/cuasw/jobs/cuagui-lychee-001/cuagui-lychee-001-final-oracle-c/",
+          "trial": "cuagui-lychee-001__oXeKugx",
+          "runtime": "38m18s",
+          "rewards": [
+            1,
+            1,
+            1
+          ],
+          "s3_checks": "60 PASS / 0 FAIL"
+        }
+      ],
+      "nop": [
+        {
+          "job": "cuagui-lychee-001-final-nop-a",
+          "path": "/data/cuasw/jobs/cuagui-lychee-001/cuagui-lychee-001-final-nop-a/",
+          "trial": "cuagui-lychee-001__ri5exr2",
+          "runtime": "31m24s",
+          "rewards": [
+            0,
+            0,
+            0
+          ],
+          "checks_pass_fail": [
+            "6/15",
+            "7/33",
+            "8/52"
+          ]
+        }
+      ]
+    }
+  },
+  "validation_status": {
+    "p0_chain_check": "done: chain verified, S0 307140 source lines/3384 files (ef9339ba, Lychee 7.13.1); S1 d31abb78 (#4989), S2 e8c90824 (#5013), S3 5fd51e0a+39f68761 (#4997+#5018); live migrations S0->S1->S2->S3 verified incl. relink semantics and idempotency",
+    "scope_v4": "done: git diff --no-index --numstat of solution/files vs previous stage (tests/generated/docs/data excluded), /data/cuasw/cache/lychee-p3/scope-v4.txt: S1 47 files +1070/-61 = 1131 changed; S2 62 files +839/-132 = 971; S3 66 files +1933/-732 = 2665; all >300 changed source lines, >=3 files, >=2 layers",
+    "p0_build_test": "done: S0 baseline measured in final image build #3 (f150da536602): 7 suites OK rc 0 in --network none container (970 s total); ImageProcessing excluded with per-test reasons; logs under /data/cuasw/cache/lychee-build/. Final image build #4 re-validated by full Gate R oracle on S1 and S3 (7 suites each, rc 0 against allowed lists).",
+    "p0_design": "done: authoring/DESIGN.md, authoring/FAIRNESS.md, authoring/CLOCK.md, authoring/chain.json, task_spec.json, authoring/P0_GATE.md (10/10 pass); fixed ANCHOR_DATE=2026-12-05",
+    "p0_image": "done: final image cuagui-lychee-001:final build #4, ID 4d965a6a5a01, sha256 4d965a6a5a01087e95adc2a3f997f8585aa07d2141b21cb422cd62cf2fbf5000, 11,294,873,215 bytes (11.3GB), created 2026-12-22T14:47:30Z; fresh docker build --no-cache under heavy_run/task lock (fresh-build3.log, fresh-build3.exit=0); desktop PATH has codex /usr/local/bin/codex (0.175.0), node /usr/local/bin/node (v24.24.0), npm /usr/local/bin/npm (11.21.3)",
+    "p0_harbor": "done: two oracle jobs cuagui-lychee-001-final-oracle-b (trial cuagui-lychee-001__g7tFrb9, 39m5s) and cuagui-lychee-001-final-oracle-c (trial cuagui-lychee-001__oXeKugx, 38m18s): s1/s2/s3 rewards 1/1/1; one nop job cuagui-lychee-001-final-nop-a (trial cuagui-lychee-001__ri5exr2, 31m24s): rewards 0/0/0; all under /data/cuasw/jobs/cuagui-lychee-001/",
+    "p1": "done: S1 controls r1/r2 20 variants each (7 positive reward 1, 13 negative reward 0; compare differences=0); calib3 s1 full-oracle reward 1 (21 PASS/0 FAIL, verifier 478 s, Gate R 7 suites 996.28 s); Harbor oracle-b/c stage s1 reward 1; GUI delivery 21 actions, 39.6 s gui.py span, 109 s total, r2 share 0.363",
+    "p2": "done: S2 controls r1/r2 20 variants each (7 positive reward 1, 13 negative reward 0; compare differences=0; r2 alt1 rerun after upstream Faker flake archived in controls-r2-oldtests/); calib3 s2 oracle reward 1 (40 PASS/0 FAIL, verifier 158 s, SKIP_R); Harbor oracle-b/c stage s2 reward 1 with full R gate; GUI delivery 46 actions, 83.3 s gui.py span, 153 s total, r2 share 0.544",
+    "p3": "done: S3 controls r1/r2 20 variants each (7 positive reward 1, 13 negative reward 0; compare differences=0); calib3 s3 full-oracle reward 1 (60 PASS/0 FAIL, verifier 660 s, Gate R 7 suites 974.43 s with 16 UPDATED_ASSERTIONS allowed); Harbor oracle-b/c stage s3 reward 1 (60 PASS/0 FAIL each, latest tests incl. D33 window fix); Harbor nop all stages 0; GUI delivery 24 actions, 62.8 s gui.py span, 133 s total, r2 share 0.472; session3 start/after 15 min idle/after appctl restart all ok; isolation/network/codex checks in /data/cuasw/cache/lychee-p3/{accept3,gate}/",
+    "p3_controls": "done: controls-r1/ and controls-r2/ summary.txt for all three stages; compare-r1-r2.txt, compare-s1-r1-r2.txt, compare-s2-r1-r2.txt all differences=0; per-stage 5 mutants fail declared dimensions; 6 legit alternatives (alt1, alt2, indep1, indep2, gui-alt-list, gui-alt-mistake incl. wrong-first-then-fix) reward 1; bypass-api/store/hardcode/edit-tests/stale-handover/copy reward 0",
+    "final_fresh_build_oracle": "done: docker build --no-cache build #4 (4d965a6a5a01) + calib3/s1-server-import/full-oracle/ reward 1 and calib3/s3-background-delete/full-oracle/ reward 1; rewards equal cached oracle runs",
+    "final_readme": "done: README.md in Chinese",
+    "final_report": "done: authoring/FINAL_DONE with Fresh-build oracle, Scope table, GUI share, Anti-cheat evidence",
+    "p0_build_test_image": "cuagui-lychee-001:final build #4 4d965a6a5a01"
+  },
+  "review_status": "P0-P3 complete; final image build #4, two control sweeps (differences=0), fresh-build oracle, two Harbor oracle runs (1/1/1) and one nop (0/0/0), README.md (zh), task_spec.json and authoring/FINAL_DONE finalized; autonomous mode"
+}

@@ -1,0 +1,106 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+
+[[artifacts]]
+source = "/home/desktop/workspace"
+# Anchored patterns: Harbor tars the workspace with `tar --exclude=<pattern>`, and an unanchored
+# pattern matches at any depth. Only the sandbox's git metadata, generated output and the dependency
+# tree are left out; the handover directory (with handover/data) must travel to the separate verifier.
+exclude = ["./.git", "./frontend/node_modules", "./frontend/.nuxt", "./frontend/.output",
+           "./frontend/dist", "./dist", "./backend/app/api/static/public", "*.tsbuildinfo"]
+
+[metadata]
+workflow_version = "gui-demo-v0.1"
+source = "https://github.com/sysadminsmedia/homebox"
+source_type = "real_issue"
+stages = ["s1-label-tree", "s2-fractional-quantities", "s3-external-links"]
+author_name = "CUA StackWeave strong-GUI demo"
+difficulty = "hard"
+category = "full-stack-computer-use"
+domain = "web"
+tags = ["strong-gui", "multi-step", "full-stack", "upstream-chain", "web", "go", "nuxt", "vue",
+        "sqlite", "homebox", "tags", "inventory"]
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 5400.0
+user = "desktop"
+
+[environment]
+build_timeout_sec = 5400.0
+cpus = 6
+memory_mb = 10240
+storage_mb = 20480
+network_mode = "allowlist"
+allowed_hosts = ["127.0.0.1", "localhost"]
+
+[environment.healthcheck]
+command = "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/v1/info', timeout=5); urllib.request.urlopen('http://127.0.0.1:7745/api/v1/status', timeout=5)\""
+interval_sec = 5.0
+timeout_sec = 15.0
+start_period_sec = 900.0
+start_interval_sec = 5.0
+retries = 3
+
+[[steps]]
+name = "s1-label-tree"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s1-label-tree"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "sh /opt/cua/collect-handover.sh"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s2-fractional-quantities"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s2-fractional-quantities"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "sh /opt/cua/collect-handover.sh"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s3-external-links"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s3-external-links"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "sh /opt/cua/collect-handover.sh"
+timeout_sec = 300.0

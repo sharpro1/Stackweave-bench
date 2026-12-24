@@ -1,0 +1,90 @@
+[
+ {
+  "job": "cuagui-superproductivity-001-p3-fresh-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-superproductivity-001__336j5jr",
+    "started_at": "2026-12-23T00:53:14.857150Z",
+    "finished_at": "2026-12-23T02:00:26.016969Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-superproductivity-001-p3-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-superproductivity-001__WQCzEHx",
+    "started_at": "2026-12-23T02:09:48.174704Z",
+    "finished_at": "2026-12-23T02:43:08.015672Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-superproductivity-001-p3-oracle-cached",
+  "role": "oracle",
+  "trials": []
+ },
+ {
+  "job": "cuagui-superproductivity-001-p3-oracle-cached-r2",
+  "role": "oracle",
+  "trials": []
+ },
+ {
+  "job": "cuagui-superproductivity-001-p3-oracle-cached-r3",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-superproductivity-001__N4kA8dk",
+    "started_at": "2026-12-22T22:44:17.765696Z",
+    "finished_at": "2026-12-22T23:51:32.658526Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

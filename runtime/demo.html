@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CUA Browser Test</title>
+  <style>
+    body { font: 20px sans-serif; background: #f2f5fa; color: #1a2940; margin: 60px; }
+    main { background: white; padding: 36px; max-width: 700px; border-radius: 12px; }
+    input, button { font: inherit; padding: 12px; }
+    input { width: 350px; }
+    button { margin-left: 8px; }
+    #result { margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>CUA Browser Test</h1>
+    <p>Enter a message and submit it.</p>
+    <form id="form">
+      <input id="message" aria-label="Message" placeholder="Type a message">
+      <button type="submit">Submit</button>
+    </form>
+    <p id="result">Waiting for input.</p>
+  </main>
+  <script>
+    document.getElementById('form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = document.getElementById('message').value;
+      document.getElementById('result').textContent = `Submitted: ${value}`;
+      document.title = `Submitted: ${value}`;
+    });
+  </script>
+</body>
+</html>

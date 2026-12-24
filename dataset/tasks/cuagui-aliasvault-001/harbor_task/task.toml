@@ -1,0 +1,119 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+
+[[artifacts]]
+source = "/home/desktop/workspace"
+# Harbor packs artifacts with `tar -C <source> .`, so patterns are matched against "./<path>".
+# Anchored to the workspace root: a bare "bin"/"dist" would also strip the verifier's own files.
+# "./handover" is deliberately NOT excluded: the verifier restores the database dump and reads the
+# browser history, gateway action log and source audit from it.
+# "./.git" is also kept (~25 MB): h5.freshness checks that the submitted workspace HEAD equals the
+# HEAD recorded in handover/meta.json when the step was collected.
+exclude = ["./node_modules", "./apps/web/node_modules", "./core/client/node_modules", "./dist", "./bin", "./obj", "./target", "./wasm-web", "./wasm-extension", "./core/client/wasm-web", "./.vite", "./coverage", "./.turbo"]
+
+[metadata]
+workflow_version = "cua-stackweave-v0.1"
+source_type = "real_issue"
+author_name = "CUA StackWeave"
+difficulty = "hard"
+category = "full-stack-computer-use"
+domain = "productivity"
+tags = ["strong-gui", "multi-step", "full-stack", "aliasvault", "password-manager", "import", "2fa", "drag-and-drop", "support-ticket"]
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+# The separate verifier container uses the same image. Its entrypoint would
+# otherwise start the app supervisor and GUI session concurrently with the
+# verifier's own pristine restore + offline rebuild, so disable both there.
+# The verifier drives headless Playwright and only needs the seeded state and
+# the verifier mounts.
+[verifier.environment]
+build_timeout_sec = 5400.0
+cpus = 6
+memory_mb = 10240
+storage_mb = 20480
+network_mode = "allowlist"
+allowed_hosts = ["127.0.0.1", "localhost"]
+env = { CUA_APPCTL = "0", CUA_SESSION = "0" }
+
+[agent]
+timeout_sec = 5400.0
+user = "desktop"
+
+[environment]
+build_timeout_sec = 5400.0
+cpus = 6
+memory_mb = 10240
+storage_mb = 20480
+network_mode = "allowlist"
+allowed_hosts = ["127.0.0.1", "localhost"]
+
+[environment.healthcheck]
+command = "sh /opt/cua/healthcheck.sh"
+interval_sec = 5.0
+timeout_sec = 15.0
+start_period_sec = 900.0
+start_interval_sec = 5.0
+retries = 3
+
+[[steps]]
+name = "s1-import-old-vaults"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s1-import-old-vaults"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s2-2fa-codes"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s2-2fa-codes"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s3-move-to-folder"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s3-move-to-folder"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0

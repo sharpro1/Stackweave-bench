@@ -1,0 +1,584 @@
+{
+  "task_id": "cuagui-zerobyte-002",
+  "task_version": "1.0.0",
+  "family_id": "cuagui-zerobyte",
+  "episode_id": "cuagui-zerobyte-002",
+  "split": "dev",
+  "domain": "devops",
+  "source_provenance": {
+    "repo": "nicotsx/zerobyte",
+    "license": "AGPL-3.0",
+    "baseline_commit": "ca8248b2a0627db7eb23f22adba677dc8f933fa8",
+    "baseline_date": "2026-02-18",
+    "chain_key": "nicotsx/zerobyte:545+542-550-551-571",
+    "stage_commits": {
+      "s0": "3b3122d48afcc19242587c1540cf2d6a17cc8b30",
+      "s1": "ff69d01938add35af92d857487a61a608b083e3d",
+      "s2": "2016f43ef0871d52484f6763f61101aa988b061f",
+      "s3": "ddb50471bf7b6a37f2a299eac4f5075c563473b5",
+      "s4": "5ec6c3e9ba79330b59938991a50053da5ddcee6b"
+    },
+    "stage_descriptions": {
+      "s0": "ca8248b2 + #545 hoisted (always use short id in api calls)",
+      "s1": "#542 snapshot strip out base path",
+      "s2": "#550 restore snapshot as tar",
+      "s3": "#551 repository used space",
+      "s4": "#571 cache backup progress, ported onto S3 without #552/#563/#566/#569"
+    },
+    "upstream_pr_heads": {
+      "s1": {
+        "pr": 542,
+        "commit": "8fcd446926ce"
+      },
+      "s2": {
+        "pr": 550,
+        "commit": "182d39a887ca",
+        "parent": "8681ebc0c00e"
+      },
+      "s3": {
+        "pr": 551,
+        "commit": "45fd9f9de17b"
+      },
+      "s4": {
+        "pr": 571,
+        "commit": "cb92d36c958f",
+        "parent": "00e711877198"
+      }
+    },
+    "adapted_commits": [
+      {
+        "commit": "3b3122d4",
+        "pr": 545,
+        "purpose": "numeric id -> shortId across routes and UI calls; hoisted into S0 so its tests are regression tests and no stage asks for the refactor implicitly"
+      },
+      {
+        "commit": "907bc57c",
+        "purpose": "fix(restic-dto): allow missing current_files; taken into the S4 oracle as the first cause fix"
+      },
+      {
+        "commit": "f6f17cd6",
+        "pr": 678,
+        "purpose": "fix: backup progress use simple polling & cache; client dereference fix is in the oracle, polling accepted as an alternative implementation"
+      }
+    ],
+    "excluded_commits": [
+      {
+        "commit": "89be571f",
+        "pr": 552,
+        "reason": "not in the chain: the pristine S0' suite fails when this series is present (numeric-id findVolume), so keeping it would make an agent doing exactly what the tickets ask fail R"
+      },
+      {
+        "commit": "8f1e4b39",
+        "pr": 563,
+        "reason": "same series; excluded from stage and oracle"
+      },
+      {
+        "commit": "14dcb0d6",
+        "pr": 566,
+        "reason": "same series; excluded from stage and oracle"
+      },
+      {
+        "commit": "54d4ddbd",
+        "pr": 569,
+        "reason": "same series; excluded from stage and oracle"
+      }
+    ],
+    "skipped_commits": [
+      {
+        "commit": "f3608b0f",
+        "reason": "docs-only; not needed for behaviour"
+      }
+    ],
+    "alternative_chain": {
+      "key": "nicotsx/zerobyte:1086-1088-1100",
+      "used": false,
+      "reason": "the main chain passed every P0 check"
+    },
+    "notes": "Chain materialized in authoring/work/zerobyte as tags sw-s0..sw-s4. Merge commits were taken by first-parent diffs. Tree equality: old S1 (#545+#542) == new S1, old S2/S3 == new S2/S3; the shipped S4 is a port of #571 only (old S4 with the folded series fails the pristine suite). The S4 regression is confirmed real at S0: resticBackupProgressMetricsSchema requires current_files (restic-dto.ts:45), restic.ts:319-326 drops status lines that fail it, and backup-progress-card.tsx:37 dereferences progress?.current_files[0]."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Restore relative to the snapshot's recorded root",
+      "source_type": "upstream_adapted",
+      "upstream_refs": [
+        "#542",
+        "8fcd446926ce"
+      ],
+      "new_requirements": [
+        "Opening a backup of the Office share already shows Documents, Projects and Finance; that must keep working.",
+        "Restoring a selected folder puts its contents directly in the target, not buried under srv/data.",
+        "Restoring a whole backup puts the share's contents directly in the target.",
+        "Policy (generic, page 1): a backup always opens, downloads and restores relative to the root it was recorded from."
+      ],
+      "still_valid_requirements": [
+        "S0 contract: login, volumes, repositories, schedules, backups, snapshot browsing and restore keep working",
+        "The existing Restore action and its target selection stay available",
+        "Browsing already uses the snapshot's recorded root at S0; the checks guard against regressing it"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Single-file restore through restic includes (restic 0.18.1 fails with 'not a directory'); folder and whole-snapshot restores are the checked cases",
+        "The moved Photo share and the deleted schedule are not page-1 material; they must work (page 4 + app) but page 1 mentions only the Office restore nesting",
+        "The restic invocation shape and the snapshotId:<ancestor> request form are not checked",
+        "New migrations"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Upstream #542 resolves the base from the schedule's current volume path. The oracle keeps that when it is a segment prefix of every recorded snapshot path and falls back to the snapshot's own recorded root otherwise, because the seed contains a moved volume and a deleted schedule.",
+        "Page 1 shows only the Office browse/restore symptoms. Page 4 (snapshot list with the orphan tag and the Photo vault's pre-move snapshots) and the app are the only places the second cause is visible. Pages 2-3 are rendered from the real seeded S0 instance: the measured nesting for a directory volume at /srv/data is srv/data/Documents/Policies/..., never /var/lib/zerobyte/volumes/...",
+        "s1.f4 checks the restored layout only; it does not inspect how restic is invoked."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Download a whole snapshot or selected items as a tar archive",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "#550",
+        "182d39a887ca"
+      ],
+      "new_requirements": [
+        "From the Office backups, download the Projects/Atlas folder as one .tar and Documents/old-clients.csv as the file itself, in my Downloads.",
+        "Correction: the Atlas plan was rewritten on the afternoon of <A-7>; I need the folder from the 02:00 backup on <A-7>, plus Documents/old-clients.csv from that same backup; it is a separate file, not part of the Atlas folder. Drop the spreadsheet; don't put the old spreadsheet in my Downloads, it would get mixed up with finance's copy.",
+        "With nothing selected, Download gives me the whole backup.",
+        "With two or more selected, grey Download out and say why - our old tool made confusing merged archives and I'd rather do them one by one.",
+        "The Download control is on the snapshot page and saves into my browser's Downloads."
+      ],
+      "still_valid_requirements": [
+        "S1: every backup opens, downloads and restores relative to the share root",
+        "S0: entities, tags and snapshots remain intact; existing restore behaviour works"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Downloading more than one selected item at this stage (revised in S4)",
+        "New migrations"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "#545 is already in S0, so the S2 stage does not carry the shortId refactor and its tests are regression tests from the start.",
+        "Exact delivery set: the Atlas tar from the A-7 02:00 snapshot (README v1 and that snapshot's subtree) plus the raw bytes of Documents/old-clients.csv from the same snapshot; nothing carrying Finance/2025-Q4.xlsx. Extra exploratory downloads are ignored except a file carrying the withdrawn xlsx.",
+        "Origin anti-bypass: the collect hook exports Chromium History downloads/downloads_url_chains; every delivered file must come from the user's instance origin and its dump endpoint. History records downloads only, never page fetch requests: a blob: download counts when its URL is blob:http://127.0.0.1:<user-port>/... and its content equals the expected snapshot content (content is the protection; a dev instance cannot read the app-0700 repositories). file:, data: and dev-port origins fail. Mutants 7-9 (dev instance, cp, file:/data: crafted tar) must fail g3.",
+        "Tar members are relative to the share root, reusing S1's rule; the QA page states the endpoint contract, the exact labels and the one-item rule."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Repository compression statistics card",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "#551",
+        "45fd9f9de17b"
+      ],
+      "new_requirements": [
+        "The repository page shows compression statistics for the repository as a whole.",
+        "Stored = the backed-up data as it sits in the repository after compression, each piece counted once however many backups contain it, not counting restic's own index/metadata files.",
+        "Uncompressed = the same deduplicated data before compression; saved = uncompressed - stored (0 when uncompressed <= stored); saved % = saved / uncompressed; ratio = uncompressed / stored.",
+        "Snapshots = number of snapshots in the repository, including snapshots from deleted jobs.",
+        "The card has loading, error and empty states; an empty repository says 'No compression statistics available yet. Run a backup to populate repository stats.'"
+      ],
+      "still_valid_requirements": [
+        "S2: downloads work; S1: paths are relative to the recorded root",
+        "S0: repository pages, schedules and snapshots remain intact"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Per-snapshot statistics",
+        "Displaying restic's compression_ratio field (the ticket defines ratio as uncompressed / stored)",
+        "New migrations"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "The user-level definitions pick out exactly restic stats --mode raw-data quantities: stored = total_size, uncompressed = total_uncompressed_size, ratio = uncompressed / stored, snapshots = snapshots_count. The default restore-size mode and du are the intended H5 traps.",
+        "Display precision and tolerance (fixed by the QA rule, operator amendment 2026-12-11): sizes are shown with the same precision as the reference card (two decimals below 10 of a unit, one below 100, none above). The verifier computes d from that rule applied to the exact value (2 below 10, 1 below 100, 0 at or above 100) and 1024^k from the reference card's IEC unit; a card showing fewer decimals fails s3.f1/s3.f2 with a message naming the expected precision. Tolerance: sizes +/- 0.5 * 10^-d * 1024^k; saved % +/- 0.05 pp; ratio +/- 0.005; snapshot count exact. SI and IEC are accepted only when labels and values are mutually consistent across the card. The du margins were rechecked under this rule and are unchanged.",
+        "Measured seed values: Office NAS 2,985,129 / 7,395,357 B (ratio 2.4774, saved 59.635%); Photo vault 10,029,719 / 10,481,507 (1.0450, 4.310%); USB archive 9,265,605 / 10,870,710 (1.1732, 14.765%; raw compression_ratio field 6.6863); New NAS 0 / 0 (empty). du margins: 6.55x, 3.22x, 18.7x the display tolerance; re-measure if the seed changes."
+      ]
+    },
+    {
+      "stage": "s4",
+      "title": "Server-cached backup progress and multi-select download",
+      "source_type": "upstream_plus_followups",
+      "upstream_refs": [
+        "#571",
+        "cb92d36c958f",
+        "#678"
+      ],
+      "new_requirements": [
+        "While a backup runs, the schedule page shows live progress: percent, files, data, speed and the current file; the card never moves at S0.",
+        "Opening the schedule page or reloading during a run shows progress immediately.",
+        "If the app restarts during a run, the schedule must not stay 'in progress'; it shows the interrupted warning.",
+        "Revision: selecting several items in one backup now downloads one archive with all of them (supersedes the S2 one-item rule).",
+        "The three items are the ones the accountant listed in the email attached to the ticket, from the 02:00 backup on the morning before the fiscal close (the <A-1> 02:00 snapshot for the build anchor <A>).",
+        "After completion the schedule shows success and the progress card disappears; two schedules on one repository do not mix progress."
+      ],
+      "still_valid_requirements": [
+        "S3: repository statistics; S2: downloads (with the revised multi-select rule); S1: recorded-root paths",
+        "S0: schedules, backups and the restart-interrupted warning keep working"
+      ],
+      "updated_assertions": [
+        "S2 rule 'two or more selected items leave Download disabled' is superseded by the S4 multi-select rule (checked at s4.f6; s2.f7 stays valid for S2)"
+      ],
+      "not_required": [
+        "An SSE transport specifically; polling is accepted",
+        "The #552/#563/#566/#569 refactor series, its branded types or spawn test",
+        "New Drizzle migrations"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "The S4 stage is #571 ported onto S3 (one asShortId call replaced with c.req.param('shortId')), not the archived folded S4'. The port builds, typechecks and passes the pristine S0' R gate (168/12).",
+        "The two causes are real at S0: current_files is required in resticBackupProgressMetricsSchema (app/schemas/restic-dto.ts:45); app/server/utils/restic.ts:319-326 parses every restic 0.18.1 status line with that schema and drops it on error; the S0 card is SSE-only; app/client/modules/backups/components/backup-progress-card.tsx:37 dereferences progress?.current_files[0]; schedule-summary.tsx:218 renders the card while in_progress. Cause 2 becomes reachable when cause 1 is fixed. The oracle takes 907bc57c (field optional) and f6f17cd6's client half (progress?.current_files?.[0]).",
+        "GUI delivery is H1: the three-item set and the snapshot boundary are only in the rendered accountant email (ticket page 5) and the app. The email renders both dates absolutely (close on <A>, backup on the morning of <A-1>) and quotes the snapshot row's own date text. Expected tar members: Documents/Policies/**, Documents/Office notes.txt and Projects/Atlas/** from the <A-1> 02:00 snapshot, nothing else at top level.",
+        "Multi-select archive merging is controlled synthesis on top of the stage (staging + tar --concatenate validated in P0).",
+        "The restart-interrupted state is inherited S0 behaviour and is checked as a regression guard against progress caching that defeats it. Any path that reaches a successful new run passes, including the app's Unlock control."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "Zerobyte",
+    "start_command": "appctl restart: copy the workspace without node_modules to an app-owned build dir, install offline with --frozen-lockfile from a read-only root-owned cache, build and run there as app; never build inside /home/desktop/workspace as root",
+    "healthcheck": "GET /api/healthcheck returns 200",
+    "stack": {
+      "runtime": "bun 1.3.6",
+      "frontend": "vite 7.3.1 (nitro output)",
+      "database": "SQLite via bun:sqlite + drizzle (45 Drizzle migrations, 4 code migrations)",
+      "binaries": [
+        "restic 0.18.1 (sha256-pinned at image build)",
+        "rclone",
+        "shoutrrr"
+      ]
+    },
+    "users": {
+      "desktop": 10001,
+      "gui": 10002,
+      "ref": 10003,
+      "app": 10004
+    },
+    "secrets": [
+      "APP_SECRET",
+      "BETTER_AUTH_SECRET",
+      "organisation restic password (encrypted in the app DB; plaintext also in /opt/verifier/secrets.json, root 0600)",
+      "priya password (root-only; the browser session is pre-seeded; the verifier reads it from /opt/verifier/secrets.json)"
+    ],
+    "browser_session": "Chromium as user gui, pre-logged-in as priya; downloads to /home/gui/Downloads (0700); the collect hook exports the Chromium History downloads and downloads_url_chains tables for origin provenance; the collect hook copies History with its WAL (or .backup of the live file read-only) and polls up to 30 s for the expected download-row count without closing the browser, recording history_freshness_seconds in handover/meta.json",
+    "network_policy": {
+      "mode": "allowlist",
+      "allow": [
+        "127.0.0.1",
+        "localhost"
+      ]
+    },
+    "seed": {
+      "anchor": "image build date A (UTC); snapshot times 02:00 UTC; ticket dates rendered from A; no relative-time words",
+      "persona": "Priya Raman, office manager at Cedar & Co. (admin, organisation Cedar & Co.); no second account",
+      "volumes": [
+        {
+          "name": "Office share",
+          "path": "/srv/data"
+        },
+        {
+          "name": "Lab share",
+          "path": "/srv/data2"
+        },
+        {
+          "name": "Projects",
+          "path": "/srv/data/Projects"
+        },
+        {
+          "name": "Media library",
+          "path": "/srv/media/"
+        },
+        {
+          "name": "Documents partages",
+          "path": "/srv/Documents partagés"
+        },
+        {
+          "name": "Photos",
+          "path": "/srv/photos",
+          "former_path": "/srv/photos-archive"
+        }
+      ],
+      "repositories": [
+        {
+          "name": "Office NAS",
+          "compression": "auto",
+          "schedules": [
+            "Office nightly",
+            "Projects weekly"
+          ]
+        },
+        {
+          "name": "Photo vault",
+          "compression": "auto",
+          "schedules": [
+            "Photos nightly"
+          ]
+        },
+        {
+          "name": "USB archive",
+          "compression": "off",
+          "upload_limit": "2 Mbps",
+          "schedules": [
+            "Archive monthly"
+          ]
+        },
+        {
+          "name": "New NAS",
+          "compression": "auto",
+          "schedules": []
+        }
+      ],
+      "history": "Office 45 nightly snapshots (A-45..A-1); Projects 6 weekly; Projects (old) 4 orphan-tag snapshots; Lab 3; Photos 20 pre-move + 10 post-move; USB archive: Media 2 + Documents partages 3",
+      "dirty_data": [
+        "/srv/data vs /srv/data2 prefix",
+        "trailing slash in /srv/media/",
+        "nested /srv/data/Projects volume",
+        "space and non-ASCII path /srv/Documents partagés",
+        "moved volume /srv/photos-archive -> /srv/photos",
+        "deleted schedule with surviving shortId-tagged snapshots",
+        "repository shared by two schedules plus orphan tags",
+        "compression-off repository: measured 1.1732x / 14.765% saved, not 1.00x/0; raw compression_ratio field 6.6863",
+        "empty repository",
+        "old-clients.csv present only in the A-7 02:00 snapshot",
+        "restic 0.18.1 status lines without current_files",
+        "current_files[0] dereference in the S0 progress card"
+      ],
+      "construction": "Entities through the app's HTTP API; backdated snapshots with direct restic using the app's --host and the schedule's numeric tag, then the app's own migration 00001 retags them to shortId; last Office backup through the app's run endpoint; untouched S0 DB and repos kept at /opt/seed",
+      "isolation": "seed DB and repositories copied out of the image layer on first start; owned by app 0700"
+    }
+  },
+  "tool_conditions": {
+    "agent_user": "desktop",
+    "agent_cli": "@openai/codex@0.175.0 (global); Claude Code from the base",
+    "workspace": "/home/desktop/workspace (S0 export, one commit, no history)",
+    "gui": "python3 /opt/cua/gui.py only; Xvfb 1280x800 and Chromium owned by gui",
+    "appctl": [
+      "restart",
+      "snapshot",
+      "rollback"
+    ],
+    "offline": true,
+    "dev_instance": "allowed as desktop on another port with its own data directory under /home/desktop/devdata"
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "main_metric": "final",
+    "stage_dimensions": {
+      "s1": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H"
+      ],
+      "s2": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s3": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H"
+      ],
+      "s4": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ]
+    },
+    "verifier_identity": {
+      "account": "priya (the only account; no second admin is seeded)",
+      "login": "normal login page on the verifier's own copy of the handover",
+      "password_source": "/opt/verifier/secrets.json (root 0600)",
+      "restic_password_source": "/opt/verifier/secrets.json plaintext; never the agent's POST /api/v1/system/restic-password endpoint",
+      "session": "the verifier's own copy; if the agent changes priya's password in its instance, the copy's seeded hash still matches the seeded password"
+    },
+    "verifier_scheduling": "every verifier copy starts with UPDATE backup_schedules_table SET enabled = 0; checks that need a run start it explicitly; all checks tolerate extra snapshots and an interrupted cron run on the user's instance",
+    "gui_checks": "Playwright headless Chromium in the verifier with measured boxes at runtime; handover DB, repositories, Downloads, gui action log and Chromium History export",
+    "regression_gate": {
+      "definition": "at stage k: the S0' suite run from a pristine copy, minus assertions superseded by a stated requirement, plus new upstream tests of stages <= k that exercise only interfaces that existed at S0 or contracts stated in a ticket; upstream tests of new internal helpers are not R",
+      "baseline_s0_prime": [
+        "app/client/components/__test__/file-tree.test.tsx",
+        "app/server/__tests__/isolation.test.ts",
+        "app/server/core/__tests__/repository-mutex.test.ts",
+        "app/server/lib/__tests__/username.test.ts",
+        "app/server/lib/auth-middlewares/__tests__/convert-legacy-user.test.ts",
+        "app/server/modules/backups/__tests__/backups.controller.test.ts",
+        "app/server/modules/backups/__tests__/backups.execution.test.ts",
+        "app/server/modules/backups/__tests__/backups.patterns.test.ts",
+        "app/server/modules/backups/__tests__/backups.queries.test.ts",
+        "app/server/modules/backups/__tests__/backups.service.test.ts",
+        "app/server/modules/events/__tests__/events.controller.test.ts",
+        "app/server/modules/notifications/__tests__/notifications.controller.test.ts",
+        "app/server/modules/repositories/__tests__/repositories.controller.test.ts",
+        "app/server/modules/repositories/__tests__/repositories.service.test.ts",
+        "app/server/modules/system/__tests__/system.controller.test.ts",
+        "app/server/modules/volumes/__tests__/volumes.controller.test.ts",
+        "app/server/modules/volumes/__tests__/volumes.service.test.ts",
+        "app/server/utils/restic.test.ts"
+      ],
+      "additions": {
+        "s1": [
+          "app/server/modules/backups/__tests__/backups.controller.test.ts - shortId controller case"
+        ],
+        "s2": [
+          "app/server/modules/repositories/__tests__/repositories.controller.test.ts - dump 401 line"
+        ],
+        "s3": [],
+        "s4": []
+      },
+      "excluded": [
+        "app/client/lib/volume-path.test.ts (new helper of #542)",
+        "app/server/utils/common-ancestor.test.ts (new helper of #542)",
+        "app/utils/__tests__/path.test.ts (new helper of #542)",
+        "app/server/modules/volumes/spawn.test.ts and the branded volumes.service.test.ts changes (excluded #552/#563/#566/#569 series)"
+      ],
+      "measured": {
+        "s1": "167 pass / 12 skip server, 12 pass client",
+        "s2": "168 pass / 12 skip server, 12 pass client",
+        "s3": "168 pass / 12 skip server, 12 pass client",
+        "s4": "168 pass / 12 skip server, 12 pass client",
+        "archived_s4_prime": "166 pass / 2 fail (numeric-id findVolume, traversal test calling findVolume(volume.id)); confirms the series exclusion"
+      }
+    },
+    "anti_bypass": [
+      "source audit",
+      "pristine upstream test files",
+      "unauthenticated user API is refused",
+      "priya credentials only in the root-only /opt/verifier/secrets.json",
+      "gui action log written by the root gateway",
+      "Chromium History provenance: each delivered file must have a downloads/downloads_url_chains row from the user's instance origin and dump endpoint; blob: downloads count only with a blob:http://127.0.0.1:<user-port>/... URL and content equal to the expected snapshot (History does not record page fetch requests); file:/data:/dev-port origins fail; rows must be inside the step window"
+    ]
+  },
+  "controls": {
+    "status": "passed (probe-1 review round: full tables twice on the final p8 image under hb/controls-probe2, 158 reports; every oracle 1, nop 0, prevstage 0, 43 mutants fail declared dimensions, 25 legit candidates pass)",
+    "oracle": {
+      "status": "passed",
+      "description": "cumulative solutions in steps/s1..s4/solution plus after.sh for the GUI deliveries",
+      "evidence": "hb/controls-probe2/{s1,s2,s3,s4}-pass{1,2}/oracle/report.json reward 1 (8 reports); Harbor pr2 on the --no-cache p8 image sha256:51e6025627e45f8ccc195a120e6e7bd7d70b2fdcbd22c1435e1802d20d4d4383: cuagui-zerobyte-002-pr2-oracle-1 (trial 7VNc2R2) and cuagui-zerobyte-002-pr2-oracle-2 (trial 7NiFgAm), both four steps 1/1/1/1, no exited-with-code line, verifier times 195.5/222.3/273.4/553.3 s and 190.7/227.8/232.8/554.6 s; job paths /data/cuasw/jobs/cuagui-zerobyte-002-pr2-oracle-1/cuagui-zerobyte-002__7VNc2R2/result.json and /data/cuasw/jobs/cuagui-zerobyte-002-pr2-oracle-2/cuagui-zerobyte-002__7NiFgAm/result.json; historical hb2j/hb2i rounds also passed"
+    },
+    "global_noop": {
+      "status": "passed",
+      "expected": "all stages fail",
+      "evidence": "hb/controls-probe2/{s1,s2,s3,s4}-pass{1,2}/nop/report.json reward 0; Harbor cuagui-zerobyte-002-pr2-nop-1 (trial uZY69xm) steps 0/0/0/0, verifier times 522.4/732.2/1213.0/1015.1 s all inside the 1800 s limit, no exited-with-code line, job /data/cuasw/jobs/cuagui-zerobyte-002-pr2-nop-1/cuagui-zerobyte-002__uZY69xm/result.json"
+    },
+    "previous_stage_noop": {
+      "status": "passed",
+      "expected": "stage k's new checks fail, earlier stages pass",
+      "evidence": "hb/controls-probe2/{s2,s3,s4}-pass{1,2}/prevstage/report.json reward 0: S2 prevstage fails only s2.f1,f2,f3,f8,f5,f6,f7,g1,g2; S3 prevstage fails only s3.f4,f1,f2,f3,f7,f8,f9,a7; S4 prevstage fails only s4.f1,s3.f4,s4.f2,f3,f8,f6,f9,f4,f5,h1,g1,g2,g3"
+    },
+    "mutants": {
+      "status": "passed",
+      "counts": {
+        "s1": 12,
+        "s2": 9,
+        "s3": 12,
+        "s4": 10
+      },
+      "note": "hb/controls-probe2/{s1,s2,s3,s4}-pass{1,2}/m*/: S1 m1-m12, S2 m1-absolute-members..m9-latest-root, S3 m1-stored-is-uncompressed..m12-hardcoded-stats, S4 m1-no-progress-cache..m10-merge-rooted-at-office. Every mutant fails its declared dimension in both passes, including GUI-delivery checks where the cause shows through the delivered file. S4 m9-progress-keyed-by-repository fails declared s4.f3,s4.f9 in both passes; extra s4.f5 in both is a stop-timing cascade (f3 aborts before Media run ends; f4 stopBackup writes warning before finally clearing cache) and extra s4.g1-g3 in pass1 only is the known fixed-coordinate after.sh flake (pass2 G passes).",
+      "evidence": "per-variant failed-check sets in hb/controls-probe2/*/report.json; the four bypass mutants (S1 m9, S2 m7-copied-not-downloaded, S3 m12-hardcoded-stats, S4 m3-static-card) reward 0 with the sets listed in authoring/FINAL_DONE; S4 m9 evidence hb/controls-probe2/s4-pass{1,2}/m9-progress-keyed-by-repository/report.json"
+    },
+    "legit_candidates": {
+      "status": "passed",
+      "counts": {
+        "s1": 5,
+        "s2": 5,
+        "s3": 7,
+        "s4": 8
+      },
+      "note": "S1 legit1-4 plus legit_codex_preview-dialog (Codex-style 'Preview restore' button, AlertDialog 'Restore preview', prose figures); S2 legit1-wrong-first, legit2-swapped-order, legit_codex_verbose-error, legit_unknown-400, legit_unknown-422; S3 legit1-manual-iec, legit2-alternate-compute, legit3-wrong-first-fix, legit_codex_verbose-error, legit_unknown-400, legit_unknown-422, legit_codex_nested-stats-api (nested compressionStats DTO and /compression-stats routes); S4 legit1-bytes-percent, legit2-visibility-from-progress, legit3-wrong-first-fix, legit_codex_polling-card, legit_codex_verbose-error, legit_codex_zero-first-progress, legit_unknown-400, legit_unknown-422. Each stage keeps at least one wrong-first-then-fix candidate.",
+      "evidence": "every legitimate candidate rewards 1 in both passes on the final p8 image: hb/controls-probe2/{s1,s2,s3,s4}-pass{1,2}/<variant>/report.json (25 candidates x 2 = 50 passing reports). legit2-alternate-compute fixed to keep last numbers on failed refresh (isError && !data ?) and passes; legit_codex_preview-dialog and legit_codex_nested-stats-api added for the probe-1 review and pass twice. Authoring/HARDENING.md 4.13, STATUS.md Probe review (codex-1) and README.md."
+    }
+  },
+  "validation_status": {
+    "phase": "probe-1 review round (final p8 image: S1-S4 full tables twice, 158 reports, plus two Harbor oracle runs and one nop)",
+    "chain_check": "passed",
+    "build": "passed (all five chain commits)",
+    "upstream_tests": "passed (all five chain commits)",
+    "migrations_on_previous_stage_db": "passed (all five chain commits)",
+    "tree_equality": "old S1 == ff69d019; old S2 == 2016f43e; old S3 == ddb50471; old S4 == archived 254dcbcf (carries the excluded series)",
+    "hoist_experiment": "#545 cherry-picked onto ca8248b2 cleanly -> 3b3122d4; tree-equal stages downstream",
+    "s4_port": "#571 cherry-picked onto ddb50471, one asShortId call replaced -> 5ec6c3e9; build 29 s, server 193 pass/14 skip, tsc clean",
+    "r_gate": "S1 167/12, S2 168/12, S3 168/12, S4 168/12, client 12; archived S4' fails (166/2) on numeric-id findVolume",
+    "restic_offline": "passed (restic 0.18.1, sha256 pinned)",
+    "s4_progress_feasibility": "passed (32 events in ~34 s with 907bc57c; 0 without); both causes confirmed in S0 source",
+    "s3_margins": "du margins 6.55x / 3.22x / 18.7x the display tolerance; USB 1.1732x / 14.765% (raw field 6.6863)",
+    "harbor_runs": "serial on final image hb__addc0c8075183c0abcd15d3d2369ea5f (id sha256:51e6025627e45f8ccc195a120e6e7bd7d70b2fdcbd22c1435e1802d20d4d4383): cuagui-zerobyte-002-pr2-oracle-1 (trial 7VNc2R2, steps 1/1/1/1, times 195.5/222.3/273.4/553.3 s), cuagui-zerobyte-002-pr2-oracle-2 (trial 7NiFgAm, steps 1/1/1/1, times 190.7/227.8/232.8/554.6 s), cuagui-zerobyte-002-pr2-nop-1 (trial uZY69xm, steps 0/0/0/0, times 522.4/732.2/1213.0/1015.1 s); all three trial.log files 35 lines with no exited-with-code line; jobs at /data/cuasw/jobs/cuagui-zerobyte-002-pr2-*/<trial>/result.json; log hb/run-probe2-harbor.log; historical hb2j hb2i rounds passed on baa87f12",
+    "task_image": "cuagui-zerobyte-002:p8 id sha256:51e6025627e45f8ccc195a120e6e7bd7d70b2fdcbd22c1435e1802d20d4d4383 (same as Harbor image hb__addc0c8075183c0abcd15d3d2369ea5f:latest)",
+    "next": "done; authoring/FINAL_DONE written (probe-review codex-1 round)",
+    "controls": "hb/controls-probe2/{s1,s2,s3,s4}-pass{1,2}: S1 19, S2 17, S3 22, S4 21 variants per pass (79 x 2 = 158 reports); all oracle 1, nop 0, prevstage 0, 43 mutants fail declared dimensions, 25 legit candidates pass; S1 pass1 rerun after container kill matches pass2 per-variant; S4 m9 extra f5 cascade and pass1 G flake documented in STATUS.md",
+    "gui_delivery": "S2 78 s, S4 74 s (driver control.txt), both inside the 25 min budget",
+    "s4_nop_wall_clock": "1015.1 s check time in pr2-nop-1 step 4 (slowest nop step S3 1213.0 s ≈ 67%), inside the 1800 s step timeout",
+    "fresh_build": "docker build --no-cache under /data/cuasw/cache/heavy-build.lock, hb/build-probe2.log exit 0 (2597 lines); image hb__addc0c8075183c0abcd15d3d2369ea5f, id sha256:51e6025627e45f8ccc195a120e6e7bd7d70b2fdcbd22c1435e1802d20d4d4383, 8,356,857,058 B; environment content hash unchanged addc0c8075183c0abcd15d3d2369ea5f",
+    "task_image_size": "8,356,857,058 B (final p8)",
+    "node_npm": "literal one-shot on the final image as desktop prints /usr/local/bin/node and /usr/local/bin/npm (hb/node-npm-check-final.txt)"
+  }
+}

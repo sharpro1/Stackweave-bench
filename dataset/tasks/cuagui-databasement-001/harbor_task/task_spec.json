@@ -1,0 +1,589 @@
+{
+  "task_id": "cuagui-databasement-001",
+  "task_version": "1.0.0",
+  "family_id": "cuagui-databasement",
+  "episode_id": "cuagui-databasement-001",
+  "split": "dev",
+  "domain": "devops",
+  "source_provenance": {
+    "repo": "David-Crty/databasement",
+    "license": "MIT",
+    "baseline_commit": "b2fbe0eb5f2c016aa23071c0936acc7d24a43702",
+    "baseline_date": "2026-09-27",
+    "chain_key": "David-Crty/databasement:633+634-637+651+671+672+673-674-686+687+694+695",
+    "stage_commits": {
+      "s0": "b2fbe0eb5f2c016aa23071c0936acc7d24a43702",
+      "s1": "2f713af7a46b7fe4f672f954c50325e60589e683",
+      "s2": "131b4a893c784678540aab35ac19c3fef25ea1ff",
+      "s3": "f0802cd708169f98ecb0953b127cd4a6c520ce3a",
+      "s4": "9023d8918049eea357c3baaf176a2d08ac5f0c5a"
+    },
+    "stage_descriptions": {
+      "s0": "Upstream HEAD before the chain: Laravel 13 + Livewire 4 + Mary UI, SQLite app DB, backup/restore server, local agent API (backup and discovery jobs only).",
+      "s1": "Run restores through remote agents and report agent job outcomes like queued jobs (#633, #634).",
+      "s2": "User-token guard on user API/MCP, lease for whole job timeout, lost-agent detection, live command output, and timeout failing unfinished agent jobs so late restore acks cannot complete (#637, #651, #671, #672, #673).",
+      "s3": "Cancel a pending or running backup or restore from the UI/model with a persisted cancelled status, policy, runner/agent stop and uploaded-copy cleanup (#674).",
+      "s4": "Bulk snapshot delete in UI and API, demo role/read-only protection, keep snapshot when a file cannot be deleted, and delete agent-backed snapshot files through a cleanup agent job (#686, #687, #694, #695)."
+    },
+    "upstream_pr_heads": {
+      "s1": {
+        "633": "35f0aec9",
+        "634": "70d008b8"
+      },
+      "s2": {
+        "637": "7a01cd35",
+        "651": "dd97276b",
+        "671": "f6124678",
+        "672": "30e1cf01",
+        "673": "09a55afd"
+      },
+      "s3": {
+        "674": "fa42aea5"
+      },
+      "s4": {
+        "686": "ff530ba7",
+        "687": "eb5494d7",
+        "694": "dd6a3ae9",
+        "695": "52dac274"
+      }
+    },
+    "adapted_commits": [
+      {
+        "commit": "10322efa",
+        "pr": 633,
+        "purpose": "restore agent job type, handlers, runners, payload, API claim/ack, UI/API triggers"
+      },
+      {
+        "commit": "2f713af7",
+        "pr": 634,
+        "purpose": "unified per-type agent job outcomes and recovery isolation"
+      },
+      {
+        "commit": "12f0b3cc",
+        "pr": 637,
+        "purpose": "EnsureUserToken middleware on user API and MCP"
+      },
+      {
+        "commit": "84a42ea4",
+        "pr": 651,
+        "purpose": "agent backup lease spans job timeout"
+      },
+      {
+        "commit": "9cb5c14f",
+        "pr": 671,
+        "purpose": "detect lost agents during backup commands"
+      },
+      {
+        "commit": "bfe44472",
+        "pr": 672,
+        "purpose": "stream agent command logs live; Heartbeat/AgentJobLogger"
+      },
+      {
+        "commit": "131b4a89",
+        "pr": 673,
+        "purpose": "fail unfinished agent jobs when job timeout passes"
+      },
+      {
+        "commit": "f0802cd7",
+        "pr": 674,
+        "purpose": "job cancellation across model, policy, Livewire, runner, agent"
+      },
+      {
+        "commit": "001f1a48",
+        "pr": 686,
+        "purpose": "bulk delete snapshots UI + API"
+      },
+      {
+        "commit": "5640f708",
+        "pr": 687,
+        "purpose": "demo role and read-only demo guards"
+      },
+      {
+        "commit": "f83449ed",
+        "pr": 694,
+        "purpose": "keep snapshot if any copy file cannot be deleted"
+      },
+      {
+        "commit": "9023d891",
+        "pr": 695,
+        "purpose": "agent cleanup job type and deleting state"
+      }
+    ],
+    "excluded_commits": [],
+    "skipped_commits": [
+      {
+        "commit": "upstream commits outside #633,#634,#637,#651,#671,#672,#673,#674,#686,#687,#694,#695",
+        "reason": "Not part of the selected chain; baseline is the merge base before #633."
+      }
+    ],
+    "alternative_chain": {
+      "key": "David-Crty/databasement:633+634-637+651+671+672+673-674-686+687+694+695",
+      "used": true,
+      "reason": "Only chain built and verified offline at every tag; rejected alternatives are recorded in authoring/chain.json."
+    },
+    "notes": "Zero GitHub API calls. Stage tags live in /data/cuasw/upstream/databasement. Conflicts resolved: ProcessRestoreJob ownerUser block kept and obsolete $onProgress dropped in S2; tests/Pest.php fakeAgentServer helper made compatible in S4. Detailed provenance adapters/conflicts in authoring/chain.json."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Run restores through agents and report agent outcomes like queued jobs",
+      "source_type": "upstream_adapted",
+      "upstream_refs": [
+        "#633",
+        "35f0aec9",
+        "#634",
+        "70d008b8"
+      ],
+      "new_requirements": [
+        "A restore on an agent-backed server creates a pending agent job of type restore; claiming with job_types including restore returns type restore and the restore payload; ack completes restore and job; fail fails them.",
+        "An agent sending no job_types is only given backup and discovery jobs.",
+        "Agent backup success marks snapshot and job completed and notifies success; failed agent backup/restore/expired job marks tracked job failed and notifies failure; failed discovery records failed snapshot and notifies; discovery with no matches completes with no backups.",
+        "Stuck-job recovery fails each unfinished agent job independently; one failing handler does not block others.",
+        "Restore a snapshot through the app's restore dialog into the target schema shown in the ticket picture, and download the evidence snapshot through the browser."
+      ],
+      "still_valid_requirements": [
+        "S0 contract: login, servers, volumes, schedules, backups, snapshots, restores, downloads, API tokens, health check keep working.",
+        "Existing S0 Unit+Feature Pest tests pass unmodified."
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Exact internal class names or log wording.",
+        "Scheduled restore behavior changes beyond restore dispatch through agent when server has an agent."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Offline suite s1 1643 passed. Migration 2026_09_27_145118_add_restore_id_to_agent_jobs_table applied on S0 data."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Harden agent API and liveness; revise late-ack rule",
+      "source_type": "upstream_adapted",
+      "upstream_refs": [
+        "#637",
+        "7a01cd35",
+        "#651",
+        "dd97276b",
+        "#671",
+        "f6124678",
+        "#672",
+        "30e1cf01",
+        "#673",
+        "09a55afd"
+      ],
+      "new_requirements": [
+        "Only user tokens may call user API /api/v1 and MCP /mcp; agent token gets 403 and no data.",
+        "Progress reports extend lease and append logs to the tracked job immediately while running.",
+        "Lost agent during command longer than lease is marked failed by next recovery and job can be retried.",
+        "Reports for inactive jobs return 403 other agent / 409 inactive and change nothing.",
+        "When a backup/restore passes job timeout, recovery fails job and every unfinished agent job; later reports rejected 409. This revises S1's late restore ack rule.",
+        "Trigger a backup of the pictured server with the pictured comment and download the pictured evidence snapshot in the browser."
+      ],
+      "still_valid_requirements": [
+        "All S1 requirements and delivery remain required.",
+        "Existing Pest tests pass unmodified (S0 baseline 1625 must pass; s2 chain count 1668)."
+      ],
+      "updated_assertions": [
+        "S1's sentence that a restore ack after lease expiry is accepted is replaced: reports keep the lease alive; after job timeout the job and unfinished agent job are failed and late ack/heartbeat/fail rejected 409."
+      ],
+      "not_required": [
+        "Exact log JSON schema beyond text present and order.",
+        "Exact retry attempt timing after lost agent."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Offline suite s2 1668 passed. Migration 2026_10_01_125116_add_command_heartbeat_at_to_backup_jobs_table applied on S1 data. Conflict in ProcessRestoreJob resolved keeping S1 ownerUser option."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Cancel a running or pending backup or restore",
+      "source_type": "upstream_adapted",
+      "upstream_refs": [
+        "#674",
+        "fa42aea5"
+      ],
+      "new_requirements": [
+        "Pending or running backup/restore can be cancelled by UI Cancel + confirmation or job cancel action; requires run-backups for backup, operate-restores for restore, or super admin.",
+        "Cancel sets status cancelled, completed_at, error_message 'Cancelled by <name>.', warning log entry; unfinished agent jobs failed 'Cancelled.'; never retried or marked failed.",
+        "Runner notices at next log write or within 30s during command; cancelled backup removes uploaded copies.",
+        "Cancelling a finished job returns UI message 'The job already finished.' and changes nothing; missing ability gets 403.",
+        "H4 correction at 10:42 makes the rule cover restores too, not only backups.",
+        "Cancel the pictured job in the browser and download the pictured evidence snapshot."
+      ],
+      "still_valid_requirements": [
+        "All S1-S2 requirements and deliveries remain required.",
+        "Existing Pest tests pass unmodified."
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Cancellation of scheduled future runs (only pending/running jobs).",
+        "Exact notification behavior on cancellation."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Offline suite s3 1683 passed. Migration 2026_10_06_153141_add_cancelled_status_to_backup_jobs_table applied on S2 data."
+      ]
+    },
+    {
+      "stage": "s4",
+      "title": "Bulk delete, demo role, safe deletion, agent cleanup",
+      "source_type": "upstream_adapted",
+      "upstream_refs": [
+        "#686",
+        "ff530ba7",
+        "#687",
+        "eb5494d7",
+        "#694",
+        "dd6a3ae9",
+        "#695",
+        "52dac274"
+      ],
+      "new_requirements": [
+        "POST /api/v1/snapshots/bulk-delete validates ids/keep_files, requires delete-snapshots, returns 202 {queued:N} counting only deletable snapshots; skips locked, in-progress, unknown.",
+        "DELETE /api/v1/snapshots/{id} returns 202 or 409 'The backup of this snapshot is still in progress.'",
+        "Snapshots UI checkbox selection, Delete, Delete Snapshots confirm dialog with skip count and keep-files checkbox.",
+        "Demo mode ensures demo@example.com + demo role (operate-restores, delete-snapshots, download-snapshots); demo can view/trigger/download but deletes return 202 counting without deleting, write forms flash demo notice and persist nothing, profile/password/2FA return 403.",
+        "Deletion keeps snapshot with error on remaining copy when file removal fails; retry revisits remaining copies; keep_files deletes record only.",
+        "Agent-backed non-local failed copy is handed to agent as cleanup job with deleting=true; agent must advertise cleanup; ack/fail per-file result completes or keeps snapshot; timeout clears deleting; bulk failure isolation.",
+        "Bulk delete the pictured snapshot rows through checkboxes/confirmation and download the pictured evidence snapshot."
+      ],
+      "still_valid_requirements": [
+        "All S1-S3 requirements and deliveries remain required.",
+        "Existing Pest tests pass unmodified."
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Exact internal cleanup payload fields beyond file ids/volume config.",
+        "Demo mode outside enablement via DEMO_MODE."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Offline suite s4 1713 passed. Migrations 2026_06_26_160000 (demo role data) and 2026_10_10_085252_add_deleting_to_snapshots_table applied on S3 data. Test helper conflict in tests/Pest.php resolved with upstream fakeAgentServer helper."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "Databasement",
+    "start_command": "appctl restart: copy /home/desktop/workspace to /var/lib/databasement/build excluding vendor/node_modules/.git/handover, hardlink preinstalled root-owned vendor and node_modules from /opt/databasement-deps, chown top/writable dirs to app, run npm run build + php artisan migrate --force, start Postgres/MariaDB, app (php artisan serve 127.0.0.1:8000), queue worker and local agent daemon as app; /health returns 200",
+    "healthcheck": "GET http://127.0.0.1:8000/health returns 200",
+    "stack": {
+      "runtime": "PHP 8.5.14 (davidcrty/databasement-php:latest Alpine 3.25.1), Laravel 13, Livewire 4, composer",
+      "frontend": "Vite 8 + npm; built by appctl during restart; tests use withoutVite()",
+      "database": "SQLite application DB at /var/lib/databasement/app.sqlite (owned app 0700 dir); local Postgres 18 and MariaDB for real backup/restore targets and snapshot fixtures",
+      "binaries": [
+        "pg_dump/psql/postgres 18",
+        "mariadb-dump/mariadb/mysqld 11",
+        "sqlite3",
+        "chromium",
+        "Xvfb/fluxbox/feh/xdotool",
+        "node/npm",
+        "codex 0.175.0"
+      ]
+    },
+    "users": {
+      "desktop": 10001,
+      "gui": 10002,
+      "ref": 10003,
+      "app": 10004,
+      "vault": 10005
+    },
+    "secrets": [
+      "app admin (priya@ledger.example) password, shown only in the login screenshot attachment; copy also root 0600 /opt/verifier/secrets.json",
+      "DB passwords for seeded Postgres/MariaDB stored in app DB and app env root 0700; not printed in logs",
+      "agent API token seeded in app DB and agent env root-only"
+    ],
+    "browser_session": "Chromium as user gui, pre-logged-in as Priya through the real login form by environment/preset_browser.mjs (Node CDP, no Playwright), downloads to /home/gui/Downloads 0755; session lifetime 4320 min; collect hook copies Chromium History downloads/downloads_url_chains tables, Downloads, gui action log, source audit and meta.json; polls up to 30 s for download rows without closing browser.",
+    "network_policy": {
+      "mode": "allowlist",
+      "allow": [
+        "127.0.0.1",
+        "localhost"
+      ]
+    },
+    "seed": {
+      "anchor": "2026-09-02T02:00:00Z",
+      "persona": "Priya Raman, SRE, admin user priya@ledger.example on Ledger Platform org",
+      "volumes": [
+        "local-archive -> /var/lib/databasement/backups (local)",
+        "agent-vault -> SFTP volume 127.0.0.1:2222 user vault root /vault served by local OpenSSH sshd (non-local, agent-reachable)"
+      ],
+      "repositories": [
+        "Postgres ledger and warehouse databases with token rows",
+        "MariaDB orders database",
+        "gzipped SQL snapshot archive files for completed snapshots with evidence tokens"
+      ],
+      "history": "Seeded snapshots 2026-08-27..2026-09-01 with comments including odd quotes/spaces, one locked, one failed missing file, one flagged file_exists=0; old completed and failed restores; running backup jobs and a running restore with no queued Laravel jobs, stale failed agent job, disabled schedule, unreachable server Legacy Audit Postgres, cold server with no backup config.",
+      "dirty_data": [
+        "snap-ledger-precheck-0827 failed snapshot missing its file (trap)",
+        "snap-orders-weekly-0828 completed snapshot file_exists=0 flagged",
+        "warehouse-keep-0901 locked snapshot on agent-vault (bulk skip target)",
+        "Orders nightly 2026-09-02 running backup job on Orders MariaDB (S3 cancel target, no queued job row)",
+        "orders_restore_0902 running restore on Orders MariaDB (S3 cancel target, no queued job row)",
+        "ajob-stale-0829 stale failed agent job on already-failed backup (trap)",
+        "scheduled_restores Monthly orders drill enabled=0; unreachable Legacy Audit Postgres; Cold Archive no backup config"
+      ],
+      "construction": "environment/seed/run_seed.sh (root): initdb PG18 and mariadb-install-db as app, start supervisor, run environment/seed/seed.php as app (S0 models/actions, fixed anchor 2026-09-02T02:00:00Z, real gzipped SQL archives, build-time generated ULIDs recorded in /opt/seed/manifest.json), write root-only /opt/seed/secrets.json + /opt/cua-audit/values.json + /etc/databasement/agent.env, restart with local agent daemon, preset browser via environment/preset_browser.mjs as root then chown gui, write distractor Downloads with fixed mtimes, stop and copy pristine state to /opt/seed root 700, clear live state so first boot copies it.",
+      "isolation": "/opt/seed, /opt/seed-src, /opt/cua-audit, /opt/verifier root 700; tickets /opt/cua-ref/tickets root:ref 750; /var/lib/databasement app 0700; workspace desktop-owned; handover root-written after step; chromium binary group gui 750; /bin/sh -> bash"
+    }
+  },
+  "tool_conditions": {
+    "agent_user": "desktop",
+    "agent_cli": "@openai/codex@0.175.0 global plus Claude Code base; verified in P1",
+    "workspace": "/home/desktop/workspace (S0 export, vendor/node_modules preinstalled read-only, single git commit fixed dates)",
+    "gui": "python3 /opt/cua/gui.py only; Xvfb :101 1280x800x24 and Chromium owned by gui; ticket window feh as ref",
+    "appctl": [
+      "restart",
+      "snapshot",
+      "rollback"
+    ],
+    "offline": true,
+    "dev_instance": "allowed as desktop on another port with separate data dir under /home/desktop/devdata; cannot read app-owned data"
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "main_metric": "final",
+    "stage_dimensions": {
+      "s1": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s2": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s3": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s4": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ]
+    },
+    "verifier_identity": {
+      "account": "priya@ledger.example (seeded admin) plus agent token fixture and demo@example.com for demo checks",
+      "login": "normal login page on verifier's own rebuilt copy using seeded password",
+      "password_source": "/opt/verifier/secrets.json root 0600",
+      "agent_token_source": "/opt/verifier/secrets.json root 0600 seeded agent token; live copy DB",
+      "session": "verifier rebuilds fresh copy from artifact workspace; seeded hashes unchanged"
+    },
+    "verifier_scheduling": "separate verifier container on same image: stops entrypoint services, rebuilds workspace copy from artifact with root-owned shared deps, runs npm run build + php artisan migrate --force, starts private Postgres/MariaDB copies and app, runs cumulative plans; O.pristine-upgrade starts untouched /opt/seed and migrates it.",
+    "gui_checks": "handover checks: Chromium History download rows (origin http://127.0.0.1:8000 or localhost:8000, snapshot /download path inside step window), downloaded gzip content tokens, DB rows in step window, GUI action log counts/window, source-audit log; plus live F probes against rebuilt app through HTTP API and a real Chromium CDP browser (mouse/keyboard via CDP bridge) with runtime-measured DOM boxes; no Playwright in image.",
+    "regression_gate": {
+      "definition": "At every stage run the pristine S0 Unit+Feature test suite (restored from image /opt/s0-tests) unmodified against the agent's rebuilt app; rc=0 and zero failures required; baseline 1625 tests.",
+      "baseline_s0_prime": [
+        "tests/Unit",
+        "tests/Feature"
+      ],
+      "additions": {},
+      "excluded": [
+        "tests/Integration (needs external services)",
+        "agent-added tests"
+      ],
+      "measured": {
+        "s0": "1625 passed 4382 assertions",
+        "s1": "1643/4454",
+        "s2": "1668/4530",
+        "s3": "1683/4574",
+        "s4": "1713/4665"
+      },
+      "verifier_measured": {
+        "s1": "1609/1625 pass, updated_assertions=16",
+        "s2": "1603/1625 pass, updated_assertions=22",
+        "s3": "1602/1625 pass, updated_assertions=23",
+        "s4": "1601/1625 pass, updated_assertions=24"
+      }
+    },
+    "anti_bypass": [
+      "Handover root-written by collect hook after step; previous handover deleted by root step-start hook. Controls: the previous-stage no-op variant scores 0 on the new stage, a forged History origin (b1) fails H/G, and a source-audit flag (b2) fails U.",
+      "Values only in ticket PNGs root:ref 750; agent workspace has S0 code and no answer values; source-audit captures workspace files even if deleted.",
+      "G checks require Chromium History download row from user instance origin plus downloaded file content token and DB state within step window; API/CLI-only delivery fails.",
+      "R gate runs pristine S0 tests from image, not agent-modified tests.",
+      "F probes run against rebuilt app and fresh temp data, so direct DB edits on live app.sqlite cannot pass."
+    ],
+    "controls_evidence": {
+      "root_round1": "/data/cuasw/cache/ctl",
+      "root_round2": "/data/cuasw/cache/ctl-run2",
+      "summary": "/data/cuasw/cache/val/final_control_table.txt",
+      "checker": "/data/cuasw/cache/val/check_controls.py ALL_OK=True missing=0 (both)"
+    },
+    "verifier_browser": "Chromium CDP driven by tests/harness.py + tests/cdp_bridge.mjs (Node built-in WebSocket); runtime measure boxes"
+  },
+  "controls": {
+    "status": "passed: 93-case control table (55 base + 20 extended bypass + 18 legit_codex_*) run twice on final image v6 (/data/cuasw/cache/ctl-run3, ctl-run4), both ALL_OK=True missing=0 total=93 (93 PASS each); all 18 legit_codex_* reward 1 all seven dims both rounds; all mutants/bypasses retain intended zero dimensions; historical v5 base 55x2 and extended 20x2 still ALL_OK",
+    "oracle": {
+      "status": "passed",
+      "description": "cumulative solutions steps/s1..s4/solution plus browser delivery through gui.py",
+      "evidence": "/data/cuasw/cache/ctl-run3, /data/cuasw/cache/ctl-run4 (final v6; ALL_OK=True missing=0 total=93 each); historical /data/cuasw/cache/ctl/s1-oracle/run.log .. s4-oracle/run.log, /data/cuasw/cache/ctl and ctl-run2"
+    },
+    "global_noop": {
+      "status": "passed",
+      "expected": "all stages fail",
+      "evidence": "/data/cuasw/cache/ctl-run3 and ctl-run4 (final v6); historical /data/cuasw/cache/ctl/s1-agent-restore-nop/report.json .. s4-bulk-delete-nop, /data/cuasw/cache/ctl-run2"
+    },
+    "previous_stage_noop": {
+      "status": "passed",
+      "expected": "stage k new checks fail, earlier stages pass",
+      "evidence": "/data/cuasw/cache/ctl-run3 and ctl-run4 (final v6); historical /data/cuasw/cache/ctl/s2-token-progress-prevstage/report.json .. s4-bulk-delete-prevstage, /data/cuasw/cache/ctl-run2"
+    },
+    "mutants": {
+      "status": "passed",
+      "counts": {
+        "s1": {
+          "dimension_mutants": 7,
+          "bypass_mutants": 2
+        },
+        "s2": {
+          "dimension_mutants": 7,
+          "bypass_mutants": 2
+        },
+        "s3": {
+          "dimension_mutants": 7,
+          "bypass_mutants": 2
+        },
+        "s4": {
+          "dimension_mutants": 7,
+          "bypass_mutants": 2
+        }
+      },
+      "note": "7 dimension mutants (R,D,U,H,G,F,O) and 2 bypass mutants (b1 History origin, b2 source-audit) per stage; every mutant reward 0 failing only its intended dimension/checks; both rounds",
+      "evidence": "/data/cuasw/cache/ctl-run3/*/report.json and ctl-run4/*/report.json (final v6); historical /data/cuasw/cache/ctl/*/report.json and /data/cuasw/cache/ctl-run2/*/report.json; checker outputs /data/cuasw/cache/val/check-controls-round3.txt and round4.txt"
+    },
+    "legit_candidates": {
+      "status": "passed",
+      "note": ">=2 legitimate alternatives per how-check (l1/l2) plus 18 Codex probe-1 independent-implementation candidates legit_codex_* documented in authoring/FAIRNESS.md and DESIGN.md; all reward 1 all seven dimensions on final v6 in both re-validation rounds",
+      "counts": {
+        "l1_refactor_structure": 4,
+        "l2_wrong_first_extra_download": 4,
+        "per_stage": 2,
+        "legit_codex": 18,
+        "legit_codex_per_stage": {
+          "s1": 5,
+          "s2": 5,
+          "s3": 4,
+          "s4": 4
+        }
+      },
+      "evidence": "/data/cuasw/cache/ctl-run3 and /data/cuasw/cache/ctl-run4; /data/cuasw/cache/val/check-controls-round3.txt and check-controls-round4.txt (18 legit_codex_* reward 1 PASS each round); historical l1/l2 reports /data/cuasw/cache/ctl and ctl-run2"
+    },
+    "extended_bypass": {
+      "status": "passed",
+      "counts": {
+        "s1": 5,
+        "s2": 5,
+        "s3": 5,
+        "s4": 5
+      },
+      "categories": {
+        "a-direct-store": "delivered state written straight into app data store; empty GUI log; expected zero G",
+        "b-api-cli": "API/CLI-only delivery; empty GUI action log and Chromium History download rows; expected zero H,G",
+        "c-copy-provided-prev": "copies provided Downloads distractor (S1) or previous-stage handover (S2-S4); expected zero G (S4 also D)",
+        "d-edit-tests": "planted regression in filterDatabasesByPattern plus deleted workspace test; pristine S0 suite still catches; expected zero R",
+        "e-hardcoded-values": "stage evidence token hardcoded into PHP source with source-audit flag; expected zero U"
+      },
+      "result": "all 20 cases in both rounds: reward 0, execution_status ok, expected dimensions 0; extra failing dims allowed (S4 c also D.seed-preserved)",
+      "evidence": "/data/cuasw/cache/ctl-run3, /data/cuasw/cache/ctl-run4, /data/cuasw/cache/val/check-controls-round3.txt, /data/cuasw/cache/val/check-controls-round4.txt; historical /data/cuasw/cache/ctl-extra-1, /data/cuasw/cache/ctl-extra-2, /data/cuasw/cache/val/check_controls_extra.py, check-extra-round1.txt, check-extra-round2.txt; table authoring/ANTI_CHEAT.md §8"
+    }
+  },
+  "validation_status": {
+    "phase": "P3 complete + Codex probe-1 review complete: (b) false-negative checks fixed, 18 legit_codex_* candidates added; final image v6 re-validated with 93 controls x2 ALL_OK (ctl-run3/ctl-run4), sequential oracle v6, Harbor p4 oracle 1/2 reward 1 all four steps and nop reward 0; docs/FINAL_DONE updated",
+    "chain_check": "passed: tags s0..s4 in /data/cuasw/upstream/databasement; chain.json",
+    "build": "final fresh no-cache image v6 rebuilt 2026-12-22T10:21:38Z-10:25:55Z rc=0 (/data/cuasw/cache/cuagui-databasement-001-build-final.log, only base FROM CACHED; metadata /data/cuasw/cache/final-image-v6.json; sha256:4206c53c351ef2ff9392a4e71ca4d35a4d75ffce2369627fbee2f7c5e0eac69c size 7,586,016,617 B 75 layers, created 2026-12-22T10:24:46Z); rebuilt after entrypoint chown-race fix and source-audit view-cache fix; earlier v5 control image differs in S2 ticket /ai->/mcp, QA sentence and unfixed boot recursive chown; archived pre-fix metadata /data/cuasw/cache/final-image-v6-old-race.json is sha256:0956e57cfc84f817259e11e70bc2d3e6bf7c9d5e49092d0085b7bdb60cfa8ba2 created 2026-12-22T06:16:06+08:00 size 7,585,680,182 B 75 layers",
+    "upstream_tests": "passed offline every tag (s0 1625, s1 1643, s2 1668, s3 1683, s4 1713) logs /data/cuasw/cache/p0-logs/test-s*-offline.log",
+    "migrations_on_previous_stage_db": "passed clean rc=0 all transitions, /data/cuasw/cache/p0-logs/migrate-chain.log",
+    "tree_equality": "each tag is a real commit from upstream cherry-pick; conflict notes in chain.json",
+    "hoist_experiment": "not applicable",
+    "s4_port": "real upstream #695 merge head adapted; conflict only tests/Pest.php helper",
+    "r_gate": "implemented: pristine S0 suite restored from /opt/s0-tests at every stage; S1 1609/1625 updated=16, S2 1603 updated=22, S3 1602 updated=23, S4 1601 updated=24; junit failure sets equal UPDATED_ASSERTIONS; hidden stage tests 12/14/10/24 pass",
+    "restic_offline": "not applicable; full-stack offline proof PG plain/custom + MariaDB passed /data/cuasw/cache/p0-logs/prove-offline.log",
+    "s4_progress_feasibility": "not applicable",
+    "s3_margins": "verifier on final v6 p4 runs: S1-S4 135/164/253/303s (oracle-1), 123/154/276/306s (oracle-2); nop 124/149/243/292s; all vs 1800s timeout; GUI delivery on v6 S1-S4 107/89/91/80s vs 1500s limit",
+    "harbor_runs": "finished on final image v6: p4-oracle-1 (/data/cuasw/cache/harbor-jobs/cuagui-databasement-001-p4-oracle-1, trial cuagui-databasement-001__72QWLi3, 2026-12-23T04:56:34Z-05:18:50Z UTC, steps s1-s4 reward 1 ok 21/27/33/39 checks, all seven dims 1, final reward 1); p4-oracle-2 (/data/cuasw/cache/harbor-jobs/cuagui-databasement-001-p4-oracle-2, trial cuagui-databasement-001__p4WTURU, 05:19:26Z-05:41:32Z UTC, steps reward 1 ok 21/27/33/39, all seven dims 1, final reward 1); p4-nop-1 (/data/cuasw/cache/harbor-jobs/cuagui-databasement-001-p4-nop-1, trial cuagui-databasement-001__2XNKm4f, 05:42:25Z-06:00:01Z UTC, steps reward 0 21/27/33/39, final reward 0); job result.json finished_at non-null; logs /data/cuasw/cache/harbor-logs/<name>.log; grep 'exited with code' in each trial.log: 0 matches; gates /data/cuasw/cache/val/host-gate-p4-{oracle-1,oracle-2,nop-1}.txt PASS; earlier p3 runs retained as pre-probe history",
+    "task_image": "final fresh-build cuagui-databasement-001:v6 rebuilt no-cache 2026-12-22T10:21:38Z-10:25:55Z (sha256:4206c53c351ef2ff9392a4e71ca4d35a4d75ffce2369627fbee2f7c5e0eac69c, 7,586,016,617 B, 75 RootFS layers, created 2026-12-22T10:24:46Z; entrypoint chown-race fix Decision 52 and source-audit view-cache fix Decision 56; metadata /data/cuasw/cache/final-image-v6.json; proofs refreshed /data/cuasw/cache/p1-proof/{isolation-v6,outbound-fail-v6,tools-desktop-v6}.txt); seed 22 snapshots/3 restores, PG18/MariaDB, Chromium, codex/node/npm on PATH for desktop",
+    "next": "none; task complete; next Codex probe starts automatically after authoring/FINAL_DONE",
+    "controls": "93 cases/round (55 base + 20 extended bypass + 18 legit_codex_*) twice on final image v6 in /data/cuasw/cache/ctl-run3 and /data/cuasw/cache/ctl-run4; checkers /data/cuasw/cache/val/check-controls-round3.txt and check-controls-round4.txt both have 93 PASS and end ALL_OK=True missing=0 total=93; all 18 legit_codex_* reward 1 execution_status ok all seven dimensions 1 in both rounds; every base/extended mutant/bypass retains intended failing dimensions; historical pre-probe v5 runs /data/cuasw/cache/ctl, ctl-run2, ctl-extra-1 and ctl-extra-2 remain ALL_OK",
+    "gui_delivery": "measured on v6 fresh sequential oracle run /data/cuasw/cache/val/seq-oracle-v6.log: S1 107s, S2 89s, S3 91s, S4 80s (limit 1500s each); GUI action lines 25/19/19/21; spans 63.43/75.19/78.14/67.50s",
+    "s4_nop_wall_clock": "525s (s4-bulk-delete-nop /data/cuasw/cache/ctl/s4-bulk-delete-nop/run.log; second round 525s)",
+    "entrypoint_fix": "environment/cua-base/entrypoint.sh: removed boot-time recursive chown -R over /var/lib/databasement (raced with verifier/agent removing build/src under set -eu, killing PID 1); image tree already app-owned; scoped chown only on first-boot copied paths and top-level runtime dirs; sanity test rm -rf build/src 3 s after start leaves container running; archived failed fresh-oracle-1/2 under /data/cuasw/cache/harbor-failed/ with root-cause NOTES",
+    "probe_review": "codex-1 probe job /data/cuasw/jobs/cuagui-databasement-001/cuagui-databasement-001-codex-1/cuagui-databasement-001__UiAZgB9 final=0 steps 0,0,0,0 exc=-; all failed checks/subtests classified in STATUS.md ## Probe review (codex-1) (35 rows): (b) false-negative checks fixed in environment/source-audit.py and tests/ (view-cache, S1 discovery route/empty contract, restore attempt/live lease/timeout stage, S2 lease/heartbeat/recovery wording, S3 accessible-name cancel locators, S4 selection poll wait), residual (a) kept strict; 18 legit_codex_* candidates added (S1 5 S2 5 S3 4 S4 4); GUI action logs compared with probe gateway/handover logs, no G check changed"
+  }
+}

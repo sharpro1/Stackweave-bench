@@ -1,0 +1,16 @@
+ARG BASE_IMAGE=cua-desktop-poc:gnome-x11
+FROM ${BASE_IMAGE}
+USER root
+COPY code.deb /tmp/code.deb
+RUN apt-get -o Acquire::Retries=3 update && \
+    DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
+    /tmp/code.deb git python3-venv python3-pip nodejs npm build-essential ripgrep && \
+    rm -f /tmp/code.deb && rm -rf /var/lib/apt/lists/* && \
+    sed -i 's|^Exec=/usr/share/code/code |Exec=/usr/share/code/code --no-sandbox |' /usr/share/applications/com.microsoft.VSCode.desktop
+RUN install -d -o desktop -g desktop /home/desktop/workspace && \
+    printf 'print("Starting point")\n' > /home/desktop/workspace/hello.py && \
+    chown desktop:desktop /home/desktop/workspace/hello.py
+COPY coding-entrypoint.sh coding-session.sh agent_server.py /app/
+USER desktop
+ENV DISPLAY=:101 CUA_PORT=8002 LANG=C.UTF-8 LC_ALL=C.UTF-8
+ENTRYPOINT ["/bin/sh", "/app/coding-entrypoint.sh"]

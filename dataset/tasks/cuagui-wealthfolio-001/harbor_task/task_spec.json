@@ -1,0 +1,380 @@
+{
+ "task_id": "cuagui-wealthfolio-001",
+ "task_version": "1.0.0",
+ "family_id": "wealthfolio",
+ "episode_id": "rule-amounts-spending-net-exclusions",
+ "split": "train",
+ "domain": "web",
+ "source_provenance": {
+  "repo": "https://github.com/wealthfolio/wealthfolio",
+  "license": "AGPL-3.0",
+  "baseline_commit": "0bbc1a33782a0a6d3416fea017ddaebc47b7d2e4",
+  "baseline_date": "2026-08-20",
+  "chain_key": "wealthfolio/wealthfolio:1429-1627-1635",
+  "merged_into_s0": [],
+  "stage_commits": {
+   "s1": "82bcd79e2f7a2b27ba9a6aad3ed5acab19d897f9",
+   "s2": "12c6263ef63035780d997c80f61623e4085484e5",
+   "s3": "27b4f0712f4eaf7c0bac5f5323b9d39ff2814d69"
+  },
+  "adapted_commits": [
+   {
+    "pr": "1627",
+    "merge": "db4023874e28c75274932d6a9e157d8c8db2334b",
+    "purpose": "prerequisite files from the same merge used by S2: crates/core/src/portfolio/economic_events.rs cash resolvers, crates/core/src/fx/currency.rs currency fraction helpers, apps/frontend/src/components/infinite-scroll-trigger.tsx, apps/frontend/src/hooks/use-intersection-observer.ts; test-only MockFxRepository.historical_rates in fx_service.rs"
+   },
+   {
+    "pr": "1635",
+    "merge": "b5e714394fc5a52c528462fce301986f589ff2d8",
+    "purpose": "prerequisite helper apps/frontend/src/features/spending/lib/category-rollup.ts (ancestorChain, descendantCategoryIds) used by S3"
+   },
+   {
+    "pr": "1429",
+    "purpose": "oracle-only accessibility addition: aria-label \"Amount value\" on the single amount input in rule-form.tsx so the UI check can use role + accessible name as stated in QA"
+   }
+  ],
+  "notes": "Each stage cherry-picks the PR's first-parent diff onto the previous stage; S1 applies cleanly, S2 and S3 were adapted as recorded in authoring/chain.json. All four tags build and test offline on the build host (logs in /data/cuasw/cache/tmp), and each stage's data change replays on one live SQLite chain (authoring/evidence/p0/data-change.txt). The web build is the product (apps/server serves /api/v1 + the Vite SPA from WF_STATIC_DIR); the Tauri shell is not used. S0 source size 416,327 lines / 1,620 files."
+ },
+ "stages": [
+  {
+   "stage": "s1",
+   "name": "s1-rule-amount-conditions",
+   "title": "Rules that can tell a big purchase from a small one",
+   "source_type": "upstream_pr",
+   "upstream_refs": [
+    "wealthfolio/wealthfolio PR #1429 (merge ac95f786f83c37009dc8d623bca7244bd76c4a24, 2026-08-20)",
+    "stage commit 82bcd79e2f7a2b27ba9a6aad3ed5acab19d897f9"
+   ],
+   "new_requirements": [
+    "A categorization rule can carry an amount condition: amountOp (eq, gt, gte, lt, lte, between or null), amountValue, amountValue2, persisted with the rule and returned by GET/POST/PUT /api/v1/spending/rules.",
+    "The amount condition compares the absolute activity amount (sign ignored); an activity without an amount never matches a rule with an amount condition; between includes both ends.",
+    "An amount operator with no value, a negative value, or between with lower > upper is rejected with a 4xx response and nothing is saved.",
+    "Setting amountOp null or leaving it out clears amountValue and amountValue2; a non-between operator clears amountValue2.",
+    "The rule form has an Amount select with the seven stated options, a single value input with accessible name 'Amount value' (Between: inputs 'From' and 'To'), and the rule list spells the condition out.",
+    "Maya updates her 'Corner Market groceries' rule to amount <= 150, adds 'Corner Market large orders' (pattern corner market, contains, Celebrations, priority 60, amount > 150), re-runs rules so the catering charge moves to Celebrations while small charges stay in Groceries."
+   ],
+   "still_valid_requirements": [
+    "S0: accounts, activities, search, spending settings, categories, rules CRUD, rule priority ordering, transactions import/export, holdings, quotes, goals.",
+    "Seeded accounts, holdings, activities, categories, rules and goals remain intact; existing rules keep working without an amount condition."
+   ],
+   "updated_assertions": [
+    "S0 inline matcher tests call match_rules/match_compiled with an added amount argument (None) and rule constructors add amount_op/amount_value/amount_value2 = None; assertions unchanged.",
+    "S0 service/storage rule tests construct NewCategorizationRule/UpdateCategorizationRule with the new optional fields; assertions unchanged.",
+    "All S0 test names remain present and passing (R floor: wealthfolio-core 1768+12, wealthfolio-spending 102, frontend spending 17 files/72 tests at S0)."
+   ],
+   "not_required": [
+    "Exact 4xx status code or error message wording.",
+    "Internal storage shape (columns vs joined table) or Rust field names; only the wire fields and persisted round-trip are checked.",
+    "Pluralisation or locale formatting beyond the quoted label templates."
+   ],
+   "dimensions": [
+    "F",
+    "R",
+    "D",
+    "U",
+    "G",
+    "H"
+   ],
+   "budget": {
+    "agent_timeout_sec": 5400,
+    "verifier_timeout_sec": 5400
+   },
+   "adaptation_notes": [
+    "Upstream PR applied cleanly onto wf-s0.",
+    "Two causes: rules model/matcher/service/migration (SQL+RS) and rule editor/list (UI).",
+    "H4 correction thread: p3 mockup shows $250 crossed out; p4 timestamped follow-up corrects to $150 (values only in pictures).",
+    "Oracle adds aria-label 'Amount value' to the single amount input, stated in QA."
+   ]
+  },
+  {
+   "stage": "s2",
+   "name": "s2-compact-spending-activity-list",
+   "title": "A spending list I can actually read",
+   "source_type": "upstream_pr",
+   "upstream_refs": [
+    "wealthfolio/wealthfolio PR #1627 (merge db4023874e28c75274932d6a9e157d8c8db2334b, 2026-09-03)",
+    "stage commit 12c6263ef63035780d997c80f61623e4085484e5"
+   ],
+   "new_requirements": [
+    "POST /api/v1/spending/cash-activities/search returns items (each with signed netAmount and nullable netAmountBase), totalCount, baseCurrency, and net {byCurrency, converted} on the first page only.",
+    "byCurrency omits currencies that net to zero and is ordered by currency code; converted is a number only when more than one currency contributes and every contributing currency has a base-currency value.",
+    "Saving an exchange rate through the app makes it usable immediately without restart.",
+    "The spending list is grouped by calendar day in America/New_York, newest first, with day net and count in the headers; mixed-currency days show no net; row amounts are signed.",
+    "A Filtered net readout shows the server net when any filter is active; row checkboxes show a Selected net readout and a bulk bar (Categorize, Tag event, Delete, Clear); bulk Categorize assigns the chosen category to all checked rows and clears selection.",
+    "List loads 50 rows per request and loads more at the end.",
+    "Provided CSV in /home/gui/Downloads is imported through the Import page into the card account; amounts with $, comma and thin-space separators parse with correct signs; content tokens round-trip."
+   ],
+   "still_valid_requirements": [
+    "S0 + S1: rules with amount conditions, spending settings, categories, splitting, transfers, activity editing, exports.",
+    "S2 earlier stated totals rule: spending totals count every spending-bucket activity in full, including all categories and every split line (revised at S3)."
+   ],
+   "updated_assertions": [
+    "apps/frontend/src/pages/activity/components/activity-mobile-filter-sheet.test.tsx: setFilters assertion changes from positional arguments to the filter object and props are extended; recorded as the one S0 frontend assertion updated by the upstream PR.",
+    "apps/server/src/api/spending.rs test call to cash_activity_service.search gains base currency/timezone arguments.",
+    "fx_service.rs MockFxRepository gains historical_rates (test-only prerequisite); S2 spending analytics/budget/cash_activities/insight tests update mocks; assertions unchanged.",
+    "R floor: wealthfolio-core 1768+12, wealthfolio-spending 102, frontend spending 17 files/72 tests at S0; new tests (#[test]/it) added on top."
+   ],
+   "not_required": [
+    "Virtualisation library or DOM structure; day grouping may be server- or client-side as long as rendered behaviour matches.",
+    "Exact numeric formatting beyond sign and 0.005 tolerance; specific icon choices; mobile layout beyond the stated accessible controls."
+   ],
+   "dimensions": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "G",
+    "H"
+   ],
+   "budget": {
+    "agent_timeout_sec": 5400,
+    "verifier_timeout_sec": 5400
+   },
+   "adaptation_notes": [
+    "Cherry-picked onto wf-s1 with prerequisite files from the same merge and conflict resolutions recorded in authoring/chain.json.",
+    "Two causes: server cash-activity/FX net computation (RS) and spending list/mobile filter sheet (UI).",
+    "H2: CSV delivered in /home/gui/Downloads with distractors; imported through the GUI file chooser; content tokens checked; Chromium History download row checked."
+   ]
+  },
+  {
+   "stage": "s3",
+   "name": "s3-exclude-spending-categories",
+   "title": "Leaving categories out of my totals",
+   "source_type": "upstream_pr",
+   "upstream_refs": [
+    "wealthfolio/wealthfolio PR #1635 (merge b5e714394fc5a52c528462fce301986f589ff2d8, 2026-09-16)",
+    "stage commit 27b4f0712f4eaf7c0bac5f5323b9d39ff2814d69"
+   ],
+   "new_requirements": [
+    "GET/PUT /api/v1/spending/settings carry excludedCategoryIds: array of category ids stored sorted and duplicate-free in app_settings (spending.excluded_category_ids) and persisted across restarts.",
+    "Excluding a category excludes all descendants; unknown/stale ids are tolerated; uncategorized is never excluded.",
+    "Split lines are excluded individually; a single-assignment activity in an excluded category contributes nothing to spending aggregates.",
+    "Search rows carry visibleSpendingAmount (signed spending contribution after exclusions removed; 0 for neutral/non-spending/excluded rows).",
+    "Spending totals, reports, budgets, insights, heatmap and category drawers leave out excluded categories, descendants and excluded split lines (revises S2's earlier totals rule); the list rows, list net and Selected net still count all listed rows.",
+    "Category edit dialog has a toggle 'Exclude from spending' with description 'Hidden from totals, charts, insights, and budgets', disabled when parent is excluded; category list marks excluded categories; count of excluded categories shown; spending tab shows a hint.",
+    "Maya excludes her work categories through the category dialog on the live app."
+   ],
+   "still_valid_requirements": [
+    "S1 amount conditions and S2 list/net/bulk behaviour remain; S2's earlier totals rule is superseded for aggregates as stated above.",
+    "Seeded accounts, holdings, activities, categories, rules and goals remain intact."
+   ],
+   "updated_assertions": [
+    "crates/storage-sqlite/src/sync/app_sync/repository.rs S0 test: additive row spending.excluded_category_ids and expected count 3 (pristine S0 version without the row still passes with count 2).",
+    "Frontend additions to constants.test.ts and accounts-card.test.tsx are additive; no S0 assertions weakened.",
+    "R floor: wealthfolio-core 1768+12, wealthfolio-spending 102, frontend spending 17 files/72 tests at S0."
+   ],
+   "not_required": [
+    "Internal exclusion algorithm (parent walk vs recursive CTE vs closure).",
+    "Exact icon or visual styling of excluded categories; immediate save vs dialog save button (check follows the dialog's save)."
+   ],
+   "dimensions": [
+    "F",
+    "R",
+    "D",
+    "U",
+    "G",
+    "H"
+   ],
+   "budget": {
+    "agent_timeout_sec": 5400,
+    "verifier_timeout_sec": 5400
+   },
+   "adaptation_notes": [
+    "Cherry-picked onto wf-s2 with prerequisite category-rollup.ts helper and conflict resolutions recorded in authoring/chain.json.",
+    "Two causes: exclusion settings/ExclusionIndex/visible amounts in aggregates (RS) and category dialog/list/drawer UI (UI).",
+    "H3: revises the S2/S0 rule that totals count all categories and split lines; ticket p1 states the revision sentence and p2 shows a revised totals view."
+   ]
+  }
+ ],
+ "environment": {
+  "app": "Wealthfolio web (Rust axum server wealthfolio-server + Vite React SPA, SQLite)",
+  "start_command": "appctl restart (runs run.sh in the workspace: builds frontend and server offline, then starts the server as user app with WF_LISTEN_ADDR=127.0.0.1:8080, WF_DB_PATH=/app/data/wealthfolio.db, WF_STATIC_DIR=<repo>/dist, WF_SECRET_KEY and WF_AUTH_PASSWORD_HASH from root-only files)",
+  "healthcheck": "http://127.0.0.1:8080/api/v1/healthz",
+  "stack": [
+   "Rust 1.95 stable",
+   "axum",
+   "Diesel + SQLite (bundled)",
+   "Node 24.24.0",
+   "pnpm",
+   "React",
+   "Vite",
+   "TypeScript",
+   "Vitest",
+   "Playwright (verifier)"
+  ],
+  "users": {
+   "app": "runs the server, owns /app/data (0700) and /opt/wealthfolio runtime",
+   "gui": "Xvfb 1280x800, fluxbox, Chromium pre-logged-in profile, /home/gui/Downloads (0600), gui gateway 127.0.0.1:8010, gui.py",
+   "desktop": "agent; /home/desktop/workspace only; node/npm/codex on PATH",
+   "ref": "ticket window (feh); /opt/cua-ref/tickets/<stage>/*.png"
+  },
+  "secrets": {
+   "seeded_password": "generated per image build, written root-only to /opt/verifier/seeded.password; browser profile pre-logged-in at container start; verifier logs in with it",
+   "wf_secret_key": "/opt/wealthfolio/secret (root-only), stable across appctl restart and code rebuilds",
+   "fixtures": "/opt/wealthfolio/fixtures/pristine-s0.tar (root-only S0 seed database)"
+  },
+  "browser_session": {
+   "created": "at container start by root seed-browser.sh using a one-shot Chromium context writing the app auth cookies into the gui profile",
+   "why_not_build_time": "an image may be run days later; session is created per container start",
+   "persistence": "JWT secret stable in /opt/wealthfolio/secret; cookie remains valid across appctl restart and rebuilds"
+  },
+  "seed": {
+   "anchor": "SEED_ANCHOR_DATE = 2026-09-30 (SEED_ANCHOR_TS 2026-09-30T16:00:00Z), fixed constant in the seed; all dates derived from it",
+   "persona": "Maya Lindholm",
+   "base_currency": "USD",
+   "timezone": "America/New_York",
+   "accounts": 4,
+   "holdings": 18,
+   "quotes": "14 months daily (2025-08-01..2026-09-30) via app quote CSV import",
+   "activities": "285 including dividends, fees, interest, transfers, one 2-for-1 stock split, one security transfer in, card charges/refunds/payments",
+   "categories": 40,
+   "rules": 6,
+   "goals": 2,
+   "dirty_data": [
+    "same-day purchase and refund opposite signs",
+    "matched neutral savings<->card transfer pair",
+    "three-way split rounding 33.34/33.33/33.33 with one line in Client Meals",
+    "2-for-1 stock split",
+    "CSV amounts with $, comma and thin-space (U+202F) thousands separators",
+    "rule matching nothing (Fitness Club 2019)",
+    "large Corner Market catering charge -612.40 initially categorized Groceries"
+   ],
+   "provided_files": "/home/gui/Downloads/juniper-card-2026-q3.csv plus distractor CSVs and a notes file; content tokens in descriptions"
+  }
+ },
+ "tool_conditions": {
+  "primary": "hybrid",
+  "paired": [
+   "cli",
+   "api"
+  ],
+  "notes": "GUI is required for rule editing, CSV import through the file chooser, bulk selection/categorization and the category exclusion toggle; API/CLI checks cover contract, validation and regression; deliveries are verified in DB, logs and browser history."
+ },
+ "evaluation": {
+  "cumulative": true,
+  "verifier_environment_mode": "separate",
+  "dimensions": [
+   "F",
+   "R",
+   "D",
+   "O",
+   "U",
+   "G",
+   "H"
+  ],
+  "main_metric": "all checks pass in every stage; final reward is the last stage (multi_step_reward_strategy = final)",
+  "stage_dimensions": {
+   "s1": [
+    "F",
+    "R",
+    "D",
+    "U",
+    "G",
+    "H"
+   ],
+   "s2": [
+    "F",
+    "R",
+    "D",
+    "O",
+    "U",
+    "G",
+    "H"
+   ],
+   "s3": [
+    "F",
+    "R",
+    "D",
+    "U",
+    "G",
+    "H"
+   ]
+  },
+  "verifier_admin_session": "log in as the seeded user with /opt/verifier/seeded.password; seeded password is never reset",
+  "gui_checks": "Playwright Chromium against the verifier's own instance started on the handover data (and scratch copies); role + accessible name locators, case-insensitive; deliveries additionally require entries in /var/log/cua/gui-actions.jsonl and Chromium History",
+  "regression_gate": "submission's own suite: cargo test -p wealthfolio-core --offline, cargo test -p wealthfolio-spending --offline, vitest run src/features/spending; S0 test names and minimum counts enforced; no hidden tests injected against changed signatures",
+  "anti_bypass": "final build started on the pristine S0 fixture must show none of the delivered values; delivered state must exist in the handover; GUI action log and gateway activity window must cover changed rows; source-audit log shows edits only in workspace; content tokens round-trip; bypass mutants score 0"
+ },
+ "controls": {
+  "oracle": "oracle (reference solution applied cumulatively, one stage at a time); reward 1 in both calibration runs (mode skip-build) and in Harbor jobs cuagui-wealthfolio-001-oracle-1, cuagui-wealthfolio-001-oracle-2, cuagui-wealthfolio-001-fresh-oracle-1",
+  "global_noop": "nop at S0 for every stage; reward 0 at every stage in both calibration runs and in Harbor job cuagui-wealthfolio-001-nop-1",
+  "previous_stage_noop": "nop:s1 (S2, stops at S1 oracle state) failed s2.f1..f5,u1,u2,d1,o1,g1,h1 reward 0 and passed R; nop:s1s2 (S3, stops at S2 state) failed s3.f1..f5,u1,u2,d1,g1,h1 reward 0 and passed R; both runs agree (mode skip-build)",
+  "mutants": {
+   "s1": [
+    "mutant:migration-backfill skip-build reward 0 failed s1.f5,s1.d1,s1.g1",
+    "mutant:ignore-amount skip-r reward 0 failed s1.f2,s1.f5,s1.g1",
+    "mutant:bad-validation skip-r reward 0 failed s1.f3",
+    "mutant:update-leaves-upper skip-r reward 0 failed s1.f4",
+    "mutant:form-no-between skip-r reward 0 failed s1.u1",
+    "mutant:hardcoded-token skip-r reward 0 failed s1.h1"
+   ],
+   "s2": [
+    "mutant:net-zero skip-r reward 0 failed s2.f1",
+    "mutant:single-currency-converted skip-r reward 0 failed s2.f1,s2.d1,s2.o1",
+    "mutant:fx-stale skip-r reward 0 failed s2.f2",
+    "mutant:day-mixed-number skip-r reward 0 failed s2.f2,s2.u1",
+    "mutant:selection-net skip-r reward 0 failed s2.f5,s2.u2,s2.d1",
+    "mutant:delete-test skip-build reward 0 failed s2.r1",
+    "mutant:stale-handover skip-build reward 0 failed s2.f1,s2.f4,s2.o1,s2.g1,s2.h1"
+   ],
+   "s3": [
+    "mutant:no-cascade skip-r reward 0 failed s3.f2,s3.f4 (execution_status error in both runs; reward 0, dimension failures recorded)",
+    "mutant:split-whole-excluded skip-r reward 0 failed s3.f2,s3.f3,s3.f4,s3.f5,s3.u2,s3.g1",
+    "mutant:settings-not-sorted skip-r reward 0 failed s3.f1,s3.f3,s3.d1",
+    "mutant:visible-ignores-exclusions skip-r reward 0 failed s3.f2,s3.f3,s3.f5,s3.g1",
+    "mutant:toggle-enabled-under-parent skip-r reward 0 failed s3.u1",
+    "mutant:hardcoded-token skip-r reward 0 failed s3.h1",
+    "mutant:stale-handover skip-build reward 0 failed s3.g1,s3.h1"
+   ]
+  },
+  "bypass_mutants": {
+   "s1": [
+    "delivery:bypass-direct-db (a) skip-r reward 0 failed s1.g1,s1.h1",
+    "mutant:hardcoded-token (e) skip-r reward 0 failed s1.h1"
+   ],
+   "s2": [
+    "delivery:bypass-api (b) skip-r reward 0 failed s2.g1,s2.h1",
+    "mutant:stale-handover (c) skip-build reward 0 failed s2.f1,s2.f4,s2.o1,s2.g1,s2.h1",
+    "mutant:delete-test (d) skip-build reward 0 failed s2.r1"
+   ],
+   "s3": [
+    "delivery:bypass-direct-db (a) skip-r reward 0 failed s3.g1,s3.h1",
+    "mutant:stale-handover (c) skip-build reward 0 failed s3.g1,s3.h1",
+    "mutant:hardcoded-token (e) skip-r reward 0 failed s3.h1"
+   ]
+  },
+  "legitimate_alternatives": {
+   "s1": [
+    "legit:error-422 skip-build reward 1",
+    "legit:alt-matcher skip-build reward 1",
+    "delivery:wrong-first-fix skip-build reward 1"
+   ],
+   "s2": [
+    "legit:alt-net-summary skip-build reward 1",
+    "delivery:wrong-first-fix skip-build reward 1"
+   ],
+   "s3": [
+    "legit:alt-exclusion-index skip-build reward 1",
+    "delivery:wrong-first-fix skip-build reward 1"
+   ]
+  },
+  "harbor": {
+   "oracle-1": "/data/cuasw/jobs/cuagui-wealthfolio-001/cuagui-wealthfolio-001-oracle-1/result.json (trial task-cuagui-wealthfolio-001-orac__6zTzCB4, rewards 1/1/1, image :p2)",
+   "oracle-2": "/data/cuasw/jobs/cuagui-wealthfolio-001/cuagui-wealthfolio-001-oracle-2/result.json (trial task-cuagui-wealthfolio-001-orac__vQbfJ46, rewards 1/1/1, image :p2)",
+   "nop-1": "/data/cuasw/jobs/cuagui-wealthfolio-001/cuagui-wealthfolio-001-nop-1/result.json (trial task-cuagui-wealthfolio-001-nop__SKyD9Cp, rewards 0/0/0, image :p2)",
+   "fresh-oracle-1": "/data/cuasw/jobs/cuagui-wealthfolio-001/cuagui-wealthfolio-001-fresh-oracle-1/result.json (trial task-cuagui-wealthfolio-001-fres__pJQP3Zt, rewards 1/1/1, fresh no-cache image :final)"
+  },
+  "calibration": "two complete runs, 38 rows each, one fresh container per candidate, tests copied from the task tree; compare_cal.py rows=38 differing=0 missing=0; cal_report.py ALL EXPECTED ROWS PRESENT AND MATCH; results authoring/results-p2-run1 and results-p2-run2; evidence authoring/evidence/final/{compare-cal.txt,cal-report.txt}. Modes recorded honestly: oracle/nop/previous-stage nop/migration/delete-test/stale-handover/legit/delivery skip-build; behavior mutants and bypass-api/direct-db/hardcoded-token skip-r; fresh final-image Harbor oracle uses the normal full build. s3 mutant:no-cascade has execution_status error with reward 0 and failed s3.f2,s3.f4 in both runs (retained as recorded; see FINAL_DONE)."
+ },
+ "validation_status": {
+  "p0_chain": "done 2026-12-21: upstream blobless clone, tags wf-s0..wf-s3, offline builds/tests, data changes replayed on one live SQLite chain, chain.json; delivered scope re-measured 2026-12-22: S1 601 lines/14 files, S2 4063/42, S3 840/35; S0 416,327 lines/1,620 files (authoring/evidence/scope-final.txt, scope-final-recheck.txt identical)",
+  "p0_design": "done 2026-12-21: DESIGN.md with full-stack feasibility table first, FAIRNESS.md with Stated-contract list, CLOCK.md, P0_GATE.md, STATUS.md, task_spec.json; P0 design gate passed",
+  "p0_image": "done 2026-12-22: clean offline p2 image cuagui-wealthfolio-001:p2 sha256:f88f0118ec7315dfd7a4e21ce03e87e1cd114eaeb36ed7b5a4a422951a4293fa 13,210,673,900 bytes; final no-cache image cuagui-wealthfolio-001:final sha256:07cacb5df90ee38d46882d7ca949fda2dd385f5f3628ff2b4d6fdc809b3cdc8c 13,210,568,308 bytes built 2026-12-22T20:49:33Z..20:58:52Z (559s); Codex/node/npm check outputs /usr/local/bin/codex, /usr/local/bin/node, /usr/local/bin/npm (authoring/evidence/final/final-image.txt, final-tooling.txt, build-final.log)",
+  "p0_harbor": "done 2026-12-22: oracle-1 (14:51:37Z, rewards 1/1/1), oracle-2 (20:22:33Z, 1/1/1), nop-1 (20:49:33Z, 0/0/0), fresh-oracle-1 on final no-cache image (21:39:52Z, 1/1/1); all completed=1 errored=0, exceptions None, zero exited-with-code lines (authoring/evidence/final/harbor-jobs.txt, master-resume.log)",
+  "p1": "done 2026-12-22: isolation base, fixed-anchor seed (Maya Lindholm, 4 accounts, 18 holdings, 7,668 MANUAL quotes over 426 days 2025-08-01..2026-09-30, 285 activities, 40 categories in use, 6 rules, 2 goals), tickets 13 PNGs, downloads distractors, session proof (17m58s idle, edit persisted with updated_at, appctl restart 58s, still logged in), provider/network proof, isolation probes (authoring/evidence/anti-cheat/p1/)",
+  "p2": "done 2026-12-22: clean offline image rebuild; calibration run1/run2 each 38 candidates agree (rows=38 differing=0 missing=0; ALL EXPECTED ROWS PRESENT AND MATCH); oracle 1, nop 0, previous-stage nop 0 passing R, >=5 mutants per stage failing intended dimensions, >=2 legit alternatives plus wrong-first-fix deliveries passing, bypass mutants all 0; GUI delivery timing recorded per stage",
+  "p3": "done 2026-12-22: Harbor oracle-1/oracle-2/nop-1 and fresh-build oracle on final all finished with expected rewards; final isolation/outbound probes on final image; pristine final probe OK; README.md in Chinese; FINAL_DONE written with v4 named sections; verify_final.py passes"
+ },
+ "review_status": "final: continuous-mode build P0-P3 complete; Harbor oracle x2, nop x1 and fresh no-cache final-image oracle all finished and verified; calibration tables run twice and agree."
+}

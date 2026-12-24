@@ -1,0 +1,182 @@
+[
+ {
+  "job": "cuagui-nowen-001-p3-nop-b1",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "nowen-harbor-task__vn7Pt5x",
+    "started_at": "2026-12-22T11:54:11.164078Z",
+    "finished_at": "2026-12-22T12:12:31.856593Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-task-labels-and-views",
+     "s2-task-time-planning",
+     "s3-rich-task-detail"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-nowen-001-p3-oracle-a",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "2026-12-22__08-01-24",
+    "started_at": "2026-12-22T08:01:24.795400",
+    "finished_at": null,
+    "exception": null,
+    "final_reward": null,
+    "rewards": [],
+    "steps": [],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-nowen-001-p3-oracle-a2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "2026-12-22__08-18-44",
+    "started_at": "2026-12-22T08:18:44.338032",
+    "finished_at": null,
+    "exception": null,
+    "final_reward": null,
+    "rewards": [],
+    "steps": [],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-nowen-001-p3-oracle-a3",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "2026-12-22__08-29-01",
+    "started_at": "2026-12-22T08:29:01.749774",
+    "finished_at": "2026-12-22T08:56:17.037160",
+    "exception": null,
+    "final_reward": null,
+    "rewards": [],
+    "steps": [],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-nowen-001-p3-oracle-a4",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "2026-12-22__10-08-43",
+    "started_at": "2026-12-22T10:08:44.004600",
+    "finished_at": "2026-12-22T10:36:09.056573",
+    "exception": null,
+    "final_reward": null,
+    "rewards": [],
+    "steps": [],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-nowen-001-p3-oracle-b1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "nowen-harbor-task__YzCRjgS",
+    "started_at": "2026-12-22T11:16:33.434535Z",
+    "finished_at": "2026-12-22T11:20:21.699063Z",
+    "exception": null,
+    "final_reward": null,
+    "rewards": [
+     null
+    ],
+    "steps": [
+     "s1-task-labels-and-views"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-nowen-001-p3-oracle-b2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "nowen-harbor-task__Mqzp8AA",
+    "started_at": "2026-12-22T11:27:30.982987Z",
+    "finished_at": "2026-12-22T11:53:15.659819Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-task-labels-and-views",
+     "s2-task-time-planning",
+     "s3-rich-task-detail"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-nowen-001-p3-oracle-fresh",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "nowen-harbor-task__fXjCwN7",
+    "started_at": "2026-12-22T12:32:18.752695Z",
+    "finished_at": "2026-12-22T12:58:41.808439Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-task-labels-and-views",
+     "s2-task-time-planning",
+     "s3-rich-task-detail"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-nowen-001-p3-oracle-fresh2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "nowen-harbor-task__sqMw3xZ",
+    "started_at": "2026-12-22T13:23:36.048500Z",
+    "finished_at": "2026-12-22T13:49:41.576479Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-task-labels-and-views",
+     "s2-task-time-planning",
+     "s3-rich-task-detail"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

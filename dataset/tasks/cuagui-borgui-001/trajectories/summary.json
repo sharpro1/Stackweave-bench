@@ -1,0 +1,221 @@
+{
+ "task_id": "cuagui-borgui-001",
+ "host": "p4",
+ "meta": {
+  "task_id": "cuagui-borgui-001",
+  "host": "p4",
+  "harbor_task_bytes": 864801027,
+  "harbor_task_files": 86211,
+  "domain": "devops",
+  "provenance": {
+   "repo": "karanhudia/borg-ui",
+   "license": "AGPL-3.0",
+   "baseline_commit": "3394aa05624655c2ed9d123e46bacfe2c05d02b4",
+   "baseline_date": "2026-09-17",
+   "chain_key": "karanhudia/borg-ui:1080+1084-1070+1087+1097+1105-1110-1112+c4e65a4a"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Archive measurement date and repository growth",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#1080",
+     "58bac642",
+     "#1084",
+     "2edeaf3a"
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s2",
+    "title": "Prune preview, retention comparison and stored storage statistics",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#1070",
+     "ae4794ca",
+     "#1087",
+     "6fb972b4",
+     "#1097",
+     "ca19cb8e",
+     "#1105",
+     "f2bdbad1"
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s3",
+    "title": "Exact lost files and repository size after each backup",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#1110",
+     "76cc06ce"
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s4",
+    "title": "Compare every policy as soon as the preview opens",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#1112",
+     "7c54a746",
+     "c4e65a4a"
+    ],
+    "n_new_requirements": 6
+   }
+  ],
+  "workflow_version": "cua-stackweave-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 1800.0,
+  "steps": [
+   "s1-measured-growth",
+   "s2-prune-preview",
+   "s3-exact-lost-files",
+   "s4-auto-compare"
+  ],
+  "stages_int": null,
+  "marks": [
+   "FINAL_DONE"
+  ],
+  "n_runs": 0,
+  "runs": []
+ },
+ "runs": [],
+ "controls": [
+  {
+   "job": "cuagui-borgui-001-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "borgui-harbor-task-cached__RKeSJTf",
+     "started_at": "2026-12-22T14:38:24.803311Z",
+     "finished_at": "2026-12-22T14:54:53.978559Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-measured-growth",
+      "s2-prune-preview",
+      "s3-exact-lost-files",
+      "s4-auto-compare"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-borgui-001-oracle-cached",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "borgui-harbor-task-cached__Xit2g5J",
+     "started_at": "2026-12-22T01:14:05.902709Z",
+     "finished_at": "2026-12-22T01:44:12.736751Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      0,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-measured-growth",
+      "s2-prune-preview",
+      "s3-exact-lost-files",
+      "s4-auto-compare"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-borgui-001-oracle-cached-final",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "borgui-harbor-task-cached__QrNQiwa",
+     "started_at": "2026-12-22T01:46:15.294747Z",
+     "finished_at": "2026-12-22T02:16:59.783616Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      0,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-measured-growth",
+      "s2-prune-preview",
+      "s3-exact-lost-files",
+      "s4-auto-compare"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-borgui-001-oracle-cached-final2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "borgui-harbor-task-cached__Ez9cpGU",
+     "started_at": "2026-12-22T13:30:56.200715Z",
+     "finished_at": "2026-12-22T14:01:13.607327Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-measured-growth",
+      "s2-prune-preview",
+      "s3-exact-lost-files",
+      "s4-auto-compare"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-borgui-001-oracle-fresh",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "borgui-harbor-task__PoP2xdo",
+     "started_at": "2026-12-22T14:06:18.955069Z",
+     "finished_at": "2026-12-22T14:35:53.181451Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-measured-growth",
+      "s2-prune-preview",
+      "s3-exact-lost-files",
+      "s4-auto-compare"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": []
+}

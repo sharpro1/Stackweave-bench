@@ -1,0 +1,250 @@
+{
+ "task_id": "cuagui-uptimekuma-001",
+ "host": "main",
+ "meta": {
+  "task_id": "cuagui-uptimekuma-001",
+  "host": "main",
+  "harbor_task_bytes": 7518280,
+  "harbor_task_files": 778,
+  "domain": "monitoring",
+  "provenance": {
+   "repo": "louislam/uptime-kuma",
+   "license": "MIT",
+   "baseline_commit": "531748df8f3cbc34094d4fc46d1397de7578d64f",
+   "baseline_date": "2026-01-03",
+   "chain_key": "louislam/uptime-kuma:5608-7043+7525+7544+7729-8109"
+  },
+  "spec_stages": [
+   {
+    "stage": "s1",
+    "title": "Put our own analytics provider on the status pages",
+    "source_type": "upstream_adapted",
+    "upstream_refs": [
+     "#5608",
+     "d74963e9"
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s2",
+    "title": "Rybbit on two pages, and switching analytics off",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#7043",
+     "#7525",
+     "#7544",
+     "#7729"
+    ],
+    "n_new_requirements": 5
+   },
+   {
+    "stage": "s3",
+    "title": "Visitor consent before analytics on the public page",
+    "source_type": "upstream",
+    "upstream_refs": [
+     "#8109",
+     "55afdf01"
+    ],
+    "n_new_requirements": 5
+   }
+  ],
+  "workflow_version": "gui-demo-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 1800.0,
+  "steps": [
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "stages_int": null,
+  "marks": [
+   "ABANDONED.md",
+   "BLOCKED.md.host-rule",
+   "FINAL_DONE.probe1-nocodex"
+  ],
+  "n_runs": 1,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-uptimekuma-001-codex-1.void-nocodex",
+    "trial_dir_name": "cuagui-uptimekuma-001__zfhwT7v",
+    "started_at": "2026-12-16T21:52:20.738438Z",
+    "finished_at": "2026-12-16T21:53:14.449904Z",
+    "exception": {
+     "type": "NetworkConnectionError",
+     "message": "Command failed (exit 1): set -euo pipefail; if ldd --version 2>&1 | grep -qi musl || [ -f /etc/alpine-release ]; then  npm install -g @openai/codex@latest; else  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | bash &&  export NVM_DIR=\"$HOME/.nvm\" &&  \\. \"$NVM_DIR/nvm.sh\" || true &&  command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } &&  nvm install 22 && nvm alias default 22 && npm -v &&  npm install -g @openai/codex@latest; fi && codex --version\nstdout:   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n     ",
+     "occurred_at": "2026-12-16T21:53:02.217749Z"
+    },
+    "final_reward": null,
+    "cost_usd": 0.0,
+    "n_input_tokens": 0,
+    "n_cache_tokens": 0,
+    "n_output_tokens": 0,
+    "package_files": 0,
+    "package_bytes": 0
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-uptimekuma-001__zfhwT7v",
+   "started_at": "2026-12-16T21:52:20.738438Z",
+   "finished_at": "2026-12-16T21:53:14.449904Z",
+   "task_checksum": "61d7f856035dd38958b6a78e97b1e2840e3eb258f439aff81ab493e969a4ce68",
+   "exception": {
+    "type": "NetworkConnectionError",
+    "message": "Command failed (exit 1): set -euo pipefail; if ldd --version 2>&1 | grep -qi musl || [ -f /etc/alpine-release ]; then  npm install -g @openai/codex@latest; else  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | bash &&  export NVM_DIR=\"$HOME/.nvm\" &&  \\. \"$NVM_DIR/nvm.sh\" || true &&  command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } &&  nvm install 22 && nvm alias default 22 && npm -v &&  npm install -g @openai/codex@latest; fi && codex --version\nstdout:   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n     ",
+    "occurred_at": "2026-12-16T21:53:02.217749Z"
+   },
+   "final_reward": null,
+   "steps": [],
+   "cost_usd": 0.0,
+   "n_input_tokens": 0,
+   "n_cache_tokens": 0,
+   "n_output_tokens": 0,
+   "agent_info": {
+    "name": "codex",
+    "version": "unknown",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-uptimekuma-001-codex-1.void-nocodex",
+   "job_dir": "/data/cuasw/jobs/cuagui-uptimekuma-001/cuagui-uptimekuma-001-codex-1.void-nocodex",
+   "trial_dir_name": "cuagui-uptimekuma-001__zfhwT7v",
+   "package_files": 0,
+   "package_bytes": 0,
+   "package_stages": [],
+   "valid": false,
+   "duration_min": 0.9
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-uptimekuma-001-p3-fresh-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-uptimekuma-001__5oUBjJe",
+     "started_at": "2026-12-16T20:55:04.350368Z",
+     "finished_at": "2026-12-16T21:13:27.738412Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-uptimekuma-001-p3-fresh-oracle-b",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-uptimekuma-001__rsMEaqu",
+     "started_at": "2026-12-16T21:26:06.406786Z",
+     "finished_at": "2026-12-16T21:44:20.830581Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-uptimekuma-001-p3-nop",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-uptimekuma-001__K7YUX8f",
+     "started_at": "2026-12-16T18:46:15.334630Z",
+     "finished_at": "2026-12-16T19:03:13.237768Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-uptimekuma-001-p3-oracle-a",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-uptimekuma-001__7f46zcC",
+     "started_at": "2026-12-16T17:55:57.698043Z",
+     "finished_at": "2026-12-16T18:14:38.707871Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-uptimekuma-001-p3-oracle-b",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-uptimekuma-001__biUGkZV",
+     "started_at": "2026-12-16T18:19:22.696381Z",
+     "finished_at": "2026-12-16T18:38:03.875951Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": []
+}

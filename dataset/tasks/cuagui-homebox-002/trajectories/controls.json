@@ -1,0 +1,98 @@
+[
+ {
+  "job": "cuagui-homebox-002-hb1a-oracle-1",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-homebox-002__jas4G4F",
+    "started_at": "2026-12-16T09:09:13.025915Z",
+    "finished_at": "2026-12-16T09:31:55.358996Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     0,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-label-tree",
+     "s2-fractional-quantities",
+     "s3-external-links"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-homebox-002-hb2-nop-final",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "cuagui-homebox-002__nkeVSds",
+    "started_at": "2026-12-16T21:13:33.275842Z",
+    "finished_at": "2026-12-16T21:27:59.071928Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-label-tree",
+     "s2-fractional-quantities",
+     "s3-external-links"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-homebox-002-hb2-oracle-final",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-homebox-002__TMo9MdB",
+    "started_at": "2026-12-16T20:09:04.046743Z",
+    "finished_at": "2026-12-16T20:37:26.727866Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-label-tree",
+     "s2-fractional-quantities",
+     "s3-external-links"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-homebox-002-hb2-oracle-final-2",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-homebox-002__Ekdc35P",
+    "started_at": "2026-12-16T20:45:11.127141Z",
+    "finished_at": "2026-12-16T21:12:23.482162Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-label-tree",
+     "s2-fractional-quantities",
+     "s3-external-links"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

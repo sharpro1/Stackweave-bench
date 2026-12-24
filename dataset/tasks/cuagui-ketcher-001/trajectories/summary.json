@@ -1,0 +1,381 @@
+{
+ "task_id": "cuagui-ketcher-001",
+ "host": "main",
+ "meta": {
+  "task_id": "cuagui-ketcher-001",
+  "host": "main",
+  "harbor_task_bytes": 46718663,
+  "harbor_task_files": 3447,
+  "domain": null,
+  "provenance": {
+   "repo": null,
+   "license": null,
+   "baseline_commit": null,
+   "baseline_date": null,
+   "chain_key": null
+  },
+  "spec_stages": [],
+  "workflow_version": "gui-demo-v0.1",
+  "multi_step_reward_strategy": "final",
+  "cpus": 6,
+  "memory_mb": 10240,
+  "agent_timeout_sec": 5400.0,
+  "verifier_timeout_sec": 2400.0,
+  "steps": [
+   "s1-revert-monomer",
+   "s2-remove-grouping",
+   "s3-rgroup-labels",
+   "s4"
+  ],
+  "stages_int": null,
+  "marks": [
+   "ABANDONED.md",
+   "FINAL_DONE.probe1"
+  ],
+  "n_runs": 1,
+  "runs": [
+   {
+    "run": "run-1",
+    "job": "cuagui-ketcher-001-codex-1",
+    "trial_dir_name": "cuagui-ketcher-001__y5JBSJv",
+    "started_at": "2026-12-17T00:17:11.645419Z",
+    "finished_at": "2026-12-17T01:50:31.473290Z",
+    "exception": null,
+    "final_reward": 0,
+    "cost_usd": 65.5413,
+    "n_input_tokens": 77047910,
+    "n_cache_tokens": 73021337,
+    "n_output_tokens": 103004,
+    "package_files": 48,
+    "package_bytes": 49371911
+   }
+  ]
+ },
+ "runs": [
+  {
+   "trial_name": "cuagui-ketcher-001__y5JBSJv",
+   "started_at": "2026-12-17T00:17:11.645419Z",
+   "finished_at": "2026-12-17T01:50:31.473290Z",
+   "task_checksum": "fbe867acbf45193be05bb985b7019763b063326d58fc68e0ad986e61c8209507",
+   "exception": null,
+   "final_reward": 0,
+   "steps": [
+    {
+     "name": "s1-revert-monomer",
+     "reward": 1,
+     "cost_usd": 5.467,
+     "input_tokens": 5306943,
+     "cache_tokens": 4918942,
+     "output_tokens": 9885,
+     "agent_started_at": "2026-12-17T00:17:31.706464Z",
+     "agent_finished_at": "2026-12-17T00:30:44.771960Z",
+     "verifier_started_at": "2026-12-17T00:35:00.979004Z",
+     "verifier_finished_at": "2026-12-17T00:40:03.997529Z",
+     "exception": null,
+     "checks_total": 29,
+     "checks_passed": 29,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 82,
+      "agent_steps": 62,
+      "tool_calls": 61,
+      "total_steps_reported": 82,
+      "total_prompt_tokens": 5306943,
+      "total_completion_tokens": 9885,
+      "total_cached_tokens": 4918942,
+      "total_cost_usd": 5.4669848000000005
+     },
+     "n_tool_calls": 61,
+     "n_gui_calls": 24,
+     "duration_min": 13.2
+    },
+    {
+     "name": "s2-remove-grouping",
+     "reward": 1,
+     "cost_usd": 13.7076,
+     "input_tokens": 16860208,
+     "cache_tokens": 16054629,
+     "output_tokens": 21028,
+     "agent_started_at": "2026-12-17T00:40:07.743038Z",
+     "agent_finished_at": "2026-12-17T00:54:00.748149Z",
+     "verifier_started_at": "2026-12-17T00:59:14.549915Z",
+     "verifier_finished_at": "2026-12-17T01:04:00.390185Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 27,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 155,
+      "agent_steps": 125,
+      "tool_calls": 123,
+      "total_steps_reported": 155,
+      "total_prompt_tokens": 16860208,
+      "total_completion_tokens": 21028,
+      "total_cached_tokens": 16054629,
+      "total_cost_usd": 13.7076036
+     },
+     "n_tool_calls": 123,
+     "n_gui_calls": 27,
+     "duration_min": 13.9
+    },
+    {
+     "name": "s3-rgroup-labels",
+     "reward": 1,
+     "cost_usd": 20.4553,
+     "input_tokens": 23736233,
+     "cache_tokens": 22460219,
+     "output_tokens": 31578,
+     "agent_started_at": "2026-12-17T01:04:04.145781Z",
+     "agent_finished_at": "2026-12-17T01:17:02.195875Z",
+     "verifier_started_at": "2026-12-17T01:22:15.184915Z",
+     "verifier_finished_at": "2026-12-17T01:29:01.874441Z",
+     "exception": null,
+     "checks_total": 26,
+     "checks_passed": 26,
+     "dimensions": {
+      "F": 1,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 1,
+      "reward": 1
+     },
+     "failed_checks": [],
+     "trajectory": {
+      "steps": 232,
+      "agent_steps": 190,
+      "tool_calls": 186,
+      "total_steps_reported": 232,
+      "total_prompt_tokens": 23736233,
+      "total_completion_tokens": 31578,
+      "total_cached_tokens": 22460219,
+      "total_cost_usd": 20.455319599999992
+     },
+     "n_tool_calls": 186,
+     "n_gui_calls": 31,
+     "duration_min": 13.0
+    },
+    {
+     "name": "s4",
+     "reward": 0,
+     "cost_usd": 25.9114,
+     "input_tokens": 31144526,
+     "cache_tokens": 29587547,
+     "output_tokens": 40513,
+     "agent_started_at": "2026-12-17T01:29:05.654847Z",
+     "agent_finished_at": "2026-12-17T01:38:49.796085Z",
+     "verifier_started_at": "2026-12-17T01:44:13.990148Z",
+     "verifier_finished_at": "2026-12-17T01:50:31.467789Z",
+     "exception": null,
+     "checks_total": 27,
+     "checks_passed": 22,
+     "dimensions": {
+      "F": 0,
+      "R": 1,
+      "D": 1,
+      "O": 1,
+      "U": 1,
+      "G": 1,
+      "H": 0,
+      "reward": 0
+     },
+     "failed_checks": [
+      {
+       "id": "s4-macro-markers",
+       "dimension": "F",
+       "message": "the seed file: with both stored sides the canvas draws neither exactly the two single-side marks plus the label's own redraw: both [[[\"path\", \"attachment-point\", 36, 5, 13, 15], 1], [[\"path\", \"attachment-point\", 36, 5, 13, 21], 1]] single ["
+      },
+      {
+       "id": "s4-macro-tracking",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "s4-ket-roundtrip",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "s4-mol-roundtrip",
+       "dimension": "F",
+       "message": "skipped: prerequisite failed"
+      },
+      {
+       "id": "s4-scratch-generalizes",
+       "dimension": "H",
+       "message": "the scratch file: with both stored sides the canvas draws neither exactly the two single-side marks plus the label's own redraw: both [[[\"path\", \"attachment-point\", 36, 5, 13, 15], 1], [[\"path\", \"attachment-point\", 36, 5, 13, 21], 1]] singl"
+      }
+     ],
+     "trajectory": {
+      "steps": 280,
+      "agent_steps": 230,
+      "tool_calls": 225,
+      "total_steps_reported": 280,
+      "total_prompt_tokens": 31144526,
+      "total_completion_tokens": 40513,
+      "total_cached_tokens": 29587547,
+      "total_cost_usd": 25.9113708
+     },
+     "n_tool_calls": 225,
+     "n_gui_calls": 34,
+     "duration_min": 9.7
+    }
+   ],
+   "cost_usd": 65.5413,
+   "n_input_tokens": 77047910,
+   "n_cache_tokens": 73021337,
+   "n_output_tokens": 103004,
+   "agent_info": {
+    "name": "codex",
+    "version": "WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)",
+    "model_info": {
+     "name": "gpt-6.2-astra",
+     "provider": "openai"
+    }
+   },
+   "run": "run-1",
+   "job": "cuagui-ketcher-001-codex-1",
+   "job_dir": "/data/cuasw/jobs/cuagui-ketcher-001/cuagui-ketcher-001-codex-1",
+   "trial_dir_name": "cuagui-ketcher-001__y5JBSJv",
+   "package_files": 48,
+   "package_bytes": 49371911,
+   "package_stages": [
+    "s1-revert-monomer",
+    "s2-remove-grouping",
+    "s3-rgroup-labels",
+    "s4"
+   ],
+   "valid": true,
+   "duration_min": 93.3
+  }
+ ],
+ "controls": [
+  {
+   "job": "cuagui-ketcher-001-p3-fresh-oracle",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-ketcher-001__LNuiVWW",
+     "started_at": "2026-12-16T18:46:01.130736Z",
+     "finished_at": "2026-12-16T19:34:41.490817Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-revert-monomer",
+      "s2-remove-grouping",
+      "s3-rgroup-labels",
+      "s4"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-ketcher-001-p3-nop-1",
+   "role": "nop",
+   "trials": [
+    {
+     "trial_name": "cuagui-ketcher-001__B4pFh6w",
+     "started_at": "2026-12-16T12:00:08.420047Z",
+     "finished_at": "2026-12-16T12:18:55.553427Z",
+     "exception": null,
+     "final_reward": 0,
+     "rewards": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      "s1-revert-monomer",
+      "s2-remove-grouping",
+      "s3-rgroup-labels",
+      "s4"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-ketcher-001-p3-oracle-1",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-ketcher-001__5wrJzBN",
+     "started_at": "2026-12-16T10:20:51.191388Z",
+     "finished_at": "2026-12-16T11:09:25.892403Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-revert-monomer",
+      "s2-remove-grouping",
+      "s3-rgroup-labels",
+      "s4"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  },
+  {
+   "job": "cuagui-ketcher-001-p3-oracle-2",
+   "role": "oracle",
+   "trials": [
+    {
+     "trial_name": "cuagui-ketcher-001__VqrcLq8",
+     "started_at": "2026-12-16T11:10:34.313655Z",
+     "finished_at": "2026-12-16T11:59:01.013267Z",
+     "exception": null,
+     "final_reward": 1,
+     "rewards": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "steps": [
+      "s1-revert-monomer",
+      "s2-remove-grouping",
+      "s3-rgroup-labels",
+      "s4"
+     ],
+     "cost_usd": 0.0
+    }
+   ]
+  }
+ ],
+ "other_jobs": []
+}

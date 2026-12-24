@@ -1,0 +1,101 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+
+[[artifacts]]
+source = "/home/desktop/workspace"
+exclude = ["node_modules", ".git"]
+
+[metadata]
+workflow_version = "gui-demo-v0.1"
+source_type = "real_issue"
+source_task = "warehouse-robot-fleet-3d"
+stages = ["s1-top-view-upside-down", "s2-robot-hover-card", "s3-drag-assign-morning-plan"]
+author_name = "CUA 3D strong-GUI builder"
+difficulty = "hard"
+category = "full-stack-computer-use"
+domain = "simulation"
+tags = ["strong-gui", "multi-step", "3d", "webgl", "threejs", "react", "support-ticket"]
+
+[verifier]
+timeout_sec = 3600.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 5400.0
+user = "desktop"
+
+[environment]
+build_timeout_sec = 3600.0
+cpus = 8
+memory_mb = 12288
+storage_mb = 20480
+network_mode = "allowlist"
+allowed_hosts = ["127.0.0.1", "localhost"]
+
+[environment.healthcheck]
+command = "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/v1/info', timeout=5); urllib.request.urlopen('http://127.0.0.1:4173/index.html', timeout=5)\""
+interval_sec = 5.0
+timeout_sec = 15.0
+start_period_sec = 600.0
+start_interval_sec = 5.0
+retries = 3
+
+[[steps]]
+name = "s1-top-view-upside-down"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s1-top-view-upside-down"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 3600.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "sh /opt/cua/collect-handover.sh"
+timeout_sec = 120.0
+
+[[steps]]
+name = "s2-robot-hover-card"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s2-robot-hover-card"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 3600.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "sh /opt/cua/collect-handover.sh"
+timeout_sec = 120.0
+
+[[steps]]
+name = "s3-drag-assign-morning-plan"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s3-drag-assign-morning-plan"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 3600.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "sh /opt/cua/collect-handover.sh"
+timeout_sec = 120.0

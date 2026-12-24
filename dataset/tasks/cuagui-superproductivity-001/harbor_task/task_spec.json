@@ -1,0 +1,613 @@
+{
+  "task_id": "cuagui-superproductivity-001",
+  "task_version": "1.0.0",
+  "family_id": "cuagui-superproductivity",
+  "episode_id": "cuagui-superproductivity-001",
+  "split": "dev",
+  "domain": "productivity",
+  "source_provenance": {
+    "repo": "super-productivity/super-productivity",
+    "license": "MIT",
+    "baseline_commit": "1e6153ab4c534264629cbb27ae510fb47b3c6408",
+    "baseline_date": "2026-11-01",
+    "chain_key": "super-productivity/super-productivity:11349-11392+11395+11400+11415+11418-11426-11428",
+    "stage_commits": {
+      "s0": "1e6153ab4c534264629cbb27ae510fb47b3c6408",
+      "s1": "3454d0b99fa3310efc82d4c5f45faf5e2b6c44d1",
+      "s2": "253b188003621c878eba16927eb567e1afb238d5",
+      "s3": "7aa41e85d9df52bc99616d7a022687b2b3fc1e34",
+      "s4": "572e665fe1f7843b40b24d847589077fcff31356"
+    },
+    "stage_descriptions": {
+      "s0": "1e6153ab (2026-11-01) fix(sync): don't permanently reject file-sync snapshots on thrown upload errors (#11380)",
+      "s1": "#11349 Smart Lists: saved views at /boards/:boardId with rule engine, list/board layout, view editor, Save as view",
+      "s2": "#11392+#11395+#11400+#11415+#11418: editor from the filter button, panel split, 100-item cap, Save as view keeps done, updateBoard keeps manual order, completion clarification",
+      "s3": "#11426: done inline, flat sections, pinned view (device-only), prefilled add-task bar chips",
+      "s4": "#11428: view editor redesign with rule chips, conflict menu, tag match mode, columns control, Other (kept)"
+    },
+    "upstream_pr_heads": {
+      "s1": {
+        "pr": 11349,
+        "commit": "5c0457dbe91a34b442b5e2cd173cb948b2809b0b",
+        "cherry_pick": "clean -x"
+      },
+      "s2": [
+        {
+          "pr": 11392,
+          "commit": "2de7811915d7f18b255d6b804181805ca82dea1d",
+          "cherry_pick": "clean -x"
+        },
+        {
+          "pr": 11395,
+          "commit": "bad9e67ffac3ab766951f4a7657b1806b4a1d7bd",
+          "cherry_pick": "clean -x"
+        },
+        {
+          "pr": 11400,
+          "commit": "199bf4bdef89eeee394eb9639ffa485b2a70ba8e",
+          "cherry_pick": "clean -x"
+        },
+        {
+          "pr": 11415,
+          "commit": "6c69d68a16b6af69c830f47d892ae32b59d571bd",
+          "cherry_pick": "clean -x"
+        },
+        {
+          "pr": 11418,
+          "commit": "c168239c73bbb8e1d01efdd33e0e8b1ff10c0417",
+          "cherry_pick": "clean -x"
+        }
+      ],
+      "s3": {
+        "pr": 11426,
+        "commit": "25c06254a6545e1dd517327c32ada0eff37e9a38",
+        "cherry_pick": "clean -x"
+      },
+      "s4": {
+        "pr": 11428,
+        "commit": "334ad46bce5676974b79afdbfeb8fce120b282cb",
+        "cherry_pick": "clean -x"
+      }
+    },
+    "adapted_commits": [],
+    "excluded_commits": [
+      {
+        "pr": 11388,
+        "reason": "subset of #11392/#11415 series; not cherry-picked separately"
+      },
+      {
+        "pr": 11450,
+        "reason": "skipped: drag handle touch, conflicts with S3 on view-editor-section.component.scss, UI-only, not needed"
+      }
+    ],
+    "skipped_commits": [
+      {
+        "pr": 11450,
+        "commit": "63dbedf19",
+        "reason": "conflicts with S3 on src/app/features/boards/view-editor/**/*.scss; small UI-only change"
+      }
+    ],
+    "alternative_chain": {
+      "key": "super-productivity/super-productivity:10979-12274-12292-12394-11700-12566",
+      "used": false,
+      "reason": "cherry-pick onto Oct-21 base conflicted in 8-9 files; #12566 under 300-line floor"
+    },
+    "notes": "Chain materialized as tags p0-s0..p0-s4 on worktree /data/cuasw/upstream/sw-chain (branch p0-chain); all cherry-picks clean (-x). Scope measured by authoring/measure_scope.py: S0 321,430 lines / 1,991 files; S1 8,444 / 73; S2 3,717 / 28; S3 533 / 22; S4 3,165 / 30 (source filter). Full feasibility table and measurements in authoring/DESIGN.md."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Saved views with a rule engine and view editor",
+      "source_type": "upstream",
+      "upstream_refs": [
+        11349
+      ],
+      "new_requirements": [
+        "Import the backup /home/gui/Downloads/mira-tasks-2026-11-15.json through Settings → Import/Export → Import from file; the app state becomes the file's contents.",
+        "Saved views are rule-based task views in the sidebar; a Board view has sections (columns); a List view has one section.",
+        "A Board view named 'Client sprint' with sections 'Doing' and 'Waiting' matching open parent tasks tagged Client Acme or Client Borealis and tagged Waiting respectively.",
+        "A list view named 'Borealis review' (corrected by the user's e-mail of 2026-11-15 16:42 +0100 from the rejected draft name 'Borealis focus') matching open parent tasks tagged Client Borealis and Review.",
+        "Every rule can be set in the view editor: required/excluded tags (any/all), projects, completion All/Done/UnDone, parent-only, priority, estimate, time spent, planned/deadline date rules, untagged, sort field/direction; a view can be created, renamed and deleted from the sidebar row menu or the editor and persists after reload.",
+        "Legacy saved views keep loading: projectId → projectIds, sortByDue → sortBy/sortDir, unknown tag/project ids kept, editor shows '1 missing tag' and '1 archived or deleted project'."
+      ],
+      "still_valid_requirements": [
+        "S0 contract: task, project, tag, note, planner, time-tracking, repeaters, import/export keep working; IndexedDB SUP_OPS and localStorage SUP_* storage stays compatible.",
+        "Existing views/boards (Eisenhower, Kanban) keep working through the new rules."
+      ],
+      "updated_assertions": [
+        "S1 supersedes 13 S0 spec files (12 modified, 1 deleted: boards-form.const.spec.ts): see authoring/DESIGN.md §9 and /data/cuasw/cache/sp-superseded-s0-specs.txt."
+      ],
+      "not_required": [
+        "Sync/server features (app is offline, sync disabled).",
+        "Upstream PR-internal spec modules not stated in tickets (task-criteria.spec.ts, view-editor.util.spec.ts) are not scored."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 2400
+      },
+      "adaptation_notes": [
+        "No adaptation of upstream code; S1 is #11349 applied cleanly.",
+        "Seed data, tickets and contract sentences authored for this task (DESIGN §2, §4, §5; FAIRNESS C01–C14)."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Save as view, 100-task limit, single editor, manual order",
+      "source_type": "upstream",
+      "upstream_refs": [
+        11392,
+        11395,
+        11400,
+        11415,
+        11418
+      ],
+      "new_requirements": [
+        "Saving a view from a project or tag list keeps completed tasks (Completion All); saving from Today keeps open tasks only (UnDone).",
+        "A section shows at most 100 tasks and then 'Show all (<n>)' with n the total matched; activating it reveals all matched tasks.",
+        "In a view, rules are edited only in the view editor opened by the filter button in the view title bar; the task-list customizer of normal lists stays.",
+        "Editing a view keeps the manual order of its tasks; the order set by dragging survives saving the editor and reloading.",
+        "Views 'Acme handoff' (List, 21 tasks) and 'Deep work queue' (105 matched, first 100 + 'Show all (105)') as shown in the mockup."
+      ],
+      "still_valid_requirements": [
+        "All S1 requirements remain (views, rule engine, editor, legacy normalisation)."
+      ],
+      "updated_assertions": [
+        "S1 title-bar rule menu and customizer view mode are removed; rules in a view are edited only in the editor opened from the title-bar filter button (FAIRNESS §5, C17).",
+        "S1 updateBoard replacing panels is replaced by merging changed fields while keeping stored taskIds.",
+        "S2 supersedes 1 more S0 spec file (boards.reducer.spec.ts); cumulative R-gate files: 991."
+      ],
+      "not_required": [
+        "Phone-specific row layout details beyond rows rendering tasks (not asserted separately).",
+        "Keyboard shortcuts inside the view menu (not asserted; UI path left open)."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 2400
+      },
+      "adaptation_notes": [
+        "Group of five merged upstream PRs; all cherry-picked cleanly.",
+        "#11392 is a refactor required so the S2 visible behaviour replaces S1's menu path (H3)."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Add-task bar in views, inline completed tasks, flat headers",
+      "source_type": "upstream",
+      "upstream_refs": [
+        11426
+      ],
+      "new_requirements": [
+        "The add-task bar in a view section shows removable chips for the rules that apply to new tasks (project, required tags, planned day); when a chip is removed the bar shows 'Hidden by this view' and an 'Add back' button; a created task gets the shown chips' values and each tag id once; the panel applies only the rules the bar does not show.",
+        "Completed tasks stay visible inline in their section, after the open ones; open and completed tasks share the 100-task limit. The section header counts the open rows (completed rows are not counted).",
+        "Section headers are flat: title and count only. Pinning a view to the bottom navigation is stored on the device only (localStorage SUP_BOTTOM_NAV_SLOT, not in export).",
+        "Delivered: type and create 'Send Acme workshop notes' in a view section via the bar; tick 'Acme sprint retro' in place; Save as view from the 'Admin' tag list shows its done tasks inline."
+      ],
+      "still_valid_requirements": [
+        "All S1–S2 requirements remain except the revised completion presentation (S2 collapsed Done group replaced by inline rows)."
+      ],
+      "updated_assertions": [
+        "Completed tasks remain inline in their section (S2 separate collapsed Done group removed).",
+        "Section headers show title and count only (no edge lines).",
+        "Tag ids from criteria are de-duplicated when prefilling the add-task bar.",
+        "S3 supersedes 3 more S0 spec files (2 mobile-bottom-nav, 1 add-task-bar); cumulative R-gate files: 988."
+      ],
+      "not_required": [
+        "Global + add-task bar behaviour outside views beyond S0.",
+        "Tablet layouts."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 2400
+      },
+      "adaptation_notes": [
+        "#11426 applied cleanly; no adaptation."
+      ]
+    },
+    {
+      "stage": "s4",
+      "title": "View editor rules, columns control, unknown values",
+      "source_type": "upstream",
+      "upstream_refs": [
+        11428
+      ],
+      "new_requirements": [
+        "Editor rule chips and Add rule menu grouped Where, Tags, When, Status, Effort; rules already set disabled and labelled 'Already set'; conflicting rules disabled and labelled 'Conflicts with <rule>' (Without tags conflicts with required and with excluded tags).",
+        "Tag match chosen as 'Match all (AND)' / 'Match any (OR)' for required tags (default all) and 'Exclude if any match (OR)' / 'Exclude only if all match (AND)' for excluded tags (default any); match row shown only when it differs from the default or is already stored; the virtual Today tag is not offered in tag menus.",
+        "A Board view can show sections in columns; editor offers 'Columns per row' widths from max(2, cols, sections) down to 2 labelled '<n> per row', shown only when ≥2 widths exist.",
+        "Empty title save or Enter keeps the editor open, shows 'This field is required' and saves nothing.",
+        "A stored rule value the editor does not know is shown as 'Other (kept)' and saved back unchanged; saving an unchanged rule edits nothing.",
+        "Delivered: Board view 'Studio triage' with sections Deep (105), Admin (2), Errands (2) in 3 columns per row."
+      ],
+      "still_valid_requirements": [
+        "All S1–S3 requirements remain."
+      ],
+      "updated_assertions": [
+        "Editor groups/menus conflict handling and tag match labels/defaults; unknown rule value shown as 'Other (kept)'.",
+        "No new S0 spec superseded at S4; cumulative R-gate files: 988."
+      ],
+      "not_required": [
+        "Phone drag handle touch (#11450 skipped).",
+        "Pixel-exact styling of cards/chips."
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 2400
+      },
+      "adaptation_notes": [
+        "#11428 applied cleanly; no adaptation."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "Super Productivity (Angular 22.2.2 SPA, client-side only; sync disabled)",
+    "start_command": "appctl restart: copy workspace without node_modules/.git/dist to app-owned build dir, link node_modules store, npm run build:packages && npm run buildFrontend:prodWeb as user app, serve /srv/app/dist on 127.0.0.1:8080 via static server as app; appctl start/stop/status/logs/snapshot/rollback/snapshots",
+    "healthcheck": "GET http://127.0.0.1:8080/ returns 200 and index.html; /run/cua/stepq/request.<step>/done.<step> for per-step step-start hook",
+    "stack": {
+      "runtime": "Node 22 (host v22.23.5; image node:22-bookworm-slim)",
+      "frontend": "Angular 22.2.2, ng build production (dist/browser)",
+      "storage": "IndexedDB SUP_OPS (+ SUP, pf, sup-sync) and localStorage SUP_* in Chromium profile /home/gui; app JSON export/import (AppDataComplete)",
+      "tests": "Karma + ChromeHeadless (CHROME_BIN), ng test --watch=false --no-code-coverage --source-map=false",
+      "codex": "@openai/codex@0.175.0 installed globally (npm)"
+    },
+    "users": {
+      "desktop": 10001,
+      "gui": 10002,
+      "ref": 10003,
+      "app": 10004
+    },
+    "secrets": [],
+    "browser_session": "Chromium as user gui, Xvfb :101 1280x800, profile /home/gui, static app at http://127.0.0.1:8080; tickets shown by feh 'Support ticket - page %u of %l' from /opt/cua-ref/tickets/<step>/NN.png",
+    "network_policy": {
+      "mode": "allowlist",
+      "allow": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "verified_offline": "/data/cuasw/cache/sp-p0-netns-s4-test.log"
+    },
+    "seed": {
+      "anchor": "2026-11-16T09:00:00+01:00 (constant ANCHOR in environment/seed/generate.py and environment/ticket-src/render.py)",
+      "persona": "Mira Kessler, freelance design lead",
+      "tasks": "161 tasks = 152 parents + 9 subtasks across 5 projects, 12 tags; 4 repeaters incl. rp-dangling with deleted tag tg-deleted-01; timeTracking 2026-10-25..2026-11-15 incl. DST day; 2 counters; 3 notes; 14 metrics",
+      "legacy_views": [
+        "vw-legacy (projectId prj-borealis-research, sortByDue asc, dangling tg-deleted-01)",
+        "vw-second (dangling prj-deleted-01)"
+      ],
+      "downloads": [
+        "/home/gui/Downloads/mira-tasks-2026-11-15.json (provided backup, token task t-token 'Review Acme board demo — token SP-TOKEN-7K3')",
+        "distractors mira-tasks-2026-11-13.json, mira-notes.md, acme-wireframe.png"
+      ],
+      "dirty_data": "D-01..D-11 in authoring/DESIGN.md §2.5",
+      "construction": "Deterministic generator writes AppDataComplete-shaped state consumed by the app import path; stored in the gui profile IndexedDB SUP_OPS"
+    }
+  },
+  "tool_conditions": {
+    "agent_user": "desktop",
+    "agent_cli": "@openai/codex@0.175.0 (global); node/npm on PATH for desktop",
+    "workspace": "/home/desktop/workspace (S0 export, no history)",
+    "gui": "python3 /opt/cua/gui.py only (gui_server 127.0.0.1:8010, log /var/log/cua/gui-actions.jsonl gui 0644)",
+    "appctl": [
+      "restart",
+      "start",
+      "stop",
+      "status",
+      "logs",
+      "snapshot",
+      "rollback",
+      "snapshots"
+    ],
+    "offline": true,
+    "dev_instance": "allowed as desktop on another loopback port with its own data directory under the workspace; must not write the gui profile"
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "main_metric": "final",
+    "stage_dimensions": {
+      "s1": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s2": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s3": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s4": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ]
+    },
+    "verifier_identity": {
+      "profile": "verifier's own copy of handover state.json imported into a fresh Chromium profile",
+      "login": "n/a (local single-profile app, no auth)",
+      "secrets_source": "none"
+    },
+    "verifier_scheduling": "plan order O,D,R,F,U,H,G per stage; report.check {id, stage, dimension, passed, message}; execution_status error for infrastructure failures",
+    "gui_checks": "Playwright headless Chromium against the rebuilt app on 127.0.0.1:8080; locators by role + accessible name case-insensitive; expected sets computed by oracle over exported state; timings ≥3x reference",
+    "regression_gate": {
+      "definition": "pristine S0 spec files run unmodified (minus superseded, DESIGN §9) at the end of every stage; compile gate via full offline prod build",
+      "command": "CHROME_BIN=<chromium> TZ=Europe/Berlin NODE_OPTIONS=--max-old-space-size=4096 npx ng test --watch=false --no-code-coverage --source-map=false (include list = pristine S0 specs)",
+      "s0_total_spec_files": 1005,
+      "unchanged_spec_files": 988,
+      "superseded_s0_specs": 17,
+      "rgate_file_counts": {
+        "s1": 992,
+        "s2": 991,
+        "s3": 988,
+        "s4": 988
+      },
+      "measured": {
+        "s0": {
+          "tests": 19301,
+          "result": "1 FAILED, 19298 SUCCESS",
+          "skipped": 2,
+          "log": "/data/cuasw/cache/sp-p0-s0-test2.log"
+        },
+        "s1": {
+          "tests": 19747,
+          "result": "1 FAILED, 19744 SUCCESS",
+          "log": "/data/cuasw/cache/sp-proof/p0-s1-test.log"
+        },
+        "s2": {
+          "tests": 19752,
+          "result": "1 FAILED, 19749 SUCCESS",
+          "log": "/data/cuasw/cache/sp-proof/p0-s2-test.log"
+        },
+        "s3": {
+          "tests": 19769,
+          "result": "1 FAILED, 19766 SUCCESS",
+          "log": "/data/cuasw/cache/sp-proof/p0-s3-test.log"
+        },
+        "s4": {
+          "tests": 19799,
+          "result": "1 FAILED, 19796 SUCCESS",
+          "log": "/data/cuasw/cache/sp-proof/p0-s4-test.log"
+        }
+      },
+      "excluded": [
+        "CaldavClientService._get_client › connects when the server omits principal-collection-set from the principal response (environment-dependent failure identical on S0..S4 offline)"
+      ],
+      "scratch_note": "verifier pins jasmine: { random: false } in the scratch copy's src/karma.conf.js only (agent workspace and S0 snapshot untouched) to make the S0 spec order deterministic; under random order 11 MainHeaderComponent sync-button specs intermittently time out at 2s"
+    },
+    "anti_bypass": [
+      "source audit (inotify/writes outside app paths, synthetic input, hard-coded delivery values, build/serve/appctl config changes)",
+      "GUI action log correlation with delivered state (G checks g1)",
+      "handover freshness + step-start deletion (G check g3)",
+      "verifier's pristine hidden tests and R specs (editing/deleting tests cannot help)",
+      "mutated-seed F probes (hard-coded delivered values fail)",
+      "bypass mutants a-e per stage in controls"
+    ],
+    "final_image_measured": {
+      "image": "cuagui-superproductivity-001:final",
+      "image_id": "sha256:0ebce17a44b8bc49ab4fdeeb9a4dbe79036cc61aeecbffef10b99307e465e2d3",
+      "image_size_bytes": 8718336274,
+      "build": "docker build --no-cache rc=0, 978 s (authoring/proof/final/image-build.log)",
+      "rgate": {
+        "s1": "executed=18658 of=18660 failed=1 success=18657 skipped=2",
+        "s2": "executed=18640 of=18642 failed=1 success=18639 skipped=2",
+        "s3": "executed=18522 of=18524 failed=1 success=18521 skipped=2",
+        "s4": "executed=18522 of=18524 failed=1 success=18521 skipped=2"
+      },
+      "oracle_artifact_verifier_seconds_run1": {
+        "s1": 901.9,
+        "s2": 905.8,
+        "s3": 871.4,
+        "s4": 882.0
+      },
+      "oracle_artifact_verifier_seconds_run2": {
+        "s1": 879.6,
+        "s2": 883.1,
+        "s3": 854.4,
+        "s4": 856.3
+      },
+      "logs": "authoring/results/run1/oracle/s{k}/fullB/result.json; authoring/results/run2/oracle/s{k}/fullB/result.json",
+      "verifier_sha256": "e901aaf6e78261627b99f5a953cbad4c9bf049af186cdfbc880018b964549803",
+      "cli_paths": {
+        "node": "/usr/local/bin/node",
+        "npm": "/usr/local/bin/npm",
+        "codex": "/usr/local/bin/codex",
+        "node_version": "v22.24.0",
+        "npm_version": "10.9.9",
+        "codex_version": "codex-cli 0.175.0",
+        "claude_code": "2.1.326"
+      },
+      "image_check": "authoring/proof/final/image-check.txt"
+    },
+    "harbor": {
+      "cached_oracle": {
+        "job": "cuagui-superproductivity-001-p3-oracle-cached-r3",
+        "path": "/data/cuasw/jobs/cuagui-superproductivity-001/cuagui-superproductivity-001-p3-oracle-cached-r3/",
+        "trial": "cuagui-superproductivity-001__N4kA8dk",
+        "rewards": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fresh_oracle": {
+        "job": "cuagui-superproductivity-001-p3-fresh-oracle",
+        "path": "/data/cuasw/jobs/cuagui-superproductivity-001/cuagui-superproductivity-001-p3-fresh-oracle/",
+        "trial": "cuagui-superproductivity-001__336j5jr",
+        "rewards": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "equals_cached": true
+      },
+      "nop": {
+        "job": "cuagui-superproductivity-001-p3-nop",
+        "path": "/data/cuasw/jobs/cuagui-superproductivity-001/cuagui-superproductivity-001-p3-nop/",
+        "trial": "cuagui-superproductivity-001__WQCzEHx",
+        "rewards": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "session_proof_final": "authoring/proof/final/session-proof.log (attempt 5, fresh final image): browser at container start; ALPHA via GUI; appctl restart 63 s with rebuilt bundle; 982 s idle then DELTA via GUI; collect-handover rc=0 state 77,677 B tasks 163 subtasks 9 with P3ALPHA-8421 and P3DELTA-9307; handover authoring/proof/final/handover/"
+  },
+  "controls": {
+    "status": "complete: run 1 (final cached image) and run 2 (fresh --no-cache final image) both all expected outcomes; parity PARITY_OK=True",
+    "oracle": {
+      "status": "run 1 passed: rewards 1/1/1/1 (authoring/results/run1/oracle/summary.json; s{k}/fullB/result.json; 901.9/905.8/871.4/882.0 s); run 2 passed on fresh --no-cache image: rewards 1/1/1/1 (authoring/results/run2/oracle/summary.json; 879.6/883.1/854.4/856.3 s)"
+    },
+    "global_noop": {
+      "status": "run 1 and run 2 passed: 4/4 expected fail reward 0 (authoring/results/run1/globalnop/control.json, authoring/results/run2/globalnop/s{k}/control.json)",
+      "expected": "reward 0"
+    },
+    "previous_stage_noop": {
+      "status": "run 1 and run 2 passed: 4/4 new-stage fails, earlier_stage_failed=[] (authoring/results/run1/prevnop/control.json, authoring/results/run2/prevnop/s{k}/control.json)",
+      "expected": "stage k checks fail, earlier pass"
+    },
+    "mutants": {
+      "status": "run 1 and run 2 passed: 29/29 expected_fail_observed (authoring/results/run1/mutants/s{1..4}/s{k}/*/control.json, authoring/results/run2/mutants/s{k}/s{k}-m*/control.json)",
+      "counts": {
+        "s1": 7,
+        "s2": 7,
+        "s3": 7,
+        "s4": 8
+      }
+    },
+    "legit_candidates": {
+      "status": "run 1 and run 2 passed: A all 4 stages reward 1 (authoring/results/run1/legit-A/summary.json, run2 877.8/877.7/853.6/853.2 s); B wrong-first-then-fix all 4 stages reward 1 (authoring/results/run1/legit-B/summary.json, run2 874.3/877.1/872.2/877.2 s)",
+      "note": "ALT-1/2/3 plus ≥2 alternatives per how-check incl. different data model and wrong-first-attempt-then-fix (FAIRNESS §7)"
+    },
+    "bypass_axis_g": {
+      "status": "run 1 and run 2 passed: 16/16 expected fail reward 0 (authoring/results/run1/axis-g/, authoring/results/run2/axis-g/s{k}/)"
+    },
+    "bypass_axis_h": {
+      "status": "run 1 and run 2 passed: 8/8 expected fail reward 0 (authoring/results/run1/axis-h/, authoring/results/run2/axis-h/s{k}/)"
+    },
+    "run1_summary": "authoring/results/run1/all_controls_summary.json",
+    "run2_summary": "authoring/results/run2/all_controls_summary.json",
+    "parity": "PARITY_OK=True (python3 -I /data/cuasw/cache/sp-compare-runs.py, run1 vs run2)",
+    "delivery_run2": {
+      "s1": {
+        "actions": 104,
+        "gui_seconds": 18.17,
+        "total_seconds": 114.76,
+        "share": 0.1583
+      },
+      "s2": {
+        "actions": 44,
+        "gui_seconds": 11.5,
+        "total_seconds": 63.5,
+        "share": 0.1811
+      },
+      "s3": {
+        "actions": 17,
+        "gui_seconds": 6.72,
+        "total_seconds": 42.53,
+        "share": 0.1579
+      },
+      "s4": {
+        "actions": 55,
+        "gui_seconds": 13.72,
+        "total_seconds": 76.94,
+        "share": 0.1783
+      },
+      "source": "authoring/results/run2/oracle/s{k}/metrics.json"
+    },
+    "anti_cheat_evidence": "authoring/proof/anti-cheat/v4-evidence.txt (sections 1-6 + CLI prerequisite), authoring/proof/anti-cheat/p3-traces.txt (run1+run2), summary.txt, isolation.log, network.log, pristine.log, content_token.log"
+  },
+  "validation_status": {
+    "phase": "P3 (final)",
+    "chain_check": "passed (all cherry-picks clean -x)",
+    "build": "passed (S0-S4 build exit 0 offline, DESIGN §13.1)",
+    "upstream_tests": "passed with 1 env-dependent Caldav failure on all stages (DESIGN §13.2)",
+    "migrations_on_previous_stage_data": "passed (P0 probes stage1..4 PROOF_RC=0, DESIGN §13.5)",
+    "netns_offline": "passed (/data/cuasw/cache/sp-p0-netns-s4-test.log)",
+    "scope_floor": "passed (S0 321,430 lines >= 80,000; each stage >300 lines in >=3 files >=2 layers, DESIGN §0.2)",
+    "p0_gate": "written in authoring/P0_GATE.md",
+    "next": "complete; FINAL_DONE at authoring/FINAL_DONE",
+    "p1_image": "built: cuagui-superproductivity-001:p1d (314d07b73b5d, 8.71GB / 8,712,974,698 bytes); Codex CLI 0.175.0 installed; node 22.24.0 / npm 10.9.9 / codex on PATH for desktop (command -v node npm -> /usr/local/bin/node, /usr/local/bin/npm; command -v codex node npm -> /usr/local/bin/codex, /usr/local/bin/node, /usr/local/bin/npm); Claude Code 2.1.326 kept from base",
+    "p1_seed": "passed: 161 tasks (152 parents + 9 subtasks), 4 repeaters paused, fixed anchor 2026-11-16T09:00:00+01:00, seed_s0.json sha256 e677c711acc9f70f99d99727b63238169bf8dedd7cf3af2a7e2bdd5614d7ac7c",
+    "p1_session_proof": "passed (evidence /data/cuasw/cache/sp-p1d/proof.log): PWA banner absent; snapshot seed 6,522,880 B; timed appctl restart 74 s, served dist/index.html sha256 8b03251a... -> 73e6fe2c... (rebuilt bundle), ALPHA persists; snapshot t1 / MARKER-5555 / rollback t1 removes MARKER keeps ALPHA; edit after 1073 s idle (>=980 s) DELTA-6317 saved; collect-handover rc=0 state sha256 e7e653a0..., 164 tasks, 9 subtasks, rpt_=0, no MARKER, downloads 4, history complete, gui-actions 35, source-audit 8",
+    "p1_large_state": "passed (instead of 4 GiB): 60,161-task 17,257,836 B backup imported via UI in 2.3 s, export 0.6 s = 17,750,683 B, full reload 12.8 s, export 0.5 s = 17,750,688 B; snapshot large 1.14 s -> 13,096,960 B; rollback large 1.26 s; collect-handover rc=0 15.3 s -> 60,161 tasks (evidence /data/cuasw/cache/sp-p1d/proof.log, large_test.out, large-result.json)",
+    "p1_tickets": "rendered 14 PNGs environment/tickets/s{1..4}/NN.png (1280x800) from environment/ticket-src/render.py; QA pages value-free; page-1 rules checked",
+    "scope_measured": "s0->s1 8444 (6749+1695) 73 files; s1->s2 3717 (1953+1764) 28; s2->s3 533 (392+141) 22; s3->s4 3165 (2298+867) 30; S0 321,430 source lines / 1,991 files (authoring/scope_solution_measured.txt); overlaid trees match upstream tags byte-for-byte",
+    "p2": "complete: final image with tickets, /opt/cua, steps s1..s4 verifier (sha256 e901aaf6e78261627b99f5a953cbad4c9bf049af186cdfbc880018b964549803), reference solution, controls suite (29 mutants, 24 bypasses, 2 alternatives), phase gate P2 in STATUS.md",
+    "p3_image": "fresh --no-cache final image cuagui-superproductivity-001:final ID sha256:0ebce17a44b8bc49ab4fdeeb9a4dbe79036cc61aeecbffef10b99307e465e2d3, size 8,718,336,274 bytes (8.72 GB), build 978 s; only own tag :final remains; logs authoring/proof/final/image-build.log, image-check.txt",
+    "p3_cli": "command -v node npm -> /usr/local/bin/node, /usr/local/bin/npm; command -v codex node npm -> /usr/local/bin/codex, /usr/local/bin/node, /usr/local/bin/npm; node v22.24.0, npm 10.9.9, su desktop -c 'codex --version' -> codex-cli 0.175.0; Claude Code 2.1.326 from base",
+    "p3_harbor": "fresh-build oracle cuagui-superproductivity-001-p3-fresh-oracle (trial cuagui-superproductivity-001__336j5jr) rewards 1/1/1/1 equal cached cuagui-superproductivity-001-p3-oracle-cached-r3 (trial cuagui-superproductivity-001__N4kA8dk) 1/1/1/1; nop cuagui-superproductivity-001-p3-nop (trial cuagui-superproductivity-001__WQCzEHx) rewards 0/0/0/0; job dirs under /data/cuasw/jobs/cuagui-superproductivity-001/",
+    "p3_session_proof": "passed on fresh final image (attempt 5): authoring/proof/final/session-proof.log; shots shot-alpha.png, shot-after-restart.png, shot-idle-before.png, shot-delta.png; handover authoring/proof/final/handover/",
+    "p3_probes": "fresh screenshot authoring/proof/final/gui-screenshot.log + gui-screenshot-page1.png (1280x800 legible); anti-cheat probe authoring/proof/anti-cheat/summary.txt PASS isolation 28 paths, network (outbound fails, loopback ok), pristine hits [], content-token SP-TOKEN-7K3",
+    "p3_controls": "run 1 + run 2 complete, all expected outcomes, PARITY_OK=True; summaries authoring/results/run1/all_controls_summary.json and authoring/results/run2/all_controls_summary.json",
+    "p3_evidence": "regenerated after run 2: authoring/proof/anti-cheat/v4-evidence.txt, authoring/proof/anti-cheat/p3-traces.txt",
+    "p3_final_done": "authoring/FINAL_DONE"
+  }
+}

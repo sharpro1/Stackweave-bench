@@ -1,0 +1,38 @@
+runtime/code.deb
+**/__pycache__/
+**/*.pyc
+**/frames/
+**/codex-events.jsonl
+**/gui-actions.jsonl
+**/config.toml
+.env
+.env.*
+!.env.example
+/.local/
+
+/tmp/
+/jobs/
+
+# CUA-SWE task files materialized by examples/harbor/scripts/import_cuaswe.py
+# (upstream selects no license for its original material, so they are not redistributed)
+/examples/harbor/tasks/cuaswe-*/environment/game/
+/examples/harbor/tasks/cuaswe-*/environment/private/
+/examples/harbor/tasks/cuaswe-*/instruction.md
+/examples/harbor/tasks/cuaswe-*/upstream-provenance.json
+/examples/harbor/tasks/cuaswe-*/solution/gold.patch
+/examples/harbor/tasks/cuaswe-*/tests/verifier/
+/examples/harbor/tasks/cuaswe-*/tests/negative.patch
+
+# Private trial artifacts from examples/codex/run.py (may contain shell snapshots with secrets)
+/examples/codex/runs/
+
+# Local desktop videos and replay bundles (export explicitly when sharing).
+/artifacts/visual/
+
+# Built delivery packs; distribute the archive directly rather than through git.
+/deliverables/
+
+# Saved third-party web pages used as research sources (kept locally, not redistributed).
+/docs/research/
+
+.DS_Store

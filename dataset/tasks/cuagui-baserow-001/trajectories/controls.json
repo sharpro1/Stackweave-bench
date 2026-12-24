@@ -1,0 +1,146 @@
+[
+ {
+  "job": "cuagui-baserow-001-cached-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-baserow-001__iFaZZ8G",
+    "started_at": "2026-12-18T07:40:22.396236Z",
+    "finished_at": "2026-12-18T08:42:37.406785Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-carrier-crew-groups",
+     "s2-public-route-sort",
+     "s3-day-book"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-baserow-001-fresh-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "baserow001-final-task__6Ggef79",
+    "started_at": "2026-12-17T14:59:36.124778Z",
+    "finished_at": "2026-12-17T15:53:41.507547Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-carrier-crew-groups",
+     "s2-public-route-sort",
+     "s3-day-book"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-baserow-001-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "baserow001-final-task__GAVx8PA",
+    "started_at": "2026-12-17T18:22:51.432439Z",
+    "finished_at": "2026-12-17T18:53:01.152247Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-carrier-crew-groups",
+     "s2-public-route-sort",
+     "s3-day-book"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-baserow-001-pr-cached-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "cuagui-baserow-001__zGRA89o",
+    "started_at": "2026-12-19T19:04:12.972547Z",
+    "finished_at": "2026-12-19T20:02:20.503904Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-carrier-crew-groups",
+     "s2-public-route-sort",
+     "s3-day-book"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-baserow-001-pr-fresh-oracle",
+  "role": "oracle",
+  "trials": [
+   {
+    "trial_name": "baserow001-final-task__fDn6Wo7",
+    "started_at": "2026-12-19T10:29:24.877509Z",
+    "finished_at": "2026-12-19T11:26:32.693907Z",
+    "exception": null,
+    "final_reward": 1,
+    "rewards": [
+     1,
+     1,
+     1
+    ],
+    "steps": [
+     "s1-carrier-crew-groups",
+     "s2-public-route-sort",
+     "s3-day-book"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ },
+ {
+  "job": "cuagui-baserow-001-pr-nop",
+  "role": "nop",
+  "trials": [
+   {
+    "trial_name": "baserow001-final-task__GDQRPZD",
+    "started_at": "2026-12-19T16:10:22.900301Z",
+    "finished_at": "2026-12-19T16:35:20.332841Z",
+    "exception": null,
+    "final_reward": 0,
+    "rewards": [
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     "s1-carrier-crew-groups",
+     "s2-public-route-sort",
+     "s3-day-book"
+    ],
+    "cost_usd": 0.0
+   }
+  ]
+ }
+]

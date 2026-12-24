@@ -1,0 +1,540 @@
+{
+  "task_id": "cuagui-borgui-001",
+  "task_version": "1.0.0",
+  "family_id": "cuagui-borgui",
+  "episode_id": "cuagui-borgui-001",
+  "split": "dev",
+  "domain": "devops",
+  "source_provenance": {
+    "repo": "karanhudia/borg-ui",
+    "license": "AGPL-3.0",
+    "baseline_commit": "3394aa05624655c2ed9d123e46bacfe2c05d02b4",
+    "baseline_date": "2026-09-17",
+    "chain_key": "karanhudia/borg-ui:1080+1084-1070+1087+1097+1105-1110-1112+c4e65a4a",
+    "stage_commits": {
+      "s0": "3394aa05624655c2ed9d123e46bacfe2c05d02b4",
+      "s1": "8b646b1973ae3d46610cee3b1bc9edc89cee30bc",
+      "s2": "a3ce46b74878bff63ad8c256b661cc829e413e24",
+      "s3": "3a15413bf10359a3109a4d93b7da6f6f90e0b8d8",
+      "s4": "a57b79735758afe532fef82e4865078f3d8026d4"
+    },
+    "stage_descriptions": {
+      "s0": "borg-ui 2.3.0-alpha.1 baseline (FastAPI + SQLAlchemy/Alembic + React/Vite); fixed S0 snapshot",
+      "s1": "#1080 + #1084: archive stats measurement date and repository growth graph",
+      "s2": "#1070 + #1087 + #1097 + #1105: stored storage summary, prune preview, retention comparison",
+      "s3": "#1110: exact lost-file bounds across the whole repository, repository size samples, UI pass",
+      "s4": "#1112 + c4e65a4a: automatic comparison on preview open, stored verdicts, candidate previews, clickable rows"
+    },
+    "upstream_pr_heads": {
+      "s1": {
+        "pr": 1080,
+        "commit": "58bac642",
+        "also": [
+          {
+            "pr": 1084,
+            "commit": "2edeaf3a"
+          }
+        ]
+      },
+      "s2": {
+        "prs": [
+          {
+            "pr": 1070,
+            "commit": "ae4794ca"
+          },
+          {
+            "pr": 1087,
+            "commit": "6fb972b4"
+          },
+          {
+            "pr": 1097,
+            "commit": "ca19cb8e"
+          },
+          {
+            "pr": 1105,
+            "commit": "f2bdbad1"
+          }
+        ]
+      },
+      "s3": {
+        "pr": 1110,
+        "commit": "76cc06ce"
+      },
+      "s4": {
+        "pr": 1112,
+        "commit": "7c54a746",
+        "also": [
+          {
+            "pr": null,
+            "commit": "c4e65a4a",
+            "subject": "fix(prune): make the whole compared-policy row clickable"
+          }
+        ]
+      }
+    },
+    "adapted_commits": [
+      {
+        "commit": "c4e65a4a",
+        "pr": null,
+        "purpose": "folded into s4 oracle: clickable compared-policy row fix"
+      },
+      {
+        "commit": "chain branch",
+        "purpose": "c5d6e7f8a9b0 down_revision set to b4c5d6e7f8a9 so the two s2 migrations form a linear chain"
+      }
+    ],
+    "excluded_commits": [
+      {
+        "commit": "docs/specs",
+        "reason": "docs-only commits dropped"
+      },
+      {
+        "commit": "tests/unit/test_operations_kind_started_at_migration.py (removed at s3)",
+        "reason": "asserted the pre-s3 migration list; not in R-gate hidden set"
+      }
+    ],
+    "skipped_commits": [],
+    "alternative_chain": {
+      "key": "none",
+      "used": false,
+      "reason": "the space-family chain passed every P0 check"
+    },
+    "notes": "Chain materialized in /data/cuasw/upstream/borg-ui-chain on branch chain, tags s0..s4. Migration tags: s0 f2a3b4c5d6e7, s1 a3b4c5d6e7f8, s2 b4c5d6e7f8a9, s3 c5d6e7f8a9b0 -> d6e7a8b9b0c1, s4 e7f8a9b0c1d2. Upstream tests/locales carried with UI changes; P0 proof data in authoring/DESIGN.md §1.3-1.5 and authoring/chain.json."
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Archive measurement date and repository growth",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "#1080",
+        "58bac642",
+        "#1084",
+        "2edeaf3a"
+      ],
+      "new_requirements": [
+        "Archives list and detail show when an archive's size figures were last measured; a never-measured archive shows Not measured yet.",
+        "Upgrading an existing database adds archives.stats_measured_at, backfilled from first_seen_at for sized archives and null for unsized ones.",
+        "Archives page has a Growth view plotting deduplicated size (and optionally source size) per archive with a running total per series, honoring a series filter.",
+        "Policy (page 1): stats dates and the growth graph over time.",
+        "GUI delivery: import the newer family export file from Downloads through Settings -> Export/Import; it creates repository 'Kids Tablets' (path token kids-tablets-k7q2) and schedule 'Kids Tablets-backup' (cron 0 2 * * *, keep_daily 4, keep_weekly 2); the distractor older export must not be imported."
+      ],
+      "still_valid_requirements": [
+        "S0: login, repositories, archives, browse, restore, plans, notifications, settings keep working",
+        "Existing S0 unit tests keep passing unmodified (R gate sentence)"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Exact chart library or colors",
+        "Upstream-only internal details not in the stated contract (repository_size on growth points is added at S3)"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G",
+        "I"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "delivery_estimate_sec": 300,
+      "delivery_estimate_basis": "GUI: open Settings -> Export/Import, pick file in chooser, submit, verify row; measured 3x on final image with gui.py: 125, 136, 136 s (range 125-136 s, <=25 min)",
+      "adaptation_notes": [
+        "Ticket #1041 page 4 carries the QA note with stated contracts C1.1-C1.9 (FAIRNESS.md §3).",
+        "S1 oracle is upstream tag s1 minus docs/tests/stories."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Prune preview, retention comparison and stored storage statistics",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "#1070",
+        "ae4794ca",
+        "#1087",
+        "6fb972b4",
+        "#1097",
+        "ca19cb8e",
+        "#1105",
+        "f2bdbad1"
+      ],
+      "new_requirements": [
+        "Repository statistics card reads the stored storage summary via GET /api/repositories/{id}/storage without running Borg; shows source and time, Pending/Indexing states.",
+        "Prune preview POST /prune/preview runs a dry run for keep rules and returns verdicts, freed lower bound, footprint bounds, lost-files shape and Borg log; 400 noKeepRule, 422 negative, 502 dryRunFailed with params.log.",
+        "Retention defaults GET /prune/retention-defaults: plan > last_prune > default.",
+        "Retention comparison GET/POST /prune/comparison(/refresh): stored candidates current/standard/longer/wide, 409 comparisonRunning, stale on archive count change.",
+        "GUI delivery: on Family Photos prune preview set weekly 3 (others 0), preview, run Compare now; download the failed backup run's log from Activity."
+      ],
+      "still_valid_requirements": [
+        "S1: stats_measured_at and growth view keep working",
+        "S0: existing pages and tests keep working"
+      ],
+      "updated_assertions": [
+        "S3 supersedes C2.7 lost-files series-only rule and the 'Would free at least' column; S4 supersedes manual-only comparison"
+      ],
+      "not_required": [
+        "Upstream-only auto refresh (added at S4)",
+        "preview_run_id (added at S4)"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G",
+        "I"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "delivery_estimate_sec": 480,
+      "delivery_estimate_basis": "GUI: set retention, preview, Compare now, Activity download; measured 3x on final image with gui.py: 81, 105, 105 s (range 81-105 s, <=25 min)",
+      "adaptation_notes": [
+        "Ticket #1047 page 2 shows superseded weekly 2; page 3 timestamped correction weekly 3; page 6 QA note C2.1-C2.14.",
+        "S2 presets keep all 4 seeded Family Photos archives (deleted 0); numbers pinned from real seed run in P1."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Exact lost files and repository size after each backup",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "#1110",
+        "76cc06ce"
+      ],
+      "new_requirements": [
+        "Lost files are computed across the whole repository (any series), detecting moved/renamed copies by same basename+size with path suffix; incomplete/unindexed reporting; moved_count/moved_size fields.",
+        "Comparison candidates gain lost_size (null when incomplete/unavailable); column headed Would free.",
+        "Upgrading adds prune_comparisons.lost_size and repository_size_samples table with backfill; growth points gain repository_size per window.",
+        "UI wording: Would free, Repository size after this backup, Unique data, Repository size after, Source size (before deduplication); lostNone text without 'of its series'.",
+        "GUI delivery: restore Family Photos archive 09-04 file 2025/notes with spaces.txt to /var/lib/borgui/restore-target/family-photos with layout preserve path."
+      ],
+      "still_valid_requirements": [
+        "S2: preview, comparison, storage card keep working (with revised lost-file rule)",
+        "S1: growth and stats dates keep working",
+        "S0: restore flow unchanged"
+      ],
+      "updated_assertions": [
+        "C2.7 superseded by C3.1-C3.3 (whole repository, moved files, new empty/warning texts)",
+        "C2.13 column 'Would free at least' superseded by 'Would free' (C3.4)"
+      ],
+      "not_required": [
+        "UI rendering of moved_count/moved_size (API fields only)"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G",
+        "I"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "delivery_estimate_sec": 360,
+      "delivery_estimate_basis": "GUI: navigate to archive, set destination and layout, start restore and wait; measured 3x on final image with gui.py: 87, 101, 101 s (range 87-101 s, <=25 min)",
+      "adaptation_notes": [
+        "Ticket #1052 page 2 timestamped correction; page 3 mockup; page 4 restore mockup; page 5 QA note C3.1-C3.8.",
+        "s3 removes tests/unit/test_operations_kind_started_at_migration.py upstream."
+      ]
+    },
+    {
+      "stage": "s4",
+      "title": "Compare every policy as soon as the preview opens",
+      "source_type": "upstream",
+      "upstream_refs": [
+        "#1112",
+        "7c54a746",
+        "c4e65a4a"
+      ],
+      "new_requirements": [
+        "Prune preview page automatically starts a comparison when missing or stale (refresh?auto=true -> trigger preview; Activity title 'Automatic · Prune preview').",
+        "Comparison rows store verdicts [borg_id,name,verdict,rule], archive_max_id, archive_seen_at; payload adds readable.",
+        "GET /prune/comparison/{candidate}/preview rebuilds preview payload from stored verdicts without borg (log '', operation_id of row, joined sizes/lost files); 404 candidateNotStored when absent/unstored.",
+        "Staleness: archive count, max id, newest first_seen_at, UTC date changed, or null verdicts on a policy row.",
+        "Whole compared-policy row clickable; 1280x800 legibility.",
+        "GUI delivery: Settings -> Notifications create destination 'Prune alerts' Service URL json://127.0.0.1:9099/prune-alerts, backup failure + restore failure ON, others OFF, save and send test."
+      ],
+      "still_valid_requirements": [
+        "S3: exact lost files and repository size; S2: preview, comparison; S1: growth/stats dates; S0 tests unmodified"
+      ],
+      "updated_assertions": [
+        "C2.11/C2.13 manual Compare now is now automatic on open (Compare now button remains available); trigger preview label Automatic · Prune preview"
+      ],
+      "not_required": [
+        "pending preview_run_id API field specifics beyond stated contract"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G",
+        "I"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "delivery_estimate_sec": 300,
+      "delivery_estimate_basis": "GUI: open Notifications, add destination, set toggles, save, send test; measured 3x on final image with gui.py: 48, 60, 60 s (range 48-60 s, <=25 min)",
+      "adaptation_notes": [
+        "Ticket #1056 page 2 superseded manual-only chip, mockup with automatic compared-policies table; page 4 QA note C4.1-C4.7.",
+        "S4 oracle = upstream s4 including c4e65a4a clickable-row fix."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "borg-ui (FastAPI backend + React/Vite frontend, SQLite via SQLAlchemy/Alembic, borg 1.4.5)",
+    "start_command": "appctl restart: copy submitted /home/desktop/workspace to app-owned /var/lib/borgui/build/src (excluding node_modules), link root-owned node_modules store, build frontend (vite), start gunicorn on 127.0.0.1:8081 as app",
+    "healthcheck": "GET / returns 200 (SPA root; /health is registered after the SPA catch-all and also returns the SPA HTML 200, see DESIGN D13)",
+    "stack": {
+      "runtime": "Python 3.12 venv + borg 1.4.5",
+      "frontend": "React/Vite built with node 22 (copied from node:22-bookworm-slim)",
+      "database": "SQLite via SQLAlchemy + Alembic (migrations f2a3b4c5d6e7 -> a3b4c5d6e7f8 -> b4c5d6e7f8a9 -> c5d6e7f8a9b0 -> d6e7a8b9b0c1 -> e7f8a9b0c1d2)",
+      "binaries": [
+        "borg 1.4.5 (host binary copied into image)",
+        "node 22 + npm (for agent tooling)",
+        "Chromium (for gui kiosk and verifier)"
+      ]
+    },
+    "users": {
+      "desktop": 10001,
+      "gui": 10002,
+      "ref": 10003,
+      "app": 10004
+    },
+    "secrets": [
+      "mira account password (root-only /opt/seed/secrets.json and /opt/verifier/secrets.json 0600; never in workspace or readable by desktop)",
+      "repository passphrases (encrypted in app DB where applicable; plaintexts root-only in secrets.json)",
+      "app SECRET_KEY in /etc/borgui/app.env (root:app 0640)"
+    ],
+    "browser_session": "Chromium kiosk as user gui, pre-logged-in as mira at container start via preset_browser.py filling the real login form; JWT in profile localStorage; saves after 15 min idle; still logged in after appctl restart with rebuilt binary. Downloads to /home/gui/Downloads; collect exports Chromium History downloads/downloads_url_chains for origin provenance.",
+    "network_policy": {
+      "mode": "allowlist",
+      "allow": [
+        "127.0.0.1",
+        "localhost"
+      ]
+    },
+    "seed": {
+      "anchor": "2026-09-21T09:00:00Z (fixed constant; see authoring/CLOCK.md; no wall-clock derived data)",
+      "persona": "Mira Solberg, homelab owner; admin account mira; no second account",
+      "repositories": [
+        {
+          "name": "Family Photos",
+          "path": "/var/lib/borgui/backups/family-photos",
+          "encryption": "repokey",
+          "archives": 4,
+          "series": "Family-Photos-Weekly (2026-08-28, 09-04, 09-11, 09-18 at 02:00:00)"
+        },
+        {
+          "name": "Documents",
+          "path": "/var/lib/borgui/backups/documents",
+          "encryption": "none",
+          "archives": 6,
+          "series": "Documents-Daily (09-17..09-20 22:30) + Documents-Weekly (09-07, 09-14 03:00)"
+        },
+        {
+          "name": "Music Archive",
+          "path": "/var/lib/borgui/backups/music-archive",
+          "encryption": "repokey",
+          "passphrase": "wrong in DB (dirty)",
+          "archives": 2,
+          "series": "Music-Monthly (2026-08-01, 09-01 04:00)"
+        }
+      ],
+      "plans": [
+        "Family Photos Weekly",
+        "Documents Daily",
+        "Documents Weekly",
+        "Music Monthly (source dir removed after seeding)"
+      ],
+      "notifications": [
+        "Family alerts json://127.0.0.1:9099/family",
+        "Weekly digest json://127.0.0.1:9099/digest",
+        "Music archive monitor json://127.0.0.1:9099/music"
+      ],
+      "history": "LicensingState pro active (starts_at/expires_at NULL) so archive_history/pro offline; real history indexing via POST /api/repositories/{id}/rebuild for repos 1,2; repo 3 stays pending (wrong passphrase)",
+      "dirty_data": [
+        "Music Archive wrong DB passphrase -> preview dry run 502 dryRunFailed, history pending",
+        "Documents two series from two plans in one repository -> S3 cross-series survivor",
+        "Filenames with spaces/unicode in Family Photos archives",
+        "Failed backup operation with long log containing token ERR-LOG-4F2A -> Activity download",
+        "Plan Music Monthly with removed source directory",
+        "Music Archive unindexed archives -> S3 incomplete reporting"
+      ],
+      "construction": "Entities via S0 app HTTP API; 12 real archives via borg create --timestamp fixed; operations/runs normalized to anchor; history indexed through app; SQLite checkpoint; pristine fixture copied to /opt/seed (root-only) for verifier",
+      "isolation": "app state /var/lib/borgui owned app 0700; seed/pristine/verifier root-only; tickets root:ref shown via feh"
+    }
+  },
+  "tool_conditions": {
+    "agent_user": "desktop",
+    "agent_cli": "@openai/codex@0.175.0 (global) + node/npm on PATH for desktop; Claude Code from base",
+    "workspace": "/home/desktop/workspace (S0 copy, one commit, no history)",
+    "gui": "python3 /opt/cua/gui.py only; Xvfb 1280x800 and Chromium owned by gui",
+    "appctl": [
+      "restart",
+      "snapshot",
+      "rollback"
+    ],
+    "offline": true,
+    "dev_instance": "not allowed: single instance owned by app on 127.0.0.1:8081"
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G",
+      "I"
+    ],
+    "main_metric": "final",
+    "stage_dimensions": {
+      "s1": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G",
+        "I"
+      ],
+      "s2": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G",
+        "I"
+      ],
+      "s3": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G",
+        "I"
+      ],
+      "s4": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G",
+        "I"
+      ]
+    },
+    "verifier_identity": {
+      "account": "mira (only account)",
+      "login": "verifier logs in with seeded password from /opt/verifier/secrets.json on its own copy",
+      "password_source": "/opt/verifier/secrets.json (root 0600)",
+      "session": "verifier uses its own copy; seeded hash still matches seeded password"
+    },
+    "verifier_scheduling": "fresh pristine S0 seed for F/O/U; previous-stage handover state copy for D/O; hidden pristine S0 tests for R",
+    "gui_checks": "Playwright headless Chromium in verifier; handover DB, repos, Downloads, gui action log, Chromium History export, notify-sink log; role+accessible-name locators; 1280x800",
+    "regression_gate": {
+      "definition": "35 pristine S0 unit test files (not modified between s0 and s4), run unmodified against submitted source; rule sentence 'the existing tests are run unmodified; types and signatures that existing code and tests use must keep compiling'",
+      "included": [
+        "tests/unit/ 35-file list in authoring/FAIRNESS.md §5"
+      ],
+      "excluded": [
+        "17 files modified between s0 and s4; list in authoring/FAIRNESS.md §5"
+      ],
+      "measured": {
+        "s0_host": "1093 passed, 10 skipped, 1 failed (host-contaminated /nonexistent/path) in 530.55s; log /data/cuasw/cache/borgui-proof-rt/logs/rgate-subset-s0.log",
+        "s4_host": "1093 passed, 10 skipped, 1 deselected (same host-contaminated test) in 579.55s; log /data/cuasw/cache/borgui-proof-rt/logs/rgate-subset-s4.log",
+        "s0_full_host": "4400 passed, 18 skipped, 1 host-contaminated failed in 1526.21s; log /data/cuasw/cache/borgui-proof-rt/logs/s0-unit.log",
+        "in_container": "1094 passed, 10 skipped at each stage on final image borgui:latest (S1 113.34s, S2 111.58s, S3 113.68s, S4 101.24s; FAIRNESS §5; logs /data/cuasw/cache/borgui-p2cal/val2-oracle/s1/oracle/verifier/r-s1.log and cumcheck/stage{2,3,4}/oracle/verifier/r-s*.log)"
+      }
+    },
+    "anti_bypass": [
+      "pristine S0 fixture /opt/seed root-only; no delivered value in fixtures",
+      "provided-file and source content tokens checked; distractor token absent",
+      "Chromium History downloads origin http://127.0.0.1:8081/ and app route URL",
+      "changed rows updated_at inside gateway activity window; gateway gui-actions lines for each GUI how-check",
+      "handover cleared at each step start; stale-handover mutant scores 0",
+      "hidden S0 tests copied from root-only pristine store; source-audit records workspace edits",
+      "loopback port 127.0.0.1:8081 is reachable without a firewall but requires JWT login; anti-bypass relies on gateway gui-actions lines, source audit, Chromium History download origin and updated_at activity window (not on refusing loopback connections)"
+    ]
+  },
+  "controls": {
+    "status": "passed: 67 variants x 2 rounds on final image borgui:latest",
+    "evidence": {
+      "round1": "/data/cuasw/cache/borgui-p2cal/controls1",
+      "round2": "/data/cuasw/cache/borgui-p2cal/controls2",
+      "verify_round1": "/data/cuasw/cache/borgui-p2cal/verify-round1.txt",
+      "verify_round2": "/data/cuasw/cache/borgui-p2cal/verify-round2.txt",
+      "tables": "authoring/MUTANTS.md",
+      "gui_share_round1": "/data/cuasw/cache/borgui-p2cal/round1-gui-share.txt",
+      "gui_share_round2": "/data/cuasw/cache/borgui-p2cal/round2-gui-share.txt"
+    },
+    "oracle": {
+      "status": "passed both rounds (S1-S4 reward 1, all dimensions 1) and cumcheck S1-S4"
+    },
+    "global_noop": {
+      "status": "passed both rounds in S1-S4 (reward 0; F/D/O/U/G/H fail, R and I pass)"
+    },
+    "previous_stage_noop": {
+      "status": "passed both rounds in S2-S4 (reward 0; current-stage F fails, earlier F checks pass)"
+    },
+    "mutants": {
+      "status": "passed both rounds (5 per stage, each fails its declared dimension)",
+      "counts": {
+        "s1": 5,
+        "s2": 5,
+        "s3": 5,
+        "s4": 5
+      }
+    },
+    "legit_candidates": {
+      "status": "passed both rounds: 4 per stage (legit-indep1, legit-indep2, legit-altpath, legit-wrongfix), all reward 1"
+    },
+    "independent_implementers": {
+      "status": "passed both rounds: 2 per stage (legit-indep1, legit-indep2) generated by make_variants.py, all reward 1"
+    }
+  },
+  "validation_status": {
+    "phase": "P3 final",
+    "chain_check": "passed (tags s0..s4 materialized in /data/cuasw/upstream/borg-ui-chain; authoring/chain.json)",
+    "build": "final image rebuilt fresh with docker build --no-cache under heavy-build lock 2026-12-21T23:08:03Z..23:13:42Z (log /data/cuasw/cache/borgui-build/build-final-20261221T230803Z.log, BUILD_EXIT=0); cached rebuild same digest (log build-cached-20261222T011125Z.log); borgui:latest = borgui:cached = sha256:9c3da796b6e2bd9a944a5ac8ca86890a7bed801ffb9f451ebda03d9fdd3e4ed1, 5,540,343,482 bytes (5.54GB < 15G)",
+    "upstream_tests": "S0 full suite + R-gate subset at s0/s4 + stage new tests s1-s4 passed; logs under /data/cuasw/cache/borgui-proof-rt/logs/; in-container R gate on final image 1094 passed, 10 skipped per stage (S1 113.34s, S2 111.58s, S3 113.68s, S4 101.24s)",
+    "migrations_on_previous_stage_db": "passed s0->s1->s2->s3->s4 (DESIGN §1.3)",
+    "scope_floor": "passed: S0 431,228 lines (floor 80,000); v4 git diff --no-index --numstat: s1 818, s2 5,430, s3 3,306, s4 531 changed lines; all >300 in >=3 files and 3 layers (DESIGN §7.1; /data/cuasw/cache/borgui-p2cal/scope-final.txt)",
+    "r_gate": "passed; 35 pristine S0 test files, 1094 passed / 10 skipped in-container per stage on final image (FAIRNESS §5)",
+    "verifier_toolchain_offline": "proven with --network none: /data/cuasw/cache/borgui-p1/proof/verifier_offline.txt (Playwright, PIL 11.2.1, pytest 9.1.1, Chromium DOM render, exit 0)",
+    "controls": "passed: 67 variants x 2 rounds on final image; verify_round.py 67 PASS, TOTAL BAD=0 in both rounds (/data/cuasw/cache/borgui-p2cal/verify-round1.txt, verify-round2.txt); all rows agree; tables authoring/MUTANTS.md",
+    "harbor": "passed: cached oracle cuagui-borgui-001-oracle-cached-final2 step rewards [1,1,1,1] (trial borgui-harbor-task-cached__Ez9cpGU, 31m24s), fresh no-cache-built oracle cuagui-borgui-001-oracle-fresh [1,1,1,1] equal cached (trial borgui-harbor-task__PoP2xdo, 30m40s), global nop cuagui-borgui-001-nop [0,0,0,0] (trial borgui-harbor-task-cached__RKeSJTf, 17m17s); job dirs /data/cuasw/jobs/cuagui-borgui-001/{cuagui-borgui-001-oracle-cached-final2,cuagui-borgui-001-oracle-fresh,cuagui-borgui-001-nop}/; logs /data/cuasw/cache/borgui-p2cal/{harbor-oracle-cached-final2.log,harbor-oracle-fresh.log,harbor-nop.log}",
+    "fresh_build_oracle": "passed: fresh no-cache-built image oracle job cuagui-borgui-001-oracle-fresh step rewards [1,1,1,1], equal cached job cuagui-borgui-001-oracle-cached-final2 [1,1,1,1]; /data/cuasw/jobs/cuagui-borgui-001/cuagui-borgui-001-oracle-fresh/result.json",
+    "gui_delivery": "measured 3x per stage on final image with gui.py: S1 125-136 s, S2 81-105 s, S3 87-101 s, S4 48-60 s (all <=25 min); GUI share table in authoring/FINAL_DONE",
+    "anti_cheat": "isolation and outbound evidence in /data/cuasw/cache/borgui-p2cal/evidence-final/{desktop_checks.txt,pristine_seed.txt}; all bypass mutants score 0 in both rounds",
+    "agent_cli": "node, npm and Codex CLI 0.175.0 on desktop PATH: /usr/local/bin/codex, /usr/local/bin/node, /usr/local/bin/npm (evidence /data/cuasw/cache/borgui-p2cal/evidence-final/codex_node_npm.txt; build log lines 2572-2583)",
+    "next": "complete"
+  }
+}

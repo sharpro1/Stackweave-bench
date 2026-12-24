@@ -1,0 +1,6 @@
+# Only for Docker daemons without a default bridge network, such as the
+# forward-1 prototype daemon. Pass with --extra-docker-compose. The desktop
+# then binds 8010, 5910 and 6090 on host loopback, so run one copy at a time.
+services:
+  main:
+    network_mode: host

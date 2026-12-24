@@ -1,0 +1,107 @@
+schema_version = "1.4"
+multi_step_reward_strategy = "final"
+
+[[artifacts]]
+source = "/home/desktop/workspace"
+# Harbor packs artifacts with `tar -C <source> .`, so patterns match "./<path>". The handover directory
+# the collect hook writes must travel (the verifier reads the delivered Downloads and the History copy),
+# while dependencies, history and build output stay out.
+exclude = ["./node_modules", "./.git", "./dist"]
+
+[metadata]
+workflow_version = "cua-stackweave-v0.1"
+source_type = "upstream_chain"
+author_name = "CUA StackWeave"
+difficulty = "hard"
+category = "full-stack-computer-use"
+domain = "3d-model-editor"
+source_repo = "JannisX11/blockbench"
+source_license = "GPL-3.0"
+baseline_commit = "294ea24efd792e4f2fe0be53c1d198fea6095ca2"
+stages = ["s1-collision-box", "s2-box-functions", "s3-entity-boxes"]
+tags = ["strong-gui", "multi-step", "full-stack", "upstream-chain", "3d", "blockbench",
+        "bedrock", "javascript", "vue", "webgl", "support-ticket"]
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 5400.0
+user = "desktop"
+
+[environment]
+build_timeout_sec = 5400.0
+cpus = 6
+memory_mb = 10240
+storage_mb = 20480
+network_mode = "allowlist"
+allowed_hosts = ["127.0.0.1", "localhost"]
+
+[environment.healthcheck]
+command = "python3 -c \"import urllib.request; b=urllib.request.urlopen('http://127.0.0.1:4096/index.html', timeout=5).read().decode(); assert 'dist/bundle.js' in b\""
+interval_sec = 5.0
+timeout_sec = 15.0
+start_period_sec = 900.0
+start_interval_sec = 5.0
+retries = 3
+
+[[steps]]
+name = "s1-collision-box"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s1-collision-box"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s2-box-functions"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s2-box-functions"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0
+
+[[steps]]
+name = "s3-entity-boxes"
+
+[steps.healthcheck]
+command = "sh /opt/cua/step-start.sh s3-entity-boxes"
+timeout_sec = 120.0
+retries = 0
+start_period_sec = 0.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+
+[[steps.verifier.collect]]
+command = "DISPLAY=:101 XAUTHORITY=/home/gui/.Xauthority python3 /opt/cua/cua_trajectory.py stop"
+timeout_sec = 300.0
+
+[[steps.verifier.collect]]
+command = "python3 /opt/cua/collect-handover.py"
+timeout_sec = 300.0

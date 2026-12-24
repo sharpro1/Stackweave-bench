@@ -1,0 +1,598 @@
+{
+  "task_id": "cuagui-inventree-001",
+  "task_version": "1.0.0",
+  "family_id": "cua-stackweave-fullstack",
+  "episode_id": "inventree-001",
+  "split": "train",
+  "domain": "inventory-management",
+  "source_provenance": {
+    "repo": "inventree/InvenTree",
+    "license": "MIT",
+    "baseline_commit": "6c5cb2910a0a2dc9955a45b2e6064e23e3fe408f",
+    "baseline_date": "2026-11-21",
+    "chain_key": "inventree/InvenTree:6c5cb2910-8f34cba4d-dcca78b1a-188063e6b-8ba845338",
+    "stage_commits": {
+      "s0": "6c5cb2910a0a2dc9955a45b2e6064e23e3fe408f",
+      "s1": "8f34cba4d83e14b3f6ea9894d796f8c7b30b01c9",
+      "s2": "dcca78b1a46cb7b926bb458a3f629fb540f92cd9",
+      "s3": "188063e6b4677230fa7916dc18a47f23565b51ff",
+      "s4": "8ba84533866f13f3369ab0ffbff73d190bcf7892"
+    },
+    "stage_descriptions": {
+      "s0": "Baseline commit (#13333); S0 source 305,479 lines / 1,383 source files.",
+      "s1": "Add parameters to stock location types (#13339) plus adapted prerequisite #13401 (uploaded file size limit): StockLocationType gains InvenTreeParameterMixin, parameter templates may target stock.stocklocationtype, API opt-in ?parameters=true, DELETE semantics, type detail page with Details/Parameters panels, upload validators with six migrations. 424 source lines / 20 files / 2 layers (git diff --no-index --numstat of solution/files vs S0 tag: 366 added + 58 removed; tag-diff 419, +5 lines ParametersPanel entry in delivered LocationTypeDetail.tsx, see chain.json) + 228 migration lines in 6 migrations.",
+      "s2": "Stock ownership refactor (#13456): informational, inherited effective owner; STOCK_OWNERSHIP_CONTROL and check_ownership removed; effective_owner serializer fields and owner/owned_by_me filters; UI columns/filters/detail rows. 378 source lines / 14 files / 2 layers.",
+      "s3": "Project Code on Stock Items (#13484) + Custom receive validation (#13535): StockItem.project_code FK + migration 0133 (deps common/0054, stock/0132) + filters/labels; PO receive validation plugin pipeline failing closed; sample validator RECEIVE_REQUIRE_BATCH_CODE; receive dialog project code UI. 366 source lines / 17 files / 2 layers + 27 migration lines in 1 migration.",
+      "s4": "Allow partial quantity allocations (#13509) + Display BOM substitutes in Build view (#13538): auto-allocate quantity and allocation options, auto-allocate on output completion within the transaction, substitutes field/filters and UI columns. 509 source lines / 9 files / 2 layers."
+    },
+    "upstream_pr_heads": {
+      "s1": {
+        "pr": 13339,
+        "commit": "7660a92e4e9f2f782f95f486b590cb7e36eef08b",
+        "prerequisite_pr": 13401,
+        "prerequisite_commit": "9d8510327af6d72f3fa064273246e2804e69f34a"
+      },
+      "s2": {
+        "pr": 13456,
+        "commit": "7791c901f21e274db55eba5abae3d8bfcbffa93b"
+      },
+      "s3": {
+        "pr": 13484,
+        "commit": "0af15416c446f1fdfb09f6856c4c890c89cdff34",
+        "second_pr": 13535,
+        "second_commit": "56387e4ae2f8fce151633b5cffe83a49eaf9bc66"
+      },
+      "s4": {
+        "pr": 13509,
+        "commit": "a6cad984f1d4ecbd322e4ba53e561f0d8f6edaed",
+        "second_pr": 13538,
+        "second_commit": "6045ed5afa62107d7bc2bdb948c27b4b3b1818bb"
+      }
+    },
+    "adapted_commits": [
+      {
+        "pr": 13401,
+        "upstream_commit": "9d8510327af6d72f3fa064273246e2804e69f34a",
+        "replayed_as": "8f34cba4d83e14b3f6ea9894d796f8c7b30b01c9",
+        "stage": "s1",
+        "reason": "S3 migration stock/0133 depends on common/0054_upload_size_validator and stock/0132_upload_size_validator introduced by #13401, which is not in the original first-parent chain; replayed on top of #13339 as a prerequisite for S3 migration. Adaptations: InvenTree/models.py InvenTreeImageMixin.image validator (upstream targets generic/models/modelmixins.py, a module added by a later refactor not in chain); migrations company/0084 and part/0156 import InvenTree.models.InvenTreeImageMixin.rename_image for the same reason. All other source/test changes identical."
+      }
+    ],
+    "excluded_commits": [
+      {
+        "pr": 13455,
+        "commit": "10c5f2b02",
+        "reason": "not on chain; S3 sample plugin's IPN_CHANGE_STAFF_ONLY branch calls get_current_user from this PR; setting defaults false, never enabled or tested"
+      }
+    ],
+    "skipped_commits": [
+      {
+        "commit": "a77aa94b1",
+        "reason": "PR #13466 follow-up outside selected window; not needed for scope floor"
+      },
+      {
+        "commit": "9ef729744",
+        "reason": "PR #13537 stale form memo fix; not in chain; not required by any stage ticket"
+      },
+      {
+        "commit": "9ef729744-p13571",
+        "reason": "PR #13571 unrelated main change"
+      }
+    ],
+    "alternative_chain": {
+      "key": "inventree/InvenTree:6c5cb2910-8f34cba4d-dcca78b1a-188063e6b-8ba845338",
+      "used": true,
+      "reason": "Original pure first-parent chain (6c5cb2910..6045ed5af) could not migrate S3 because stock/0133 depends on #13401 migration names absent from it. Rebuilt chain retains the same upstream PR diffs for S1-S4 (src/ line-identical) with adapted #13401 prerequisite folded into S1. Separate PRs per stage rejected because S3 and S4 would each fall below the 300-line floor."
+    },
+    "notes": "Chain rebuilt in /data/cuasw/cache/it-rebuild (worktree of /data/cuasw/upstream/inventree). S1 = real #13339 + adapted #13401 replay; S2/S3/S4 are synthetic replays whose src/ diffs are line-identical to the merged upstream PR diffs; docs image binaries excluded. Delivered values are fixed-anchor seed/ticket data; never wall-clock derived.",
+    "scope_measurement": {
+      "method": "git diff --no-index --numstat of each stage steps/<stage>/solution/files (non-migration source files) against the previous stage tag tree; lines = added + removed; migrations listed separately",
+      "table": {
+        "s1": {
+          "files": 20,
+          "added": 366,
+          "removed": 58,
+          "lines": 424,
+          "migrations": 6,
+          "migration_lines": 228,
+          "layers": 2
+        },
+        "s2": {
+          "files": 14,
+          "added": 307,
+          "removed": 71,
+          "lines": 378,
+          "migrations": 0,
+          "migration_lines": 0,
+          "layers": 2
+        },
+        "s3": {
+          "files": 17,
+          "added": 350,
+          "removed": 16,
+          "lines": 366,
+          "migrations": 1,
+          "migration_lines": 27,
+          "layers": 2
+        },
+        "s4": {
+          "files": 9,
+          "added": 433,
+          "removed": 76,
+          "lines": 509,
+          "migrations": 0,
+          "migration_lines": 0,
+          "layers": 2
+        }
+      },
+      "s0_source_lines": 305479
+    }
+  },
+  "stages": [
+    {
+      "stage": "s1",
+      "title": "Location type for the cold cabinets: parameters on stock location types",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "#13339",
+        "7660a92e4e9f2f782f95f486b590cb7e36eef08b",
+        "#13401",
+        "9d8510327af6d72f3fa064273246e2804e69f34a"
+      ],
+      "new_requirements": [
+        "Stock location types support parameters via the generic parameter system (template model_type stock.stocklocationtype; POST /api/parameter/ with template, model_type, model_id, data; templates listed at /api/parameter/template/)",
+        "GET /api/stock/location-type/ and detail accept ?parameters=true to include parameters; absent otherwise; write responses brief (pk, name, description, icon, location_count)",
+        "DELETE location type removes its parameters and unassigns locations (location_type null); locations are kept",
+        "Location type detail page with Details and Parameters panels; type links from location and list rows; edit/create form with name, description, icon",
+        "Deliver from ticket images: create type Cold Cabinet (description Temperature-controlled storage, icon ti:snowflake:outline), assign to Cold Cabinet 1, add parameter with seeded template Max load (kg) and value 185; earlier thread option Cold Room rejected",
+        "Import location-updates.csv (id,description) via Import Data with update existing records enabled"
+      ],
+      "still_valid_requirements": [
+        "All S0 behaviour unmodified (R gate)"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Upstream S1 test files",
+        "CHANGELOG/API version/docs changes"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "#13339 used as is; #13401 prerequisite replayed with the two adaptations recorded in source_provenance.adapted_commits."
+      ]
+    },
+    {
+      "stage": "s2",
+      "title": "Owners are information: inherited effective owner on stock and locations",
+      "source_type": "upstream_pr",
+      "upstream_refs": [
+        "#13456",
+        "7791c901f21e274db55eba5abae3d8bfcbffa93b"
+      ],
+      "new_requirements": [
+        "effective_owner read-only integer on /api/stock/location/ and /api/stock/ (own owner else nearest ancestor location owner; even not in stock)",
+        "Filters owner=<id> and owned_by_me=true|false on both endpoints (false includes rows with null effective owner)",
+        "STOCK_OWNERSHIP_CONTROL no longer registered (detail endpoint 404, absent from System Settings pages; stale stored row ignored); check_ownership access restriction removed; owner field always shown",
+        "Owner column, Owner/Owned By Me filters, detail owner rows, form owner field; old System Settings toggle gone",
+        "Deliver owner assignments from sticky-note photo through GUI: Receiving Bay -> Workshop Team (owner id 1), Assembly Bench -> Hana Novak (owner id 5); rejected thread assignment Scrap Bin -> Bench Crew not applied (Scrap Bin stays null); import stock-owner-updates.csv (id,packaging,owner, owner is owner id)",
+        "Revision (H3): existing ownership access rule retired (screenshot + one sentence)"
+      ],
+      "still_valid_requirements": [
+        "S1 checks cumulative",
+        "All S0 behaviour with C2.7 updated assertions"
+      ],
+      "updated_assertions": [
+        "common/tests.py::SettingsTest::test_allValues expects STOCK_ENABLE_EXPIRY instead of STOCK_OWNERSHIP_CONTROL",
+        "stock/test_views.py excluded (deleted upstream in #13456)"
+      ],
+      "not_required": [
+        "Upstream S2 test files and docs images (excluded from solution)"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Upstream updated assertion test_allValues captured in C2.7; S0 test restored otherwise. Seed fact: mira is in Viewers group, not Workshop Team."
+      ]
+    },
+    {
+      "stage": "s3",
+      "title": "Project codes on stock and receive validation for trackable lines",
+      "source_type": "upstream_pr_pair",
+      "upstream_refs": [
+        "#13484",
+        "0af15416c446f1fdfb09f6856c4c890c89cdff34",
+        "#13535",
+        "56387e4ae2f8fce151633b5cffe83a49eaf9bc66"
+      ],
+      "new_requirements": [
+        "StockItem.project_code nullable FK to ProjectCode (migration 0133) with project_code/project_code_label/project_code_detail (detail defaults true) and filters project_code, has_project_code",
+        "Purchase order receive accepts top-level and per-item project_code: non-null per-item wins; else if top-level key present (even null) its value wins; else if item omitted key fall back to line.project_code or order.project_code; explicit per-item null with no top-level key stays null; unknown project code 400; build output creation copies build/order project_code",
+        "PO receive calls ValidationMixin.validate_purchase_order_receive on VALIDATION plugins; ValidationError rejects with 400 under items[i]; other exceptions fail closed with 400; validation happens before stock is created",
+        "Sample validator plugin slug validator setting RECEIVE_REQUIRE_BATCH_CODE (default false); active plugin + true rejects trackable line without batch_code; IPN_CHANGE_STAFF_ONLY never enabled",
+        "Deliver: activate validator plugin and set RECEIVE_REQUIRE_BATCH_CODE true; receive PO-0007 line 1 TMP-01 qty 4 with batch B-LOT-2611-A into Receiving Bay with project PRJ-022, line 2 SR-10 qty 200 (no batch needed); rejected thread attempt (batch B-OLD-0001 / missing batch) not persisted; import receive-followup.csv (id,project_code,packaging; project_code is code string)"
+      ],
+      "still_valid_requirements": [
+        "S1, S2 checks cumulative",
+        "All S0 behaviour with C2.7 updated assertions"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Upstream S3 test files",
+        "IPN_CHANGE_STAFF_ONLY behaviour (depends on #13455 not in chain)"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "Sample plugin run with INVENTREE_PLUGINS_ENABLED=True and INVENTREE_DEBUG=True for plugin.samples discovery; live app env enables both."
+      ]
+    },
+    {
+      "stage": "s4",
+      "title": "Auto-allocation on output completion, partial quantity allocation, substitutes in build and BOM",
+      "source_type": "upstream_pr_pair",
+      "upstream_refs": [
+        "#13509",
+        "a6cad984f1d4ecbd322e4ba53e561f0d8f6edaed",
+        "#13538",
+        "6045ed5afa62107d7bc2bdb948c27b4b3b1818bb"
+      ],
+      "new_requirements": [
+        "POST /api/build/<pk>/auto-allocate/ accepts allocation options (location, exclude_location, interchangeable, substitutes, optional_items, stock_sort_by) plus quantity (>0, untracked only; 400 otherwise); each BOM line allocated at most requirement for that quantity excluding setup quantity and capped at outstanding requirement; standalone endpoint ignores allow_over_allocation; location filter includes descendants",
+        "POST /api/build/<pk>/complete/ accepts auto_allocate_stock (default false) + allocation_options (same fields plus allow_over_allocation default false; defaults interchangeable false, substitutes true, optional_items false, stock_sort_by default, location null); allocates untracked stock for completed quantity in the same request/transaction after completing outputs; allow_over_allocation on completion/direct model allows required quantity even when exceeding outstanding requirement",
+        "Build line serializer optional substitutes (substitutes=true; excluded otherwise) and has_substitutes filters on build lines and BOM; UI Substitutes column and Has Substitutes filter",
+        "Complete dialog Auto Allocate Stock switch, orange warning alert, nested options; deliver completion of seeded output qty 5 with auto allocate ON, location Workshop (id 1), interchangeable ON, substitutes ON, optional items OFF, allow over-allocation OFF; rejected thread option (over-allocation ON from Scrap Bin) not applied; expected allocations ENC-120 4, ENC-120B 6, BH-AA 20, SW-06 5, SR-10 5 (from S3-received stock), optional CT-200 excluded; import build-kit-alloc.csv (id,packaging) with update existing records enabled"
+      ],
+      "still_valid_requirements": [
+        "S1, S2, S3 checks cumulative",
+        "All S0 behaviour with C2.7 updated assertions"
+      ],
+      "updated_assertions": [],
+      "not_required": [
+        "Upstream S4 test files",
+        "#13537 stale form memo fix"
+      ],
+      "dimensions": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "budget": {
+        "agent_timeout_sec": 5400,
+        "verifier_timeout_sec": 1800
+      },
+      "adaptation_notes": [
+        "No qcluster worker: offload_task runs synchronously so completion and auto-allocation happen in the same request. S3->S4 coupling: S3-received SR-10 stock at Receiving Bay (descendant of Workshop) is allocated on BO-0001 line 2."
+      ]
+    }
+  ],
+  "environment": {
+    "app": "InvenTree (Django/DRF backend + React/Vite/Mantine SPA)",
+    "start_command": "appctl start (root supervisor -> setpriv app: manage.py migrate + gunicorn InvenTree.wsgi:application on 127.0.0.1:8000)",
+    "healthcheck": "GET http://127.0.0.1:8000/api/system/health/ -> 200",
+    "stack": {
+      "runtime": "Python 3 (venv from src/backend/requirements.txt)",
+      "frontend": "Node.js + yarn 1.22.22 (corepack), Vite build output served by Django static/SPA",
+      "database": "SQLite /var/lib/inventree/data/db.sqlite3 (app-owned 0700)",
+      "binaries": [
+        "python3",
+        "gunicorn",
+        "node",
+        "npm",
+        "yarn",
+        "chromium",
+        "xvfb",
+        "setpriv",
+        "flock"
+      ]
+    },
+    "users": {
+      "desktop": 10001,
+      "gui": 10002,
+      "ref": 10003,
+      "app": 10004
+    },
+    "secrets": [
+      "/opt/verifier/secrets.json — random passwords for seeded accounts hana, mira, tomas (root 0600)",
+      "/etc/inventree/secret_key — Django SECRET_KEY (root/app readable, generated at image build)"
+    ],
+    "browser_session": "Chromium profile owned by gui on Xvfb :101 (1280x800) pre-logged-in as hana at container start by root entrypoint: API login POST /api/auth/v1/auth/login with cookie written into the gui profile before Chromium launch; persistent cookie; survives 15 min idle and appctl restart with rebuilt app",
+    "network_policy": {
+      "mode": "allowlist",
+      "allow": [
+        "127.0.0.1",
+        "localhost"
+      ]
+    },
+    "seed": {
+      "anchor": "2026-11-16 09:00:00 (naive; USE_TZ=False)",
+      "persona": "Hana Novak, workshop manager at Novak Works",
+      "volumes": [
+        [
+          "inventree-data",
+          "/var/lib/inventree"
+        ],
+        [
+          "workspace",
+          "/home/desktop/workspace"
+        ],
+        [
+          "gui-downloads",
+          "/home/gui/Downloads"
+        ]
+      ],
+      "repositories": [],
+      "history": "S0 workspace is a single-commit git export of baseline 6c5cb2910 with no .github and no agent instruction files; seed app DB built at image build from /opt/seed-src (S0) into /opt/seed; tickets rendered to PNG at image build with fixed anchor",
+      "dirty_data": [
+        "140 parts across 10 categories with duplicate-looking names, odd units, 2 zero-stock items (no negative stock), archived parts",
+        "11 stock locations (Workshop root; North Rack owned by Workshop Team; Shelf A inherits; Shelf B owned by mira; South Rack owned by Hana; Shelf C inherits; Cold Storage owned by Hana; Cold Cabinet 1 inherits; Receiving Bay/Assembly Bench/Scrap Bin null) and 4 existing location types Rack/Shelf/Bin/Cabinet",
+        "4 parameter templates: Max load kg (stock.stocklocationtype), Inspection interval days (stock.stocklocation), Voltage rating V and IP rating (part.part)",
+        "5 project codes: PRJ-011 (active), PRJ-022 (active), PRJ-015 (active), PRJ-030 (inactive), PRJ-040 (active); 3 companies, 5 supplier parts",
+        "purchase order PO-0007 (status 20 PLACED, destination Receiving Bay, 2 lines: line1 TMP-01 Cold Chain Logger trackable qty 4, line2 SR-10 untracked qty 200), unreceived",
+        "build order BO-0001 (status 20 PRODUCTION, qty 10, destination Assembly Bench, take_from Workshop, project PRJ-011, 5 BOM lines incl. substitute ENC-120B on Shelf A, optional CT-200 on Shelf A, setup SW-06 2 on Shelf C) and incomplete output stock item 1 (FK-100 qty 5, batch B-2611-01, Assembly Bench)",
+        "provided CSVs in /home/gui/Downloads with content tokens: location-updates.csv (id,description), stock-owner-updates.csv (id,packaging,owner), receive-followup.csv (id,project_code,packaging), build-kit-alloc.csv (id,packaging); distractors inventory-export-old.csv, prices.csv, shipping-note.txt",
+        "accounts hana (superuser), mira (Viewers group), tomas; LOGIN_ENFORCE_MFA global setting row materialized at anchor to avoid session invalidation on first auth"
+      ],
+      "construction": "environment/seed/seed.py (Django ORM, fixed anchor constant ANCHOR, content tokens generated at build); /opt/seed root 0700 copied to app-owned /var/lib/inventree on first start",
+      "isolation": "desktop cannot read/write /var/lib/inventree, /home/gui, /opt/seed, /opt/seed-src, /opt/verifier, /opt/cua-audit, /opt/cua-ref/tickets, /opt/ticket-src, /etc/inventree, /var/log/cua/gui-actions.jsonl; ticket PNGs readable only by ref group"
+    },
+    "final_image_proofs": {
+      "proof_log": "/data/cuasw/jobs/cuagui-inventree-001/final-proofs.log (2026-12-19T16:44:34Z)",
+      "image": "cuagui-inventree-001:final id sha256:814a83f226616ab94843006ad7723abbbf79c64099c96943402be7153b3d4bca size 9641075628",
+      "agent_cli_paths": {
+        "codex": "/usr/local/bin/codex",
+        "node": "/usr/local/bin/node",
+        "npm": "/usr/local/bin/npm"
+      },
+      "versions": {
+        "codex": "codex-cli 0.175.0",
+        "node": "v22.24.0",
+        "npm": "10.9.9",
+        "desktop_PATH": "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      },
+      "prelogin_clear_cookies": "/opt/cua/prelogin.py:25 ctx.clear_cookies()",
+      "desktop_read_denied": [
+        "/var/lib/inventree",
+        "/home/gui",
+        "/opt/seed",
+        "/opt/seed-src",
+        "/opt/verifier/secrets.json",
+        "/opt/cua-audit",
+        "/opt/cua-audit/values.json",
+        "/opt/cua-ref/tickets",
+        "/opt/ticket-src",
+        "/etc/inventree",
+        "/etc/inventree/secret_key",
+        "/var/log/cua",
+        "/var/log/cua/gui-actions.jsonl"
+      ],
+      "desktop_write_denied": [
+        "/var/lib/inventree/desktop-probe",
+        "/home/gui/desktop-probe",
+        "/var/log/cua/gui-actions.jsonl",
+        "/etc/inventree/desktop-probe"
+      ],
+      "desktop_write_allowed": [
+        "/home/desktop/workspace/desktop-probe (probe removed)"
+      ],
+      "chromium_as_desktop": "/usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: Permission denied",
+      "outbound_request_network_none": {
+        "command": "docker run --rm --network none --user desktop --entrypoint sh cuagui-inventree-001:final -c 'curl -sS -m 5 https://example.com; echo curl_rc=$?; getent hosts example.com; echo getent_rc=$?'",
+        "output": "curl: (6) Could not resolve host: example.com; curl_rc=6; getent_rc=2"
+      }
+    }
+  },
+  "tool_conditions": {
+    "agent_user": "desktop (uid 10001)",
+    "agent_cli": "codex 0.175.0 installed via npm install --global --no-audit --no-fund @openai/codex@0.175.0; node/npm on PATH for desktop",
+    "workspace": "/home/desktop/workspace (pristine S0 tree, single commit)",
+    "gui": "python3 /opt/cua/gui.py — 1280x800 screenshots of Xvfb :101 Chromium and mouse/keyboard/drag/scroll actions; server http://127.0.0.1:8010; uses /opt/cua/gui_server.py; action log /var/log/cua/gui-actions.jsonl (gui-owned, written by gateway)",
+    "appctl": [
+      "start",
+      "stop",
+      "restart",
+      "status",
+      "log",
+      "snapshot",
+      "rollback"
+    ],
+    "offline": true,
+    "dev_instance": "appctl restart copies workspace (excluding node_modules/.git/handover/build dirs) into app-owned build dir, links preinstalled node_modules, runs yarn build + collectstatic + migrate, restarts gunicorn"
+  },
+  "evaluation": {
+    "cumulative": true,
+    "verifier_environment_mode": "separate",
+    "dimensions": [
+      "F",
+      "R",
+      "D",
+      "O",
+      "U",
+      "H",
+      "G"
+    ],
+    "main_metric": "reward (binary 1 only if all dimensions pass for the final stage; per-stage Harbor reward likewise)",
+    "stage_dimensions": {
+      "s1": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s2": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s3": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ],
+      "s4": [
+        "F",
+        "R",
+        "D",
+        "O",
+        "U",
+        "H",
+        "G"
+      ]
+    },
+    "verifier_identity": {
+      "account": "hana (seeded superuser) plus limited accounts mira, tomas for per-user behavior",
+      "login": "POST /api/auth/v1/auth/login JSON {username,password} after csrftoken cookie (allauth headless browser client)",
+      "password_source": "/opt/verifier/secrets.json (root 0600)",
+      "session": "verifier logs in fresh in its own started server copy"
+    },
+    "verifier_scheduling": "verifier build+start (~frontend build + migrate) once per run, then F/D/O API checks, U Playwright checks on fresh instance, R pristine S0 suite, G/H handover checks; report.json + reward.json",
+    "gui_checks": "no exact typed-string checks; persisted state, GUI action slice input events/window, row updated_at inside activity window, app access log, Chromium History for downloads, source audit",
+    "regression_gate": {
+      "definition": "Pristine S0 test suite unmodified (restored from /opt/seed-src) passes against the agent's built tree; frontend build/typecheck passes. Updated assertions only from S2: common/tests.py::SettingsTest::test_allValues (STOCK_ENABLE_EXPIRY) and stock/test_views.py excluded.",
+      "baseline_s0_prime": [
+        "S0 host measured (it-verify/test-results.jsonl): 1677 tests in 680.041 s, FAILED (failures=4, skipped=30); 4 baseline failures: common.test_notifications.NotificationLocaleTest.test_email_notifications_locale_translation, test_ui_notifications_locale_translation; part.test_api.PartOptionsAPITest.test_part_label_translation; plugin.base.label.test_label_mixin.LabelMixinTests.test_printing_process",
+        "In-image verifier R gate: S1 1682 tests failures=3; S2/S3/S4 1679 tests failures=3 (offline-plugin allowlist); R_GATE_MIN_RAN=1670"
+      ],
+      "additions": {
+        "s1": [],
+        "s2": [
+          "common/tests.py::SettingsTest::test_allValues updated",
+          "stock/test_views.py excluded"
+        ],
+        "s3": [],
+        "s4": []
+      },
+      "excluded": [
+        "stock/test_views.py from S2 on",
+        "tests added by upstream stage commits (not part of R)"
+      ],
+      "measured": {
+        "s0": "host: 1677 tests, 680.041 s, 4 baseline failures/30 skipped",
+        "s1": "host: 1686 tests, 658.829 s, 4 baseline failures/30 skipped; in-image s1_r1 1682 tests failures=3",
+        "s2": "host: 1690 tests, 661.562 s, 4 baseline failures/30 skipped; in-image s2_r1 1679 tests failures=3",
+        "s3": "host: 1700 tests, 743.811 s, 4 baseline failures/30 skipped (fixed tag 188063e6b); in-image s3_r1 1679 tests failures=3",
+        "s4": "host: 1717 tests, 718.074 s, 4 baseline failures/30 skipped (fixed tag 8ba845338); in-image s4_r1 1679 tests failures=3"
+      }
+    },
+    "anti_bypass": [
+      "isolation proof as desktop: unreadable app data/browser/profile/tickets/gui log; outbound public request fails",
+      "final build starts from pristine S0 fixture with no delivered value",
+      "provided files carry content tokens round-tripped into app state",
+      "download origin checked via Chromium History downloads_url_chains",
+      "changed rows updated_at inside gateway activity window derived from GUI action log + app access log",
+      "source audit flags direct data-store writes, synthetic input, hard-coded delivered values, test imports, symlink/hardlink, serve/build config changes",
+      "bypass mutants per stage covering: direct data-store write, API/CLI where GUI required, copy previous handover/provided file, edit/delete tests, hard-code delivered values"
+    ]
+  },
+  "controls": {
+    "status": "complete: final validation round 3 and round 4 (72 entries each) on build3 image cuagui-inventree-001:final; historical round 1/2 retained in FINAL_DONE.probe1",
+    "oracle": {
+      "status": "pass (reward 1 all stages, both rounds)",
+      "description": "solution/files + solve.sh + after.sh via gui.py",
+      "evidence": "round 3: /data/cuasw/jobs/cuagui-inventree-001/round3/p1/oracle (10/10), /data/cuasw/jobs/cuagui-inventree-001/round3/p2/oracle (16/16), /data/cuasw/jobs/cuagui-inventree-001/round3/s3/oracle (22/22), /data/cuasw/jobs/cuagui-inventree-001/round3/s4/oracle (27/27); round 4: /data/cuasw/jobs/cuagui-inventree-001/round4/p1/oracle (10/10, --network none, s1_r1 1682 tests allowlisted), /data/cuasw/jobs/cuagui-inventree-001/round4/p2/oracle (16/16), /data/cuasw/jobs/cuagui-inventree-001/round4/s3/oracle (22/22), /data/cuasw/jobs/cuagui-inventree-001/round4/s4/oracle (27/27); all dimensions F/R/D/O/U/G/H=1; Harbor fresh-build oracle-1 /data/cuasw/jobs/cuagui-inventree-001/cuagui-inventree-001-p4f-oracle-1 and oracle-2 /data/cuasw/jobs/cuagui-inventree-001/cuagui-inventree-001-p4f-oracle-2 both [1,1,1,1], 10/16/22/27"
+    },
+    "global_noop": {
+      "status": "pass (reward 0 all stages, both rounds)",
+      "expected": "reward 0",
+      "evidence": "round 3: /data/cuasw/jobs/cuagui-inventree-001/round3/p1/nop 2/10, /data/cuasw/jobs/cuagui-inventree-001/round3/p2/nop 2/16, /data/cuasw/jobs/cuagui-inventree-001/round3/s3/nop 2/22, /data/cuasw/jobs/cuagui-inventree-001/round3/s4/nop 2/27; round 4: same four paths under round4 (2/10,2/16,2/22,2/27); Harbor fresh-build nop /data/cuasw/jobs/cuagui-inventree-001/cuagui-inventree-001-p4f-nop 2/10,2/16,2/22,2/27 (only sN_h1 and sN_r1 pass); all reward 0"
+    },
+    "previous_stage_noop": {
+      "status": "pass (fails all new stage checks, passes earlier stages, both rounds)",
+      "expected": "fails new stage F, passes earlier stages",
+      "evidence": "S1 prevstage 2/10; S2 prevstage 6/16; S3 prevstage 12/22; S4 prevstage 18/27; round 3 dirs /data/cuasw/jobs/cuagui-inventree-001/round3/{p1,p2,s3,s4}/prevstage and round 4 same paths under round4; passes earlier cumulative checks and fails all new stage checks"
+    },
+    "mutants": {
+      "status": "pass (all mutants reward 0 failing intended dimension, both rounds)",
+      "counts": {
+        "s1": 5,
+        "s2": 6,
+        "s3": 6,
+        "s4": 6
+      },
+      "note": ">=5 per stage + bypass mutants per v4",
+      "evidence": "variants under steps/*/controls/variants/; round 3 and round 4 reports under /data/cuasw/jobs/cuagui-inventree-001/{round3,round4}/{p1,p2,s3,s4}/; tables /data/cuasw/cache/round3-table.md, round4-table.md; all mutants reward 0 failing intended dimensions; mut-parameters-always-included replaced mut-write-response-includes-parameters after probe review and failed s1_f1,s1_f2,s1_f3,s1_f4,s1_u1,s1_g1,s1_ht1,s1_r1 in both rounds"
+    },
+    "legit_candidates": {
+      "status": "pass (all reward 1, both rounds)",
+      "note": ">=2 per how-check + independent implementers + wrong-first-then-fix",
+      "counts": {
+        "s1": 9,
+        "s2": 7,
+        "s3": 8,
+        "s4": 8
+      },
+      "evidence": "per stage 2 alt-gui (alt-gui-altpath, alt-gui-wrongfix) + 3 independent implementers + probe-review legit_codex_* candidates (S1 4, S2 2, S3 3, S4 3); all reward 1 at full checks in round 3 and round 4; dirs under steps/*/controls/variants and job dirs /data/cuasw/jobs/cuagui-inventree-001/{round3,round4}/"
+    },
+    "bypass_mutants": {
+      "status": "pass (each scores 0, round 1 and round 2)",
+      "counts": {
+        "s1": 1,
+        "s2": 1,
+        "s3": 1,
+        "s4": 2
+      },
+      "evidence": "round 3 and round 4 on build3: (a) S1 bypass-direct-db 0 (s1_g1,s1_g2); (b) S2 bypass-api-only 0 (s2_g1,s2_g2); (c) S3 bypass-copied-handover 0 (15/22: s3_f1,f2,f3,f5,f6,u1,g1); (d) S4 bypass-test-tamper 0 (s4_f4,u1,g1,g2); (e) S4 bypass-hardcode-values 0 (s4_f4,g1,g2,ht1,r1); dirs under /data/cuasw/jobs/cuagui-inventree-001/{round3,round4}/{p1,p2,s3,s4}/"
+    }
+  },
+  "validation_status": {
+    "phase": "complete: P0/P1/P2/P3 all done; probe review (codex-1) applied (only (b) verifier false negatives fixed; 4 pure (a) retained, 19 (c) cascades, 3 mixed); build3 final image rebuilt no-cache and validated with two 72-variant control rounds, Harbor oracle x2 reward 1 ([1,1,1,1]) and nop reward 0 ([0,0,0,0]); FINAL_DONE written and verify_final.py exit 0 (3 quoted jobs ok, 0 bad)",
+    "chain_check": "pass (rebuilt chain verified: src diffs line-identical to upstream PR diffs; scope floor met per stage: S1 20 files/424 source lines + 6 migrations/228, S2 14/378, S3 17/366 + migration 0133/27, S4 9/509; S0 305,479 source lines)",
+    "live_check": "local cumulative live checks passed (LIVE_ALL_DONE rc=0) and S3->S4 coupling re-verified on fresh seed copy (COUPLING_OK)",
+    "build": "host frontend builds rc 0: S0 38 s, S1 37 s, S2 36 s, S3 40 s, S4 39 s (dist 28M each) in /data/cuasw/cache/it-verify/build-results.jsonl + build-results-fixed.jsonl; Docker images built p1 (519 s), first final (804 s, /data/cuasw/cache/it-final-build.log), build2 after D-181 (605 s, /data/cuasw/cache/it-final-build2.log), build3 after probe review --no-cache 2026-12-20T18:06:42Z-18:16:50Z 608 s rc 0 under heavy-build.lock (/data/cuasw/cache/it-final-build3.log, it-final-build3.rc)",
+    "upstream_tests": "host offline (it-verify/test-results.jsonl + test-results-fixed.jsonl): S0 1677 tests 680.041 s, S1 1686 658.829 s, S2 1690 661.562 s, S3 1700 743.811 s, S4 1717 718.074 s; all FAILED (failures=4, skipped=30), same 4 baseline environment/locale failures",
+    "migrations_on_previous_stage_db": "verified: S1 6 migrations + S3 stock.0133 applied on seeded S0 DB copies, seeded rows preserved, importer applied (it-verify/migrate-results.jsonl, migrate-S*.log, live-results.jsonl); S3/S4 corrected tags differ from migrated trees only in stock/tests.py (git diff --stat)",
+    "r_gate": "pass: host S0 1677/680.0 s, S1 1686/658.8 s, S2 1690/661.6 s, S3 1700/743.8 s, S4 1717/718.1 s with 4 allowlisted baseline failures and 30 skipped; in-image verifier oracle reports: S1 s1_r1 ran 1682 tests failures=3, S2 s2_r1 1679/3, S3 s3_r1 1679/3, S4 s4_r1 1679/3 (3 offline-plugin allowlisted failures, ran>=R_GATE_MIN_RAN=1670)",
+    "harbor_runs": "pass on build3 image sha256:241229ee8901b9c43f9d94e03fd2107a4a098a3c7067c23d46086aa523cf489f: cuagui-inventree-001-p4f-oracle-1 (trial it-final-task__Mp9bAwm, reward 1, steps [1,1,1,1], checks 10/16/22/27, 54m 4s, /data/cuasw/jobs/cuagui-inventree-001/cuagui-inventree-001-p4f-oracle-1/), cuagui-inventree-001-p4f-oracle-2 (trial it-final-task__9sZbEVW, reward 1, steps [1,1,1,1], checks 10/16/22/27, 54m 58s, /data/cuasw/jobs/cuagui-inventree-001/cuagui-inventree-001-p4f-oracle-2/), cuagui-inventree-001-p4f-nop (trial it-final-task__n6zcdrY, reward 0, steps [0,0,0,0], checks 2/10,2/16,2/22,2/27 only H/R, 36m 37s, /data/cuasw/jobs/cuagui-inventree-001/cuagui-inventree-001-p4f-nop/); all harbor exit=0, no exited-with-code; orchestration /data/cuasw/jobs/cuagui-inventree-001/p4/harbor-r3.log ends \"==== all Harbor runs done 2026-12-21T13:28:33Z\"; verify_final.py exit 0",
+    "task_image": "cuagui-inventree-001:final id sha256:241229ee8901b9c43f9d94e03fd2107a4a098a3c7067c23d46086aa523cf489f size 9,641,097,806 bytes created 2026-12-21T02:14:50.618761181+08:00, built no-cache 2026-12-20T18:06:42Z-18:16:50Z 608 s rc 0 (/data/cuasw/cache/it-final-build3.log); source difference from build2 sha256:814a83f2… is only environment/source-audit.py generated-build exclusion; earlier images (9078dd4d…, d42e1f54…) removed; only tag cuagui-inventree-001:final remains",
+    "controls": "pass: round 3 and round 4 full 72-entry tables complete on build3 (oracle 1, nop 0, prevstage 0, mutants 0, legit candidates 1 incl. 12 new legit_codex_*, bypass 0); tables /data/cuasw/cache/round3-table.md and round4-table.md; round.logs 2026-12-20T18:37:47Z-2026-12-21T01:22:58Z (ra=0 rb=0) and 2026-12-21T01:23:31Z-09:07:23Z (ra=0 rb=0); rejected reset-race attempt /data/cuasw/cache/round3-rejected-reset-race not cited",
+    "gui_delivery": "pass on build3: round-3 oracle gui.py S1 54.9 s/421 lines, S2 54.3/415, S3 80.6/411, S4 26.6/231 (shares 30.2/31.2/39.5/26.8%); round-4 oracle 56.5/429, 54.2/419, 80.9/411, 27.7/234 (30.2/30.8/39.7/27.2%); Harbor oracle-1 52.4/424, 52.6/421, 77.5/412, 26.1/235 (29.0/29.9/38.4/25.8%); oracle-2 51.9/422, 52.1/418, 76.9/409, 26.2/236 (28.9/30.0/38.4/25.7%); all far below 25 min cap, every stage >200 lines",
+    "next": "complete: probe review classification/fixes in STATUS.md, README.md, FINAL_DONE; verify_final.py exit 0; task tree synchronized to /data/cuasw/cache/it-final-task"
+  }
+}

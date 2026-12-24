@@ -1,0 +1,15 @@
+# Codex config for Harbor CUA trials with gpt-6-astra through an
+# OpenAI-compatible Responses gateway. Copy this file outside the repository,
+# replace base_url with your gateway, and pass the copy with
+#   --ak config=/path/to/codex-gpt-6-astra.toml
+# The key is never stored here: Harbor exports OPENAI_API_KEY into the task
+# container and Codex reads it through env_key.
+model = "gpt-6-astra"
+model_provider = "trial_gateway"
+model_reasoning_effort = "medium"
+
+[model_providers.trial_gateway]
+name = "trial_gateway"
+base_url = "https://YOUR-GATEWAY/v1"
+env_key = "OPENAI_API_KEY"
+wire_api = "responses"
