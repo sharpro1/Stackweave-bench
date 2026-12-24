@@ -84,7 +84,7 @@
     "finished_at": "2026-12-17T16:25:33.085488Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 93.7314,
+    "cost_usd": 28.1194,
     "n_input_tokens": 158894050,
     "n_cache_tokens": 156553026,
     "n_output_tokens": 309551,
@@ -99,7 +99,7 @@
     "finished_at": "2026-12-18T16:34:11.613342Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 93.6001,
+    "cost_usd": 28.08,
     "n_input_tokens": 176528437,
     "n_cache_tokens": 175100116,
     "n_output_tokens": 303336,
@@ -120,7 +120,7 @@
     {
      "name": "s1-restore-base",
      "reward": 0,
-     "cost_usd": 7.4167,
+     "cost_usd": 2.225,
      "input_tokens": 12538727,
      "cache_tokens": 12403367,
      "output_tokens": 34313,
@@ -170,7 +170,7 @@
       "total_prompt_tokens": 12538727,
       "total_completion_tokens": 34313,
       "total_cached_tokens": 12403367,
-      "total_cost_usd": 7.4167467999999985
+      "total_cost_usd": 0.667507212
      },
      "n_tool_calls": 120,
      "n_gui_calls": 11,
@@ -179,7 +179,7 @@
     {
      "name": "s2-snapshot-download",
      "reward": 1,
-     "cost_usd": 19.4807,
+     "cost_usd": 5.8442,
      "input_tokens": 32464024,
      "cache_tokens": 31906010,
      "output_tokens": 56354,
@@ -209,7 +209,7 @@
       "total_prompt_tokens": 32464024,
       "total_completion_tokens": 56354,
       "total_cached_tokens": 31906010,
-      "total_cost_usd": 19.480675999999992
+      "total_cost_usd": 1.75326084
      },
      "n_tool_calls": 219,
      "n_gui_calls": 43,
@@ -218,7 +218,7 @@
     {
      "name": "s3-compression-stats",
      "reward": 0,
-     "cost_usd": 28.5419,
+     "cost_usd": 8.5626,
      "input_tokens": 48510899,
      "cache_tokens": 47783795,
      "output_tokens": 90288,
@@ -278,7 +278,7 @@
       "total_prompt_tokens": 48510899,
       "total_completion_tokens": 90288,
       "total_cached_tokens": 47783795,
-      "total_cost_usd": 28.54186999999999
+      "total_cost_usd": 2.5687683
      },
      "n_tool_calls": 341,
      "n_gui_calls": 58,
@@ -287,7 +287,7 @@
     {
      "name": "s4-backup-progress",
      "reward": 0,
-     "cost_usd": 38.2921,
+     "cost_usd": 11.4876,
      "input_tokens": 65380400,
      "cache_tokens": 64459854,
      "output_tokens": 128596,
@@ -348,14 +348,14 @@
       "total_prompt_tokens": 65380400,
       "total_completion_tokens": 128596,
       "total_cached_tokens": 64459854,
-      "total_cost_usd": 38.29214959999998
+      "total_cost_usd": 3.446293464
      },
      "n_tool_calls": 496,
      "n_gui_calls": 101,
      "duration_min": 37.7
     }
    ],
-   "cost_usd": 93.7314,
+   "cost_usd": 28.1194,
    "n_input_tokens": 158894050,
    "n_cache_tokens": 156553026,
    "n_output_tokens": 309551,
@@ -393,7 +393,7 @@
     {
      "name": "s1-restore-base",
      "reward": 0,
-     "cost_usd": 8.0781,
+     "cost_usd": 2.4234,
      "input_tokens": 14222638,
      "cache_tokens": 14073823,
      "output_tokens": 31451,
@@ -428,7 +428,7 @@
       "total_prompt_tokens": 14222638,
       "total_completion_tokens": 31451,
       "total_cached_tokens": 14073823,
-      "total_cost_usd": 8.0780892
+      "total_cost_usd": 0.727028028
      },
      "n_tool_calls": 136,
      "n_gui_calls": 30,
@@ -437,7 +437,7 @@
     {
      "name": "s2-snapshot-download",
      "reward": 1,
-     "cost_usd": 18.2357,
+     "cost_usd": 5.4707,
      "input_tokens": 34730535,
      "cache_tokens": 34461566,
      "output_tokens": 57482,
@@ -467,7 +467,7 @@
       "total_prompt_tokens": 34730535,
       "total_completion_tokens": 57482,
       "total_cached_tokens": 34461566,
-      "total_cost_usd": 18.235658399999988
+      "total_cost_usd": 1.641209256
      },
      "n_tool_calls": 262,
      "n_gui_calls": 65,
@@ -476,7 +476,7 @@
     {
      "name": "s3-compression-stats",
      "reward": 0,
-     "cost_usd": 29.7526,
+     "cost_usd": 8.9258,
      "input_tokens": 56980185,
      "cache_tokens": 56553169,
      "output_tokens": 92881,
@@ -531,7 +531,7 @@
       "total_prompt_tokens": 56980185,
       "total_completion_tokens": 92881,
       "total_cached_tokens": 56553169,
-      "total_cost_usd": 29.7526356
+      "total_cost_usd": 2.677737204
      },
      "n_tool_calls": 403,
      "n_gui_calls": 82,
@@ -540,7 +540,7 @@
     {
      "name": "s4-backup-progress",
      "reward": 0,
-     "cost_usd": 37.5337,
+     "cost_usd": 11.2601,
      "input_tokens": 70595079,
      "cache_tokens": 70011558,
      "output_tokens": 121522,
@@ -586,14 +586,14 @@
       "total_prompt_tokens": 70595079,
       "total_completion_tokens": 121522,
       "total_cached_tokens": 70011558,
-      "total_cost_usd": 37.533671199999986
+      "total_cost_usd": 3.378030408
      },
      "n_tool_calls": 525,
      "n_gui_calls": 113,
      "duration_min": 23.8
     }
    ],
-   "cost_usd": 93.6001,
+   "cost_usd": 28.08,
    "n_input_tokens": 176528437,
    "n_cache_tokens": 175100116,
    "n_output_tokens": 303336,

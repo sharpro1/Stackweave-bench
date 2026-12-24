@@ -82,7 +82,7 @@
     "finished_at": "2026-12-23T12:33:05.834458Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 153.0538,
+    "cost_usd": 45.9162,
     "n_input_tokens": 299664690,
     "n_cache_tokens": 297466163,
     "n_output_tokens": 411978,
@@ -103,7 +103,7 @@
     {
      "name": "s1",
      "reward": 0,
-     "cost_usd": 18.395,
+     "cost_usd": 5.5185,
      "input_tokens": 36705426,
      "cache_tokens": 36460451,
      "output_tokens": 46275,
@@ -174,7 +174,7 @@
       "total_prompt_tokens": 36705426,
       "total_completion_tokens": 46275,
       "total_cached_tokens": 36460451,
-      "total_cost_usd": 18.394980399999994
+      "total_cost_usd": 1.655548236
      },
      "n_tool_calls": 233,
      "n_gui_calls": 53,
@@ -183,7 +183,7 @@
     {
      "name": "s2",
      "reward": 0,
-     "cost_usd": 28.7585,
+     "cost_usd": 8.6276,
      "input_tokens": 56971440,
      "cache_tokens": 56561557,
      "output_tokens": 71371,
@@ -274,7 +274,7 @@
       "total_prompt_tokens": 56971440,
       "total_completion_tokens": 71371,
       "total_cached_tokens": 56561557,
-      "total_cost_usd": 28.758526799999977
+      "total_cost_usd": 2.588267412
      },
      "n_tool_calls": 388,
      "n_gui_calls": 108,
@@ -283,7 +283,7 @@
     {
      "name": "s3",
      "reward": 0,
-     "cost_usd": 46.3677,
+     "cost_usd": 13.9103,
      "input_tokens": 91192668,
      "cache_tokens": 90532977,
      "output_tokens": 121925,
@@ -389,7 +389,7 @@
       "total_prompt_tokens": 91192668,
       "total_completion_tokens": 121925,
       "total_cached_tokens": 90532977,
-      "total_cost_usd": 46.36771879999999
+      "total_cost_usd": 4.173094692
      },
      "n_tool_calls": 617,
      "n_gui_calls": 147,
@@ -398,7 +398,7 @@
     {
      "name": "s4",
      "reward": 0,
-     "cost_usd": 59.5326,
+     "cost_usd": 17.8598,
      "input_tokens": 114795156,
      "cache_tokens": 113911178,
      "output_tokens": 172407,
@@ -524,14 +524,14 @@
       "total_prompt_tokens": 114795156,
       "total_completion_tokens": 172407,
       "total_cached_tokens": 113911178,
-      "total_cost_usd": 59.53257519999998
+      "total_cost_usd": 5.357931768
      },
      "n_tool_calls": 816,
      "n_gui_calls": 210,
      "duration_min": 51.9
     }
    ],
-   "cost_usd": 153.0538,
+   "cost_usd": 45.9162,
    "n_input_tokens": 299664690,
    "n_cache_tokens": 297466163,
    "n_output_tokens": 411978,

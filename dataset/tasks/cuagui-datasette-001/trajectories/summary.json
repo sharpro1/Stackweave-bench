@@ -93,7 +93,7 @@
     "finished_at": "2026-12-16T10:02:56.745171Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 35.9365,
+    "cost_usd": 10.7809,
     "n_input_tokens": 38884055,
     "n_cache_tokens": 36661765,
     "n_output_tokens": 87337,
@@ -148,7 +148,7 @@
     {
      "name": "s1-season-file",
      "reward": 0,
-     "cost_usd": 3.9958,
+     "cost_usd": 1.1987,
      "input_tokens": 3136999,
      "cache_tokens": 2838472,
      "output_tokens": 11805,
@@ -184,7 +184,7 @@
       "total_prompt_tokens": 3136999,
       "total_completion_tokens": 11805,
       "total_cached_tokens": 2838472,
-      "total_cost_usd": 3.9958048
+      "total_cost_usd": 0.359622432
      },
      "n_tool_calls": 47,
      "n_gui_calls": 8,
@@ -193,7 +193,7 @@
     {
      "name": "s2-readable-trees",
      "reward": 1,
-     "cost_usd": 12.4626,
+     "cost_usd": 3.7388,
      "input_tokens": 14166099,
      "cache_tokens": 13429134,
      "output_tokens": 29881,
@@ -223,7 +223,7 @@
       "total_prompt_tokens": 14166099,
       "total_completion_tokens": 29881,
       "total_cached_tokens": 13429134,
-      "total_cost_usd": 12.46261359999999
+      "total_cost_usd": 1.121635224
      },
      "n_tool_calls": 113,
      "n_gui_calls": 10,
@@ -232,7 +232,7 @@
     {
      "name": "s3-inspector-list",
      "reward": 0,
-     "cost_usd": 19.4781,
+     "cost_usd": 5.8434,
      "input_tokens": 21580957,
      "cache_tokens": 20394159,
      "output_tokens": 45651,
@@ -283,14 +283,14 @@
       "total_prompt_tokens": 21580957,
       "total_completion_tokens": 45651,
       "total_cached_tokens": 20394159,
-      "total_cost_usd": 19.47808759999999
+      "total_cost_usd": 1.753027884
      },
      "n_tool_calls": 176,
      "n_gui_calls": 13,
      "duration_min": 15.1
     }
    ],
-   "cost_usd": 35.9365,
+   "cost_usd": 10.7809,
    "n_input_tokens": 38884055,
    "n_cache_tokens": 36661765,
    "n_output_tokens": 87337,

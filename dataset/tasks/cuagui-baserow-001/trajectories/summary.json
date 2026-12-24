@@ -80,7 +80,7 @@
     "finished_at": "2026-12-18T14:11:30.653911Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 125.8871,
+    "cost_usd": 37.7662,
     "n_input_tokens": 231494775,
     "n_cache_tokens": 228705922,
     "n_output_tokens": 302347,
@@ -95,7 +95,7 @@
     "finished_at": "2026-12-19T22:39:40.367050Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 102.4383,
+    "cost_usd": 30.7315,
     "n_input_tokens": 192327545,
     "n_cache_tokens": 190390821,
     "n_output_tokens": 269703,
@@ -116,7 +116,7 @@
     {
      "name": "s1-carrier-crew-groups",
      "reward": 0,
-     "cost_usd": 20.1179,
+     "cost_usd": 6.0354,
      "input_tokens": 34181104,
      "cache_tokens": 33584297,
      "output_tokens": 47742,
@@ -207,7 +207,7 @@
       "total_prompt_tokens": 34181104,
       "total_completion_tokens": 47742,
       "total_cached_tokens": 33584297,
-      "total_cost_usd": 20.11785479999999
+      "total_cost_usd": 1.810606932
      },
      "n_tool_calls": 277,
      "n_gui_calls": 99,
@@ -216,7 +216,7 @@
     {
      "name": "s2-public-route-sort",
      "reward": 0,
-     "cost_usd": 40.5839,
+     "cost_usd": 12.1752,
      "input_tokens": 74601433,
      "cache_tokens": 73702937,
      "output_tokens": 97870,
@@ -332,7 +332,7 @@
       "total_prompt_tokens": 74601433,
       "total_completion_tokens": 97870,
       "total_cached_tokens": 73702937,
-      "total_cost_usd": 40.5839428
+      "total_cost_usd": 3.652554852
      },
      "n_tool_calls": 576,
      "n_gui_calls": 192,
@@ -341,7 +341,7 @@
     {
      "name": "s3-day-book",
      "reward": 0,
-     "cost_usd": 65.1853,
+     "cost_usd": 19.5556,
      "input_tokens": 122712238,
      "cache_tokens": 121418688,
      "output_tokens": 156735,
@@ -422,14 +422,14 @@
       "total_prompt_tokens": 122712238,
       "total_completion_tokens": 156735,
       "total_cached_tokens": 121418688,
-      "total_cost_usd": 65.18527519999996
+      "total_cost_usd": 5.866674768
      },
      "n_tool_calls": 960,
      "n_gui_calls": 330,
      "duration_min": 90.1
     }
    ],
-   "cost_usd": 125.8871,
+   "cost_usd": 37.7662,
    "n_input_tokens": 231494775,
    "n_cache_tokens": 228705922,
    "n_output_tokens": 302347,
@@ -466,7 +466,7 @@
     {
      "name": "s1-carrier-crew-groups",
      "reward": 0,
-     "cost_usd": 18.1425,
+     "cost_usd": 5.4427,
      "input_tokens": 33588982,
      "cache_tokens": 33231431,
      "output_tokens": 49737,
@@ -507,7 +507,7 @@
       "total_prompt_tokens": 33588982,
       "total_completion_tokens": 49737,
       "total_cached_tokens": 33231431,
-      "total_cost_usd": 18.14246040000001
+      "total_cost_usd": 1.632821436
      },
      "n_tool_calls": 277,
      "n_gui_calls": 78,
@@ -516,7 +516,7 @@
     {
      "name": "s2-public-route-sort",
      "reward": 0,
-     "cost_usd": 33.9033,
+     "cost_usd": 10.171,
      "input_tokens": 62718118,
      "cache_tokens": 62039163,
      "output_tokens": 91399,
@@ -587,7 +587,7 @@
       "total_prompt_tokens": 62718118,
       "total_completion_tokens": 91399,
       "total_cached_tokens": 62039163,
-      "total_cost_usd": 33.903265200000014
+      "total_cost_usd": 3.051293868
      },
      "n_tool_calls": 441,
      "n_gui_calls": 108,
@@ -596,7 +596,7 @@
     {
      "name": "s3-day-book",
      "reward": 0,
-     "cost_usd": 50.3925,
+     "cost_usd": 15.1178,
      "input_tokens": 96020445,
      "cache_tokens": 95120227,
      "output_tokens": 128567,
@@ -662,14 +662,14 @@
       "total_prompt_tokens": 96020445,
       "total_completion_tokens": 128567,
       "total_cached_tokens": 95120227,
-      "total_cost_usd": 50.39251480000003
+      "total_cost_usd": 4.535326332
      },
      "n_tool_calls": 661,
      "n_gui_calls": 168,
      "duration_min": 39.5
     }
    ],
-   "cost_usd": 102.4383,
+   "cost_usd": 30.7315,
    "n_input_tokens": 192327545,
    "n_cache_tokens": 190390821,
    "n_output_tokens": 269703,

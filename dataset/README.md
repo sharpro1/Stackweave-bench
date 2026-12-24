@@ -8,6 +8,10 @@ This folder documents the strong-GUI multi-stage task dataset shipped with CUA-S
   `STATUS.md`, `task.toml`, `task_spec.json`, each stage's `instruction.md`, and `trajectories/summary.json`,
   `controls.json`, `trials.csv`. The README below describes these files in detail.
 - `CHECKSUMS.sha256` — SHA-256 of every file attached to the dataset release.
+- **Cost note (2026-12-24):** all API costs in this dataset (DeepSeek build cost and Codex evaluation cost) are stated
+  at 30 % of list / gateway price. The `summary.json` and `trials.csv` files under `tasks/` and the release assets were
+  rebuilt with the discounted costs; the list-price totals were $118.16 build + $3,262.01 Codex. See the Cost section
+  of the README below.
 
 ## Full dataset download (GitHub Release)
 
@@ -19,16 +23,16 @@ streams, verifier reports). It is too large for a git repository, so it is attac
 | Asset | Size | Content |
 | --- | ---: | --- |
 | `cuasw_all_tasks_2026-12-23.tar.gz.001` | 1,400,000,000 B | first part of the dataset tarball |
-| `cuasw_all_tasks_2026-12-23.tar.gz.002` | 1,367,675,822 B | second part of the dataset tarball |
+| `cuasw_all_tasks_2026-12-23.tar.gz.002` | 1,376,697,993 B | second part of the dataset tarball |
 | `cuasw_all_tasks_2026-12-23.tar.gz.sha256` | 100 B | SHA-256 of the reassembled tarball |
 | `cuasw_all_tasks_2026-12-23.MANIFEST.sha256` | 41 MB | SHA-256 of every file in the extracted tree |
-| `README.md` | 55 KB | the dataset README reproduced below |
+| `README.md` | 55 KB | the dataset README reproduced below (cost snapshot 2026-12-24, 30 % pricing) |
 
 Each part is below GitHub's 2 GiB per-asset limit. Reassemble, verify and extract:
 
 ```sh
 cat cuasw_all_tasks_2026-12-23.tar.gz.001 cuasw_all_tasks_2026-12-23.tar.gz.002 > cuasw_all_tasks_2026-12-23.tar.gz
-echo "071be21bf9a862f4bd01b57b546942e7bc420ce9d60265f44346238b6d77a2c6  cuasw_all_tasks_2026-12-23.tar.gz" | sha256sum -c -
+echo "75007bd514325e50acd3b0558402b4ead0ef50aa58907d76af742fe51946ac02  cuasw_all_tasks_2026-12-23.tar.gz" | sha256sum -c -
 tar -xzf cuasw_all_tasks_2026-12-23.tar.gz
 cd cuasw_all_tasks_2026-12-23 && sha256sum -c ../cuasw_all_tasks_2026-12-23.MANIFEST.sha256
 ```
@@ -38,14 +42,10 @@ Or with `gh`:
 ```sh
 gh release download dataset-2026-12-23 -R sharpro1/Stackweave-bench -D cuasw_dataset
 ```
-
-The tarball extracts to `cuasw_all_tasks_2026-12-23/` with the layout described below.
-
----
-
 # CUA-StackWeave: strong-GUI multi-stage Harbor tasks, Codex trajectories and evaluation results
 
-Package date: 2026-12-23.
+Package date: 2026-12-23. Cost snapshot 2026-12-24: all API costs (build and Codex evaluation) are stated at 30 % of
+list / gateway price (see the Cost section).
 
 This package holds the 27 strong-GUI tasks with a frozen Harbor task on the build hosts at packaging time, built in
 the CUA-StackWeave ("cua+SWE") round, in [Harbor](https://github.com/laude-institute/harbor) format, together with
@@ -106,7 +106,7 @@ Fields of `trajectories/summary.json`:
   `workflow_version` (`cua-stackweave-v0.1` or the older `gui-demo-v0.1`), `multi_step_reward_strategy`, `cpus`,
   `memory_mb`, `agent_timeout_sec`, `verifier_timeout_sec`, `marks`, `n_runs`.
 - `runs[]`: `run`, `job`, `trial_name`, `started_at`, `finished_at`, `duration_min`, `exception`, `final_reward`,
-  `valid`, `cost_usd` (Harbor's `agent_result.cost_usd`, gateway price), `n_input_tokens`, `n_cache_tokens`,
+  `valid`, `cost_usd` (Harbor's `agent_result.cost_usd`, gateway price × 0.3), `n_input_tokens`, `n_cache_tokens`,
   `n_output_tokens`, `steps[]` (per stage: `name`, `reward`, `cost_usd`, tokens, timestamps, `duration_min`,
   `exception`, `checks_total`, `checks_passed`, `dimensions` (F,R,D,O,U,H,G), `failed_checks[]`, `trajectory`
   (step / agent-step / tool-call counts and the `final_metrics` from `trajectory.json`), `n_tool_calls`,
@@ -171,7 +171,7 @@ S1 `s1-agent-restore` run restores through agents and report agent outcomes like
 harden agent API and liveness, revise late-ack rule; S3 `s3-cancel-jobs` cancel a running or pending backup or
 restore; S4 `s4-bulk-delete` bulk delete, demo role, safe deletion, agent cleanup. Scope: builder reports >300 changed
 lines on all four stages (self-reported, not independently re-measured). Controls: oracle 5/5, nop 0/2. Codex: two
-valid runs `0/0/0/0` (run-1 $117.81, 158 min; run-2 $101.22, 155 min), with 16→21, 19→27, 20→33, 21→39 checks passing
+valid runs `0/0/0/0` (run-1 $35.34, 158 min; run-2 $30.37, 155 min), with 16→21, 19→27, 20→33, 21→39 checks passing
 out of 21/27/33/39. The task was in the automatic review round at packaging time.
 
 **`cuagui-datasette-001`** — Datasette on a "City Trees" SQLite database (`trees.db`: street-tree survey, species,
@@ -180,40 +180,40 @@ file of any size as a table (upstream PR #3160); S2 `s2-readable-trees` readable
 (#3165, #3163); S3 `s3-inspector-list` inspector list and species revision, extract columns (#3225). Scope (measured
 independently, `scope300.txt`): 3,026 / 1,643 / 4,758 lines, PASS. Controls: oracle 3/5 (one partial `0/0/0`, one
 CancelledError), nop 0/2. Codex: run-1 invalid (agent install failed: apt-get could not reach the Debian mirror to
-install node/npm, $0); run-2 `0/1/0` ($35.94, 57 min; S1 18/19 checks, S2 24/24, S3 27/31).
+install node/npm, $0); run-2 `0/1/0` ($10.78, 57 min; S1 18/19 checks, S2 24/24, S3 27/31).
 
 **`cuagui-excalidraw-001`** — Excalidraw whiteboard, four stages ported from upstream PRs #12755, #12652, #12768,
 #12562, #13049: S1 elbow-arrow end that stays inside; S2 arrow start that holds inside an enclosing shape; S3 bound
 arrows follow a group resize and rotate; S4 a deleted box stays deleted after re-pointing an arrow. Scope (measured
 independently): 380 / 426 / 11 / 60 lines — S3 and S4 are far below the 300-line floor, so the task is **abandoned**;
-its packing is kept for the record. One Codex run `1/0/0/0` ($64.14, 85 min; checks 31/31, 36/37, 42/43, 47/48). No
+its packing is kept for the record. One Codex run `1/0/0/0` ($19.24, 85 min; checks 31/31, 36/37, 42/43, 47/48). No
 oracle/nop controls are shipped (the flat control jobs were not found in the job store).
 
 **`cuagui-homebox-001`** — Homebox (Go + embedded Nuxt home inventory), three stages from upstream PRs #1327/#1392
 (hierarchical tags), #1372 (fractional quantities), #1481 (external-URL attachments): `s1-label-tree`,
 `s2-fractional-quantities`, `s3-external-links`. Scope (measured independently): 3,135 / 632 / 790, PASS. Controls:
 oracle 15/18 (two early zeros, one CancelledError), nop 0/8. Codex: five runs, final rewards `0/0/0`, `0/0/0`, `1/1/0`,
-`1/0/0`, `1/1/1` (run-5, $52.17, 81 min, all checks 27/27, 36/36, 40/40) — the only task that passed after five
+`1/0/0`, `1/1/1` (run-5, $15.65, 81 min, all checks 27/27, 36/36, 40/40) — the only task that passed after five
 attempts; volatility noted by the builder, hence the hardened `-002`.
 
 **`cuagui-ketcher-001`** — Epam Ketcher (TypeScript monorepo, browser-only editor; user state in the browser profile
 and Downloads). Four stages from upstream #12964, #12187, #13000, #12994: S1 revert a modified monomer, S2 remove
 grouping, S3 R-group labels, S4 (fourth ticket). Scope (measured independently): 248 / 10 / 1,856 / 149 — S1, S2, S4
-below the floor, **abandoned**. Oracle 3/3, nop 0/1. Codex run-1 `1/1/1/0` ($65.54, 93 min; S4 22/27 checks). The
+below the floor, **abandoned**. Oracle 3/3, nop 0/1. Codex run-1 `1/1/1/0` ($19.66, 93 min; S4 22/27 checks). The
 task has no `task_spec.json`; provenance is in `harbor_task/README.md`.
 
 **`cuagui-leafwiki-001`** — LeafWiki (Go + React wiki). S1 `s1-viewer-role` a real read-only role (#524); S2
 `s2-page-metadata` page metadata in the page's own header block (#527); S3 `s3-guest-editing` allow editing without
 login (#528); S4 `s4-branding` branding settings page (#595). Scope (measured independently): 303 / 2,730 / 326 / 2,475,
-PASS. Controls: oracle 11/12 (one CancelledError), nop 0/6. Codex: three runs `1/0/0/0`, `1/0/0/0`, `1/1/0/0` ($52.56,
-$53.60, $48.27; 65/71/52 min); best run reached 75/76 checks at S3 and 96/98 at S4 — S3 and S4 never passed.
+PASS. Controls: oracle 11/12 (one CancelledError), nop 0/6. Codex: three runs `1/0/0/0`, `1/0/0/0`, `1/1/0/0` ($15.77,
+$16.08, $14.48; 65/71/52 min); best run reached 75/76 checks at S3 and 96/98 at S4 — S3 and S4 never passed.
 
 **`cuagui-superproductivity-001`** — Super Productivity. S1 saved views with a rule engine and view editor (#11349);
 S2 save as view, 100-task limit, single editor, manual order (#11392, #11395, #11400, #11415, #11418); S3 add-task bar
 in views, inline completed tasks, flat headers (#11426); S4 view editor rules, columns control, unknown values
 (#11428). Scope (builder measurement, `task_spec.json` `scope_measured`): s1 8,444 lines / 73 files, s2 3,717 / 28,
 s3 533 / 22, s4 3,165 / 30 — all above the floor, PASS (not independently re-measured). Controls: oracle 2/2, nop 0/1.
-Codex run-1 `0/0/0/0` ($153.05, 214 min; checks 4/14, 4/18, 4/21, 4/25), finished 2026-12-23T12:33Z.
+Codex run-1 `0/0/0/0` ($45.92, 214 min; checks 4/14, 4/18, 4/21, 4/25), finished 2026-12-23T12:33Z.
 
 **`cuagui-uptimekuma-001`** — Uptime Kuma (Node + Vue 3). S1 put our own analytics provider on the status pages
 (#5608); S2 Rybbit on two pages and switching analytics off; S3 visitor consent before analytics on the public page
@@ -225,7 +225,7 @@ failed with NetworkConnectionError, $0); no valid evaluation exists.
 small one (PR #1429); S2 `s2-compact-spending-activity-list` a readable spending list (#1627); S3
 `s3-exclude-spending-categories` leaving categories out of totals (#1635). Scope (builder re-measurement from
 `solution/files`): S1 601 lines / 14 files, S2 4,063 / 42, S3 840 / 35, S0 416,327 / 1,620, PASS. Controls: oracle
-3/3, nop 0/1. Codex run-1 `0/0/0` ($118.13, 201 min; checks 10/11, 4/12, 4/11).
+3/3, nop 0/1. Codex run-1 `0/0/0` ($35.44, 201 min; checks 10/11, 4/12, 4/11).
 
 **`cuagui-zerobyte-001`** — Zerobyte (backup tool with restic repositories). S1 `s1-restore-base` restore relative to
 the snapshot's recorded root (#542); S2 `s2-snapshot-download` download a whole snapshot or selected items as a tar
@@ -233,7 +233,7 @@ archive (#550); S3 `s3-compression-stats` repository compression statistics card
 server-cached backup progress and multi-select download (#571, #678). Scope (measured independently): 47 / 537 / 163 /
 544 — S1 and S3 are below the floor; the task was completed and passed but is **superseded** by the hardened
 `cuagui-zerobyte-002`. Controls: oracle 8/12 (earlier partial trials such as `[1,0,1,0]`, `[0]`, one no-result), nop
-0/5. Codex: three runs `1/0/1/0`, `1/0/0/0`, `1/1/1/1` (run-3, $63.64, 75 min, all checks 15/15, 25/25, 27/27,
+0/5. Codex: three runs `1/0/1/0`, `1/0/0/0`, `1/1/1/1` (run-3, $19.09, 75 min, all checks 15/15, 25/25, 27/27,
 35/35).
 
 **`cuagui3d-floodplain-002`** — Floodplain terrain sandbox (`floodplain-terrain-response-3d`, Svelte 5 + TypeScript +
@@ -241,7 +241,7 @@ Three.js/WebGL2, fictional 20×20 flood sandbox). Hardened (`HB2`) revision of `
 ticket #7301, clicking the 3D map picks a cell a few cells away (three causes), 13 checks; S2 `s2-depth-bands` #7314
 water-surface depth bands, 21 cumulative checks; S3 `s3-saved-view-levee-plan` #7322 saved view + imported project +
 revised bands + levee plan, 34 cumulative checks. Controls: oracle 4/4, nop 0/3. Codex: run-1 aborted early by a
-gateway rate limit (`0/0/0`, $0.54, 19 min, 13 tool calls); run-2 `1/1/0` ($15.77, 46 min); run-3 `1/1/1` ($18.59,
+gateway rate limit (`0/0/0`, $0.16, 19 min, 13 tool calls); run-2 `1/1/0` ($4.73, 46 min); run-3 `1/1/1` ($5.58,
 34 min).
 
 **`cuagui3d-warehouse-002`** — Warehouse robot fleet console (`warehouse-robot-fleet-3d`, React 19 + TypeScript +
@@ -250,46 +250,46 @@ reading, user state only in the app, a later ticket revising an earlier rule, ti
 S1 `s1-top-view-upside-down` #4410 top (ortho) view upside down, cells squeezed in narrow viewports, heat-map colour
 mismatch, 41 checks; S2 `s2-robot-hover-card` #4427 hover status card, 55 checks; S3 `s3-drag-assign-morning-plan`
 #4439 drag-assign + import a night-shift file + morning plan as on the whiteboard + export, 70 checks. Controls: oracle
-3/3, nop 0/2. Codex: run-1 hit an API rate limit (`ApiRateLimitError`; S1 0, S2 none, $0.34, 22 min) — invalid;
-run-2 `1/1/1` ($12.36, 30 min; checks 41/41, 55/55, 70/70).
+3/3, nop 0/2. Codex: run-1 hit an API rate limit (`ApiRateLimitError`; S1 0, S2 none, $0.10, 22 min) — invalid;
+run-2 `1/1/1` ($3.71, 30 min; checks 41/41, 55/55, 70/70).
 
 **`cuagui-activepieces-001`** — Activepieces community edition (frontend, API, execution engine, queue, database).
 Tickets from Dana (Harbor Print order desk): S1 `s1-import-batches` a step that takes the whole list and works in
 batches (#14892, #14895); S2 `s2-batch-body` the batches actually run and show how many succeeded (#14893, #14894,
 #14896); S3 `s3-batch-browser` open one batch and see its numbers (#14897). Scope (builder re-measure, v4): S1 6,759,
 S2 3,027, S3 603 changed lines, PASS. Controls: oracle 4/5 (one fresh-oracle `1/0/0`), nop 0/3. Codex: two runs
-`0/0/0` and `0/0/0` ($132.27 / $81.88; 216 / 147 min; checks 21/22 & 21/22, 26/28 & 25/28, 27/31 & 27/31) — close to
+`0/0/0` and `0/0/0` ($39.68 / $24.56; 216 / 147 min; checks 21/22 & 21/22, 26/28 & 25/28, 27/31 & 27/31) — close to
 passing every stage but never all checks.
 
 **`cuagui-actual-001`** — Actual Budget (Yarn 4 monorepo: loot-core, desktop-client, sync-server, api/cli). S1
 `s1-account-group-rule` rules that apply to a group of accounts (#9766); S2 `s2-xlsx-and-literal` importing a
 spreadsheet statement (#9481, #9869, #9926); S3 `s3-automations` budget automations you can see and reuse (#9856,
 #9862, #9861, #9879). Scope: builder self-reports >300 lines for all three stages. Controls: oracle 8/8, nop 0/2.
-Codex: two runs `0/0/0` ($85.13 134 min; $32.25 69 min), run-2 reached 17/18, 21/22, 31/32 checks.
+Codex: two runs `0/0/0` ($25.54 134 min; $9.68 69 min), run-2 reached 17/18, 21/22, 31/32 checks.
 
 **`cuagui-baserow-001`** — Baserow (Django + PostgreSQL + Celery + Nuxt; MIT core only, premium/ and enterprise/
 absent from the workspace). Tickets from operations analyst Iris: S1 `s1-carrier-crew-groups` one heading per carrier
 or crew combination on both boards (#5783, #5787); S2 `s2-public-route-sort` a public carrier board sortable by route
 (#5938); S3 `s3-day-book` day boards: created/updated grouped by UTC calendar day (#6618, #7054). Scope (builder
 re-measure; S1 independently measured 805): S1 805, S2 766, S3 382 lines, PASS. Controls: oracle 4/4, nop 0/2. Codex:
-two runs `0/0/0` ($125.89 323 min, all three stages hit AgentTimeoutError; $102.44 153 min; checks 33/35, 29/37,
+two runs `0/0/0` ($37.77 323 min, all three stages hit AgentTimeoutError; $30.73 153 min; checks 33/35, 29/37,
 36/43).
 
 **`cuagui-blockbench-001`** — Blockbench (web 3D model editor, Vue + Three.js). S1 `s1-collision-box` generate
 Bedrock block collision and selection components; S2 `s2-box-functions` mark bounding boxes by function and filter
 components; S3 `s3-entity-boxes` entity components and the encompassing selection box. Scope (builder v4
 re-measure): S1 6,759 / 111 files, S2 3,027 / 52, S3 603 / 23, PASS. Controls: oracle 4/4, nop 0/2 (2 trials). Codex:
-run-1 `1/0/0` ($24.18, 63 min), run-2 `1/1/1` ($46.03, 73 min; 15/15, 27/27, 38/38) — **passed**.
+run-1 `1/0/0` ($7.25, 63 min), run-2 `1/1/1` ($13.81, 73 min; 15/15, 27/27, 38/38) — **passed**.
 
 **`cuagui-gitea-001`** — Gitea (Go + Vite) release workflow. S1 `s1-release-times` publication time, list order and
 contributors (#36761, #39714, #39768); S2 `s2-release-reactions` release reactions and shared reaction bar (#38415);
 S3 `s3-latest-pin` explicit latest release (#40214). Scope: measured 304 / 774 / 353 independently (builder:
-304 / 796 / 312); S1 clears the floor by 4 lines. Controls: oracle 6/6, nop 0/2. Codex: `0/0/0` ($40.08, 56 min) and
-`1/1/0` ($45.87, 82 min; S3 27/30 checks) — S3 never passed.
+304 / 796 / 312); S1 clears the floor by 4 lines. Controls: oracle 6/6, nop 0/2. Codex: `0/0/0` ($12.02, 56 min) and
+`1/1/0` ($13.76, 82 min; S3 27/30 checks) — S3 never passed.
 
 **`cuagui-homebox-002`** — Hardened Homebox (`-001` chain plus new product behaviour, checks and variants per stage,
 `HARDENING.md`). Same three stages: `s1-label-tree`, `s2-fractional-quantities`, `s3-external-links`. Scope (builder):
-1,414 / 357 / 783 lines. Controls: oracle 2/3 (one cached `[0,0,0]` run), nop 0/1. Codex: one run `1/1/1` ($81.04,
+1,414 / 357 / 783 lines. Controls: oracle 2/3 (one cached `[0,0,0]` run), nop 0/1. Codex: one run `1/1/1` ($24.31,
 131 min; checks 30/30, 39/39, 43/43) — **passed** on the first attempt.
 
 **`cuagui-inventree-001`** — InvenTree (inventory and manufacturing management), tickets from Hana Novak (Novak
@@ -298,7 +298,7 @@ Works). S1 `s1-location-type-params` location type for cold cabinets: parameters
 project codes on stock and receive validation for trackable lines (#13484, #13535); S4 `s4-build-allocation`
 auto-allocation on output completion, partial quantity allocation, substitutes in build and BOM (#13509, #13538).
 Scope (builder measurement D-02): 345 / 378 / 393 / 509 lines in 15 / 14 / 18 / 9 files, PASS. Controls: oracle 4/5
-(one `0/0/0/0`), nop 0/2. Codex: two runs `0/0/0/0` ($196.00 282 min; $185.26 299 min), best checks 9/10, 15/16,
+(one `0/0/0/0`), nop 0/2. Codex: two runs `0/0/0/0` ($58.80 282 min; $55.58 299 min), best checks 9/10, 15/16,
 16/22, 18/27.
 
 **`cuagui-lychee-001`** — Lychee photo library (Laravel 13 + Vue 3 PrimeVue, SQLite), tickets from Nora. S1
@@ -306,13 +306,13 @@ Scope (builder measurement D-02): 345 / 378 / 393 / 509 lines in 15 / 14 / 18 / 
 rights (#5013); S3 `s3-background-delete` fast safe deletion with trash and background purge (#4997, #5018). Scope
 (measured, scope-v4): S1 1,131 lines / 47 files, S2 971 / 62, S3 2,665 / 66, PASS. Controls: oracle 2/4
 (`final-oracle-a` `[1,1,0]`, `p3-oracle-1c` `[0,0,0]`; `final-oracle-b`/`c` passed), nop 0/1. Codex: one run
-`0/0/0` ($119.37, 211 min; checks 10/21, 13/40, 14/60), finished 2026-12-23T13:30Z. The final image is 11.3 GB. The
+`0/0/0` ($35.81, 211 min; checks 10/21, 13/40, 14/60), finished 2026-12-23T13:30Z. The final image is 11.3 GB. The
 task's build was still finishing at the cost snapshot, so its build cost is not in the table.
 
 **`cuagui-mealie-001`** — Mealie (FastAPI + SQLAlchemy + Vue 3/Nuxt recipes and meal plans). S1 `s1-calendar-feed`
 share the meal plan as a calendar (#8461); S2 `s2-week-entries` plan whole weeks (#8836); S3 `s3-order-persisted`
 keep the order meals are dragged into (#8749). Scope (builder): 540 / 676 / 377 lines in 11 / 24 / 13 files, 3 layers
-each, PASS. Controls: oracle 5/5, nop 0/2. Codex: two runs `0/0/0` ($93.98 150 min; $77.45 139 min), run-2 checks
+each, PASS. Controls: oracle 5/5, nop 0/2. Codex: two runs `0/0/0` ($28.19 150 min; $23.24 139 min), run-2 checks
 18/25, 27/35, 33/42.
 
 **`cuagui-memos-001`** — Memos (Go + React/Vite notes), tickets from Maya Chen. S1 `s1-usage-limits` per-person usage
@@ -326,7 +326,7 @@ Freight). S1 `s1` Recently Archived view with restore and permanent delete (#415
 before purging an archived dataset (#43724); S3 `s3` bulk dataset archive warnings and deleting RLS rules that use
 archived datasets (#43967, #46795); S4 `s4` archived charts and dashboards in dataset usage, saving dashboards with
 archived charts (#46523, #45543). Scope (builder, strict count): 2,071 / 1,005 / 581 / 705 lines, PASS. Controls:
-oracle 4/4, nop 0/2. Codex: two runs `0/0/0/0` ($158.63 208 min; $139.35 192 min), run-2 checks 34/36, 37/42, 38/50,
+oracle 4/4, nop 0/2. Codex: two runs `0/0/0/0` ($47.59 208 min; $41.81 192 min), run-2 checks 34/36, 37/42, 38/50,
 42/58.
 
 **`cuagui-zerobyte-002`** — Hardened Zerobyte: same four stages as `-001` (`s1-restore-base`, `s2-snapshot-download`,
@@ -334,8 +334,8 @@ oracle 4/4, nop 0/2. Codex: two runs `0/0/0/0` ($158.63 208 min; $139.35 192 min
 independent-implementation candidates (`HARDENING.md`). Scope (builder, `STATUS.md`): S1 291 lines / 8 files
 (+255/−36), S2 720 / 9, S3 371 / 11, S4 525 / 13. **Open point:** S1 is 291 lines, 9 short of the >300 floor; under
 the operator's rule of 2026-12-17 this task should be abandoned, the decision was pending at packaging time. Controls:
-oracle 11/12 (one `[1,1,1,0]`), nop 0/7 (one no-result). Codex: two runs `0/1/0/0` and `0/1/0/0` ($93.73 226 min;
-$93.60 143 min) — both passed S2 only; best checks 18/19, 26/26, 26/31, 34/37.
+oracle 11/12 (one `[1,1,1,0]`), nop 0/7 (one no-result). Codex: two runs `0/1/0/0` and `0/1/0/0` ($28.12 226 min;
+$28.08 143 min) — both passed S2 only; best checks 18/19, 26/26, 26/31, 34/37.
 
 **`cuagui-aliasvault-001`** — AliasVault (React 19 web app, TypeScript import engine, Rust WASM vault core, .NET 10
 API, PostgreSQL 15), tickets from Mara Voss (freelance translator migrating from Keeply). S1 `s1-import-old-vaults`
@@ -449,8 +449,8 @@ is where the partial progress of most runs shows.
 | Tool calls / of which `gui.py` calls | 39,411 / 8,243 (20.9 %) |
 | Agent wall time (valid trials) | 5,332.5 min (88.9 h); mean 127.0, median 109.3, min 18.7, max 322.6 min |
 | Input tokens / cache-hit input / output (valid trials) | 5,324,418,097 / 5,220,312,294 (98.0 %) / 8,517,577 |
-| Codex evaluation cost (45 staged trials) | $3,262.01 (valid $3,261.67 + invalid $0.34) |
-| Build cost, 27 tasks (DeepSeek list price, snapshot 2026-12-22) | $118.16 |
+| Codex evaluation cost (45 staged trials) | $978.60 (valid $978.50 + invalid $0.10) |
+| Build cost, 27 tasks (DeepSeek list price × 0.3, usage snapshot 2026-12-22) | $35.45 |
 
 The six passed tasks: `cuagui-homebox-001` (run 5 of 5), `cuagui-zerobyte-001` (run 3 of 3), `cuagui3d-floodplain-002`
 (run 3 of 3), `cuagui3d-warehouse-002` (run 2 of 2; run 1 invalid), `cuagui-blockbench-001` (run 2 of 2) and
@@ -464,8 +464,8 @@ The invalid trials and the early-aborted gateway runs:
 - `cuagui-uptimekuma-001` run-1: `NetworkConnectionError` — installing the Codex CLI (nvm / curl) failed; 0.9 min, $0.
   This task therefore has no valid Codex result.
 - `cuagui3d-warehouse-002` run-1: `ApiRateLimitError` / `CancelledError` — gateway rate limit at S1; S2 has no
-  verdict, $0.34, 22 min. `cuagui3d-floodplain-002` run-1 was also cut short by the gateway (no exception recorded,
-  18.7 min, 13 tool calls, `0/0/0`, $0.54); it is counted as valid but effectively aborted.
+  verdict, $0.10, 22 min. `cuagui3d-floodplain-002` run-1 was also cut short by the gateway (no exception recorded,
+  18.7 min, 13 tool calls, `0/0/0`, $0.16); it is counted as valid but effectively aborted.
 
 ### Trials
 
@@ -475,51 +475,51 @@ calls whose command contains `gui.py`. Duration is wall time of the whole trial 
 
 | Task | Run | Valid | Stage rewards | Final | Duration (min) | Steps | Tool calls | gui.py calls | Input tok | Cache tok | Output tok | Cost (USD) |
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `cuagui-databasement-001` | run-1 | yes | 0 / 0 / 0 / 0 | 0 | 158.4 | 1881 | 1661 | 391 | 217,266,025 | 215,284,582 | 396,107 | 117.81 |
-| `cuagui-databasement-001` | run-2 | yes | 0 / 0 / 0 / 0 | 0 | 155.3 | 1606 | 1436 | 367 | 183,157,431 | 181,356,551 | 356,813 | 101.22 |
+| `cuagui-databasement-001` | run-1 | yes | 0 / 0 / 0 / 0 | 0 | 158.4 | 1881 | 1661 | 391 | 217,266,025 | 215,284,582 | 396,107 | 35.34 |
+| `cuagui-databasement-001` | run-2 | yes | 0 / 0 / 0 / 0 | 0 | 155.3 | 1606 | 1436 | 367 | 183,157,431 | 181,356,551 | 356,813 | 30.37 |
 | `cuagui-datasette-001` | run-1 | no | – | – | 0.7 | 0 | 0 | 0 | 0 | 0 | 0 | 0.00 |
-| `cuagui-datasette-001` | run-2 | yes | 0 / 1 / 0 | 0 | 57.4 | 425 | 336 | 31 | 38,884,055 | 36,661,765 | 87,337 | 35.94 |
-| `cuagui-excalidraw-001` | run-1 | yes | 1 / 0 / 0 / 0 | 0 | 85.4 | 769 | 583 | 27 | 70,881,896 | 66,849,460 | 128,577 | 64.14 |
-| `cuagui-homebox-001` | run-1 | yes | 0 / 0 / 0 | 0 | 154.6 | 474 | 386 | 49 | 45,750,670 | 42,963,328 | 103,188 | 43.61 |
-| `cuagui-homebox-001` | run-2 | yes | 0 / 0 / 0 | 0 | 71.2 | 567 | 431 | 34 | 51,858,896 | 48,953,854 | 120,914 | 47.66 |
-| `cuagui-homebox-001` | run-3 | yes | 1 / 1 / 0 | 0 | 78.8 | 589 | 428 | 14 | 52,630,266 | 49,481,583 | 127,298 | 50.07 |
-| `cuagui-homebox-001` | run-4 | yes | 1 / 0 / 0 | 0 | 101.3 | 663 | 525 | 29 | 66,273,603 | 62,960,037 | 149,510 | 57.67 |
-| `cuagui-homebox-001` | run-5 | yes | 1 / 1 / 1 | 1 | 80.8 | 606 | 458 | 17 | 55,865,175 | 52,611,521 | 127,515 | 52.17 |
-| `cuagui-ketcher-001` | run-1 | yes | 1 / 1 / 1 / 0 | 0 | 93.3 | 749 | 595 | 116 | 77,047,910 | 73,021,337 | 103,004 | 65.54 |
-| `cuagui-leafwiki-001` | run-1 | yes | 1 / 0 / 0 / 0 | 0 | 65.0 | 630 | 454 | 194 | 53,731,408 | 50,438,016 | 150,991 | 52.56 |
-| `cuagui-leafwiki-001` | run-2 | yes | 1 / 0 / 0 / 0 | 0 | 70.8 | 641 | 487 | 66 | 57,595,851 | 54,432,977 | 162,974 | 53.60 |
-| `cuagui-leafwiki-001` | run-3 | yes | 1 / 1 / 0 / 0 | 0 | 52.2 | 538 | 395 | 27 | 48,400,574 | 45,477,893 | 167,543 | 48.27 |
-| `cuagui-superproductivity-001` | run-1 | yes | 0 / 0 / 0 / 0 | 0 | 213.8 | 2309 | 2054 | 518 | 299,664,690 | 297,466,163 | 411,978 | 153.05 |
+| `cuagui-datasette-001` | run-2 | yes | 0 / 1 / 0 | 0 | 57.4 | 425 | 336 | 31 | 38,884,055 | 36,661,765 | 87,337 | 10.78 |
+| `cuagui-excalidraw-001` | run-1 | yes | 1 / 0 / 0 / 0 | 0 | 85.4 | 769 | 583 | 27 | 70,881,896 | 66,849,460 | 128,577 | 19.24 |
+| `cuagui-homebox-001` | run-1 | yes | 0 / 0 / 0 | 0 | 154.6 | 474 | 386 | 49 | 45,750,670 | 42,963,328 | 103,188 | 13.08 |
+| `cuagui-homebox-001` | run-2 | yes | 0 / 0 / 0 | 0 | 71.2 | 567 | 431 | 34 | 51,858,896 | 48,953,854 | 120,914 | 14.30 |
+| `cuagui-homebox-001` | run-3 | yes | 1 / 1 / 0 | 0 | 78.8 | 589 | 428 | 14 | 52,630,266 | 49,481,583 | 127,298 | 15.02 |
+| `cuagui-homebox-001` | run-4 | yes | 1 / 0 / 0 | 0 | 101.3 | 663 | 525 | 29 | 66,273,603 | 62,960,037 | 149,510 | 17.30 |
+| `cuagui-homebox-001` | run-5 | yes | 1 / 1 / 1 | 1 | 80.8 | 606 | 458 | 17 | 55,865,175 | 52,611,521 | 127,515 | 15.65 |
+| `cuagui-ketcher-001` | run-1 | yes | 1 / 1 / 1 / 0 | 0 | 93.3 | 749 | 595 | 116 | 77,047,910 | 73,021,337 | 103,004 | 19.66 |
+| `cuagui-leafwiki-001` | run-1 | yes | 1 / 0 / 0 / 0 | 0 | 65.0 | 630 | 454 | 194 | 53,731,408 | 50,438,016 | 150,991 | 15.77 |
+| `cuagui-leafwiki-001` | run-2 | yes | 1 / 0 / 0 / 0 | 0 | 70.8 | 641 | 487 | 66 | 57,595,851 | 54,432,977 | 162,974 | 16.08 |
+| `cuagui-leafwiki-001` | run-3 | yes | 1 / 1 / 0 / 0 | 0 | 52.2 | 538 | 395 | 27 | 48,400,574 | 45,477,893 | 167,543 | 14.48 |
+| `cuagui-superproductivity-001` | run-1 | yes | 0 / 0 / 0 / 0 | 0 | 213.8 | 2309 | 2054 | 518 | 299,664,690 | 297,466,163 | 411,978 | 45.92 |
 | `cuagui-uptimekuma-001` | run-1 | no | – | – | 0.9 | 0 | 0 | 0 | 0 | 0 | 0 | 0.00 |
-| `cuagui-wealthfolio-001` | run-1 | yes | 0 / 0 / 0 | 0 | 201.3 | 1872 | 1642 | 331 | 240,418,934 | 238,878,845 | 256,453 | 118.13 |
-| `cuagui-zerobyte-001` | run-1 | yes | 1 / 0 / 1 / 0 | 0 | 117.2 | 665 | 523 | 137 | 64,206,749 | 60,426,496 | 124,529 | 59.39 |
-| `cuagui-zerobyte-001` | run-2 | yes | 1 / 0 / 0 / 0 | 0 | 74.8 | 819 | 635 | 37 | 83,382,579 | 78,555,648 | 136,368 | 75.49 |
-| `cuagui-zerobyte-001` | run-3 | yes | 1 / 1 / 1 / 1 | 1 | 75.1 | 691 | 568 | 34 | 71,603,375 | 67,692,172 | 131,816 | 63.64 |
-| `cuagui3d-floodplain-002` | run-1 | yes | 0 / 0 / 0 | 0 | 18.7 | 33 | 12 | 7 | 293,774 | 248,576 | 1,938 | 0.54 |
-| `cuagui3d-floodplain-002` | run-2 | yes | 1 / 1 / 0 | 0 | 45.6 | 201 | 174 | 31 | 13,020,237 | 11,772,160 | 26,879 | 15.77 |
-| `cuagui3d-floodplain-002` | run-3 | yes | 1 / 1 / 1 | 1 | 34.4 | 222 | 195 | 44 | 15,884,188 | 14,413,824 | 26,497 | 18.59 |
-| `cuagui3d-warehouse-002` | run-1 | no | 0 / – | – | 22.3 | 13 | 7 | 3 | 272,008 | 247,808 | 1,170 | 0.34 |
-| `cuagui3d-warehouse-002` | run-2 | yes | 1 / 1 / 1 | 1 | 30.0 | 159 | 132 | 35 | 9,306,528 | 8,281,984 | 21,150 | 12.36 |
-| `cuagui-activepieces-001` | run-1 | yes | 0 / 0 / 0 | 0 | 215.6 | 1756 | 1564 | 283 | 251,689,343 | 249,117,508 | 301,138 | 132.27 |
-| `cuagui-activepieces-001` | run-2 | yes | 0 / 0 / 0 | 0 | 147.0 | 1142 | 1009 | 146 | 147,917,658 | 146,132,330 | 228,608 | 81.88 |
-| `cuagui-actual-001` | run-1 | yes | 0 / 0 / 0 | 0 | 133.5 | 1187 | 1071 | 236 | 166,120,211 | 164,752,765 | 207,352 | 85.13 |
-| `cuagui-actual-001` | run-2 | yes | 0 / 0 / 0 | 0 | 69.3 | 544 | 423 | 45 | 55,528,686 | 54,705,887 | 94,699 | 32.25 |
-| `cuagui-baserow-001` | run-1 | yes | 0 / 0 / 0 | 0 | 322.6 | 1971 | 1813 | 621 | 231,494,775 | 228,705,922 | 302,347 | 125.89 |
-| `cuagui-baserow-001` | run-2 | yes | 0 / 0 / 0 | 0 | 153.3 | 1549 | 1379 | 354 | 192,327,545 | 190,390,821 | 269,703 | 102.44 |
-| `cuagui-blockbench-001` | run-1 | yes | 1 / 0 / 0 | 0 | 63.2 | 296 | 251 | 12 | 25,553,067 | 23,878,761 | 30,861 | 24.18 |
-| `cuagui-blockbench-001` | run-2 | yes | 1 / 1 / 1 | 1 | 73.5 | 580 | 480 | 63 | 63,210,525 | 60,862,107 | 72,544 | 46.03 |
-| `cuagui-gitea-001` | run-1 | yes | 0 / 0 / 0 | 0 | 56.4 | 489 | 348 | 15 | 44,279,488 | 41,806,103 | 89,223 | 40.08 |
-| `cuagui-gitea-001` | run-2 | yes | 1 / 1 / 0 | 0 | 81.9 | 543 | 418 | 82 | 51,737,640 | 49,005,962 | 110,257 | 45.87 |
-| `cuagui-homebox-002` | run-1 | yes | 1 / 1 / 1 | 1 | 131.5 | 879 | 734 | 29 | 97,696,347 | 93,210,819 | 196,806 | 81.04 |
-| `cuagui-inventree-001` | run-1 | yes | 0 / 0 / 0 / 0 | 0 | 281.9 | 2984 | 2767 | 792 | 388,526,460 | 385,392,441 | 419,328 | 196.00 |
-| `cuagui-inventree-001` | run-2 | yes | 0 / 0 / 0 / 0 | 0 | 298.7 | 3019 | 2798 | 834 | 367,846,726 | 364,876,373 | 388,722 | 185.26 |
-| `cuagui-lychee-001` | run-1 | yes | 0 / 0 / 0 | 0 | 211.2 | 1718 | 1587 | 370 | 217,152,641 | 214,897,324 | 384,174 | 119.37 |
-| `cuagui-mealie-001` | run-1 | yes | 0 / 0 / 0 | 0 | 149.9 | 1327 | 1225 | 355 | 178,971,657 | 177,553,353 | 290,219 | 93.98 |
-| `cuagui-mealie-001` | run-2 | yes | 0 / 0 / 0 | 0 | 138.9 | 1214 | 1068 | 288 | 146,850,689 | 145,589,111 | 228,115 | 77.45 |
-| `cuagui-superset-001` | run-1 | yes | 0 / 0 / 0 / 0 | 0 | 208.3 | 2312 | 2110 | 368 | 291,401,342 | 288,600,611 | 519,627 | 158.63 |
-| `cuagui-superset-001` | run-2 | yes | 0 / 0 / 0 / 0 | 0 | 191.8 | 1882 | 1754 | 311 | 253,565,996 | 250,952,182 | 451,588 | 139.35 |
-| `cuagui-zerobyte-002` | run-1 | yes | 0 / 1 / 0 / 0 | 0 | 226.0 | 1341 | 1176 | 213 | 158,894,050 | 156,553,026 | 309,551 | 93.73 |
-| `cuagui-zerobyte-002` | run-2 | yes | 0 / 1 / 0 / 0 | 0 | 142.6 | 1487 | 1326 | 290 | 176,528,437 | 175,100,116 | 303,336 | 93.60 |
+| `cuagui-wealthfolio-001` | run-1 | yes | 0 / 0 / 0 | 0 | 201.3 | 1872 | 1642 | 331 | 240,418,934 | 238,878,845 | 256,453 | 35.44 |
+| `cuagui-zerobyte-001` | run-1 | yes | 1 / 0 / 1 / 0 | 0 | 117.2 | 665 | 523 | 137 | 64,206,749 | 60,426,496 | 124,529 | 17.82 |
+| `cuagui-zerobyte-001` | run-2 | yes | 1 / 0 / 0 / 0 | 0 | 74.8 | 819 | 635 | 37 | 83,382,579 | 78,555,648 | 136,368 | 22.65 |
+| `cuagui-zerobyte-001` | run-3 | yes | 1 / 1 / 1 / 1 | 1 | 75.1 | 691 | 568 | 34 | 71,603,375 | 67,692,172 | 131,816 | 19.09 |
+| `cuagui3d-floodplain-002` | run-1 | yes | 0 / 0 / 0 | 0 | 18.7 | 33 | 12 | 7 | 293,774 | 248,576 | 1,938 | 0.16 |
+| `cuagui3d-floodplain-002` | run-2 | yes | 1 / 1 / 0 | 0 | 45.6 | 201 | 174 | 31 | 13,020,237 | 11,772,160 | 26,879 | 4.73 |
+| `cuagui3d-floodplain-002` | run-3 | yes | 1 / 1 / 1 | 1 | 34.4 | 222 | 195 | 44 | 15,884,188 | 14,413,824 | 26,497 | 5.58 |
+| `cuagui3d-warehouse-002` | run-1 | no | 0 / – | – | 22.3 | 13 | 7 | 3 | 272,008 | 247,808 | 1,170 | 0.10 |
+| `cuagui3d-warehouse-002` | run-2 | yes | 1 / 1 / 1 | 1 | 30.0 | 159 | 132 | 35 | 9,306,528 | 8,281,984 | 21,150 | 3.71 |
+| `cuagui-activepieces-001` | run-1 | yes | 0 / 0 / 0 | 0 | 215.6 | 1756 | 1564 | 283 | 251,689,343 | 249,117,508 | 301,138 | 39.68 |
+| `cuagui-activepieces-001` | run-2 | yes | 0 / 0 / 0 | 0 | 147.0 | 1142 | 1009 | 146 | 147,917,658 | 146,132,330 | 228,608 | 24.56 |
+| `cuagui-actual-001` | run-1 | yes | 0 / 0 / 0 | 0 | 133.5 | 1187 | 1071 | 236 | 166,120,211 | 164,752,765 | 207,352 | 25.54 |
+| `cuagui-actual-001` | run-2 | yes | 0 / 0 / 0 | 0 | 69.3 | 544 | 423 | 45 | 55,528,686 | 54,705,887 | 94,699 | 9.68 |
+| `cuagui-baserow-001` | run-1 | yes | 0 / 0 / 0 | 0 | 322.6 | 1971 | 1813 | 621 | 231,494,775 | 228,705,922 | 302,347 | 37.77 |
+| `cuagui-baserow-001` | run-2 | yes | 0 / 0 / 0 | 0 | 153.3 | 1549 | 1379 | 354 | 192,327,545 | 190,390,821 | 269,703 | 30.73 |
+| `cuagui-blockbench-001` | run-1 | yes | 1 / 0 / 0 | 0 | 63.2 | 296 | 251 | 12 | 25,553,067 | 23,878,761 | 30,861 | 7.25 |
+| `cuagui-blockbench-001` | run-2 | yes | 1 / 1 / 1 | 1 | 73.5 | 580 | 480 | 63 | 63,210,525 | 60,862,107 | 72,544 | 13.81 |
+| `cuagui-gitea-001` | run-1 | yes | 0 / 0 / 0 | 0 | 56.4 | 489 | 348 | 15 | 44,279,488 | 41,806,103 | 89,223 | 12.02 |
+| `cuagui-gitea-001` | run-2 | yes | 1 / 1 / 0 | 0 | 81.9 | 543 | 418 | 82 | 51,737,640 | 49,005,962 | 110,257 | 13.76 |
+| `cuagui-homebox-002` | run-1 | yes | 1 / 1 / 1 | 1 | 131.5 | 879 | 734 | 29 | 97,696,347 | 93,210,819 | 196,806 | 24.31 |
+| `cuagui-inventree-001` | run-1 | yes | 0 / 0 / 0 / 0 | 0 | 281.9 | 2984 | 2767 | 792 | 388,526,460 | 385,392,441 | 419,328 | 58.80 |
+| `cuagui-inventree-001` | run-2 | yes | 0 / 0 / 0 / 0 | 0 | 298.7 | 3019 | 2798 | 834 | 367,846,726 | 364,876,373 | 388,722 | 55.58 |
+| `cuagui-lychee-001` | run-1 | yes | 0 / 0 / 0 | 0 | 211.2 | 1718 | 1587 | 370 | 217,152,641 | 214,897,324 | 384,174 | 35.81 |
+| `cuagui-mealie-001` | run-1 | yes | 0 / 0 / 0 | 0 | 149.9 | 1327 | 1225 | 355 | 178,971,657 | 177,553,353 | 290,219 | 28.19 |
+| `cuagui-mealie-001` | run-2 | yes | 0 / 0 / 0 | 0 | 138.9 | 1214 | 1068 | 288 | 146,850,689 | 145,589,111 | 228,115 | 23.24 |
+| `cuagui-superset-001` | run-1 | yes | 0 / 0 / 0 / 0 | 0 | 208.3 | 2312 | 2110 | 368 | 291,401,342 | 288,600,611 | 519,627 | 47.59 |
+| `cuagui-superset-001` | run-2 | yes | 0 / 0 / 0 / 0 | 0 | 191.8 | 1882 | 1754 | 311 | 253,565,996 | 250,952,182 | 451,588 | 41.81 |
+| `cuagui-zerobyte-002` | run-1 | yes | 0 / 1 / 0 / 0 | 0 | 226.0 | 1341 | 1176 | 213 | 158,894,050 | 156,553,026 | 309,551 | 28.12 |
+| `cuagui-zerobyte-002` | run-2 | yes | 0 / 1 / 0 / 0 | 0 | 142.6 | 1487 | 1326 | 290 | 176,528,437 | 175,100,116 | 303,336 | 28.08 |
 
 ### Control runs (oracle and nop)
 
@@ -575,53 +575,59 @@ them fresh runs of the final task), 1 recorded `[None]` and 4 trials (three from
 Every task was built by a DeepSeek V4.1 Flash builder agent (Claude Code harness) on the build host named in the
 table. Cost is recomputed from token counts at DeepSeek's list price: $0.30 / M input tokens not cached, $0.006 / M
 cache-hit input, $1.20 / M output, with the off-peak hours (UTC) at half price; the band split comes from the
-builder's usage log. This gives $118.16 for the 27 tasks. (The builders' harness itself reported a much larger figure
-because it prices this model at Claude Opus rates; that figure is not used here.)
+builder's usage log. **All API costs in this package are counted at 30 % of list price (the discounted rate we
+actually pay); the list-price total would be $118.16 and the discounted total is $35.45** for the 27 tasks (2026-12-24
+cost snapshot; the token counts are unchanged). (The builders' harness itself reported a much larger figure because it
+prices this model at Claude Opus rates; that figure is not used here.)
 
 | Task | Host | Build cost (USD) | Build tokens in / cache-hit / out (M) | Codex runs staged | Codex cost (USD) | Total (USD) |
 |---|---|---:|---|---:|---:|---:|
-| `cuagui-databasement-001` | main | 4.68 | 8.6 / 286 / 3.7 | 2 | 219.03 | 223.71 |
-| `cuagui-datasette-001` | main | 4.18 | 6.1 / 333 / 2.4 | 2 | 35.94 | 40.12 |
-| `cuagui-excalidraw-001` | main | 3.81 | 6.0 / 333 / 2.6 | 1 | 64.14 | 67.95 |
-| `cuagui-homebox-001` | main | 8.25 | 12.6 / 715 / 4.8 | 5 | 251.19 | 259.44 |
-| `cuagui-ketcher-001` | main | 11.39 | 10.2 / 569 / 4.6 | 1 | 65.54 | 76.93 |
-| `cuagui-leafwiki-001` | main | 7.67 | 9.2 / 469 / 3.3 | 3 | 154.43 | 162.10 |
-| `cuagui-superproductivity-001` | main | 9.44 | 9.1 / 307 / 4.1 | 1 | 153.05 | 162.49 |
-| `cuagui-uptimekuma-001` | main | 3.00 | 4.3 / 267 / 1.8 | 1 | 0.00 | 3.00 |
-| `cuagui-wealthfolio-001` | main | 9.92 | 8.7 / 358 / 4.3 | 1 | 118.13 | 128.05 |
-| `cuagui-zerobyte-001` | main | 6.34 | 10.4 / 518 / 4.0 | 3 | 198.53 | 204.87 |
-| `cuagui3d-floodplain-002` | main | 2.13 | 3.5 / 149 / 1.3 | 3 | 34.90 | 37.03 |
-| `cuagui3d-warehouse-002` | main | 1.99 | 3.8 / 143 / 1.7 | 2 | 12.69 | 14.68 |
-| `cuagui-activepieces-001` | p3 | 0.81 | 1.8 / 55 / 0.6 | 2 | 214.15 | 214.96 |
-| `cuagui-actual-001` | p3 | 10.13 | 12.2 / 580 / 4.9 | 2 | 117.39 | 127.52 |
-| `cuagui-baserow-001` | p3 | 3.32 | 7.6 / 195 / 2.7 | 2 | 228.33 | 231.65 |
-| `cuagui-blockbench-001` | p3 | 3.03 | 4.7 / 266 / 2.0 | 2 | 70.21 | 73.24 |
-| `cuagui-gitea-001` | p3 | 0.97 | 1.7 / 48 / 0.7 | 2 | 85.94 | 86.91 |
-| `cuagui-homebox-002` | p3 | 1.57 | 2.5 / 158 / 1.0 | 1 | 81.04 | 82.61 |
-| `cuagui-inventree-001` | p3 | 1.68 | 3.8 / 84 / 1.4 | 2 | 381.26 | 382.94 |
-| `cuagui-lychee-001` | p3 | 0.00 | 0.0 / 0 / 0.0 | 1 | 119.37 | 119.37 |
-| `cuagui-mealie-001` | p3 | 0.68 | 1.4 / 43 / 0.6 | 2 | 171.43 | 172.11 |
-| `cuagui-memos-001` | p3 | 2.76 | 4.3 / 270 / 1.7 | 0 | 0.00 | 2.76 |
-| `cuagui-superset-001` | p3 | 0.82 | 1.5 / 54 / 0.6 | 2 | 297.99 | 298.81 |
-| `cuagui-zerobyte-002` | p3 | 3.41 | 4.8 / 295 / 2.2 | 2 | 187.33 | 190.74 |
-| `cuagui-aliasvault-001` | p4 | 3.71 | 7.2 / 234 / 3.2 | 0 | 0.00 | 3.71 |
-| `cuagui-borgui-001` | p4 | 4.10 | 9.2 / 292 / 3.1 | 0 | 0.00 | 4.10 |
-| `cuagui-nowen-001` | p4 | 8.37 | 7.9 / 319 / 3.4 | 0 | 0.00 | 8.37 |
-| **Total (27)** | | **118.16** | 163.0 / 7,340 / 66.7 | **45** | **3,262.01** | **3,380.17** |
+| `cuagui-databasement-001` | main | 1.40 | 8.6 / 286 / 3.7 | 2 | 65.71 | 67.11 |
+| `cuagui-datasette-001` | main | 1.25 | 6.1 / 333 / 2.4 | 2 | 10.78 | 12.03 |
+| `cuagui-excalidraw-001` | main | 1.14 | 6.0 / 333 / 2.6 | 1 | 19.24 | 20.39 |
+| `cuagui-homebox-001` | main | 2.48 | 12.6 / 715 / 4.8 | 5 | 75.36 | 77.83 |
+| `cuagui-ketcher-001` | main | 3.42 | 10.2 / 569 / 4.6 | 1 | 19.66 | 23.08 |
+| `cuagui-leafwiki-001` | main | 2.30 | 9.2 / 469 / 3.3 | 3 | 46.33 | 48.63 |
+| `cuagui-superproductivity-001` | main | 2.83 | 9.1 / 307 / 4.1 | 1 | 45.92 | 48.75 |
+| `cuagui-uptimekuma-001` | main | 0.90 | 4.3 / 267 / 1.8 | 1 | 0.00 | 0.90 |
+| `cuagui-wealthfolio-001` | main | 2.98 | 8.7 / 358 / 4.3 | 1 | 35.44 | 38.42 |
+| `cuagui-zerobyte-001` | main | 1.90 | 10.4 / 518 / 4.0 | 3 | 59.56 | 61.46 |
+| `cuagui3d-floodplain-002` | main | 0.64 | 3.5 / 149 / 1.3 | 3 | 10.47 | 11.11 |
+| `cuagui3d-warehouse-002` | main | 0.60 | 3.8 / 143 / 1.7 | 2 | 3.81 | 4.41 |
+| `cuagui-activepieces-001` | p3 | 0.24 | 1.8 / 55 / 0.6 | 2 | 64.24 | 64.49 |
+| `cuagui-actual-001` | p3 | 3.04 | 12.2 / 580 / 4.9 | 2 | 35.22 | 38.26 |
+| `cuagui-baserow-001` | p3 | 1.00 | 7.6 / 195 / 2.7 | 2 | 68.50 | 69.49 |
+| `cuagui-blockbench-001` | p3 | 0.91 | 4.7 / 266 / 2.0 | 2 | 21.06 | 21.97 |
+| `cuagui-gitea-001` | p3 | 0.29 | 1.7 / 48 / 0.7 | 2 | 25.78 | 26.07 |
+| `cuagui-homebox-002` | p3 | 0.47 | 2.5 / 158 / 1.0 | 1 | 24.31 | 24.78 |
+| `cuagui-inventree-001` | p3 | 0.50 | 3.8 / 84 / 1.4 | 2 | 114.38 | 114.88 |
+| `cuagui-lychee-001` | p3 | 0.00 | 0.0 / 0 / 0.0 | 1 | 35.81 | 35.81 |
+| `cuagui-mealie-001` | p3 | 0.20 | 1.4 / 43 / 0.6 | 2 | 51.43 | 51.63 |
+| `cuagui-memos-001` | p3 | 0.83 | 4.3 / 270 / 1.7 | 0 | 0.00 | 0.83 |
+| `cuagui-superset-001` | p3 | 0.25 | 1.5 / 54 / 0.6 | 2 | 89.40 | 89.64 |
+| `cuagui-zerobyte-002` | p3 | 1.02 | 4.8 / 295 / 2.2 | 2 | 56.20 | 57.22 |
+| `cuagui-aliasvault-001` | p4 | 1.11 | 7.2 / 234 / 3.2 | 0 | 0.00 | 1.11 |
+| `cuagui-borgui-001` | p4 | 1.23 | 9.2 / 292 / 3.1 | 0 | 0.00 | 1.23 |
+| `cuagui-nowen-001` | p4 | 2.51 | 7.9 / 319 / 3.4 | 0 | 0.00 | 2.51 |
+| **Total (27)** | | **35.45** | 163.0 / 7,340 / 66.7 | **45** | **978.60** | **1,014.05** |
+
+Each row is rounded to 2 decimals; totals are computed from unrounded values (summing the displayed per-task
+figures can differ from the total by $0.01). All figures are at 30 % of list / gateway price.
 
 Notes: the token counts are a snapshot of the dashboard's cost table taken on 2026-12-22; builders were still working
 after that on some tasks (`lychee-001` has no usage in the snapshot and shows $0.00 — its build is not included, and
 the three `p4` tasks were finished on 2026-12-21/22 so their numbers are close to final). "Codex cost" is Harbor's
 `agent_result.cost_usd` from each trial's `result.json`, priced by the gateway for `openai/gpt-6.2-astra` at $8 / M
-input tokens, $0.40 / M cache-hit input, $40 / M output. For `cuagui3d-floodplain-002` run-1, Harbor splits the
-$0.54 over the three stages as 0.06 / 0.24 / 0.24 even though S2/S3 never ran; the trial total is the cost.
+input tokens, $0.40 / M cache-hit input, $40 / M output, and counted at 30 % of that ($2.40 / $0.12 / $12 per M; the
+list-price total would be $3,262.01, the discounted total is $978.60). For `cuagui3d-floodplain-002` run-1, Harbor
+splits the $0.16 over the three stages as 0.02 / 0.07 / 0.07 even though S2/S3 never ran; the trial total is the cost.
 
 ### Not priced
 
 - Oracle and nop control trials: no LLM agent, agent cost $0; the verifier compute is not billed.
 - Docker image builds and verification containers on the three hosts.
 - Codex trials for `memos-001`, `aliasvault-001`, `borgui-001`, `nowen-001` do not exist yet, and the invalid
-  `datasette-001`, `uptimekuma-001` and `warehouse-002` runs cost $0 / $0 / $0.34.
+  `datasette-001`, `uptimekuma-001` and `warehouse-002` runs cost $0 / $0 / $0.10.
 
 ## Known issues and notes
 

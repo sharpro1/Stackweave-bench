@@ -75,7 +75,7 @@
     "finished_at": "2026-12-18T20:10:24.389041Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 132.2672,
+    "cost_usd": 39.6801,
     "n_input_tokens": 251689343,
     "n_cache_tokens": 249117508,
     "n_output_tokens": 301138,
@@ -90,7 +90,7 @@
     "finished_at": "2026-12-19T16:07:24.399901Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 81.8799,
+    "cost_usd": 24.564,
     "n_input_tokens": 147917658,
     "n_cache_tokens": 146132330,
     "n_output_tokens": 228608,
@@ -111,7 +111,7 @@
     {
      "name": "s1-import-batches",
      "reward": 0,
-     "cost_usd": 21.382,
+     "cost_usd": 6.4146,
      "input_tokens": 40163557,
      "cache_tokens": 39719205,
      "output_tokens": 48488,
@@ -147,7 +147,7 @@
       "total_prompt_tokens": 40163557,
       "total_completion_tokens": 48488,
       "total_cached_tokens": 39719205,
-      "total_cost_usd": 21.382017999999988
+      "total_cost_usd": 1.92438162
      },
      "n_tool_calls": 245,
      "n_gui_calls": 34,
@@ -156,7 +156,7 @@
     {
      "name": "s2-batch-body",
      "reward": 0,
-     "cost_usd": 43.4858,
+     "cost_usd": 13.0457,
      "input_tokens": 82849044,
      "cache_tokens": 82017279,
      "output_tokens": 100619,
@@ -197,7 +197,7 @@
       "total_prompt_tokens": 82849044,
       "total_completion_tokens": 100619,
       "total_cached_tokens": 82017279,
-      "total_cost_usd": 43.48579159999999
+      "total_cost_usd": 3.913721244
      },
      "n_tool_calls": 505,
      "n_gui_calls": 89,
@@ -206,7 +206,7 @@
     {
      "name": "s3-batch-browser",
      "reward": 0,
-     "cost_usd": 67.3994,
+     "cost_usd": 20.2198,
      "input_tokens": 128676742,
      "cache_tokens": 127381024,
      "output_tokens": 152031,
@@ -257,14 +257,14 @@
       "total_prompt_tokens": 128676742,
       "total_completion_tokens": 152031,
       "total_cached_tokens": 127381024,
-      "total_cost_usd": 67.39939359999994
+      "total_cost_usd": 6.065945424
      },
      "n_tool_calls": 814,
      "n_gui_calls": 160,
      "duration_min": 56.2
     }
    ],
-   "cost_usd": 132.2672,
+   "cost_usd": 39.6801,
    "n_input_tokens": 251689343,
    "n_cache_tokens": 249117508,
    "n_output_tokens": 301138,
@@ -301,7 +301,7 @@
     {
      "name": "s1-import-batches",
      "reward": 0,
-     "cost_usd": 16.5506,
+     "cost_usd": 4.9652,
      "input_tokens": 29852055,
      "cache_tokens": 29476252,
      "output_tokens": 43842,
@@ -337,7 +337,7 @@
       "total_prompt_tokens": 29852055,
       "total_completion_tokens": 43842,
       "total_cached_tokens": 29476252,
-      "total_cost_usd": 16.55060480000001
+      "total_cost_usd": 1.489554432
      },
      "n_tool_calls": 208,
      "n_gui_calls": 25,
@@ -346,7 +346,7 @@
     {
      "name": "s2-batch-body",
      "reward": 0,
-     "cost_usd": 29.2688,
+     "cost_usd": 8.7806,
      "input_tokens": 52434914,
      "cache_tokens": 51788408,
      "output_tokens": 84534,
@@ -392,7 +392,7 @@
       "total_prompt_tokens": 52434914,
       "total_completion_tokens": 84534,
       "total_cached_tokens": 51788408,
-      "total_cost_usd": 29.26877120000001
+      "total_cost_usd": 2.634189408
      },
      "n_tool_calls": 362,
      "n_gui_calls": 55,
@@ -401,7 +401,7 @@
     {
      "name": "s3-batch-browser",
      "reward": 0,
-     "cost_usd": 36.0605,
+     "cost_usd": 10.8182,
      "input_tokens": 65630689,
      "cache_tokens": 64867670,
      "output_tokens": 100232,
@@ -452,14 +452,14 @@
       "total_prompt_tokens": 65630689,
       "total_completion_tokens": 100232,
       "total_cached_tokens": 64867670,
-      "total_cost_usd": 36.0605
+      "total_cost_usd": 3.245445
      },
      "n_tool_calls": 439,
      "n_gui_calls": 66,
      "duration_min": 22.7
     }
    ],
-   "cost_usd": 81.8799,
+   "cost_usd": 24.564,
    "n_input_tokens": 147917658,
    "n_cache_tokens": 146132330,
    "n_output_tokens": 228608,

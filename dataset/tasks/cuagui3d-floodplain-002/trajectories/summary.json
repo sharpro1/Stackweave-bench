@@ -40,7 +40,7 @@
     "finished_at": "2026-12-11T03:24:18.721351Z",
     "exception": null,
     "final_reward": 0.0,
-    "cost_usd": 0.5385,
+    "cost_usd": 0.1616,
     "n_input_tokens": 293774,
     "n_cache_tokens": 248576,
     "n_output_tokens": 1938,
@@ -55,7 +55,7 @@
     "finished_at": "2026-12-11T04:14:52.637934Z",
     "exception": null,
     "final_reward": 0.0,
-    "cost_usd": 15.7687,
+    "cost_usd": 4.7306,
     "n_input_tokens": 13020237,
     "n_cache_tokens": 11772160,
     "n_output_tokens": 26879,
@@ -70,7 +70,7 @@
     "finished_at": "2026-12-11T12:50:17.823762Z",
     "exception": null,
     "final_reward": 1.0,
-    "cost_usd": 18.5883,
+    "cost_usd": 5.5764,
     "n_input_tokens": 15884188,
     "n_cache_tokens": 14413824,
     "n_output_tokens": 26497,
@@ -91,7 +91,7 @@
     {
      "name": "s1-click-picks-wrong-cell",
      "reward": 0.0,
-     "cost_usd": 0.0559,
+     "cost_usd": 0.0168,
      "input_tokens": 35206,
      "cache_tokens": 32000,
      "output_tokens": 436,
@@ -162,7 +162,7 @@
       "total_prompt_tokens": 35206,
       "total_completion_tokens": 436,
       "total_cached_tokens": 32000,
-      "total_cost_usd": 0.055888
+      "total_cost_usd": 0.00502992
      },
      "n_tool_calls": 2,
      "n_gui_calls": 1,
@@ -171,7 +171,7 @@
     {
      "name": "s2-depth-bands",
      "reward": 0.0,
-     "cost_usd": 0.2413,
+     "cost_usd": 0.0724,
      "input_tokens": 129284,
      "cache_tokens": 108288,
      "output_tokens": 751,
@@ -282,7 +282,7 @@
       "total_prompt_tokens": 129284,
       "total_completion_tokens": 751,
       "total_cached_tokens": 108288,
-      "total_cost_usd": 0.24132320000000002
+      "total_cost_usd": 0.021719088
      },
      "n_tool_calls": 5,
      "n_gui_calls": 3,
@@ -291,7 +291,7 @@
     {
      "name": "s3-saved-view-levee-plan",
      "reward": 0.0,
-     "cost_usd": 0.2413,
+     "cost_usd": 0.0724,
      "input_tokens": 129284,
      "cache_tokens": 108288,
      "output_tokens": 751,
@@ -462,14 +462,14 @@
       "total_prompt_tokens": 129284,
       "total_completion_tokens": 751,
       "total_cached_tokens": 108288,
-      "total_cost_usd": 0.24132320000000002
+      "total_cost_usd": 0.021719088
      },
      "n_tool_calls": 5,
      "n_gui_calls": 3,
      "duration_min": 3.7
     }
    ],
-   "cost_usd": 0.5385,
+   "cost_usd": 0.1616,
    "n_input_tokens": 293774,
    "n_cache_tokens": 248576,
    "n_output_tokens": 1938,
@@ -506,7 +506,7 @@
     {
      "name": "s1-click-picks-wrong-cell",
      "reward": 1.0,
-     "cost_usd": 2.759,
+     "cost_usd": 0.8277,
      "input_tokens": 1843745,
      "cache_tokens": 1599872,
      "output_tokens": 4201,
@@ -526,7 +526,7 @@
       "total_prompt_tokens": 1843745,
       "total_completion_tokens": 4201,
       "total_cached_tokens": 1599872,
-      "total_cost_usd": 2.7589728
+      "total_cost_usd": 0.248307552
      },
      "n_tool_calls": 36,
      "n_gui_calls": 7,
@@ -535,7 +535,7 @@
     {
      "name": "s2-depth-bands",
      "reward": 1.0,
-     "cost_usd": 4.3797,
+     "cost_usd": 1.3139,
      "input_tokens": 3233526,
      "cache_tokens": 2871808,
      "output_tokens": 8431,
@@ -555,7 +555,7 @@
       "total_prompt_tokens": 3233526,
       "total_completion_tokens": 8431,
       "total_cached_tokens": 2871808,
-      "total_cost_usd": 4.3797072
+      "total_cost_usd": 0.394173648
      },
      "n_tool_calls": 51,
      "n_gui_calls": 10,
@@ -564,7 +564,7 @@
     {
      "name": "s3-saved-view-levee-plan",
      "reward": 0.0,
-     "cost_usd": 8.63,
+     "cost_usd": 2.589,
      "input_tokens": 7942966,
      "cache_tokens": 7300480,
      "output_tokens": 14247,
@@ -620,14 +620,14 @@
       "total_prompt_tokens": 7942966,
       "total_completion_tokens": 14247,
       "total_cached_tokens": 7300480,
-      "total_cost_usd": 8.629959999999999
+      "total_cost_usd": 0.7766964
      },
      "n_tool_calls": 87,
      "n_gui_calls": 14,
      "duration_min": 16.6
     }
    ],
-   "cost_usd": 15.7687,
+   "cost_usd": 4.7306,
    "n_input_tokens": 13020237,
    "n_cache_tokens": 11772160,
    "n_output_tokens": 26879,
@@ -664,7 +664,7 @@
     {
      "name": "s1-click-picks-wrong-cell",
      "reward": 1.0,
-     "cost_usd": 2.7441,
+     "cost_usd": 0.8232,
      "input_tokens": 1733126,
      "cache_tokens": 1484544,
      "output_tokens": 4040,
@@ -684,7 +684,7 @@
       "total_prompt_tokens": 1733126,
       "total_completion_tokens": 4040,
       "total_cached_tokens": 1484544,
-      "total_cost_usd": 2.7440735999999997
+      "total_cost_usd": 0.246966624
      },
      "n_tool_calls": 34,
      "n_gui_calls": 10,
@@ -693,7 +693,7 @@
     {
      "name": "s2-depth-bands",
      "reward": 1.0,
-     "cost_usd": 6.0611,
+     "cost_usd": 1.8183,
      "input_tokens": 4875068,
      "cache_tokens": 4378368,
      "output_tokens": 8405,
@@ -713,7 +713,7 @@
       "total_prompt_tokens": 4875068,
       "total_completion_tokens": 8405,
       "total_cached_tokens": 4378368,
-      "total_cost_usd": 6.061147199999998
+      "total_cost_usd": 0.545503248
      },
      "n_tool_calls": 66,
      "n_gui_calls": 16,
@@ -722,7 +722,7 @@
     {
      "name": "s3-saved-view-levee-plan",
      "reward": 1.0,
-     "cost_usd": 9.7831,
+     "cost_usd": 2.9349,
      "input_tokens": 9275994,
      "cache_tokens": 8550912,
      "output_tokens": 14052,
@@ -742,14 +742,14 @@
       "total_prompt_tokens": 9275994,
       "total_completion_tokens": 14052,
       "total_cached_tokens": 8550912,
-      "total_cost_usd": 9.783100799999996
+      "total_cost_usd": 0.880479072
      },
      "n_tool_calls": 95,
      "n_gui_calls": 18,
      "duration_min": 8.5
     }
    ],
-   "cost_usd": 18.5883,
+   "cost_usd": 5.5764,
    "n_input_tokens": 15884188,
    "n_cache_tokens": 14413824,
    "n_output_tokens": 26497,

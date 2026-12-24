@@ -85,7 +85,7 @@
     "finished_at": "2026-12-12T03:57:31.842755Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 43.6115,
+    "cost_usd": 13.0834,
     "n_input_tokens": 45750670,
     "n_cache_tokens": 42963328,
     "n_output_tokens": 103188,
@@ -100,7 +100,7 @@
     "finished_at": "2026-12-15T07:16:16.449483Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 47.6585,
+    "cost_usd": 14.2975,
     "n_input_tokens": 51858896,
     "n_cache_tokens": 48953854,
     "n_output_tokens": 120914,
@@ -115,7 +115,7 @@
     "finished_at": "2026-12-15T15:33:52.976542Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 50.074,
+    "cost_usd": 15.0222,
     "n_input_tokens": 52630266,
     "n_cache_tokens": 49481583,
     "n_output_tokens": 127298,
@@ -130,7 +130,7 @@
     "finished_at": "2026-12-15T22:13:00.003733Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 57.673,
+    "cost_usd": 17.3018,
     "n_input_tokens": 66273603,
     "n_cache_tokens": 62960037,
     "n_output_tokens": 149510,
@@ -145,7 +145,7 @@
     "finished_at": "2026-12-16T04:35:12.520613Z",
     "exception": null,
     "final_reward": 1,
-    "cost_usd": 52.1745,
+    "cost_usd": 15.6523,
     "n_input_tokens": 55865175,
     "n_cache_tokens": 52611521,
     "n_output_tokens": 127515,
@@ -166,7 +166,7 @@
     {
      "name": "s1-label-tree",
      "reward": 0,
-     "cost_usd": 4.393,
+     "cost_usd": 1.3179,
      "input_tokens": 3047393,
      "cache_tokens": 2715008,
      "output_tokens": 16199,
@@ -252,7 +252,7 @@
       "total_prompt_tokens": 3047393,
       "total_completion_tokens": 16199,
       "total_cached_tokens": 2715008,
-      "total_cost_usd": 4.393043200000001
+      "total_cost_usd": 0.395373888
      },
      "n_tool_calls": 52,
      "n_gui_calls": 9,
@@ -261,7 +261,7 @@
     {
      "name": "s2-fractional-quantities",
      "reward": 0,
-     "cost_usd": 16.0728,
+     "cost_usd": 4.8218,
      "input_tokens": 18163707,
      "cache_tokens": 17195136,
      "output_tokens": 36155,
@@ -342,7 +342,7 @@
       "total_prompt_tokens": 18163707,
       "total_completion_tokens": 36155,
       "total_cached_tokens": 17195136,
-      "total_cost_usd": 16.0728224
+      "total_cost_usd": 1.446554016
      },
      "n_tool_calls": 136,
      "n_gui_calls": 18,
@@ -351,7 +351,7 @@
     {
      "name": "s3-external-links",
      "reward": 0,
-     "cost_usd": 23.1457,
+     "cost_usd": 6.9437,
      "input_tokens": 24539570,
      "cache_tokens": 23053184,
      "output_tokens": 50834,
@@ -487,14 +487,14 @@
       "total_prompt_tokens": 24539570,
       "total_completion_tokens": 50834,
       "total_cached_tokens": 23053184,
-      "total_cost_usd": 23.14572160000001
+      "total_cost_usd": 2.083114944
      },
      "n_tool_calls": 198,
      "n_gui_calls": 22,
      "duration_min": 18.3
     }
    ],
-   "cost_usd": 43.6115,
+   "cost_usd": 13.0834,
    "n_input_tokens": 45750670,
    "n_cache_tokens": 42963328,
    "n_output_tokens": 103188,
@@ -531,7 +531,7 @@
     {
      "name": "s1-label-tree",
      "reward": 0,
-     "cost_usd": 5.9214,
+     "cost_usd": 1.7764,
      "input_tokens": 5019270,
      "cache_tokens": 4618479,
      "output_tokens": 21692,
@@ -567,7 +567,7 @@
       "total_prompt_tokens": 5019270,
       "total_completion_tokens": 21692,
       "total_cached_tokens": 4618479,
-      "total_cost_usd": 5.921399599999999
+      "total_cost_usd": 0.532925964
      },
      "n_tool_calls": 63,
      "n_gui_calls": 9,
@@ -576,7 +576,7 @@
     {
      "name": "s2-fractional-quantities",
      "reward": 0,
-     "cost_usd": 17.4814,
+     "cost_usd": 5.2444,
      "input_tokens": 19420423,
      "cache_tokens": 18364343,
      "output_tokens": 42175,
@@ -622,7 +622,7 @@
       "total_prompt_tokens": 19420423,
       "total_completion_tokens": 42175,
       "total_cached_tokens": 18364343,
-      "total_cost_usd": 17.4813772
+      "total_cost_usd": 1.573323948
      },
      "n_tool_calls": 156,
      "n_gui_calls": 12,
@@ -631,7 +631,7 @@
     {
      "name": "s3-external-links",
      "reward": 0,
-     "cost_usd": 24.2557,
+     "cost_usd": 7.2767,
      "input_tokens": 27419203,
      "cache_tokens": 25971032,
      "output_tokens": 57047,
@@ -677,14 +677,14 @@
       "total_prompt_tokens": 27419203,
       "total_completion_tokens": 57047,
       "total_cached_tokens": 25971032,
-      "total_cost_usd": 24.25566080000001
+      "total_cost_usd": 2.183009472
      },
      "n_tool_calls": 212,
      "n_gui_calls": 13,
      "duration_min": 14.9
     }
    ],
-   "cost_usd": 47.6585,
+   "cost_usd": 14.2975,
    "n_input_tokens": 51858896,
    "n_cache_tokens": 48953854,
    "n_output_tokens": 120914,
@@ -721,7 +721,7 @@
     {
      "name": "s1-label-tree",
      "reward": 1,
-     "cost_usd": 7.6571,
+     "cost_usd": 2.2971,
      "input_tokens": 7021526,
      "cache_tokens": 6498029,
      "output_tokens": 21748,
@@ -751,7 +751,7 @@
       "total_prompt_tokens": 7021526,
       "total_completion_tokens": 21748,
       "total_cached_tokens": 6498029,
-      "total_cost_usd": 7.657107600000002
+      "total_cost_usd": 0.689139684
      },
      "n_tool_calls": 74,
      "n_gui_calls": 3,
@@ -760,7 +760,7 @@
     {
      "name": "s2-fractional-quantities",
      "reward": 1,
-     "cost_usd": 17.8643,
+     "cost_usd": 5.3593,
      "input_tokens": 18963729,
      "cache_tokens": 17847539,
      "output_tokens": 44895,
@@ -790,7 +790,7 @@
       "total_prompt_tokens": 18963729,
       "total_completion_tokens": 44895,
       "total_cached_tokens": 17847539,
-      "total_cost_usd": 17.8643356
+      "total_cost_usd": 1.607790204
      },
      "n_tool_calls": 154,
      "n_gui_calls": 5,
@@ -799,7 +799,7 @@
     {
      "name": "s3-external-links",
      "reward": 0,
-     "cost_usd": 24.5526,
+     "cost_usd": 7.3658,
      "input_tokens": 26645011,
      "cache_tokens": 25136015,
      "output_tokens": 60655,
@@ -885,14 +885,14 @@
       "total_prompt_tokens": 26645011,
       "total_completion_tokens": 60655,
       "total_cached_tokens": 25136015,
-      "total_cost_usd": 24.552574000000007
+      "total_cost_usd": 2.20973166
      },
      "n_tool_calls": 200,
      "n_gui_calls": 6,
      "duration_min": 24.5
     }
    ],
-   "cost_usd": 50.074,
+   "cost_usd": 15.0222,
    "n_input_tokens": 52630266,
    "n_cache_tokens": 49481583,
    "n_output_tokens": 127298,
@@ -929,7 +929,7 @@
     {
      "name": "s1-label-tree",
      "reward": 1,
-     "cost_usd": 9.1378,
+     "cost_usd": 2.7413,
      "input_tokens": 10057754,
      "cache_tokens": 9540637,
      "output_tokens": 29615,
@@ -959,7 +959,7 @@
       "total_prompt_tokens": 10057754,
       "total_completion_tokens": 29615,
       "total_cached_tokens": 9540637,
-      "total_cost_usd": 9.1377908
+      "total_cost_usd": 0.822401172
      },
      "n_tool_calls": 93,
      "n_gui_calls": 6,
@@ -968,7 +968,7 @@
     {
      "name": "s2-fractional-quantities",
      "reward": 0,
-     "cost_usd": 20.2081,
+     "cost_usd": 6.0624,
      "input_tokens": 22330822,
      "cache_tokens": 21130506,
      "output_tokens": 53834,
@@ -1004,7 +1004,7 @@
       "total_prompt_tokens": 22330822,
       "total_completion_tokens": 53834,
       "total_cached_tokens": 21130506,
-      "total_cost_usd": 20.208090400000003
+      "total_cost_usd": 1.818728136
      },
      "n_tool_calls": 187,
      "n_gui_calls": 10,
@@ -1013,7 +1013,7 @@
     {
      "name": "s3-external-links",
      "reward": 0,
-     "cost_usd": 28.3271,
+     "cost_usd": 8.4981,
      "input_tokens": 33885027,
      "cache_tokens": 32288894,
      "output_tokens": 66061,
@@ -1094,14 +1094,14 @@
       "total_prompt_tokens": 33885027,
       "total_completion_tokens": 66061,
       "total_cached_tokens": 32288894,
-      "total_cost_usd": 28.32706160000001
+      "total_cost_usd": 2.549435544
      },
      "n_tool_calls": 245,
      "n_gui_calls": 13,
      "duration_min": 17.6
     }
    ],
-   "cost_usd": 57.673,
+   "cost_usd": 17.3018,
    "n_input_tokens": 66273603,
    "n_cache_tokens": 62960037,
    "n_output_tokens": 149510,
@@ -1138,7 +1138,7 @@
     {
      "name": "s1-label-tree",
      "reward": 1,
-     "cost_usd": 7.4576,
+     "cost_usd": 2.2373,
      "input_tokens": 6909380,
      "cache_tokens": 6400380,
      "output_tokens": 20635,
@@ -1168,7 +1168,7 @@
       "total_prompt_tokens": 6909380,
       "total_completion_tokens": 20635,
       "total_cached_tokens": 6400380,
-      "total_cost_usd": 7.457552000000001
+      "total_cost_usd": 0.67117968
      },
      "n_tool_calls": 73,
      "n_gui_calls": 3,
@@ -1177,7 +1177,7 @@
     {
      "name": "s2-fractional-quantities",
      "reward": 1,
-     "cost_usd": 19.3274,
+     "cost_usd": 5.7982,
      "input_tokens": 20508669,
      "cache_tokens": 19292721,
      "output_tokens": 47069,
@@ -1207,7 +1207,7 @@
       "total_prompt_tokens": 20508669,
       "total_completion_tokens": 47069,
       "total_cached_tokens": 19292721,
-      "total_cost_usd": 19.327432400000014
+      "total_cost_usd": 1.739468916
      },
      "n_tool_calls": 170,
      "n_gui_calls": 6,
@@ -1216,7 +1216,7 @@
     {
      "name": "s3-external-links",
      "reward": 1,
-     "cost_usd": 25.3895,
+     "cost_usd": 7.6168,
      "input_tokens": 28447126,
      "cache_tokens": 26918420,
      "output_tokens": 59811,
@@ -1246,14 +1246,14 @@
       "total_prompt_tokens": 28447126,
       "total_completion_tokens": 59811,
       "total_cached_tokens": 26918420,
-      "total_cost_usd": 25.38945600000001
+      "total_cost_usd": 2.28505104
      },
      "n_tool_calls": 215,
      "n_gui_calls": 8,
      "duration_min": 14.2
     }
    ],
-   "cost_usd": 52.1745,
+   "cost_usd": 15.6523,
    "n_input_tokens": 55865175,
    "n_cache_tokens": 52611521,
    "n_output_tokens": 127515,

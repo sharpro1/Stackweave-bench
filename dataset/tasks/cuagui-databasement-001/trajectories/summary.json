@@ -98,7 +98,7 @@
     "finished_at": "2026-12-22T06:08:24.316432Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 117.8096,
+    "cost_usd": 35.3428,
     "n_input_tokens": 217266025,
     "n_cache_tokens": 215284582,
     "n_output_tokens": 396107,
@@ -113,7 +113,7 @@
     "finished_at": "2026-12-23T08:47:15.144845Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 101.2222,
+    "cost_usd": 30.3667,
     "n_input_tokens": 183157431,
     "n_cache_tokens": 181356551,
     "n_output_tokens": 356813,
@@ -134,7 +134,7 @@
     {
      "name": "s1-agent-restore",
      "reward": 0,
-     "cost_usd": 12.2944,
+     "cost_usd": 3.6883,
      "input_tokens": 22853152,
      "cache_tokens": 22656640,
      "output_tokens": 41491,
@@ -189,7 +189,7 @@
       "total_prompt_tokens": 22853152,
       "total_completion_tokens": 41491,
       "total_cached_tokens": 22656640,
-      "total_cost_usd": 12.294391999999993
+      "total_cost_usd": 1.10649528
      },
      "n_tool_calls": 163,
      "n_gui_calls": 37,
@@ -198,7 +198,7 @@
     {
      "name": "s2-token-progress",
      "reward": 0,
-     "cost_usd": 17.7964,
+     "cost_usd": 5.3389,
      "input_tokens": 32656405,
      "cache_tokens": 32352316,
      "output_tokens": 60570,
@@ -268,7 +268,7 @@
       "total_prompt_tokens": 32656405,
       "total_completion_tokens": 60570,
       "total_cached_tokens": 32352316,
-      "total_cost_usd": 17.796438399999996
+      "total_cost_usd": 1.601679456
      },
      "n_tool_calls": 257,
      "n_gui_calls": 64,
@@ -277,7 +277,7 @@
     {
      "name": "s3-cancel-jobs",
      "reward": 0,
-     "cost_usd": 39.1961,
+     "cost_usd": 11.7588,
      "input_tokens": 73182968,
      "cache_tokens": 72549563,
      "output_tokens": 127726,
@@ -372,7 +372,7 @@
       "total_prompt_tokens": 73182968,
       "total_completion_tokens": 127726,
       "total_cached_tokens": 72549563,
-      "total_cost_usd": 39.1961052
+      "total_cost_usd": 3.527649468
      },
      "n_tool_calls": 560,
      "n_gui_calls": 133,
@@ -381,7 +381,7 @@
     {
      "name": "s4-bulk-delete",
      "reward": 0,
-     "cost_usd": 48.5227,
+     "cost_usd": 14.5568,
      "input_tokens": 88573500,
      "cache_tokens": 87726063,
      "output_tokens": 166320,
@@ -501,14 +501,14 @@
       "total_prompt_tokens": 88573500,
       "total_completion_tokens": 166320,
       "total_cached_tokens": 87726063,
-      "total_cost_usd": 48.522721200000014
+      "total_cost_usd": 4.367044908
      },
      "n_tool_calls": 681,
      "n_gui_calls": 157,
      "duration_min": 25.6
     }
    ],
-   "cost_usd": 117.8096,
+   "cost_usd": 35.3428,
    "n_input_tokens": 217266025,
    "n_cache_tokens": 215284582,
    "n_output_tokens": 396107,
@@ -546,7 +546,7 @@
     {
      "name": "s1-agent-restore",
      "reward": 0,
-     "cost_usd": 9.5406,
+     "cost_usd": 2.8622,
      "input_tokens": 17025694,
      "cache_tokens": 16851866,
      "output_tokens": 35231,
@@ -591,7 +591,7 @@
       "total_prompt_tokens": 17025694,
       "total_completion_tokens": 35231,
       "total_cached_tokens": 16851866,
-      "total_cost_usd": 9.5406104
+      "total_cost_usd": 0.858654936
      },
      "n_tool_calls": 143,
      "n_gui_calls": 34,
@@ -600,7 +600,7 @@
     {
      "name": "s2-token-progress",
      "reward": 0,
-     "cost_usd": 18.2204,
+     "cost_usd": 5.4661,
      "input_tokens": 32847293,
      "cache_tokens": 32516760,
      "output_tokens": 64235,
@@ -650,7 +650,7 @@
       "total_prompt_tokens": 32847293,
       "total_completion_tokens": 64235,
       "total_cached_tokens": 32516760,
-      "total_cost_usd": 18.220368000000015
+      "total_cost_usd": 1.63983312
      },
      "n_tool_calls": 246,
      "n_gui_calls": 59,
@@ -659,7 +659,7 @@
     {
      "name": "s3-cancel-jobs",
      "reward": 0,
-     "cost_usd": 30.4282,
+     "cost_usd": 9.1285,
      "input_tokens": 55950630,
      "cache_tokens": 55433870,
      "output_tokens": 103014,
@@ -729,7 +729,7 @@
       "total_prompt_tokens": 55950630,
       "total_completion_tokens": 103014,
       "total_cached_tokens": 55433870,
-      "total_cost_usd": 30.42818800000001
+      "total_cost_usd": 2.73853692
      },
      "n_tool_calls": 414,
      "n_gui_calls": 100,
@@ -738,7 +738,7 @@
     {
      "name": "s4-bulk-delete",
      "reward": 0,
-     "cost_usd": 43.033,
+     "cost_usd": 12.9099,
      "input_tokens": 77333814,
      "cache_tokens": 76554055,
      "output_tokens": 154333,
@@ -828,14 +828,14 @@
       "total_prompt_tokens": 77333814,
       "total_completion_tokens": 154333,
       "total_cached_tokens": 76554055,
-      "total_cost_usd": 43.03301399999997
+      "total_cost_usd": 3.87297126
      },
      "n_tool_calls": 633,
      "n_gui_calls": 174,
      "duration_min": 45.4
     }
    ],
-   "cost_usd": 101.2222,
+   "cost_usd": 30.3667,
    "n_input_tokens": 183157431,
    "n_cache_tokens": 181356551,
    "n_output_tokens": 356813,

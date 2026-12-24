@@ -82,7 +82,7 @@
     "finished_at": "2026-12-20T01:09:02.409377Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 85.1348,
+    "cost_usd": 25.5404,
     "n_input_tokens": 166120211,
     "n_cache_tokens": 164752765,
     "n_output_tokens": 207352,
@@ -97,7 +97,7 @@
     "finished_at": "2026-12-21T14:57:15.015384Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 32.2528,
+    "cost_usd": 9.6759,
     "n_input_tokens": 55528686,
     "n_cache_tokens": 54705887,
     "n_output_tokens": 94699,
@@ -118,7 +118,7 @@
     {
      "name": "s1-account-group-rule",
      "reward": 0,
-     "cost_usd": 12.526,
+     "cost_usd": 3.7578,
      "input_tokens": 24237340,
      "cache_tokens": 24018723,
      "output_tokens": 29240,
@@ -154,7 +154,7 @@
       "total_prompt_tokens": 24237340,
       "total_completion_tokens": 29240,
       "total_cached_tokens": 24018723,
-      "total_cost_usd": 12.526025199999998
+      "total_cost_usd": 1.127342268
      },
      "n_tool_calls": 163,
      "n_gui_calls": 25,
@@ -163,7 +163,7 @@
     {
      "name": "s2-xlsx-and-literal",
      "reward": 0,
-     "cost_usd": 27.8023,
+     "cost_usd": 8.3407,
      "input_tokens": 54329948,
      "cache_tokens": 53887467,
      "output_tokens": 67686,
@@ -209,7 +209,7 @@
       "total_prompt_tokens": 54329948,
       "total_completion_tokens": 67686,
       "total_cached_tokens": 53887467,
-      "total_cost_usd": 27.802274799999992
+      "total_cost_usd": 2.502204732
      },
      "n_tool_calls": 359,
      "n_gui_calls": 82,
@@ -218,7 +218,7 @@
     {
      "name": "s3-automations",
      "reward": 0,
-     "cost_usd": 44.8065,
+     "cost_usd": 13.4419,
      "input_tokens": 87552923,
      "cache_tokens": 86846575,
      "output_tokens": 110426,
@@ -264,14 +264,14 @@
       "total_prompt_tokens": 87552923,
       "total_completion_tokens": 110426,
       "total_cached_tokens": 86846575,
-      "total_cost_usd": 44.80645399999992
+      "total_cost_usd": 4.03258086
      },
      "n_tool_calls": 549,
      "n_gui_calls": 129,
      "duration_min": 43.4
     }
    ],
-   "cost_usd": 85.1348,
+   "cost_usd": 25.5404,
    "n_input_tokens": 166120211,
    "n_cache_tokens": 164752765,
    "n_output_tokens": 207352,
@@ -308,7 +308,7 @@
     {
      "name": "s1-account-group-rule",
      "reward": 0,
-     "cost_usd": 4.4767,
+     "cost_usd": 1.343,
      "input_tokens": 7156516,
      "cache_tokens": 7014802,
      "output_tokens": 13426,
@@ -344,7 +344,7 @@
       "total_prompt_tokens": 7156516,
       "total_completion_tokens": 13426,
       "total_cached_tokens": 7014802,
-      "total_cost_usd": 4.476672799999999
+      "total_cost_usd": 0.402900552
      },
      "n_tool_calls": 66,
      "n_gui_calls": 8,
@@ -353,7 +353,7 @@
     {
      "name": "s2-xlsx-and-literal",
      "reward": 0,
-     "cost_usd": 10.9382,
+     "cost_usd": 3.2815,
      "input_tokens": 19042487,
      "cache_tokens": 18769599,
      "output_tokens": 31181,
@@ -389,7 +389,7 @@
       "total_prompt_tokens": 19042487,
       "total_completion_tokens": 31181,
       "total_cached_tokens": 18769599,
-      "total_cost_usd": 10.938183599999995
+      "total_cost_usd": 0.984436524
      },
      "n_tool_calls": 141,
      "n_gui_calls": 18,
@@ -398,7 +398,7 @@
     {
      "name": "s3-automations",
      "reward": 0,
-     "cost_usd": 16.8379,
+     "cost_usd": 5.0514,
      "input_tokens": 29329683,
      "cache_tokens": 28921486,
      "output_tokens": 50092,
@@ -434,14 +434,14 @@
       "total_prompt_tokens": 29329683,
       "total_completion_tokens": 50092,
       "total_cached_tokens": 28921486,
-      "total_cost_usd": 16.837850399999994
+      "total_cost_usd": 1.515406536
      },
      "n_tool_calls": 216,
      "n_gui_calls": 19,
      "duration_min": 17.2
     }
    ],
-   "cost_usd": 32.2528,
+   "cost_usd": 9.6759,
    "n_input_tokens": 55528686,
    "n_cache_tokens": 54705887,
    "n_output_tokens": 94699,

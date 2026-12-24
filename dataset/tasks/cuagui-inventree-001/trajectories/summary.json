@@ -89,7 +89,7 @@
     "finished_at": "2026-12-20T11:49:24.418303Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 196.0022,
+    "cost_usd": 58.8006,
     "n_input_tokens": 388526460,
     "n_cache_tokens": 385392441,
     "n_output_tokens": 419328,
@@ -104,7 +104,7 @@
     "finished_at": "2026-12-21T19:55:59.880349Z",
     "exception": null,
     "final_reward": 0,
-    "cost_usd": 185.2623,
+    "cost_usd": 55.5787,
     "n_input_tokens": 367846726,
     "n_cache_tokens": 364876373,
     "n_output_tokens": 388722,
@@ -125,7 +125,7 @@
     {
      "name": "s1-location-type-params",
      "reward": 0,
-     "cost_usd": 17.7764,
+     "cost_usd": 5.3329,
      "input_tokens": 36635126,
      "cache_tokens": 36389012,
      "output_tokens": 31298,
@@ -185,7 +185,7 @@
       "total_prompt_tokens": 36635126,
       "total_completion_tokens": 31298,
       "total_cached_tokens": 36389012,
-      "total_cost_usd": 17.7764368
+      "total_cost_usd": 1.599879312
      },
      "n_tool_calls": 262,
      "n_gui_calls": 104,
@@ -194,7 +194,7 @@
     {
      "name": "s2-owner-inheritance",
      "reward": 0,
-     "cost_usd": 36.0144,
+     "cost_usd": 10.8043,
      "input_tokens": 70927348,
      "cache_tokens": 70345545,
      "output_tokens": 80544,
@@ -259,7 +259,7 @@
       "total_prompt_tokens": 70927348,
       "total_completion_tokens": 80544,
       "total_cached_tokens": 70345545,
-      "total_cost_usd": 36.01440199999999
+      "total_cost_usd": 3.24129618
      },
      "n_tool_calls": 526,
      "n_gui_calls": 151,
@@ -268,7 +268,7 @@
     {
      "name": "s3-project-receive",
      "reward": 0,
-     "cost_usd": 59.261,
+     "cost_usd": 17.7783,
      "input_tokens": 117552117,
      "cache_tokens": 116599534,
      "output_tokens": 125013,
@@ -348,7 +348,7 @@
       "total_prompt_tokens": 117552117,
       "total_completion_tokens": 125013,
       "total_cached_tokens": 116599534,
-      "total_cost_usd": 59.26099759999998
+      "total_cost_usd": 5.333489784
      },
      "n_tool_calls": 797,
      "n_gui_calls": 223,
@@ -357,7 +357,7 @@
     {
      "name": "s4-build-allocation",
      "reward": 0,
-     "cost_usd": 82.9504,
+     "cost_usd": 24.8851,
      "input_tokens": 163411869,
      "cache_tokens": 162058350,
      "output_tokens": 182473,
@@ -447,14 +447,14 @@
       "total_prompt_tokens": 163411869,
       "total_completion_tokens": 182473,
       "total_cached_tokens": 162058350,
-      "total_cost_usd": 82.95041200000001
+      "total_cost_usd": 7.46553708
      },
      "n_tool_calls": 1182,
      "n_gui_calls": 314,
      "duration_min": 76.0
     }
    ],
-   "cost_usd": 196.0022,
+   "cost_usd": 58.8006,
    "n_input_tokens": 388526460,
    "n_cache_tokens": 385392441,
    "n_output_tokens": 419328,
@@ -492,7 +492,7 @@
     {
      "name": "s1-location-type-params",
      "reward": 0,
-     "cost_usd": 14.5459,
+     "cost_usd": 4.3638,
      "input_tokens": 28808921,
      "cache_tokens": 28564078,
      "output_tokens": 29038,
@@ -527,7 +527,7 @@
       "total_prompt_tokens": 28808921,
       "total_completion_tokens": 29038,
       "total_cached_tokens": 28564078,
-      "total_cost_usd": 14.545895200000004
+      "total_cost_usd": 1.309130568
      },
      "n_tool_calls": 232,
      "n_gui_calls": 76,
@@ -536,7 +536,7 @@
     {
      "name": "s2-owner-inheritance",
      "reward": 0,
-     "cost_usd": 33.2706,
+     "cost_usd": 9.9812,
      "input_tokens": 64865754,
      "cache_tokens": 64285838,
      "output_tokens": 72923,
@@ -571,7 +571,7 @@
       "total_prompt_tokens": 64865754,
       "total_completion_tokens": 72923,
       "total_cached_tokens": 64285838,
-      "total_cost_usd": 33.27058319999998
+      "total_cost_usd": 2.994352488
      },
      "n_tool_calls": 514,
      "n_gui_calls": 146,
@@ -580,7 +580,7 @@
     {
      "name": "s3-project-receive",
      "reward": 0,
-     "cost_usd": 58.8487,
+     "cost_usd": 17.6546,
      "input_tokens": 117133869,
      "cache_tokens": 116200368,
      "output_tokens": 122513,
@@ -640,7 +640,7 @@
       "total_prompt_tokens": 117133869,
       "total_completion_tokens": 122513,
       "total_cached_tokens": 116200368,
-      "total_cost_usd": 58.848675199999924
+      "total_cost_usd": 5.296380768
      },
      "n_tool_calls": 893,
      "n_gui_calls": 273,
@@ -649,7 +649,7 @@
     {
      "name": "s4-build-allocation",
      "reward": 0,
-     "cost_usd": 78.5971,
+     "cost_usd": 23.5791,
      "input_tokens": 157038182,
      "cache_tokens": 155826089,
      "output_tokens": 164248,
@@ -724,14 +724,14 @@
       "total_prompt_tokens": 157038182,
       "total_completion_tokens": 164248,
       "total_cached_tokens": 155826089,
-      "total_cost_usd": 78.59709959999985
+      "total_cost_usd": 7.073738964
      },
      "n_tool_calls": 1159,
      "n_gui_calls": 339,
      "duration_min": 56.0
     }
    ],
-   "cost_usd": 185.2623,
+   "cost_usd": 55.5787,
    "n_input_tokens": 367846726,
    "n_cache_tokens": 364876373,
    "n_output_tokens": 388722,

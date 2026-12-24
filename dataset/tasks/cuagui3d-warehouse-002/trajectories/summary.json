@@ -42,7 +42,7 @@
      "occurred_at": "2026-12-11T03:27:49.809946Z"
     },
     "final_reward": null,
-    "cost_usd": 0.3396,
+    "cost_usd": 0.1018,
     "n_input_tokens": 272008,
     "n_cache_tokens": 247808,
     "n_output_tokens": 1170,
@@ -57,7 +57,7 @@
     "finished_at": "2026-12-11T04:44:52.678141Z",
     "exception": null,
     "final_reward": 1,
-    "cost_usd": 12.3551,
+    "cost_usd": 3.7065,
     "n_input_tokens": 9306528,
     "n_cache_tokens": 8281984,
     "n_output_tokens": 21150,
@@ -82,7 +82,7 @@
     {
      "name": "s1-top-view-upside-down",
      "reward": 0,
-     "cost_usd": 0.1698,
+     "cost_usd": 0.0509,
      "input_tokens": 136004,
      "cache_tokens": 123904,
      "output_tokens": 585,
@@ -163,7 +163,7 @@
       "total_prompt_tokens": 136004,
       "total_completion_tokens": 585,
       "total_cached_tokens": 123904,
-      "total_cost_usd": 0.1697616
+      "total_cost_usd": 0.015278544
      },
      "n_tool_calls": 7,
      "n_gui_calls": 3,
@@ -172,7 +172,7 @@
     {
      "name": "s2-robot-hover-card",
      "reward": null,
-     "cost_usd": 0.1698,
+     "cost_usd": 0.0509,
      "input_tokens": 136004,
      "cache_tokens": 123904,
      "output_tokens": 585,
@@ -186,7 +186,7 @@
      "duration_min": 3.2
     }
    ],
-   "cost_usd": 0.3396,
+   "cost_usd": 0.1018,
    "n_input_tokens": 272008,
    "n_cache_tokens": 247808,
    "n_output_tokens": 1170,
@@ -222,7 +222,7 @@
     {
      "name": "s1-top-view-upside-down",
      "reward": 1,
-     "cost_usd": 1.6126,
+     "cost_usd": 0.4838,
      "input_tokens": 812906,
      "cache_tokens": 654848,
      "output_tokens": 2156,
@@ -252,7 +252,7 @@
       "total_prompt_tokens": 812906,
       "total_completion_tokens": 2156,
       "total_cached_tokens": 654848,
-      "total_cost_usd": 1.6126432
+      "total_cost_usd": 0.145137888
      },
      "n_tool_calls": 22,
      "n_gui_calls": 6,
@@ -261,7 +261,7 @@
     {
      "name": "s2-robot-hover-card",
      "reward": 1,
-     "cost_usd": 3.3191,
+     "cost_usd": 0.9957,
      "input_tokens": 2051910,
      "cache_tokens": 1756800,
      "output_tokens": 6388,
@@ -295,7 +295,7 @@
       "total_prompt_tokens": 2051910,
       "total_completion_tokens": 6388,
       "total_cached_tokens": 1756800,
-      "total_cost_usd": 3.31912
+      "total_cost_usd": 0.2987208
      },
      "n_tool_calls": 38,
      "n_gui_calls": 11,
@@ -304,7 +304,7 @@
     {
      "name": "s3-drag-assign-morning-plan",
      "reward": 1,
-     "cost_usd": 7.4234,
+     "cost_usd": 2.227,
      "input_tokens": 6441712,
      "cache_tokens": 5870336,
      "output_tokens": 12606,
@@ -344,14 +344,14 @@
       "total_prompt_tokens": 6441712,
       "total_completion_tokens": 12606,
       "total_cached_tokens": 5870336,
-      "total_cost_usd": 7.4233823999999995
+      "total_cost_usd": 0.668104416
      },
      "n_tool_calls": 72,
      "n_gui_calls": 18,
      "duration_min": 13.6
     }
    ],
-   "cost_usd": 12.3551,
+   "cost_usd": 3.7065,
    "n_input_tokens": 9306528,
    "n_cache_tokens": 8281984,
    "n_output_tokens": 21150,
